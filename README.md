@@ -75,6 +75,31 @@
 
 ---
 
+## 🔑 首次运行配置（密钥不入库）
+
+仓库里**不含任何 API Key / Cookie / 内网凭据**（见 `.gitignore`）。克隆后按需补三份配置：
+
+```powershell
+# 1) 模型池（多模型；都可用环境变量 DEEPSEEK_API_KEY 单模型兜底）
+Copy-Item launcher\models.example.json launcher\models.json
+#   然后把 models.json 里每个 apiKey 换成自己的
+
+# 2) 订阅号发版（火山方舟出图）
+Copy-Item 订阅号发版\config.example.json 订阅号发版\config.json
+#   填 ark.apiKey
+
+# 3) DSM 平台
+Copy-Item dpi-dsm-cve-deploy\reference\scripts\config.example.json dpi-dsm-cve-deploy\reference\scripts\config.json
+#   填 dsm_base_url / dsm_username / dsm_password_encrypted
+
+# 可选：TIP 情报 key（否则读环境变量 ASIAINFO_TI_API_KEY）
+#   launcher\ti-key.txt  ← 一行 key
+```
+
+`.gitignore` 已忽略：`launcher/models.json`、`launcher/ti-key.txt`、所有 `config.json`、`*cookie*.json`、`*credential*`、`auth/`、`*.key/*.pem`、运行时 `state/`、任务产物与大数据集。
+
+---
+
 ## 常用入口
 
 ```powershell
