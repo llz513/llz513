@@ -129,3 +129,12 @@ dpi-dsm-cve-deploy/reference/page.txt
 *.sqlite
 *.db
 launcher/_shot*.png
+
+# ---------- 5. 备份与历史副本 ----------
+*.bak
+*.bak-*
+*.bak2-*
+*.bak.*
+*.bak*
+*.orig
+*.rej
