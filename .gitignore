@@ -138,3 +138,8 @@ launcher/_shot*.png
 *.bak*
 *.orig
 *.rej
+
+# ===== 本地情报库（DPI 的 nvd_poc_sync/data 整体搬入，约 7.5GB，不随仓库分发）=====
+# 说明见 data/intel/README.md；同步/重建见 launcher/scripts/intel_db_copy.py
+data/intel/nvd_poc_sync/
+!data/intel/README.md

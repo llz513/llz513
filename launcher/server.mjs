@@ -42,6 +42,8 @@ function findWireshark() {
   return null;
 }
 
+// 2026-12-11：长驻服务不能因为某个异步请求的 AbortError 直接退出（DPI 事件流拉取曾触发）
+process.on('unhandledRejection', (e) => { try { console.warn('[unhandledRejection]', (e && e.message) || e) } catch {} })
 const __dir = dirname(fileURLToPath(import.meta.url))
 // ---- 项目内路径统一从 engine/paths.mjs 推导（2026-12-11：不再写死盘符，整套目录可搬移）----
 const WROOT_DIR = P('skills', 'daily-vuln-brief')
@@ -54,6 +56,97 @@ function isInside(target, root) {
     return a === r || a.startsWith(r + '\\') || a.startsWith(r + '/')
   } catch { return false }
 }
+
+// ===== DPI 工坊（2026-12-11）：对接外部 D:\test\DPI 的本地情报库与规则生成 =====
+// 设计：不重写 DPI 逻辑，把它当作旁路服务（默认 127.0.0.1:8000），本项目只做入口与聚合。
+// 服务没起时按需拉起（python main.py --webui）；路径/端口都可用环境变量覆盖。
+const DPI_HOME = process.env.DPI_HOME || 'D:\\test\\DPI'
+const DPI_URL = (process.env.DPI_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '')
+const DPI_PY = process.env.DPI_PYTHON || join(DPI_HOME, '.venv', 'Scripts', 'python.exe')
+const dpiTasks = new Map()   // taskId -> { seq, logs:[], task }
+const DPI_VERIFY_SCRIPT = join(__dir, 'scripts', 'dpi_ruleverify_all.py')
+const DPI_VERIFY_OUT = P('tmp', 'dpi-dsm')
+const dpiVerifyJobs = new Map()   // id -> { id, cve, status, logs, exit, outDir, report, files }
+function listVerifyFiles(dir) {
+  const out = []
+  const walk = (d, depth) => {
+    if (depth > 3) return
+    let ents = []
+    try { ents = readdirSync(d, { withFileTypes: true }) } catch { return }
+    for (const e of ents) {
+      const fp = join(d, e.name)
+      if (e.isDirectory()) { walk(fp, depth + 1); continue }
+      if (!/\.(png|md|json|log|txt|xml)$/i.test(e.name)) continue
+      try { out.push({ name: e.name, path: fp, size: statSync(fp).size }) } catch {}
+    }
+  }
+  walk(dir, 0)
+  return out.sort((x, y) => x.name.localeCompare(y.name))
+}
+function findPcapForCve(cve) {
+  const roots = [P('任务')]
+  const hit = []
+  const walk = (d, depth) => {
+    if (depth > 6 || hit.length > 3) return
+    let ents = []
+    try { ents = readdirSync(d, { withFileTypes: true }) } catch { return }
+    for (const e of ents) {
+      const fp = join(d, e.name)
+      if (e.isDirectory()) { walk(fp, depth + 1); continue }
+      if (!/^attack\.pcap$/i.test(e.name)) continue
+      if (!fp.toLowerCase().includes(cve.toLowerCase())) continue
+      try { hit.push({ path: fp, size: statSync(fp).size }) } catch {}
+    }
+  }
+  for (const r of roots) walk(r, 0)
+  return hit[0] || null
+}
+async function tcpReachable(host, port, timeoutMs = 1800) {
+  const net = await import('node:net')
+  return new Promise((resolve) => {
+    const sock = net.connect({ host, port })
+    const done = (v) => { try { sock.destroy() } catch {} ; resolve(v) }
+    sock.setTimeout(timeoutMs)
+    sock.once('connect', () => done(true))
+    sock.once('timeout', () => done(false))
+    sock.once('error', () => done(false))
+  })
+}
+
+async function dpiRequest(path, opts = {}, timeoutMs = 120000) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+  try {
+    const r = await fetch(DPI_URL + path, { ...opts, signal: ctrl.signal })
+    const text = await r.text()
+    let json = null
+    try { json = JSON.parse(text) } catch { /* 非 JSON（如 500 文本） */ }
+    return { status: r.status, ok: r.ok, json, text }
+  } finally { clearTimeout(timer) }
+}
+async function dpiUp() {
+  try { const r = await dpiRequest('/api/config', { method: 'GET' }, 2500); return r.ok } catch { return false }
+}
+/** DPI 服务没起时按需拉起（静默后台），最多等 ~30s */
+async function ensureDpi() {
+  if (await dpiUp()) return true
+  if (!existsSync(join(DPI_HOME, 'main.py'))) return false
+  try {
+    const port = (new URL(DPI_URL)).port || '8000'
+    const py = existsSync(DPI_PY) ? DPI_PY : PYTHON
+    const ch = spawn(py, ['main.py', '--webui', '--port', String(port)], {
+      cwd: DPI_HOME, detached: true, stdio: 'ignore', windowsHide: true,
+      env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+    })
+    ch.unref()
+  } catch { return false }
+  for (let i = 0; i < 40; i++) {
+    await new Promise(r => setTimeout(r, 800))
+    if (await dpiUp()) return true
+  }
+  return false
+}
+
 // ===== NVD 披露时间缓存（2026-12-03）=====
 // pending.json 的采集结果里已有 nvd_published；这里补历史/KEV 行缺失的部分：
 // 缓存 30 天有效；失败记 failedAt，7 天内不再重试，避免反复打 NVD（公共限速 5 次/30 秒）。
@@ -1659,6 +1752,377 @@ return send(200, { ok: true, id: r.id, title: r.title, autoDecide });
     const r = spawnSync(PY, [join(__dir, 'scripts', 'audit_global_rules.py')],
       { encoding: 'utf8', timeout: 120000, windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
     return send(200, { ok: r.status === 0, out: (r.stdout || r.stderr || '').trim() });
+  }
+
+  // ==================== DPI 工坊 API（对接外部 D:\test\DPI 服务） ====================
+  // intel/status、intel/sync、analyze、tasks 全部代理到 DPI 的 FastAPI（默认 127.0.0.1:8000），
+  // 本项目只负责：入口聚合 + 任务日志拉取 + 结果索引 + 文件预览。
+  if (u.pathname.startsWith('/api/dpi/')) {
+    const dpiApi = u.pathname.slice('/api/dpi/'.length)
+    const dpiErr = (e, extra = {}) => send(502, { ok: false, err: 'DPI 服务不可用：' + (e && e.message || e), home: DPI_HOME, url: DPI_URL, ...extra })
+
+    if (dpiApi === 'status') {
+      let up = false, cfg = null
+      try { const r = await dpiRequest('/api/config', {}, 4000); up = r.ok; cfg = r.json } catch {}
+      const models = cfg && cfg.models ? Object.keys(cfg.models) : []
+      return send(200, {
+        ok: true, home: DPI_HOME, url: DPI_URL, up, models, current: (cfg && cfg.current_model) || '',
+        python: existsSync(DPI_PY) ? DPI_PY : PYTHON,
+        createDir: join(DPI_HOME, 'create'),
+      })
+    }
+
+    if (dpiApi === 'intel/status') {
+      try {
+        const r = await dpiRequest('/api/intel/status', {}, 90000)
+        return send(r.status, r.json || { ok: false, err: (r.text || '').slice(0, 800) })
+      } catch (e) { return dpiErr(e) }
+    }
+
+    if (dpiApi === 'intel/sync' && req.method === 'POST') {
+      const skip = u.searchParams.get('skip_nvd') === '1' ? '?skip_nvd=true' : ''
+      try {
+        const r = await dpiRequest('/api/intel/sync' + skip, { method: 'POST' }, 15000)
+        return send(r.status, r.json || { ok: false, err: (r.text || '').slice(0, 800) })
+      } catch (e) { return dpiErr(e) }
+    }
+
+    if (dpiApi === 'analyze' && req.method === 'POST') {
+      const raw = await readBody(2 * 1024 * 1024)
+      let body = {}
+      try { body = JSON.parse(raw || '{}') } catch { return send(400, { ok: false, err: 'body 必须是 JSON' }) }
+      const cve = String(body.cve_id || '').trim().toUpperCase()
+      if (!cve) return send(400, { ok: false, err: '缺 cve_id' })
+      try {
+        const r = await dpiRequest('/api/analyze', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            cve_id: cve, model: String(body.model || ''),
+            allow_no_poc: !!body.allow_no_poc,
+            poc_text: String(body.poc_text || ''), poc_name: String(body.poc_name || ''),
+          }),
+        }, 20000)
+        return send(r.status, r.json || { ok: false, err: (r.text || '').slice(0, 800) })
+      } catch (e) { return dpiErr(e) }
+    }
+
+    // 任务进度：DPI 的事件只有 SSE，这里每次拉 ~900ms 的事件窗口并累积
+    if (dpiApi === 'task') {
+      const id = u.searchParams.get('id') || ''
+      if (!id) return send(400, { ok: false, err: '缺 id' })
+      const ent = dpiTasks.get(id) || { seq: 0, logs: [], task: null }
+      try {
+        const ctrl = new AbortController()
+        const timer = setTimeout(() => ctrl.abort(), 900)
+        try {
+          const r = await fetch(`${DPI_URL}/api/tasks/${encodeURIComponent(id)}/events?last_seq=${ent.seq}`, { signal: ctrl.signal })
+          if (r.ok && r.body) {
+            const reader = r.body.getReader()
+            let buf = ''
+            try {
+              for (;;) {
+                const { done, value } = await reader.read()
+                if (done) break
+                buf += Buffer.from(value).toString('utf8')
+                if (buf.length > 400000) break
+              }
+            } catch { /* 超时中止即正常结束 */ }
+            try { reader.cancel().catch(() => {}) } catch {}
+            let lastSeq = ent.seq
+            for (const block of buf.split('\n\n')) {
+              let ev = '', data = '', seq = lastSeq
+              for (const line of block.split('\n')) {
+                if (line.startsWith('id:')) seq = parseInt(line.slice(3).trim() || '0', 10) || seq
+                else if (line.startsWith('event:')) ev = line.slice(6).trim()
+                else if (line.startsWith('data:')) data += line.slice(5).trim()
+              }
+              if (!data) continue
+              let obj = null
+              try { obj = JSON.parse(data) } catch { continue }
+              if (obj && obj.type === 'snapshot' && obj.data && obj.data.id) { ent.task = obj.data; continue }
+              ent.logs.push({ seq, type: ev || (obj && obj.type) || 'log', data: obj })
+              lastSeq = Math.max(lastSeq, seq)
+            }
+            ent.seq = Math.max(ent.seq, lastSeq)
+            if (ent.logs.length > 1000) ent.logs.splice(0, ent.logs.length - 1000)
+          }
+        } finally { clearTimeout(timer) }
+      } catch { /* 服务暂不可达时返回已有日志 */ }
+      try {
+        const r = await dpiRequest('/api/tasks/' + encodeURIComponent(id), {}, 5000)
+        if (r.json) ent.task = r.json
+      } catch {}
+      dpiTasks.set(id, ent)
+      if (dpiTasks.size > 200) { const k = dpiTasks.keys().next().value; dpiTasks.delete(k) }
+      return send(200, { ok: true, task: ent.task, seq: ent.seq, logs: ent.logs.slice(-160) })
+    }
+
+    // 结果索引：直接扫 create/**/*.meta.json（DPI 侧没有列表接口），并解析 txt 的证据等级
+    if (dpiApi === 'results') {
+      const out = []
+      const root = join(DPI_HOME, 'create')
+      let tagMap = {}
+      try { tagMap = JSON.parse(readFileSync(join(root, '.tags.json'), 'utf8')) } catch {}
+      const walk = (dir, depth) => {
+        if (depth > 3) return
+        let ents = []
+        try { ents = readdirSync(dir, { withFileTypes: true }) } catch { return }
+        for (const e of ents) {
+          const fp = join(dir, e.name)
+          if (e.isDirectory()) { walk(fp, depth + 1); continue }
+          if (!e.isFile() || !e.name.endsWith('.meta.json')) continue
+          let meta = {}
+          try { meta = JSON.parse(readFileSync(fp, 'utf8')) } catch {}
+          const base = fp.slice(0, -'.meta.json'.length)
+          const xml = base + '.xml'
+          const txt = base + '.txt'
+          const relParts = dir.slice(root.length).split(/[\\/]+/).filter(Boolean)
+          const subdir = relParts.length >= 2 ? relParts[0] : ''
+          const rid = meta.id || basename(base)
+          const tagKey = subdir ? subdir + '/' + rid : rid
+          const noteFile = join(dir, rid + '.note.md')
+          let evidence = '', note = '', hasRule = false, insufficient = false
+          if (existsSync(txt)) {
+            try {
+              const t = readFileSync(txt, 'utf8')
+              const m = t.match(/当前证据等级[:：]\s*([a-z_]+)/i)
+              evidence = m ? m[1] : ''
+              const n = t.match(/##\s*提示\s*\n+([^\n]+)/)
+              note = n ? n[1].trim() : ''
+              insufficient = /未生成检测规则|证据不足，未生成/.test(t)
+              if (!note && insufficient) note = '证据不足，未生成规则'
+            } catch {}
+          }
+          const hasXml = existsSync(xml)
+          // 证据不足时 DPI 不会写 xml；若目录里还留着上一轮的旧 xml，这里按「本轮无规则」处理并标注 stale
+          hasRule = !insufficient && hasXml
+          if (hasRule) { try { hasRule = statSync(xml).size > 200 } catch { hasRule = false } }
+          out.push({
+            id: rid, model: meta.model || '',
+            saved_at: meta.saved_at || '', evidence, note, hasRule,
+            subdir, tagKey, tags: Array.isArray(tagMap[tagKey]) ? tagMap[tagKey] : [],
+            hasNote: existsSync(noteFile),
+            dir: dir.slice(DPI_HOME.length).replace(/^[\\/]+/, ''),
+            xml: existsSync(xml) ? xml : '', txt: existsSync(txt) ? txt : '',
+          })
+        }
+      }
+      walk(root, 0)
+      out.sort((a, b) => String(b.saved_at).localeCompare(String(a.saved_at)))
+      return send(200, { ok: true, total: out.length, results: out.slice(0, 150) })
+    }
+
+    // ---- 结果标签（create/.tags.json，格式与 DPI 一致：{ "<subdir>/<id>": ["标签", ...] }）----
+    if (dpiApi === 'tags') {
+      const tf = join(DPI_HOME, 'create', '.tags.json')
+      if (req.method === 'GET') {
+        let data = {}
+        try { data = JSON.parse(readFileSync(tf, 'utf8')) } catch {}
+        return send(200, { ok: true, tags: data })
+      }
+      const raw = await readBody(256 * 1024)
+      let body = {}
+      try { body = JSON.parse(raw || '{}') } catch { return send(400, { ok: false, err: 'body 必须是 JSON' }) }
+      const key = String(body.key || '').trim()
+      if (!key) return send(400, { ok: false, err: '缺 key' })
+      let data = {}
+      try { data = JSON.parse(readFileSync(tf, 'utf8')) } catch {}
+      const list = Array.isArray(body.tags) ? body.tags.map(x => String(x).trim()).filter(Boolean) : []
+      const uniq = [...new Set(list)]
+      if (uniq.length) data[key] = uniq; else delete data[key]
+      try {
+        mkdirSync(dirname(tf), { recursive: true })
+        writeFileSync(tf + '.tmp', JSON.stringify(data, null, 1) + '\n', 'utf8')
+        renameSync(tf + '.tmp', tf)
+      } catch (e) { return send(500, { ok: false, err: '写标签失败：' + e.message }) }
+      return send(200, { ok: true, key, tags: uniq })
+    }
+
+    // ---- 结果备注（create/[<subdir>/]<id>/<id>.note.md，与 DPI 同路径）----
+    if (dpiApi === 'note') {
+      const safe = (v) => String(v || '').replace(/[^A-Za-z0-9._-]+/g, '_')
+      if (req.method === 'GET') {
+        const id = String(u.searchParams.get('id') || '').trim()
+        const sub = String(u.searchParams.get('dir') || '').trim()
+        if (!id) return send(400, { ok: false, err: '缺 id' })
+        const nf = join(DPI_HOME, 'create', ...(sub ? [safe(sub)] : []), safe(id), safe(id) + '.note.md')
+        let text = ''
+        try { text = readFileSync(nf, 'utf8') } catch {}
+        return send(200, { ok: true, text, path: nf })
+      }
+      const raw = await readBody(512 * 1024)
+      let body = {}
+      try { body = JSON.parse(raw || '{}') } catch { return send(400, { ok: false, err: 'body 必须是 JSON' }) }
+      const id = String(body.id || '').trim()
+      const sub = String(body.dir || '').trim()
+      if (!id) return send(400, { ok: false, err: '缺 id' })
+      const nf = join(DPI_HOME, 'create', ...(sub ? [safe(sub)] : []), safe(id), safe(id) + '.note.md')
+      if (!isInside(nf, join(DPI_HOME, 'create'))) return send(403, { ok: false, err: '路径越界' })
+      const text = String(body.text || '')
+      try {
+        if (!text.trim()) { try { unlinkSync(nf) } catch {} }
+        else {
+          mkdirSync(dirname(nf), { recursive: true })
+          writeFileSync(nf + '.tmp', text, 'utf8')
+          renameSync(nf + '.tmp', nf)
+        }
+      } catch (e) { return send(500, { ok: false, err: '写备注失败：' + e.message }) }
+      return send(200, { ok: true, path: nf, deleted: !text.trim() })
+    }
+
+    // ---- POC 仓库缓存（DPI /api/poc-cache）：列表 / 清空 / 删除单个 ----
+    if (dpiApi === 'poc-cache') {
+      try {
+        if (req.method === 'GET') {
+          const r = await dpiRequest('/api/poc-cache', {}, 30000)
+          return send(r.status, r.json || { ok: false, err: (r.text || '').slice(0, 500) })
+        }
+        const raw = await readBody(64 * 1024)
+        let body = {}
+        try { body = JSON.parse(raw || '{}') } catch {}
+        let path = '/api/poc-cache'
+        if (String(body.action || '') === 'delete' && body.owner && body.repo) {
+          path += '/' + encodeURIComponent(body.owner) + '/' + encodeURIComponent(body.repo)
+        }
+        const r = await dpiRequest(path, { method: 'DELETE' }, 60000)
+        return send(r.status, r.json || { ok: false, err: (r.text || '').slice(0, 500) })
+      } catch (e) { return dpiErr(e) }
+    }
+
+    // ---- 模型：当前 / 切换 / 测试 ----
+    if (dpiApi === 'model') {
+      try {
+        if (req.method === 'GET') {
+          const r = await dpiRequest('/api/models/current', {}, 10000)
+          return send(r.status, r.json || { ok: false })
+        }
+        const raw = await readBody(64 * 1024)
+        let body = {}
+        try { body = JSON.parse(raw || '{}') } catch {}
+        const act = String(body.action || '')
+        const name = String(body.name || '').trim()
+        if (act === 'switch' && name) {
+          const r = await dpiRequest('/api/models/' + encodeURIComponent(name) + '/switch', { method: 'POST' }, 20000)
+          return send(r.status, r.json || { ok: false, err: (r.text || '').slice(0, 500) })
+        }
+        if (act === 'test' && name) {
+          const r = await dpiRequest('/api/models/' + encodeURIComponent(name) + '/test', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+          }, 180000)
+          return send(r.status, r.json || { ok: false, err: (r.text || '').slice(0, 500) })
+        }
+        return send(400, { ok: false, err: '未知 action：' + act })
+      } catch (e) { return dpiErr(e) }
+    }
+
+    // ---- 只预取 POC 证据（不调用 LLM），返回覆盖率报表 ----
+    if (dpiApi === 'prefetch' && req.method === 'POST') {
+      const raw = await readBody(512 * 1024)
+      let body = {}
+      try { body = JSON.parse(raw || '{}') } catch { return send(400, { ok: false, err: 'body 必须是 JSON' }) }
+      const ids = Array.isArray(body.cve_ids) ? body.cve_ids.map(x => String(x).trim().toUpperCase()).filter(Boolean) : []
+      if (!ids.length) return send(400, { ok: false, err: '缺 cve_ids' })
+      try {
+        const r = await dpiRequest('/api/poc/prefetch', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cve_ids: ids, fetch_network: !!body.fetch_network }),
+        }, 300000)
+        return send(r.status, r.json || { ok: false, err: (r.text || '').slice(0, 800) })
+      } catch (e) { return dpiErr(e) }
+    }
+
+    // 文件预览/下载：只允许 DPI_HOME 内
+    if (dpiApi === 'file') {
+      const p = u.searchParams.get('path') || ''
+      const okRoots = [DPI_HOME, P('tmp'), P('任务'), P('rule_create')]
+      if (!p || !okRoots.some(r => isInside(p, r))) return send(403, { ok: false, err: '路径不在允许目录内' })
+      if (!existsSync(p)) return send(404, { ok: false, err: '文件不存在' })
+      let text = ''
+      try { text = readFileSync(p, 'utf8') } catch (e) { return send(500, { ok: false, err: e.message }) }
+      return send(200, { ok: true, path: p, name: basename(p), text })
+    }
+
+    // 打开原界面 / 按需拉起服务
+    if (dpiApi === 'open') {
+      const up = await ensureDpi()
+      return send(up ? 200 : 503, { ok: up, url: DPI_URL, home: DPI_HOME })
+    }
+
+    // ---- 送 DSM 验证：用 DPI 已生成的规则直接做静态+离线+DSM 校验（0 LLM，不重新生成）----
+    if (dpiApi === 'dsm-verify') {
+      if (req.method === 'GET') {
+        const id = u.searchParams.get('id') || ''
+        const job = dpiVerifyJobs.get(id)
+        if (!job) return send(404, { ok: false, err: '验证任务不存在' })
+        return send(200, {
+          ok: true, id: job.id, cve: job.cve, status: job.status, exit: job.exit,
+          outDir: job.outDir, dsmSkipped: job.dsmSkipped || '', error: job.error || '',
+          logs: job.logs.slice(-400), report: job.report || null,
+          files: job.files || listVerifyFiles(job.outDir),
+        })
+      }
+      const raw = await readBody(256 * 1024)
+      let body = {}
+      try { body = JSON.parse(raw || '{}') } catch { return send(400, { ok: false, err: 'body 必须是 JSON' }) }
+      const cve = String(body.cve || '').trim().toUpperCase()
+      const xml = String(body.xml || '').trim()
+      if (!cve) return send(400, { ok: false, err: '缺 cve' })
+      if (!xml || !existsSync(xml)) return send(400, { ok: false, err: '规则 XML 不存在：' + xml })
+      const okRoots = [DPI_HOME, P('任务'), P('rule_create'), P('tmp')]
+      if (!okRoots.some(r => isInside(xml, r))) return send(403, { ok: false, err: 'xml 路径不在允许目录内' })
+      let pcap = String(body.pcap || '').trim()
+      if (!pcap) { const found = findPcapForCve(cve); if (found) pcap = found.path }
+      if (!pcap || !existsSync(pcap)) return send(400, { ok: false, err: '没找到该编号的 attack.pcap（可在请求里传 pcap 绝对路径）' })
+
+      const id = crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+      const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14)
+      const outDir = join(DPI_VERIFY_OUT, `${cve}-${stamp}-${id}`)
+      try { mkdirSync(outDir, { recursive: true }) } catch (e) { return send(500, { ok: false, err: e.message }) }
+
+      const dsmHost = process.env.DSM_HOST || '10.22.16.76'
+      const dsmPort = Number(process.env.DSM_PORT || 443)
+      const dsmUp = await tcpReachable(dsmHost, dsmPort, 1800)
+      const localOnly = !!body.local_only || !dsmUp
+      const dsmSkipped = body.local_only ? '按请求仅本地校验' : (dsmUp ? '' : `DSM 不可达（${dsmHost}:${dsmPort}），仅做本地静态+离线校验`)
+
+      const args = [DPI_VERIFY_SCRIPT, '--cve', cve, '--rulexml', xml, '--attack', pcap, '--out', outDir, '--no-rename']
+      if (body.benign) args.push('--benign', String(body.benign))
+      if (body.identifier) args.push('--identifier', String(body.identifier))
+      if (localOnly) args.push('--local-only')
+
+      const job = { id, cve, status: 'running', logs: [], exit: null, outDir, dsmSkipped, startedAt: Date.now() }
+      dpiVerifyJobs.set(id, job)
+      if (dpiVerifyJobs.size > 100) { const k = dpiVerifyJobs.keys().next().value; dpiVerifyJobs.delete(k) }
+      try {
+        const ch = spawn(PYTHON, args, {
+          cwd: P(), windowsHide: true,
+          env: { ...process.env, PYTHONIOENCODING: 'utf-8', TEMP: P('tmp'), TMP: P('tmp') },
+        })
+        const push = (buf) => {
+          for (const line of String(buf).split(/\r?\n/)) {
+            if (!line.trim()) continue
+            job.logs.push(line)
+            if (job.logs.length > 2000) job.logs.shift()
+          }
+        }
+        ch.stdout.on('data', push)
+        ch.stderr.on('data', push)
+        ch.on('error', (e) => { job.status = 'error'; job.error = e.message; job.logs.push('[error] ' + e.message) })
+        ch.on('close', (code) => {
+          job.exit = code
+          job.status = code === 0 ? 'done' : (code === 2 ? 'failed-local' : (code === 3 ? 'failed-import' : (code === 4 ? 'failed-dsm' : 'error')))
+          job.finishedAt = Date.now()
+          try { job.report = JSON.parse(readFileSync(join(outDir, 'ruleverify-report.json'), 'utf8')) } catch {}
+          try { job.files = listVerifyFiles(outDir) } catch {}
+        })
+      } catch (e) {
+        job.status = 'error'; job.error = e.message
+        return send(500, { ok: false, err: '启动验证失败：' + e.message })
+      }
+      return send(200, { ok: true, id, outDir, localOnly, dsmSkipped, xml, pcap })
+    }
+
+    return send(404, { ok: false, err: '未知 DPI 接口：' + dpiApi })
   }
 
   // ---- 静态资源（CodeMirror 离线包等，2026-11-25）：只允许 static 目录下的文件 ----

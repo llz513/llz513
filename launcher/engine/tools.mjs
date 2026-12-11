@@ -20,6 +20,9 @@ const MAX_OUT = 30000;          // shell 输出上限
 const MAX_READ = 60000;         // 单次读文件上限
 // rg 优先用环境变量/RPATH，其次随包目录，最后退回内置扫描（不写死用户名）
 const RG = process.env.RG_PATH || which(['rg']) || path.join(HOME, '.kimi-code', 'bin', 'rg.exe');
+const PY = process.env.LAUNCHER_PYTHON || which(['python', 'python3']) || 'python'
+const INTEL_SCRIPT = path.join(ROOT, 'launcher', 'scripts', 'intel_query.py')
+const INTEL_DB = process.env.LOCAL_INTEL_DB || ''
 
 // 2026-12-04 安全审计：前缀匹配必须带路径分隔符边界（否则 E:\AI-backup、E:\AIevil 也会通过），
 // 并解析 junction/符号链接后再校验（worker 有 shell 能力，可先建 junction 再绕过）。
@@ -34,6 +37,26 @@ function _realOrSelf(p) {
 // 2026-12-11：相对路径一律按项目根解析（不再依赖服务进程的 cwd），与提示词里的「路径基准」一致
 function toAbs(p) {
   return path.isAbsolute(String(p)) ? path.resolve(String(p)) : path.resolve(AI_ROOT, String(p));
+}
+function runIntelQuery(args) {
+  const cve = String((args && args.cve) || '').trim().toUpperCase()
+  if (!cve) return Promise.resolve({ ok: false, error: 'local_intel_query 参数缺失：需要 {"cve":"CVE-xxxx-xxxx"}' })
+  const cmdArgs = [INTEL_SCRIPT, '--cve', cve]
+  if (args.limit !== undefined) cmdArgs.push('--limit', String(Math.max(1, Math.min(Number(args.limit) || 10, 30))))
+  cmdArgs.push('--content-bytes', String(Math.max(0, Math.min(Number(args.content_bytes ?? 2000) || 0, 20000))))
+  if (INTEL_DB) cmdArgs.push('--db', INTEL_DB)
+  return new Promise((resolve) => {
+    execFile(PY, cmdArgs, { timeout: 30000, windowsHide: true, maxBuffer: 16 * 1024 * 1024, encoding: 'utf8' },
+      (err, stdout, stderr) => {
+        const txt = String(stdout || '').trim()
+        let j = null
+        try { j = JSON.parse(txt) } catch {}
+        if (!j) {
+          return resolve({ ok: false, error: '本地情报库查询失败：' + String((err && err.message) || stderr || txt || '无输出').slice(0, 300) })
+        }
+        resolve(j)
+      })
+  })
 }
 function resolveRead(p) {
   const abs = toAbs(p);
@@ -74,6 +97,22 @@ export const TOOL_DEFS = [
           limit: { type: 'integer', description: '最多读多少行（默认 800）' },
         },
         required: ['path'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'local_intel_query',
+      description: '查询本地漏洞情报库（离线 SQLite：NVD 全量 / CISA KEV / exploitdb / metasploit / nuclei / GitHub PoC，0 网络、毫秒级）。研判与写规则前必须先查；命中就以本地为准（含本地 POC 文件路径与正文片段），缺字段再联网。',
+      parameters: {
+        type: 'object',
+        properties: {
+          cve: { type: 'string', description: '漏洞编号，如 CVE-2021-44228 / AVE-2026-069083' },
+          limit: { type: 'integer', description: '最多返回多少条 POC 制品（默认 10，最多 30）' },
+          content_bytes: { type: 'integer', description: '每条 POC 返回的正文片段字节数（默认 2000，0=不返回正文）' },
+        },
+        required: ['cve'],
       },
     },
   },
@@ -402,6 +441,9 @@ export async function executeTool(name, args, onAudit) {
         if (!fs.existsSync(p)) return { ok: false, error: '文件不存在: ' + p };
         if (fs.statSync(p).isDirectory()) return { ok: false, error: '这是目录，请用 list_dir: ' + p };
         return readText(p, args.offset, args.limit);
+      }
+      case 'local_intel_query': {
+        return await runIntelQuery(args || {});
       }
       case 'write_file': {
         if (typeof args.path !== 'string' || !args.path) {

@@ -8,7 +8,8 @@ import { mcpPool } from './mcp.mjs';
 import { contractPrompt } from './contract.mjs';
 import { canResume, restoreMessages, resumeNote } from './resume.mjs';
 import { search as kbSearch, touch as kbTouch } from './kb.mjs';
-import { ROOT, P, SKILLS, AGENT_SKILLS, HOME } from './paths.mjs';
+import { ROOT, P, SKILLS, AGENT_SKILLS, HOME, which } from './paths.mjs';
+import { execFileSync } from 'node:child_process';
 
 // 2026-12-11：项目内路径全部由 engine/paths.mjs 推导，不再写死盘符
 const AI_ROOT = ROOT;
@@ -25,6 +26,58 @@ export function injectRoot(text) {
     // 兜底：SKILL.md / KNOWLEDGE.md / agents.json 里没改完的旧盘符路径，自动映射到当前项目根
     .replace(/E:\\AI-应急响应/g, ROOT_SLASH)
     .replace(/E:\\AI(?=[\\\s"'`/，。、）)])/g, ROOT_SLASH);
+}
+
+// ---- 本地情报库优先（2026-12-11 用户定：研判先查本地库，再走大模型/联网）----
+// 读 D:\test\DPI 的 nvd_poc_sync 离线库（NVD/KEV/exploitdb/metasploit/nuclei/GitHub PoC），
+// 命中就把事实与本地 POC 路径直接塞进 user prompt，省掉联网与重复工具调用。
+const PYTHON_BIN = process.env.LAUNCHER_PYTHON || which(['python', 'python3']) || 'python';
+const INTEL_SCRIPT = P('launcher', 'scripts', 'intel_query.py');
+const _intelDigestCache = new Map();
+function formatIntelDigest(j) {
+  const n = j.nvd || {};
+  const cv = n.cvss || {};
+  const lines = ['', '## 本地情报库命中（离线 SQLite，0 网络；来源写「本地情报库」）'];
+  if (n.description) lines.push('- 描述：' + String(n.description).replace(/\s+/g, ' ').slice(0, 420));
+  const meta = [];
+  if (cv.baseScore != null) meta.push(`CVSS ${cv.baseScore}${cv.baseSeverity ? ' ' + cv.baseSeverity : ''}${cv.vector ? '（' + cv.vector + '）' : ''}`);
+  if (n.published) meta.push('发布 ' + String(n.published).slice(0, 10));
+  if (n.vulnStatus) meta.push('状态 ' + n.vulnStatus);
+  if (meta.length) lines.push('- ' + meta.join(' ｜ '));
+  if (n.cwes && n.cwes.length) lines.push('- CWE：' + n.cwes.join(', '));
+  if (j.kev && j.kev.in_kev) lines.push(`- **CISA KEV 已收录**：${j.kev.vendor} ${j.kev.product}，${j.kev.date_added}，勒索利用=${j.kev.ransomware || '-'}`);
+  const arts = (j.artifacts || []);
+  if (arts.length) {
+    lines.push(`- POC 制品 ${arts.length} 条（${[...new Set(arts.map(a => a.source))].join('/')}），本地文件可用 ${arts.filter(a => a.exists).length} 条：`);
+    for (const a of arts.slice(0, 5)) {
+      lines.push(`  - ${a.source}｜${String(a.title || '').slice(0, 70)}｜${a.exists ? a.local_path : (a.url || '')}${a.quarantined ? '｜隔离' : ''}`);
+    }
+  } else {
+    lines.push('- POC 制品：本地库无（下方联网/复现补证）');
+  }
+  const refs = (n.references || []).filter(r => r.poc_like).slice(0, 3);
+  if (refs.length) lines.push('- POC 相关参考：' + refs.map(r => r.url).join(' ; '));
+  lines.push('**用法**：以上字段直接作为事实源（报告注明来源）；已给本地 POC 文件路径的用 read_file 读原文，不要重复联网抓同一份 POC；本地缺的字段再联网（TIP/MCP/NVD）。需要更细的制品/正文时调 local_intel_query。', '');
+  return lines.join('\n');
+}
+function localIntelDigest(task, step) {
+  const key = String(step && step.key || '');
+  if (!/^(judge1|judge|kf_judge)$/.test(key)) return '';
+  const raw = (task.params && (task.params.id || task.params.cve || task.params.cve_id)) || '';
+  const cve = String(raw).trim().toUpperCase();
+  if (!/^(CVE|AVE|CNVD|CNNVD)-\d{4}-\d+/.test(cve)) return '';
+  if (_intelDigestCache.has(cve)) return _intelDigestCache.get(cve);
+  let out = '';
+  try {
+    const r = execFileSync(PYTHON_BIN, [INTEL_SCRIPT, '--cve', cve, '--limit', '5', '--content-bytes', '600'],
+      { encoding: 'utf8', timeout: 25000, windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
+    const j = JSON.parse(String(r || '').trim());
+    out = (j && j.ok) ? formatIntelDigest(j) : `\n## 本地情报库（离线）\n- 未命中：${(j && j.err) || '查无此编号'}；按原流程联网取证。\n`;
+  } catch (e) {
+    out = `\n## 本地情报库（离线）\n- 不可用（${String((e && e.message) || e).slice(0, 120)}）；按原流程联网取证。\n`;
+  }
+  _intelDigestCache.set(cve, out);
+  return out;
 }
 
 // ---- Agent 角色定义（2026-12-02 对齐 ARTEX：roles 外置 + 提示词覆盖 + 模型绑定 + MCP 授权）----
@@ -301,7 +354,7 @@ const STEP_GUIDES = {
   ioa_circle: "## 本步专属规范（公司圈固定文档 · 覆盖前需用户确认主通告）\n固定文档 `JQnwdqPbdoyUH5xudH0cqJHbnUd`，每期**覆盖不新建**。\n1. 先 `docs +fetch` 回读现状（记录 rev/期数/包名），并按 type-matrix 选变体（后门监测无交付句；进程监控/内存webshell 带交付句）。\n2. 正文按 references/company-circle.md 骨架生成，写入前确认与主通告同源（期数、条数、包名、MD5 一致）。\n3. 用户确认主通告无误后才 `docs +update --command overwrite`；写后回读确认本期内容在位、无上期残留。\n产出：公司圈回读报告（含覆盖前后 rev 与本段正文）+ 文档链接。",
   ioa_schedule: "## 本步专属规范（日程表登记 · 依赖主通告已落地）\n只写《研究院对外发布日程表》base `BHmsbsOWzaqcBEsbe61cD8H5nVc` / table `tblGW4Q7aIJeybuS`：\n1. 先按「规则库类型=IOA规则 + 规则库版本」查重，命中跳过并贴 record_id 证据。\n2. 未命中才写入：changelist=主通告首句原文、发版公告=**主通告飞书链接**。\n   **不写「测试报告链接」列**（用户 2026-11-26 定，该列留空/不填）。\n3. **前置校验**：主通告链接必须真实存在（docs +fetch 能打开）；若上一步没拿到链接，本步直接 failed，禁止凭本地草稿编造链接。",
   ioa_publish: "## 本步专属规范（订阅号草稿 · 可选末环）\n仅当用户说要发订阅号时执行：\n`cd <ROOT>/订阅号发版; node pipeline.mjs --doc \"<主通告链接>\" --track release --engine ark`（必须 --engine ark）\n只建草稿，`--approve` 由用户执行；封面标题与文档标题逐字一致过 OCR 校验。\n产物：output/last-publish.json + publish-result-*.png + 草稿链接。",
-  judge1: "## 本步专属规范（单编号研判 · 产出契约 JSON，供自动起飞判定）\n**【第 0 步 · 范围闸门，必做且必须写在报告开头】** 先查 `software_lists.json` 黑名单与标准「收录范围」：\n网络设备（路由器/交换机/AP/防火墙固件）、嵌入式/工控固件、IoT/智能设备、纯客户端、云端 SaaS **一律不在 DS 收录范围**（黑名单 scope=both）。\n命中 → `vp_addable=false`、`scan_addable=false`、`out_of_scope=true`，理由写「不适用：<产品> 属网络设备/嵌入式固件，不在收录范围」，**不得再分析可增补性、不得给出「可增补」结论**。\n典型误判案例（2026-12-07 复盘）：Edimax BR-6288ACL、TOTOLINK CA1200-PoE 路由器/交换机固件被误判 DPI 可增补 → 白跑一轮规则开发。\n按 cloud-security-vuln-judge-skill 完整流程研判 params.id 这一个编号：KEV/EPSS/POC/在野四源情报 + DS 三表覆盖核查 + DPI/扫描双维可增补判定 + P0–P3 定级。\n**必须产出** `artifacts/01-judge1/verdict.json`，字段固定：\n`\"cve_id\",\"vuln_name\",\"vendor_product\",\"priority\",\"severity\",\"vp_addable\",\"scan_addable\",\"has_poc\",\"in_wild\",\"epss\",\"vp_reason\",\"scan_reason\",\"priority_reason\",\"priority_breakdown\",\"disclosed_at\",\"advisory_url\",\"advisory_source\"`\n- priority 只能取 P0/P1/P2/P3；vp_addable/scan_addable/has_poc/in_wild 为布尔\n- vp_reason/scan_reason/priority_reason 各 80–400 字，写判断依据（可含公式分解）\n- 同时产出 研判报告.md；result.json 的 note 写「P{x} / 补丁:{是|否} / 扫描:{是|否}」\n**披露信息（必写 · 报告开头单独一段，同时写进 verdict.json 字段，2026-12-07 用户要求）**\n- `disclosed_at`：该漏洞**最早公开披露时间**，格式 `YYYY-MM-DD`。取值优先级：**厂商官方安全通告（Adobe APSB / Microsoft MSRC / Apache 官方公告 / GitHub Security Advisory 等）首发日 > 官方漏洞库首发日 > NVD published**。多来源冲突取**最早**。\n- `advisory_url`：披露链接。**优先官方通告原文 URL**；没有官方通告或拿不到 → 用 NVD 详情页 `https://nvd.nist.gov/vuln/detail/<ID>`。\n- `advisory_source`：`official` 或 `nvd`（标注上面 URL 属哪一类）。\n- 研判报告.md 开头必须有「**披露信息**」段，日期和链接都要写出来；只写「已披露」不算。\n**禁止**：只给结论不给 verdict.json（自动起飞依赖该文件）。",
+  judge1: "## 本步专属规范（单编号研判 · 产出契约 JSON，供自动起飞判定）\n**【第 0 步｜本地情报库优先（2026-12-11 用户定）】** 本步 user 消息已自动附带「本地情报库命中」摘要：命中就以它为事实源（描述/CVSS/CWE/KEV/POC 制品与本地 POC 文件路径），报告注明「来源：本地情报库」，不要重复联网抓同一份 POC；未命中或字段缺失再联网。需要更多制品/正文时调 local_intel_query。\n**【第 0 步 · 范围闸门，必做且必须写在报告开头】** 先查 `software_lists.json` 黑名单与标准「收录范围」：\n网络设备（路由器/交换机/AP/防火墙固件）、嵌入式/工控固件、IoT/智能设备、纯客户端、云端 SaaS **一律不在 DS 收录范围**（黑名单 scope=both）。\n命中 → `vp_addable=false`、`scan_addable=false`、`out_of_scope=true`，理由写「不适用：<产品> 属网络设备/嵌入式固件，不在收录范围」，**不得再分析可增补性、不得给出「可增补」结论**。\n典型误判案例（2026-12-07 复盘）：Edimax BR-6288ACL、TOTOLINK CA1200-PoE 路由器/交换机固件被误判 DPI 可增补 → 白跑一轮规则开发。\n按 cloud-security-vuln-judge-skill 完整流程研判 params.id 这一个编号：KEV/EPSS/POC/在野四源情报 + DS 三表覆盖核查 + DPI/扫描双维可增补判定 + P0–P3 定级。\n**必须产出** `artifacts/01-judge1/verdict.json`，字段固定：\n`\"cve_id\",\"vuln_name\",\"vendor_product\",\"priority\",\"severity\",\"vp_addable\",\"scan_addable\",\"has_poc\",\"in_wild\",\"epss\",\"vp_reason\",\"scan_reason\",\"priority_reason\",\"priority_breakdown\",\"disclosed_at\",\"advisory_url\",\"advisory_source\"`\n- priority 只能取 P0/P1/P2/P3；vp_addable/scan_addable/has_poc/in_wild 为布尔\n- vp_reason/scan_reason/priority_reason 各 80–400 字，写判断依据（可含公式分解）\n- 同时产出 研判报告.md；result.json 的 note 写「P{x} / 补丁:{是|否} / 扫描:{是|否}」\n**披露信息（必写 · 报告开头单独一段，同时写进 verdict.json 字段，2026-12-07 用户要求）**\n- `disclosed_at`：该漏洞**最早公开披露时间**，格式 `YYYY-MM-DD`。取值优先级：**厂商官方安全通告（Adobe APSB / Microsoft MSRC / Apache 官方公告 / GitHub Security Advisory 等）首发日 > 官方漏洞库首发日 > NVD published**。多来源冲突取**最早**。\n- `advisory_url`：披露链接。**优先官方通告原文 URL**；没有官方通告或拿不到 → 用 NVD 详情页 `https://nvd.nist.gov/vuln/detail/<ID>`。\n- `advisory_source`：`official` 或 `nvd`（标注上面 URL 属哪一类）。\n- 研判报告.md 开头必须有「**披露信息**」段，日期和链接都要写出来；只写「已披露」不算。\n**禁止**：只给结论不给 verdict.json（自动起飞依赖该文件）。",
   scan_gitlab: "## 本步专属规范（GitLab 输入同步 · 文件夹 scan_gitlab）\n一条命令：`powershell -NoProfile -ExecutionPolicy Bypass -File <ROOT>/_vm/sync-gitlab.ps1 -Product vulnscan`\n拉取 `emergency_vul_data.xls`、`release\\` 最新 `new_pack-*.zip`、仓库根 `verification_results.txt`，MD5 双向校验。\n本步目录固定 **scan_gitlab**，只放拉取到的材料与清单，不放产出文档。\nSDP 不通请用户登录后重跑，**禁止**要求人工上传或改用旧文件。",
   scan_test: "## 本步专属规范（规则包升级测试 · 文件夹 scan_test）\n1. SMT 后台升级：上传规则包 → 截「导入」「更新成功」2 张图。\n2. 云眼下发检测（cloudeyes-detection）：按 xls 绿色行编号下发 → 轮询完成 → 截图留证；截图覆盖到飞书《漏洞扫描截图》doc `RBDudSLlqoiw6axj2iVch6Pungb`（每期覆盖，不新建）。\n3. `verification_results.txt` 已由 scan_gitlab 自动拉到 `输入物/`，本步只读，**不要人工提供**。\n产物：截图文档链接 + `输入物/verification_results.txt` 路径；result.json 写清 N 条下发与检测结论。本步目录固定 **scan_test**。\n\n**下发前必须过滤（2026-11-27 返工）**：\n- 读 `emergency_vul_data.xls` 绿色行时跳过表头/说明行（如「新增应急漏洞测试」）；\n- 用 `EmergencyInfos.csv` 建 `CVE -> id` 映射，CVE 做 strip + 大写归一化；\n- 只下发能匹配的 CVE，未匹配的写进 `skipped_cves` 并在 note 里列出来；\n- **不要因为个别 CVE 未匹配就整步 failed**，只有匹配 0 条才 failed。",
   scan_produce: "## 本步专属规范（全量产出 · 文件夹 scan_produce）\n一轮五件，全部回填**飞书链接**，只有自测报告 docx 放本地：\n\n| 产物 | 形态 |\n|---|---|\n| 主通告 | 飞书文档（新建到 云盘/规则运营/漏洞扫描规则库发版 文件夹） |\n| 邮件草稿 | 飞书邮箱草稿（只建不发） |\n| 历史档案 | 飞书写入（表头后第一行，cite 主通告） |\n| 公司圈 | 固定文档 `VclgdmWXroI9QJxUvnic6cnknXT` 覆盖 |\n| 自测报告 | 本地 docx（唯一允许的本地文件） |\n\n**主通告交付句（2026-11-27 用户定，照 Webshell 第11期）**：\n`2026.11.26 版本规则已交付产品测试中，实际发布以产品为准` **加粗**，用 callout：\n`<callout background-color=\"rgb(255,245,235)\" border-color=\"rgb(254,212,164)\" emoji=\"❗\"><p><b>…</b></p></callout>`\n放「一、特征库更新版本」版本表**正下方**、「二、本次更新点」之前；不要写成文末普通段落。\n\n**查重**：同版本已存在则复用现有链接，不新建、不重复写入。\n\n**测试模式（params.test=1）**：禁止读取/复用任何已存在的同版本产物；在漏洞扫描发版文件夹下新建子文件夹 `测试重跑-YYYYMMDD-HHMM`，主通告/历史档案/公司圈/邮件全部建测试版，标题加 `（测试重跑 YYYY-MM-DD）`；自测 docx 文件名加 `-测试`；真实文档一律不改。产物目录固定 **scan_produce**。\n\n**版本表居中（2026-11-27 用户定）**：一、特征库更新版本的「规则库名/最新版本号/MD5」表，以及五、说明的「规则库名/上次更新版本号/MD5」回顾表，**每个单元格**都要 `vertical-align=\"middle\"` + `<p align=\"center\">`（表头和数据行都算）。\n\n**邮件格式（2026-11-27 返工）**：正文按往期 2026-11-26 已发邮件完整结构（五节齐全、约 45–47KB，不要压成 14KB）；免责声明 blockquote `color:rgb(100,106,115)`、`border-left:2px solid rgb(187,191,196)`，内层 span `rgb(143,149,158)` + 背景 `rgba(255,246,122,0.8)`；表格边框 `rgb(222,224,227)`、单元格居中/垂直居中。TO 6 人（lingjie/liya5/ning.maoqin/ds-rule-public/fan.mf/fanghui6），CC 5 人（wuyou/liqj/zhoulei/liuchuang/**yao.junyi**，不是 chenyx）；建完回读 to/cc。正式主题逐字，不带期数；测试模式才加「（测试重跑 YYYY-MM-DD）」。\n\n**免责声明固定格式（2026-11-27 用户定）**：保持往期原格式——`blockquote` `color:rgb(100,106,115)`、`border-left:2px solid rgb(187,191,196)`；内层 span `rgb(143,149,158)` + 背景 `rgba(255,246,122,0.8)`。不要改成表格/普通 div；与「各位同事好：」之间空一行。",
@@ -446,6 +499,7 @@ scan_script=脚本+自测记录+验证截图；其余步骤=主交付文档+关�
   6. **对抗分析结论用 kb_write 回写知识中枢**（type=case，title 带漏洞编号）；旧案例库已入索引可检索
 - 目的：降低规则误报漏报风险`,
   judge: `## 本步专属规范（威胁周报 TOP10 高危漏洞覆盖性研判）
+**【第 0 步｜本地情报库优先（2026-12-11 用户定）】** 本步 user 消息已自动附带「本地情报库命中」摘要：命中就以它为事实源（描述/CVSS/CWE/KEV/POC 制品与本地 POC 文件路径），报告注明「来源：本地情报库」，不要重复联网抓同一份 POC；未命中或字段缺失再联网。需要更多制品/正文时调 local_intel_query。
 **开工前先复用已有结论（禁止重复研判）**：
 - <ROOT>/skills/daily-vuln-brief/watch/state/results.jsonl —— watch 已研判编号直接引用结论（优先级/可增补/理由）；
 - <ROOT>/skills/daily-vuln-brief/state/last-brief.json —— 每日巡检已见编号。
@@ -631,6 +685,7 @@ scan_script=脚本+自测记录+验证截图；其余步骤=主交付文档+关�
 - 汇报：KEV 待补数、10 分待补数、NVD/KEV 降级状态；产物登记 pending.json。`,
 
   kf_judge: `## 本步专属规范（KEV/满分日更 · 批量研判）
+**【第 0 步｜本地情报库优先（2026-12-11 用户定）】** 本步 user 消息已自动附带「本地情报库命中」摘要：命中就以它为事实源（描述/CVSS/CWE/KEV/POC 制品与本地 POC 文件路径），报告注明「来源：本地情报库」，不要重复联网抓同一份 POC；未命中或字段缺失再联网。需要更多制品/正文时调 local_intel_query。
 - 读 state/pending.json；先查 daily-vuln-brief/watch/state/results.jsonl 和 seen_ids.json，已研判的复用，不重复。
 - **批量研判，不要逐条建 judge-one 任务**：按 cloud-security-vuln-judge-skill 的批量模式，每批 10–15 个 CVE（KEVin 2 req/s，串行，批间 sleep）。
 - 每批结果整理成 state/judged.json（每 CVE 一个对象，字段同 verdict）。
@@ -792,8 +847,9 @@ const guide = (guideBody || _retryHint || _playbookHint) ? '\n' + [guideBody, _r
 - 只做这一步，不要越权做后续步骤。
 ${step.skill ? `- 本步对应 skill：${step.skill}${skill ? `（已注入规范，见 user 消息，完整文件：${skill.path}）` : '（未找到该 skill 文件，按通用规范+本步规范执行）'}` : ''}
 ${guide}${extraSkillBlock}
-## 工具（8 个，优先用对的那个）
+## 工具（9 个，优先用对的那个）
 - read_file(path, offset, limit)：读文本，大文件分页。**先读再判断，不要凭印象猜文件内容**。
+- local_intel_query(cve, limit, content_bytes)：查**本地情报库**（离线：NVD/KEV/exploitdb/metasploit/nuclei/GitHub PoC + 本地 POC 文件路径）。研判/写规则前先查它，命中就用，缺字段再联网。
 - grep(pattern, path, include)：正则搜内容。找函数/配置/关键字首选，别用 list_dir 一层层翻。
 - glob(pattern, path)：按模式找文件，如 reference/pcaps/*.pcap。
 - edit(path, old_string, new_string)：改局部内容首选，避免整篇重写丢内容。
@@ -947,6 +1003,7 @@ export function buildUserPrompt(task, step, skill) {
 function _buildUserPrompt(task, step, skill) {
   const upstream = upstreamDigest(task);
   const kb = kbDigest(task, step);
+  const intel = localIntelDigest(task, step);
   // 2026-12-02：人工打回意见（闸门驳回 / 带意见重跑写进 step.feedback，由 mergeResult 在完成后清除）
   const feedback = step.feedback
     ? `\n## ⚠️ 人工打回意见（上次产物被驳回，必须逐条修正后再交付）\n${step.feedback}\n`
@@ -992,7 +1049,7 @@ ${relBlock}
 ${feedback}${mailbox}
 ## 上游产物（路径 + 摘要，需要细节再自己 read_file）
 ${upstream}
-
+${intel}
 ${skillBlock}
 ${kb}
 

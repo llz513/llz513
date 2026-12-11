@@ -136,7 +136,7 @@ def main() -> int:
                 cmd += ['--identifier', ident]
             if args.name_en:
                 cmd += ['--name-en', args.name_en]
-            rc6, out6 = run(cmd, cwd=r'E:\AI', timeout=300)
+            rc6, out6 = run(cmd, cwd=str(ROOT), timeout=300)
             rule_file = os.path.join(str(ROOT / 'rule_create' / '规则文件'), f'{args.cve}.xml')
             rc7, out7 = run([DSM_PY, os.path.join(SCRIPTS, 'dsm_rule_import.py'), rule_file],
                             cwd=SCRIPTS, timeout=900)
@@ -153,7 +153,7 @@ def main() -> int:
     # ---------- 3) 平台发包校验 ----------
     rc8, out8 = run([PY, str(ROOT / 'launcher' / 'scripts' / 'dsm_verify_run.py'), '--cve', args.cve, '--out', args.out]
                     + (['--pcap', args.attack] if args.attack else []),
-                    cwd=r'E:\AI', timeout=2400)
+                    cwd=str(ROOT), timeout=2400)
     rep['steps']['dsmverify'] = {'rc': rc8, 'ok': rc8 == 0}
     print(f'[3/3] 发包校验 rc={rc8}')
     rep['ok'] = rc8 == 0

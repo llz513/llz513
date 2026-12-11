@@ -9,7 +9,18 @@ metadata:
 ---
 
 # 云安全漏洞规则准入研判（cloud-security-vuln-judge-skill）
-> **全局铁律（先读）**：执行前必须读 E:\AI-应急响应\技能全局约束.md；与本文件冲突时以全局约束为准。
+> **全局铁律（先读）**：执行前必须读 `<项目根>\技能全局约束.md`；与本文件冲突时以全局约束为准。
+
+## 第 0 步｜本地情报库优先（2026-12-11 用户定）
+
+研判前先查本地情报库（离线 SQLite，0 网络、毫秒级）：
+`python <项目根>/launcher/scripts/intel_query.py --cve <编号>`，或直接调 worker 工具 `local_intel_query`。
+
+- **命中**：描述 / CVSS / CWE / KEV / exploitdb / metasploit / nuclei / GitHub PoC，以及**本地 POC 文件路径**，直接作为事实源，报告注明「来源：本地情报库」；
+- 本地已给 POC 文件路径的，直接 `read_file` 读原文，**不要再联网抓同一份 POC**；
+- **未命中或字段缺失**，再走 TIP / MCP / NVD / 公开源；
+- 冲突时：本地库是快照，以官方最新通告 / 补丁 diff 为准，并在报告里写明冲突与采信理由；
+- worker 在 judge / judge1 / kf_judge 步已把「本地情报库命中」摘要**自动注入 user prompt**，看到摘要就不要再重复查库。
 
 
 研判 CVE/AVE/CNVD/CNNVD 漏洞能否增补虚拟补丁或漏洞扫描规则，评定优先级，输出标准报告，并在用户确认后维护软件黑白名单。

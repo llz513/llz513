@@ -1073,6 +1073,7 @@
     <button class="rail-item" data-view="launch">🚀 任务启动</button>
     <button class="rail-item" data-view="board">📋 任务看板<span class="rail-badge q" id="boardCnt"></span></button>
   <button class="rail-item" data-view="intel" onclick="intelBadgeClick(event)">📡 情报<span class="rail-badge q" id="intelCnt"></span></button>
+    <button class="rail-item" data-view="dpi">🎯 DPI 工坊</button>
     <div class="rail-sec">系统</div>
     <button class="rail-item" data-view="llm">🧠 LLM</button>
     <button class="rail-item" data-view="agent">🤖 Agent</button>
@@ -1126,6 +1127,150 @@
 </div>
 
 
+
+<!-- ============ DPI 工坊 ============ -->
+<section class="view" id="view-dpi">
+  <style>
+    #view-dpi .dpi-btn{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;line-height:1.4;white-space:nowrap}
+    #view-dpi .dpi-btn:hover{border-color:var(--blue);color:var(--blue)}
+    #view-dpi .dpi-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+    #view-dpi .dpi-btn.primary:hover{color:#fff;filter:brightness(1.08)}
+    #view-dpi .dpi-btn.sm{padding:3px 9px;font-size:11.5px}
+    #view-dpi .dpi-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+    #view-dpi .dpi-tbl th,#view-dpi .dpi-tbl td{padding:7px 8px;border-bottom:1px dashed var(--line2);text-align:left;vertical-align:middle}
+    #view-dpi .dpi-tbl th{color:var(--dim);font-weight:600;font-size:11.5px}
+    #view-dpi .dpi-tbl tbody tr:hover td{background:var(--card2);cursor:pointer}
+    #view-dpi .dpi-tag{display:inline-block;background:rgba(88,166,255,.16);color:var(--blue);border-radius:9px;padding:1px 8px;font-size:11px;margin:1px 3px 1px 0}
+    #view-dpi .dpi-note{color:#d29922;font-size:11px;margin-left:5px}
+    #view-dpi .dpi-link{color:var(--blue);cursor:pointer;margin-right:8px;font-size:12px}
+    #view-dpi .dpi-log{max-height:180px;overflow:auto;font-size:11.5px;background:var(--card2);padding:8px;border-radius:8px;white-space:pre-wrap;display:none;margin-top:8px}
+    #dpiDrawer{display:none;position:fixed;inset:0;z-index:120}
+    #dpiDrawer .dpi-note-area{width:100%;min-height:130px;box-sizing:border-box;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px;font-family:inherit;font-size:12.5px;line-height:1.6}
+    #dpiDrawer .dpi-tag-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(88,166,255,.16);color:var(--blue);border-radius:10px;padding:2px 10px;font-size:11.5px;margin:0 6px 6px 0}
+    #dpiDrawer .dpi-tag-chip b{cursor:pointer;font-weight:700}
+    #dpiDrawer .dpi-btn{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
+    #dpiDrawer .dpi-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+    #dpiDrawer .dpi-btn.sm{padding:3px 9px;font-size:11.5px}
+  </style>
+
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+    <h2 style="margin:0;font-size:18px">🎯 DPI 工坊</h2>
+    <span id="dpiSvc" style="font-size:12px;color:var(--dim)">检测 DPI 服务…</span>
+    <span style="flex:1"></span>
+    <button class="dpi-btn" onclick="loadDpi()">刷新</button>
+    <button class="dpi-btn" onclick="dpiOpenUi()">打开 DPI 原界面 ↗</button>
+  </div>
+
+  <div class="dash-kpis" id="dpiKpis"></div>
+
+  <div class="dash-row">
+    <div class="dash-card">
+      <div class="dc-title">本地漏洞情报库（nvd_poc_sync）</div>
+      <div id="dpiIntel" style="font-size:12.5px;color:var(--dim);line-height:1.9">加载中…</div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="dpi-btn" onclick="dpiSync(false)">同步（含 NVD）</button>
+        <button class="dpi-btn" onclick="dpiSync(true)">同步（跳过 NVD）</button>
+        <span id="dpiSyncState" style="font-size:12px;color:var(--faint)"></span>
+      </div>
+      <pre id="dpiSyncLog" class="dpi-log"></pre>
+    </div>
+
+    <div class="dash-card">
+      <div class="dc-title">生成 DPI 规则（走证据门控）</div>
+      <textarea id="dpiCves" class="d2-inp" style="width:100%;min-height:64px;box-sizing:border-box" placeholder="每行一个编号，如 CVE-2026-129448"></textarea>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+        <select id="dpiModel" class="d2-inp" style="min-width:170px"></select>
+        <label style="font-size:12px;color:var(--dim);display:flex;align-items:center;gap:4px"><input type="checkbox" id="dpiAllowNoPoc" style="width:auto"> 允许无 POC</label>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+        <button class="dpi-btn primary" onclick="dpiGen()">开始生成</button>
+        <button class="dpi-btn" onclick="dpiPrefetch()">只预取证据（0 LLM）</button>
+        <span id="dpiGenState" style="font-size:12px;color:var(--faint)"></span>
+      </div>
+      <div style="margin-top:8px;font-size:11.5px;color:var(--faint);line-height:1.6">证据不足时 DPI 只列 POC 链接、不生成规则；这里会显示证据等级与原因。</div>
+      <pre id="dpiGenLog" class="dpi-log"></pre>
+      <div id="dpiPrefetchOut" style="display:none;margin-top:8px;font-size:12px"></div>
+    </div>
+  </div>
+
+  <div class="dash-row" style="margin-top:12px">
+    <div class="dash-card">
+      <div class="dc-title">POC 仓库缓存</div>
+      <div id="dpiCache" style="font-size:12.5px;color:var(--dim)">加载中…</div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="dpi-btn" onclick="dpiLoadCache()">刷新</button>
+        <button class="dpi-btn" onclick="dpiClearCache()">清空缓存</button>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="dc-title">模型</div>
+      <div id="dpiModelInfo" style="font-size:12.5px;color:var(--dim)">加载中…</div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select id="dpiModel2" class="d2-inp" style="min-width:170px"></select>
+        <button class="dpi-btn" onclick="dpiSwitchModel()">切换</button>
+        <button class="dpi-btn" onclick="dpiTestModel()">测试当前</button>
+        <span id="dpiModelTest" style="font-size:12px;color:var(--faint)"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-card" style="margin-top:12px">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="dc-title" style="margin:0">最近生成结果</div>
+      <span style="flex:1"></span>
+      <input id="dpiFilter" class="d2-inp" style="width:220px" placeholder="按编号 / 标签 / 模型过滤…" oninput="loadDpiResults()">
+      <button class="dpi-btn" onclick="loadDpiResults()">刷新</button>
+    </div>
+    <div id="dpiResults" style="font-size:12.5px;margin-top:8px">加载中…</div>
+  </div>
+</section>
+
+<!-- DPI 结果详情抽屉：标签 / 备注 / 产物预览 -->
+<div id="dpiDrawer">
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,.45)" onclick="dpiCloseDrawer()"></div>
+  <div style="position:absolute;top:0;right:0;bottom:0;width:min(720px,94vw);background:var(--bg);border-left:1px solid var(--line);padding:16px;overflow:auto">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <h3 id="dpiDrTitle" style="margin:0;font-size:16px">结果详情</h3>
+      <span style="flex:1"></span>
+      <button class="dpi-btn" onclick="dpiCloseDrawer()">关闭</button>
+    </div>
+    <div id="dpiDrMeta" style="font-size:12px;color:var(--dim);line-height:1.8;margin-bottom:12px"></div>
+
+    <div class="dc-title">标签</div>
+    <div id="dpiDrTags" style="margin:6px 0"></div>
+    <div style="display:flex;gap:6px;margin-bottom:14px">
+      <input id="dpiTagInput" class="d2-inp" style="flex:1" placeholder="输入标签后回车，如 已复现 / 高误报 / 待优化" onkeydown="if(event.key==='Enter')dpiAddTag()">
+      <button class="dpi-btn" onclick="dpiAddTag()">添加</button>
+      <button class="dpi-btn" onclick="dpiSaveTags()">保存标签</button>
+    </div>
+
+    <div class="dc-title">备注（Markdown，保存在结果目录 &lt;编号&gt;.note.md）</div>
+    <textarea id="dpiDrNote" class="dpi-note-area" style="margin:6px 0 10px" placeholder="复核结论 / 部署情况 / 误报观察…"></textarea>
+    <div style="display:flex;gap:8px;margin-bottom:16px;align-items:center">
+      <button class="dpi-btn primary" onclick="dpiSaveNote()">保存备注</button>
+      <span id="dpiDrState" style="font-size:12px;color:var(--faint)"></span>
+    </div>
+
+    <div class="dc-title">验证 / 立项</div>
+    <div style="display:flex;gap:8px;margin:6px 0;flex-wrap:wrap">
+      <button class="dpi-btn" onclick="dpiDsmVerify()">送 DSM 验证（不重新生成）</button>
+      <button class="dpi-btn" onclick="dpiToEmergency(DPI_DR.row && DPI_DR.row.id)">送完整应急（会重新生成规则）</button>
+    </div>
+    <div id="dpiDrVerify" style="margin:8px 0 14px">
+      <input id="dpiDrPcap" class="d2-inp" style="width:100%;box-sizing:border-box;margin-bottom:6px" placeholder="attack.pcap 绝对路径（留空=自动在该编号的任务里找）">
+      <div id="dpiDrVerifyState" style="font-size:12px;color:var(--dim);margin-bottom:4px"></div>
+      <pre id="dpiDrVerifyLog" style="display:none;max-height:240px;overflow:auto;font-size:11.5px;background:var(--card2);padding:8px;border-radius:8px;white-space:pre-wrap"></pre>
+      <div id="dpiDrVerifyFiles" style="margin-top:6px;font-size:12px"></div>
+    </div>
+
+    <div class="dc-title">产物预览</div>
+    <div style="display:flex;gap:8px;margin:6px 0;flex-wrap:wrap">
+      <button class="dpi-btn sm" onclick="dpiDrPreview('txt')">报告 TXT</button>
+      <button class="dpi-btn sm" onclick="dpiDrPreview('xml')">规则 XML</button>
+    </div>
+    <pre id="dpiDrPreview" style="display:none;max-height:360px;overflow:auto;font-size:11.5px;background:var(--card2);padding:8px;border-radius:8px;white-space:pre-wrap"></pre>
+  </div>
+</div>
 
 <!-- ============ 仪表盘 ============ -->
 <section class="view active" id="view-dash">
@@ -1758,6 +1903,7 @@ document.querySelectorAll('.rail-item[data-view]').forEach(t => t.addEventListen
   loadLlmState();
   if (v === 'dash') loadDashboard();
   if (v === 'intel') { loadJobs(); loadIntel(); }
+  if (v === 'dpi') loadDpi();
   if (v === 'chats') reloadChatTab();
   if (v === 'notify') loadNotify();
   if (v === 'agent' || v === 'skill' || v === 'mcp') loadSystem();
@@ -6050,7 +6196,7 @@ async function mcpAddSave() {
 }
 
 /* ---------- 顶栏全局搜索（ARTEX topbar 形态） ---------- */
-const NAV_PAGES = [['仪表盘', 'dash'], ['对话', 'chats'], ['任务启动', 'launch'], ['任务看板', 'board'], ['LLM', 'llm'], ['Agent', 'agent'], ['Skill', 'skill'], ['MCP', 'mcp'], ['通知推送', 'notify']];
+const NAV_PAGES = [['仪表盘', 'dash'], ['对话', 'chats'], ['任务启动', 'launch'], ['任务看板', 'board'], ['情报', 'intel'], ['DPI 工坊', 'dpi'], ['LLM', 'llm'], ['Agent', 'agent'], ['Skill', 'skill'], ['MCP', 'mcp'], ['通知推送', 'notify']];
 let GSEARCH = [];
 function gSearchInput() {
   const q = ($('gSearch').value || '').trim().toLowerCase();
@@ -6070,6 +6216,436 @@ document.addEventListener('click', (e) => {
   if (!p || p.hidden) return;
   if (!(e.target.closest && e.target.closest('.searchbox'))) p.hidden = true;
 });
+
+/* ================= DPI 工坊（对接外部 D:\test\DPI 服务） ================= */
+let dpiBase = 'http://127.0.0.1:8000';
+let dpiBusy = false;
+let DPI_ROWS = [];
+let DPI_DR = { row: null, tags: [] };
+let dpiAllTags = [];
+
+function dpiEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function dpiLog(el, line) { if (!el) return; el.style.display = 'block'; el.textContent += (el.textContent ? '\n' : '') + line; el.scrollTop = el.scrollHeight; }
+async function dpiGet(url, opt) { try { const r = await fetch(url, opt); return await r.json(); } catch (e) { return { ok: false, err: String((e && e.message) || e) }; } }
+async function dpiPost(url, body) { return dpiGet(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }); }
+
+async function loadDpi() {
+  const svc = $('dpiSvc');
+  if (svc) svc.textContent = '检测 DPI 服务…';
+  const st = await dpiGet('/api/dpi/status');
+  if (st && st.url) dpiBase = st.url;
+  if (svc) {
+    svc.innerHTML = (st && st.ok)
+      ? (st.up ? '<span style="color:var(--green)">● DPI 服务在线</span>'
+               : '<span style="color:#d29922">● DPI 服务未启动（点「打开 DPI 原界面」可拉起）</span>')
+        + ' <span style="color:var(--faint)">· ' + dpiEsc(st.url) + '</span>'
+      : '<span style="color:var(--red)">● 后端无响应</span>';
+  }
+  fillDpiModels((st && st.models) || [], (st && st.current) || '');
+  loadDpiIntel();
+  loadDpiResults();
+  loadDpiCache();
+  loadDpiModelInfo();
+}
+
+function fillDpiModels(models, current) {
+  const opts = '<option value="">当前模型' + (current ? '（' + dpiEsc(current) + '）' : '') + '</option>'
+    + models.map(m => '<option value="' + dpiEsc(m) + '"' + (m === current ? ' selected' : '') + '>' + dpiEsc(m) + '</option>').join('');
+  ['dpiModel', 'dpiModel2'].forEach(id => { const el = $(id); if (el) el.innerHTML = opts; });
+}
+
+async function loadDpiIntel() {
+  const el = $('dpiIntel'); if (!el) return;
+  const j = await dpiGet('/api/dpi/intel/status');
+  if (!j || j.ok === false || !j.statistics) {
+    el.innerHTML = '<span style="color:var(--red)">情报库不可用：' + dpiEsc((j && j.err) || 'DPI 服务未启动') + '</span>';
+    return;
+  }
+  const s = j.statistics, st = j.state || {};
+  const box = $('dpiKpis');
+  if (box) box.innerHTML = [
+    ['NVD CVE', s.nvd_cve_count], ['有公开 POC/利用', s.public_exploit_cve_count],
+    ['已归档制品 CVE', s.artifact_cve_count], ['CISA KEV', s.cisa_kev_count],
+  ].map(([k, v]) => '<div class="kpi"><div class="k-label">' + k + '</div><div class="k-val">' + Number(v || 0).toLocaleString() + '</div></div>').join('');
+  const fmt = x => x ? String(x).replace('T', ' ').slice(0, 19) : '—';
+  const src = st.sources || {};
+  el.innerHTML =
+    '<div>NVD 最近同步：<b>' + fmt(st.nvd_last_sync) + '</b></div>' +
+    '<div>exploitdb：' + fmt(src.exploitdb && src.exploitdb.last_sync) + ' · metasploit：' + fmt(src.metasploit && src.metasploit.last_sync) + '</div>' +
+    '<div>nuclei：' + fmt(src.nuclei_templates && src.nuclei_templates.last_sync) + ' · GitHub PoC：' + fmt(src.poc_in_github && src.poc_in_github.last_sync) + '</div>' +
+    '<div style="color:var(--faint);margin-top:4px">库目录：' + dpiEsc(j.sync_dir || '') + '</div>';
+}
+
+async function dpiSync(skipNvd) {
+  if (dpiBusy) return toast(false, '正在执行', '等当前任务结束');
+  dpiBusy = true;
+  const log = $('dpiSyncLog'); if (log) { log.style.display = 'block'; log.textContent = ''; }
+  const state = $('dpiSyncState'); if (state) state.textContent = '提交中…';
+  const j = await dpiPost('/api/dpi/intel/sync?skip_nvd=' + (skipNvd ? '1' : '0'), {});
+  if (!j || !j.task_id) { if (state) state.textContent = '提交失败'; dpiBusy = false; return toast(false, '同步提交失败', (j && j.err) || ''); }
+  dpiLog(log, '任务 ' + j.task_id + ' 已提交');
+  if (state) state.textContent = '同步中…';
+  const t = await dpiWaitTask(j.task_id, log);
+  dpiBusy = false;
+  if (state) state.textContent = (t && t.status === 'done') ? '同步完成' : '同步结束（见日志）';
+  toast(!t || t.status !== 'error', '情报库同步结束', (t && t.error) || '');
+  loadDpi();
+}
+
+async function dpiWaitTask(id, logEl) {
+  let last = 0, final = null;
+  for (let i = 0; i < 2400; i++) {
+    await new Promise(r => setTimeout(r, 1500));
+    const j = await dpiGet('/api/dpi/task?id=' + encodeURIComponent(id));
+    if (j && j.ok) {
+      for (const ev of (j.logs || [])) {
+        if (ev.seq <= last) continue;
+        last = ev.seq;
+        const d = ev.data || {};
+        const txt = d.message || d.text || d.line || (typeof d === 'string' ? d : '');
+        if (txt) dpiLog(logEl, '[' + (ev.type || 'log') + '] ' + txt);
+      }
+      final = j.task || final;
+    }
+    if (final && (final.status === 'done' || final.status === 'error' || final.status === 'failed')) break;
+  }
+  return final;
+}
+
+function dpiParseCves() {
+  const raw = ($('dpiCves') || {}).value || '';
+  return [...new Set(raw.split(/[\s,，;；]+/).map(x => x.trim().toUpperCase()).filter(x => /^(CVE|AVE|CNVD|CNNVD)-/.test(x)))];
+}
+
+async function dpiAnalyzeOne(cve, logEl, model, allowNoPoc) {
+  const j = await dpiPost('/api/dpi/analyze', { cve_id: cve, model: model, allow_no_poc: allowNoPoc });
+  if (!j || !j.task_id) { dpiLog(logEl, '提交失败：' + ((j && j.err) || '未知错误')); return { ok: false }; }
+  const t = await dpiWaitTask(j.task_id, logEl);
+  const res = (t && t.result) || {};
+  return { ok: !!(t && t.status === 'done'), result: res, error: (t && t.error) || '' };
+}
+
+async function dpiGen() {
+  if (dpiBusy) return toast(false, '正在执行', '等当前任务结束');
+  const cves = dpiParseCves();
+  if (!cves.length) return toast(false, '没有可用编号', '每行一个 CVE/AVE/CNVD 编号');
+  const model = ($('dpiModel') || {}).value || '';
+  const allowNoPoc = !!($('dpiAllowNoPoc') || {}).checked;
+  const log = $('dpiGenLog'); if (log) { log.style.display = 'block'; log.textContent = ''; }
+  const state = $('dpiGenState');
+  dpiBusy = true;
+  let ok = 0, no = 0, err = 0;
+  for (let i = 0; i < cves.length; i++) {
+    const cve = cves[i];
+    if (state) state.textContent = '生成中 ' + (i + 1) + '/' + cves.length + '：' + cve;
+    dpiLog(log, '=== ' + cve + ' ===');
+    const r = await dpiAnalyzeOne(cve, log, model, allowNoPoc);
+    if (!r.ok) { err++; dpiLog(log, '✘ 失败：' + (r.error || '超时')); continue; }
+    const res = r.result || {};
+    if (res.has_rules) { ok++; dpiLog(log, '✔ 已生成规则（证据等级 ' + (res.evidence_level || '?') + '）'); }
+    else if (res.evidence_sufficient === false) { no++; dpiLog(log, '✘ 证据不足（' + (res.evidence_level || '?') + '）' + (res.warning ? '：' + res.warning : '')); }
+    else { no++; dpiLog(log, '✘ 未生成规则' + (res.warning ? '：' + res.warning : '')); }
+  }
+  dpiBusy = false;
+  if (state) state.textContent = '完成：有规则 ' + ok + ' / 证据不足 ' + no + ' / 失败 ' + err;
+  toast(err === 0, 'DPI 生成结束', '有规则 ' + ok + '，证据不足 ' + no + '，失败 ' + err);
+  loadDpiResults();
+}
+
+async function dpiPrefetch() {
+  if (dpiBusy) return toast(false, '正在执行', '等当前任务结束');
+  const cves = dpiParseCves();
+  if (!cves.length) return toast(false, '没有可用编号', '每行一个 CVE/AVE/CNVD 编号');
+  dpiBusy = true;
+  const state = $('dpiGenState'); if (state) state.textContent = '预取证据中（0 LLM）…';
+  const box = $('dpiPrefetchOut'); if (box) { box.style.display = 'block'; box.innerHTML = '取证中…（会访问公开源）'; }
+  const j = await dpiPost('/api/dpi/prefetch', { cve_ids: cves, fetch_network: true });
+  dpiBusy = false;
+  if (state) state.textContent = '';
+  if (!j || !j.items) { if (box) box.innerHTML = '<span style="color:var(--red)">预取失败：' + dpiEsc((j && j.err) || '') + '</span>'; return; }
+  const sum = j.summary || {};
+  const rows = j.items.map(it => {
+    const lv = it.evidence_level || '';
+    const color = lv === 'local_code' || lv === 'manual' ? 'var(--green)' : (lv === 'poc_code' ? 'var(--blue)' : 'var(--faint)');
+    const can = ['local_code', 'manual', 'poc_code'].includes(lv);
+    return '<tr><td><b>' + dpiEsc(it.cve_id) + '</b></td><td style="color:' + color + '">' + dpiEsc(lv || '-') + '</td>'
+      + '<td>' + (it.applicable === false ? '<span style="color:#d29922">不适用</span>' : '适用') + '</td>'
+      + '<td>' + (it.poc_count || 0) + '</td><td style="color:var(--faint)">' + dpiEsc((it.sources || []).slice(0, 2).map(s => String(s).slice(0, 40)).join('；') || '-') + '</td>'
+      + '<td>' + (can ? '<a class="dpi-link" onclick="dpiGenFromPrefetch(' + JSON.stringify(it.cve_id).replace(/"/g, '&quot;') + ')">生成</a>' : '<span style="color:var(--faint)">证据不足</span>') + '</td></tr>';
+  }).join('');
+  if (box) box.innerHTML = '<div style="margin-bottom:6px;color:var(--dim)">证据预取：' + (sum.total || 0) + ' 条（code ' + (sum.code || 0) + ' / advisory ' + (sum.advisory || 0) + ' / description_only ' + (sum.description_only || 0) + ' / 不适用 ' + (sum.not_applicable || 0) + '）</div>'
+    + '<table class="dpi-tbl"><thead><tr><th>编号</th><th>证据等级</th><th>适用性</th><th>POC</th><th>来源</th><th>操作</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+async function dpiGenFromPrefetch(cve) {
+  const box = $('dpiCves'); if (box) box.value = cve;
+  await dpiGen();
+}
+
+async function loadDpiResults() {
+  const el = $('dpiResults'); if (!el) return;
+  const j = await dpiGet('/api/dpi/results');
+  if (!j || !j.ok) { el.innerHTML = '<span style="color:var(--red)">读取失败：' + dpiEsc((j && j.err) || '') + '</span>'; return; }
+  const kw = (($('dpiFilter') || {}).value || '').trim().toLowerCase();
+  DPI_ROWS = (j.results || []).filter(r => {
+    if (!kw) return true;
+    return (r.id + ' ' + (r.model || '') + ' ' + (r.evidence || '') + ' ' + (r.tags || []).join(' ')).toLowerCase().includes(kw);
+  });
+  const tags = new Set(dpiAllTags);
+  (j.results || []).forEach(r => (r.tags || []).forEach(t => tags.add(t)));
+  dpiAllTags = [...tags];
+  if (!DPI_ROWS.length) { el.innerHTML = '<div style="color:var(--faint)">没有匹配的结果</div>'; return; }
+  const rows = DPI_ROWS.slice(0, 80).map((r, i) => {
+    const acts = [];
+    if (r.xml) acts.push('<a class="dpi-link" onclick="event.stopPropagation();dpiOpenFileByKey(' + i + ',\'xml\')">XML</a>');
+    if (r.txt) acts.push('<a class="dpi-link" onclick="event.stopPropagation();dpiOpenFileByKey(' + i + ',\'txt\')">报告</a>');
+    acts.push('<a class="dpi-link" onclick="event.stopPropagation();dpiDsmVerifyRow(' + i + ')">验证</a>');
+    acts.push('<a class="dpi-link" onclick="event.stopPropagation();dpiOpenDrawer(' + i + ')">标签/备注</a>');
+    return '<tr onclick="dpiOpenDrawer(' + i + ')">'
+      + '<td><b>' + dpiEsc(r.id) + '</b>' + (r.hasNote ? '<span class="dpi-note">备注</span>' : '') + '</td>'
+      + '<td>' + dpiEsc(r.model || '-') + '</td>'
+      + '<td>' + dpiEsc(r.evidence || (r.hasRule ? '(历史)' : '-')) + '</td>'
+      + '<td>' + (r.hasRule ? '<span style="color:var(--green)">有</span>' : '<span style="color:var(--faint)">无</span>') + '</td>'
+      + '<td>' + ((r.tags || []).map(t => '<span class="dpi-tag">' + dpiEsc(t) + '</span>').join('') || '<span style="color:var(--faint)">-</span>') + '</td>'
+      + '<td style="color:var(--faint)">' + dpiEsc(String(r.saved_at || '').replace('T', ' ').slice(0, 16)) + '</td>'
+      + '<td>' + acts.join('') + '</td></tr>';
+  }).join('');
+  el.innerHTML = '<div style="overflow:auto"><table class="dpi-tbl"><thead><tr><th>编号</th><th>模型</th><th>证据等级</th><th>规则</th><th>标签</th><th>时间</th><th>操作</th></tr></thead><tbody>'
+    + rows + '</tbody></table></div>'
+    + '<div style="margin-top:6px;color:var(--faint);font-size:11.5px">共 ' + j.total + ' 份，显示 ' + Math.min(DPI_ROWS.length, 80) + ' 份（点击行可编辑标签/备注）</div>';
+}
+
+function dpiOpenDrawer(i) {
+  const r = DPI_ROWS[i]; if (!r) return;
+  DPI_DR.row = r; DPI_DR.tags = [...(r.tags || [])];
+  const d = $('dpiDrawer'); if (!d) return;
+  d.style.display = 'block';
+  $('dpiDrTitle').textContent = r.id + ' · ' + (r.model || '未标注模型');
+  $('dpiDrMeta').innerHTML = '证据等级：<b>' + dpiEsc(r.evidence || (r.hasRule ? '(历史)' : '-')) + '</b>'
+    + ' ｜ 规则：' + (r.hasRule ? '<span style="color:var(--green)">有</span>' : '无')
+    + ' ｜ 时间：' + dpiEsc(String(r.saved_at || '').replace('T', ' '))
+    + '<br><span style="color:var(--faint)">目录：create/' + dpiEsc((r.subdir ? r.subdir + '/' : '') + r.id) + '</span>'
+    + (r.note ? '<br><span style="color:#d29922">DPI 提示：' + dpiEsc(r.note) + '</span>' : '');
+  dpiRenderDrTags();
+  const note = $('dpiDrNote'); if (note) note.value = '加载中…';
+  $('dpiDrState').textContent = '';
+  const pv = $('dpiDrPreview'); if (pv) { pv.style.display = 'none'; pv.textContent = ''; }
+  const vst = $('dpiDrVerifyState'); if (vst) { vst.textContent = ''; delete vst.dataset.skipped; }
+  const vlog = $('dpiDrVerifyLog'); if (vlog) { vlog.style.display = 'none'; vlog.textContent = ''; }
+  const vfiles = $('dpiDrVerifyFiles'); if (vfiles) vfiles.innerHTML = '';
+  const vpcap = $('dpiDrPcap'); if (vpcap) vpcap.value = '';
+  dpiGet('/api/dpi/note?id=' + encodeURIComponent(r.id) + '&dir=' + encodeURIComponent(r.subdir || '')).then(j => {
+    if (note) note.value = (j && j.ok) ? (j.text || '') : '';
+  });
+}
+
+function dpiRenderDrTags() {
+  const box = $('dpiDrTags'); if (!box) return;
+  box.innerHTML = DPI_DR.tags.length
+    ? DPI_DR.tags.map(t => '<span class="dpi-tag-chip">' + dpiEsc(t) + '<b onclick="dpiRemoveTag(' + JSON.stringify(t).replace(/"/g, '&quot;') + ')">×</b></span>').join('')
+    : '<span style="color:var(--faint);font-size:12px">还没有标签</span>';
+  const dl = $('dpiTagList');
+  if (dl) dl.innerHTML = dpiAllTags.map(t => '<option value="' + dpiEsc(t) + '"></option>').join('');
+}
+
+function dpiAddTag() {
+  const inp = $('dpiTagInput'); if (!inp) return;
+  const t = String(inp.value || '').trim();
+  if (!t) return;
+  if (!DPI_DR.tags.includes(t)) DPI_DR.tags.push(t);
+  inp.value = '';
+  dpiRenderDrTags();
+}
+
+function dpiRemoveTag(t) {
+  DPI_DR.tags = DPI_DR.tags.filter(x => x !== t);
+  dpiRenderDrTags();
+}
+
+async function dpiSaveTags() {
+  const r = DPI_DR.row; if (!r) return;
+  const j = await dpiPost('/api/dpi/tags', { key: r.tagKey, tags: DPI_DR.tags });
+  if (!j || !j.ok) return toast(false, '保存标签失败', (j && j.err) || '');
+  r.tags = DPI_DR.tags.slice();
+  $('dpiDrState').textContent = '标签已保存';
+  toast(true, '标签已保存', r.id + '：' + (DPI_DR.tags.join('、') || '（已清空）'));
+  loadDpiResults();
+}
+
+async function dpiSaveNote() {
+  const r = DPI_DR.row; if (!r) return;
+  const text = ($('dpiDrNote') || {}).value || '';
+  const j = await dpiPost('/api/dpi/note', { id: r.id, dir: r.subdir || '', text });
+  if (!j || !j.ok) return toast(false, '保存备注失败', (j && j.err) || '');
+  r.hasNote = !!text.trim();
+  $('dpiDrState').textContent = text.trim() ? '备注已保存' : '备注已清空';
+  toast(true, text.trim() ? '备注已保存' : '备注已删除', r.id);
+  loadDpiResults();
+}
+
+async function dpiDrPreview(kind) {
+  const r = DPI_DR.row; if (!r) return;
+  const path = kind === 'xml' ? r.xml : r.txt;
+  const pv = $('dpiDrPreview');
+  if (!path) { if (pv) { pv.style.display = 'block'; pv.textContent = '没有该产物'; } return; }
+  const j = await dpiGet('/api/dpi/file?path=' + encodeURIComponent(path));
+  if (!j || !j.ok) return toast(false, '读取失败', (j && j.err) || '');
+  if (pv) { pv.style.display = 'block'; pv.textContent = j.text; }
+}
+
+function dpiCloseDrawer() { const d = $('dpiDrawer'); if (d) d.style.display = 'none'; }
+
+async function dpiOpenFile(path) {
+  const j = await dpiGet('/api/dpi/file?path=' + encodeURIComponent(path));
+  if (!j || !j.ok) return toast(false, '读取失败', (j && j.err) || '');
+  const w = window.open('', '_blank');
+  if (!w) return toast(false, '弹窗被浏览器拦截', '允许弹窗后重试');
+  w.document.write('<meta charset="utf-8"><title>' + dpiEsc(j.name || 'DPI 结果') + '</title><pre style="white-space:pre-wrap;font:13px/1.6 Consolas,monospace;padding:16px">' + dpiEsc(j.text) + '</pre>');
+  w.document.close();
+}
+function dpiOpenFileByKey(i, kind) { const r = DPI_ROWS[i]; if (r) dpiOpenFile(kind === 'xml' ? r.xml : r.txt); }
+
+async function loadDpiCache() {
+  const el = $('dpiCache'); if (!el) return;
+  const j = await dpiGet('/api/dpi/poc-cache');
+  if (!j || !j.items) { el.innerHTML = '<span style="color:var(--faint)">' + dpiEsc((j && j.err) || '不可用') + '</span>'; return; }
+  const mb = (Number(j.total_bytes || 0) / 1048576).toFixed(1);
+  el.innerHTML = '<div style="margin-bottom:6px">共 <b>' + j.items.length + '</b> 个仓库，' + mb + ' MB</div>'
+    + (j.items.length ? '<div style="max-height:140px;overflow:auto">' + j.items.map(it =>
+        '<div style="display:flex;gap:8px;align-items:center;margin:2px 0;font-size:12px">'
+        + '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + dpiEsc(it.owner + '/' + it.repo) + '</span>'
+        + '<span style="color:var(--faint)">' + (Number(it.size_bytes || 0) / 1024).toFixed(0) + ' KB</span>'
+        + '<a class="dpi-link" onclick="dpiDelCache(' + JSON.stringify(it.owner).replace(/"/g, '&quot;') + ',' + JSON.stringify(it.repo).replace(/"/g, '&quot;') + ')">删除</a></div>'
+      ).join('') + '</div>' : '<div style="color:var(--faint)">缓存为空</div>');
+}
+
+async function dpiClearCache() {
+  if (!confirm('清空全部 POC 仓库缓存？下次取证会重新 clone。')) return;
+  const j = await dpiPost('/api/dpi/poc-cache', { action: 'clear' });
+  const okc = !!(j && (j.ok || j.removed !== undefined));
+  toast(okc, '清空缓存', (j && j.err) || ('removed=' + ((j && j.removed) || 0)));
+  loadDpiCache();
+}
+async function dpiDelCache(owner, repo) {
+  const j = await dpiPost('/api/dpi/poc-cache', { action: 'delete', owner: owner, repo: repo });
+  const okd = !!(j && (j.ok || j.removed !== undefined));
+  toast(okd, '删除缓存', (j && j.err) || (owner + '/' + repo));
+  loadDpiCache();
+}
+
+async function loadDpiModelInfo() {
+  const el = $('dpiModelInfo'); if (!el) return;
+  const j = await dpiGet('/api/dpi/model');
+  if (!j || (!j.current && !j.model)) { el.innerHTML = '<span style="color:var(--faint)">' + dpiEsc((j && j.err) || '不可用') + '</span>'; return; }
+  const m = j.model || {};
+  el.innerHTML = '当前：<b style="color:var(--green)">' + dpiEsc(j.current || '-') + '</b>'
+    + '<div style="color:var(--faint)">model_id：' + dpiEsc(m.model_id || '-') + '</div>'
+    + '<div style="color:var(--faint)">base_url：' + dpiEsc(m.base_url || '-') + '</div>';
+}
+
+async function dpiSwitchModel() {
+  const name = ($('dpiModel2') || {}).value || '';
+  if (!name) return toast(false, '先在下拉里选一个模型', '');
+  const j = await dpiPost('/api/dpi/model', { action: 'switch', name: name });
+  if (j && (j.ok || j.success || j.current)) { toast(true, '已切换模型', j.current || name); loadDpiModelInfo(); loadDpi(); }
+  else toast(false, '切换失败', (j && j.err) || (j && j.detail) || '');
+}
+
+async function dpiTestModel() {
+  const name = ($('dpiModel2') || {}).value || '';
+  if (!name) return toast(false, '先选模型', '');
+  const el = $('dpiModelTest'); if (el) el.textContent = '测试中…';
+  const j = await dpiPost('/api/dpi/model', { action: 'test', name: name });
+  if (el) el.textContent = '';
+  if (j && (j.ok || j.success)) toast(true, '模型可用', name + ' ' + (j.elapsed_ms ? j.elapsed_ms + 'ms' : ''));
+  else toast(false, '模型不可用', (j && (j.err || j.detail)) || '');
+}
+
+async function dpiWaitVerify(id) {
+  let printed = 0;
+  for (let i = 0; i < 1800; i++) {
+    await new Promise(r => setTimeout(r, 2000));
+    const j = await dpiGet('/api/dpi/dsm-verify?id=' + encodeURIComponent(id));
+    if (!j || !j.ok) continue;
+    const log = $('dpiDrVerifyLog');
+    if (log) {
+      const lines = (j.logs || []);
+      const fresh = lines.slice(printed);
+      if (fresh.length) {
+        log.textContent += (log.textContent ? '\n' : '') + fresh.join('\n');
+        log.scrollTop = log.scrollHeight;
+        printed = lines.length;
+      }
+    }
+    const st = $('dpiDrVerifyState');
+    if (st && j.status === 'running' && j.dsmSkipped && !st.dataset.skipped) {
+      st.dataset.skipped = '1';
+      st.textContent = '运行中 · ' + j.dsmSkipped;
+    }
+    if (j.status !== 'running') return j;
+  }
+  return null;
+}
+
+async function dpiDsmVerify() {
+  const r = DPI_DR.row; if (!r) return;
+  if (!r.xml) return toast(false, '没有规则 XML', '该结果没有生成规则，无法做 DSM 验证');
+  const box = $('dpiDrVerify'); if (box) box.style.display = 'block';
+  const st = $('dpiDrVerifyState'); if (st) { st.textContent = '提交中…'; delete st.dataset.skipped; }
+  const log = $('dpiDrVerifyLog'); if (log) { log.textContent = ''; log.style.display = 'block'; }
+  const files = $('dpiDrVerifyFiles'); if (files) files.innerHTML = '';
+  const pcap = (($('dpiDrPcap') || {}).value || '').trim();
+  const j = await dpiPost('/api/dpi/dsm-verify', { cve: r.id, xml: r.xml, pcap: pcap });
+  if (!j || !j.ok) { if (st) st.textContent = '提交失败'; return toast(false, 'DSM 验证提交失败', (j && j.err) || ''); }
+  if (st) st.textContent = '运行中…' + (j.dsmSkipped ? '（' + j.dsmSkipped + '）' : '');
+  const t = await dpiWaitVerify(j.id);
+  if (!t) { if (st) st.textContent = '超时（任务仍在后台跑，可重新点开看日志）'; return; }
+  dpiRenderVerify(t);
+  if (t.status === 'done') dpiAutoTag(t.dsmSkipped ? '已本地校验' : '已DSM验证');
+}
+
+function dpiRenderVerify(t) {
+  const st = $('dpiDrVerifyState');
+  const map = { done: '✅ 验证通过', 'failed-local': '❌ 本地静态/离线校验失败', 'failed-import': '❌ DSM 导入失败', 'failed-dsm': '❌ DSM 发包校验失败', error: '❌ 执行出错' };
+  const head = (t.status === 'done' && t.dsmSkipped) ? '✅ 本地校验通过（DSM 未执行）' : (map[t.status] || t.status);
+  if (st) st.textContent = head + (t.dsmSkipped ? ' · ' + t.dsmSkipped : '') + (t.outDir ? ' · 输出：' + t.outDir : '');
+  const files = $('dpiDrVerifyFiles');
+  if (files) {
+    files.innerHTML = (t.files || []).length
+      ? (t.files || []).map(f => '<a class="dpi-link" onclick="dpiOpenFile(' + JSON.stringify(f.path).replace(/"/g, '&quot;') + ')">' + dpiEsc(f.name) + '</a>').join('')
+      : '<span style="color:var(--faint)">无产物</span>';
+  }
+  const isDsm = t.status === 'done' && !t.dsmSkipped;
+  toast(t.status === 'done', isDsm ? 'DSM 验证通过' : (t.status === 'done' ? '本地校验通过（DSM 未执行）' : 'DSM 验证未通过'), t.dsmSkipped || (t.outDir || ''));
+}
+
+async function dpiDsmVerifyRow(i) {
+  const r = DPI_ROWS[i]; if (!r) return;
+  dpiOpenDrawer(i);
+  await dpiDsmVerify();
+}
+
+async function dpiAutoTag(tag) {
+  const r = DPI_DR.row; if (!r) return;
+  const tags = [...new Set([...(r.tags || []), tag])];
+  const j = await dpiPost('/api/dpi/tags', { key: r.tagKey, tags: tags });
+  if (j && j.ok) { r.tags = tags; DPI_DR.tags = tags; dpiRenderDrTags(); loadDpiResults(); }
+}
+
+async function dpiToEmergency(cve) {
+  if (!cve) return;
+  try {
+    const j = await (await fetch('/start2?module=emergency&chain=A&id=' + encodeURIComponent(cve) + '&autoDecide=1')).json();
+    if (j.ok) { toast(true, '已起应急任务', j.id); loadJobs(); } else toast(false, '启动失败', j.err || '');
+  } catch (e) { toast(false, '启动失败', e.message); }
+}
+
+async function dpiOpenUi() {
+  const j = await dpiGet('/api/dpi/open');
+  if (j && j.ok) window.open(j.url, '_blank');
+  else toast(false, 'DPI 服务拉不起来', (j && j.err) || '请先手动运行 python main.py --webui');
+}
+
 </script>
 </body>
 </html>

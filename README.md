@@ -119,6 +119,38 @@ python .\skills\kev-fullscore-daily\scripts\collect.py --days 7
 
 ---
 
+## 🎯 DPI 工坊（2026-12-11 新增，对接外部 DPI 工具）
+
+左侧导航「🎯 DPI 工坊」把 `D:\test\DPI` 的能力接进本系统，不用来回切界面：
+
+| 能力 | 说明 |
+|---|---|
+| 本地情报库状态 | 展示 NVD / exploitdb / metasploit / nuclei / GitHub PoC 的条数与最近同步时间 |
+| 一键同步 | 调 `nvd_poc_sync` 的 `sync`（可选跳过 NVD），日志实时回显 |
+| 生成 DPI 规则 | 按 CVE 调 DPI 的证据门控生成；**证据不足时只列 POC 链接、不生成规则**，界面显示证据等级与原因 |
+| 只预取证据 | 调 `/api/poc/prefetch`（0 LLM），先看证据等级/适用性/POC 数，再决定要不要生成 |
+| 结果列表 | 直接扫 `create/` 索引，支持按编号/标签/模型过滤、XML 与报告预览 |
+| 标签 / 备注 | 点结果行打开抽屉：打标签（写 `create/.tags.json`）、写备注（写 `<编号>.note.md`），与 DPI 原界面互通 |
+| POC 缓存 | 列出/删除单个/清空 DPI 的 POC 仓库缓存（git partial clone） |
+| 模型 | 显示当前模型，切换 / 测试当前模型 |
+| 送 DSM 验证 | 用 DPI 已生成的规则直接跑「静态校验 → 离线 pcap → DSM 导入+发包+截图」，**不重新生成、0 LLM**；DSM 不可达时自动降级为本地校验并标注 |
+| 原界面 / 完整应急 | 需要 DPI 完整功能时跳原界面（可自动拉起）；「送完整应急（会重新生成规则）」会起完整应急流水线（约 20–40 分钟、几百万 token） |
+
+**配置（环境变量，均可选）**：`DPI_HOME`（默认 `D:\test\DPI`）、`DPI_URL`（默认 `http://127.0.0.1:8000`）、`DPI_PYTHON`（默认 `DPI_HOME/.venv/Scripts/python.exe`）。
+实现：`launcher/server.mjs` 的 `/api/dpi/*` 只做代理与聚合，DPI 逻辑不重写（升级只需替换 `DPI/Agent/`）。
+
+### 本地情报库（离线研判用）
+
+研判/生成前先查离线 SQLite 库（NVD 44 万 CVE、36 万 POC 制品、KEV 1815 条），命中就以本地为准，缺字段再联网：
+- 位置：`data/intel/nvd_poc_sync/data/cve_poc.db`（约 5 GB；整个 `nvd_poc_sync/data` 已从 DPI 搬入，含 POC 正文 `trusted/`，总计约 7.5 GB，见 [data/intel/README.md](data/intel/README.md)）；
+- 复制/更新：`python launcher/scripts/intel_db_copy.py [--force]`；
+- 换机器：`set LOCAL_INTEL_DB=<cve_poc.db 路径>`，或重新复制；
+- 查询工具：`python launcher/scripts/intel_query.py --cve CVE-2021-44228`，worker 工具 `local_intel_query`。
+
+> 注意：该库约 7.5 GB，`.gitignore` 已排除，**不会随仓库上传**（GitHub 单文件上限 100 MB）。克隆后需执行一次复制脚本，或指向已有库；没有库时功能自动降级为联网取证。分发时把 `data/intel/` 一起压缩即可（`D:\test\DPI\nvd_poc_sync\data` 已是指向该目录的 junction，DPI 侧照常可用）。
+
+---
+
 ## 相关仓库
 
 脱敏版本的代码托管在：`wangrong3/AI-emergency-response-system`（Private）
