@@ -1,0 +1,24 @@
+<!--
+rule_name: "瑞友天翼应用虚拟化系统 hmrao.php的appdel SQL注入致代码执行漏洞 (SDVD-2024-0011)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0011"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1</rule>
+<rule pat="hmrao|2e|php" state="1">stateset 2</rule>
+<rule pat="appdel|26|list" state="2">stateset 3</rule>
+<rule pat="|2b|and" state="3">pg;stateset 4</rule>
+<rule pat="|30|and" state="3">pg;stateset 4</rule>
+<rule pat="|20|and" state="3">pg;stateset 4</rule>
+<rule pat="HTTP" state="4">
+pgany;
+drop;
+stateset 0;
+pgreset;
+</rule>

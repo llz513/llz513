@@ -1,0 +1,22 @@
+<!--
+rule_name: "Apache Solr信息泄漏漏洞(CVE-2023-50290)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-50290"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/solr/admin/metrics" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">load r7 10;stateset 3;</rule>
+<rule pat="Authorization:">add r7 1;</rule>
+<rule pat="Cookie:">add r7 1;</rule>
+<rule pat="token:">add r7 1;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+    eq r7 10
+	    log;
+</rule>

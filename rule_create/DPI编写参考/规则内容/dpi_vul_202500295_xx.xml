@@ -1,0 +1,24 @@
+<!--
+rule_name: "Jeecg-Boot SQL注入漏洞(CVE-2023-38992)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2023/CVE-2023-38992.yaml"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-38992"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/sys/dict/loadTreeData" state="1">stateset 2;</rule>
+<rule pat="?tableName" state="2">stateset 3;</rule>
+<rule pat="sys_user" state="3">stateset 4;</rule>
+<rule pat="password" state="4">pg;</rule>
+<rule pat="username" state="4">pg;</rule>
+<rule pat="|0d 0a|host" state="4">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

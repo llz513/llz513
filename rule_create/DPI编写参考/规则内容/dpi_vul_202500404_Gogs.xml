@@ -1,0 +1,136 @@
+<!--
+rule_name: "Gogs 安全漏洞(CVE-2025-8110)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: ""
+requirements: "一线需求增补"
+cvelist: "CVE-2025-8110"
+Remark: "无"
+-->
+
+<rule pat="PUT|20|">stateset 2;</rule>
+<rule pat="/api/v1/repos/" state="2">stateset 3;</rule>
+<rule pat="/contents/" state="3">stateset 4;</rule>
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">stateset 6;</rule>
+
+<rule pat="{" state="6">stateset 7;</rule>
+<rule pat="&quot;message&quot;" state="7">stateset 8;</rule>
+<rule pat="&quot;content&quot;" state="8">stateset 9;</rule>
+
+<rule pat="%20bash%20-" state="9">drop; stateset 0;</rule>
+<rule pat="%20|60|" state="9">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fbash" state="9">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fbash%20" state="9">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fbash|20|" state="9">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fbash|2B|" state="9">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fksh" state="9">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fls" state="9">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh" state="9">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh%20" state="9">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh|20|" state="9">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh|2B|" state="9">drop; stateset 0;</rule>
+<rule pat="%2fetc%2fpasswd" state="9">drop; stateset 0;</rule>
+<rule pat="%2fetc%2fservices" state="9">drop; stateset 0;</rule>
+<rule pat="%2f|60|" state="9">drop; stateset 0;</rule>
+<rule pat="/bin/ls" state="9">drop; stateset 0;</rule>
+<rule pat="bash -" state="9">drop; stateset 0;</rule>
+<rule pat="cmd%20%2f" state="9">drop; stateset 0;</rule>
+<rule pat="cmd.exe" state="9">drop; stateset 0;</rule>
+<rule pat="cmd|20|%2F|43|" state="9">drop; stateset 0;</rule>
+<rule pat="cmd|2B 2f|" state="9">drop; stateset 0;</rule>
+<rule pat="cmd|2b|%2F|43|" state="9">drop; stateset 0;</rule>
+<rule pat="dir%20C|3A|" state="9">drop; stateset 0;</rule>
+<rule pat="dir|20|c|3A|" state="9">drop; stateset 0;</rule>
+<rule pat="dir|2B|C|3A|" state="9">drop; stateset 0;</rule>
+<rule pat="eval%28" state="9">drop; stateset 0;</rule>
+<rule pat="eval|28|" state="9">drop; stateset 0;</rule>
+<rule pat="exec%28" state="9">drop; stateset 0;</rule>
+<rule pat="exec|28|" state="9">drop; stateset 0;</rule>
+<rule pat="java%20|2D|" state="9">drop; stateset 0;</rule>
+<rule pat="java|20 2D|" state="9">drop; stateset 0;</rule>
+<rule pat="java|2b 2D|" state="9">drop; stateset 0;</rule>
+<rule pat="kill%20|2D 39|" state="9">drop; stateset 0;</rule>
+<rule pat="kill|20 2D 39|" state="9">drop; stateset 0;</rule>
+<rule pat="kill|2B 2D 39|" state="9">drop; stateset 0;</rule>
+<rule pat="nc%20-e" state="9">drop; stateset 0;</rule>
+<rule pat="nc%20-v" state="9">drop; stateset 0;</rule>
+<rule pat="nc|20|-v" state="9">drop; stateset 0;</rule>
+<rule pat="nc|2B|-e" state="9">drop; stateset 0;</rule>
+<rule pat="nc|2B|-v" state="9">drop; stateset 0;</rule>
+<rule pat="passthru%28%22" state="9">drop; stateset 0;</rule>
+<rule pat="passthru|28 22|" state="9">drop; stateset 0;</rule>
+<rule pat="perl|20 2D|" state="9">drop; stateset 0;</rule>
+<rule pat="perl|2b 2D|" state="9">drop; stateset 0;</rule>
+<rule pat="phpinfo%28" state="9">drop; stateset 0;</rule>
+<rule pat="phpinfo|28|" state="9">drop; stateset 0;</rule>
+<rule pat="popen%28" state="9">drop; stateset 0;</rule>
+<rule pat="popen|28|" state="9">drop; stateset 0;</rule>
+<rule pat="powershell|20 2D|" state="9">drop; stateset 0;</rule>
+<rule pat="powershell|2b 2D|" state="9">drop; stateset 0;</rule>
+<rule pat="python|20 2D|" state="9">drop; stateset 0;</rule>
+<rule pat="python|2b 2D|" state="9">drop; stateset 0;</rule>
+<rule pat="ruby|20 2D|" state="9">drop; stateset 0;</rule>
+<rule pat="ruby|2b 2D|" state="9">drop; stateset 0;</rule>
+<rule pat="shell%28" state="9">drop; stateset 0;</rule>
+<rule pat="shellcmd|28|" state="9">drop; stateset 0;</rule>
+<rule pat="shell|28|" state="9">drop; stateset 0;</rule>
+<rule pat="subst" state="9">drop; stateset 0;</rule>
+<rule pat="system%28" state="9">drop; stateset 0;</rule>
+<rule pat="system|28|" state="9">drop; stateset 0;</rule>
+<rule pat="|24 7B|IFS|7D|" state="9">drop; stateset 0;</rule>
+<rule pat="|25|SYSTEMROOT|25|" state="9">drop; stateset 0;</rule>
+<rule pat="|2b|bash|2b|-" state="9">drop; stateset 0;</rule>
+<rule pat="|7c|net%20user%20" state="9">drop; stateset 0;</rule>
+<rule pat="chmod|20|" state="9">drop; stateset 0;</rule>
+<rule pat="chown|20|" state="9">drop; stateset 0;</rule>
+<rule pat="cls|20|" state="9">drop; stateset 0;</rule>
+<rule pat="crontab|20|" state="9">drop; stateset 0;</rule>
+<rule pat="curl|20|" state="9">drop; stateset 0;</rule>
+<rule pat="del|20|" state="9">drop; stateset 0;</rule>
+<rule pat="df|20|" state="9">drop; stateset 0;</rule>
+<rule pat="dir|20|" state="9">drop; stateset 0;</rule>
+<rule pat="du|20|" state="9">drop; stateset 0;</rule>
+<rule pat="echo|20|" state="9">drop; stateset 0;</rule>
+<rule pat="erase|20|" state="9">drop; stateset 0;</rule>
+<rule pat="exe|20|" state="9">drop; stateset 0;</rule>
+<rule pat="exit|20|" state="9">drop; stateset 0;</rule>
+<rule pat="fdisk|20|" state="9">drop; stateset 0;</rule>
+<rule pat="format|20|" state="9">drop; stateset 0;</rule>
+<rule pat="ftp|20|" state="9">drop; stateset 0;</rule>
+<rule pat="hostname|20|" state="9">drop; stateset 0;</rule>
+<rule pat="ifconfig|20|" state="9">drop; stateset 0;</rule>
+<rule pat="ipconfig|20|" state="9">drop; stateset 0;</rule>
+<rule pat="locate|20|" state="9">drop; stateset 0;</rule>
+<rule pat="ls|20|" state="9">drop; stateset 0;</rule>
+<rule pat="mem|20|" state="9">drop; stateset 0;</rule>
+<rule pat="mkdir|20|" state="9">drop; stateset 0;</rule>
+<rule pat="msd|20|" state="9">drop; stateset 0;</rule>
+<rule pat="mv|20|" state="9">drop; stateset 0;</rule>
+<rule pat="netstat|20|" state="9">drop; stateset 0;</rule>
+<rule pat="passwd|20|" state="9">drop; stateset 0;</rule>
+<rule pat="ping|20|" state="9">drop; stateset 0;</rule>
+<rule pat="print|20|" state="9">drop; stateset 0;</rule>
+<rule pat="ps|20|" state="9">drop; stateset 0;</rule>
+<rule pat="pwd|20|" state="9">drop; stateset 0;</rule>
+<rule pat="rm|20|" state="9">drop; stateset 0;</rule>
+<rule pat="rmdir|20|" state="9">drop; stateset 0;</rule>
+<rule pat="set|20|" state="9">drop; stateset 0;</rule>
+<rule pat="shutdown|20|" state="9">drop; stateset 0;</rule>
+<rule pat="subst|20|" state="9">drop; stateset 0;</rule>
+<rule pat="sys|20|" state="9">drop; stateset 0;</rule>
+<rule pat="tasklist|20|" state="9">drop; stateset 0;</rule>
+<rule pat="touch|20|" state="9">drop; stateset 0;</rule>
+<rule pat="type|20|" state="9">drop; stateset 0;</rule>
+<rule pat="uname|20|" state="9">drop; stateset 0;</rule>
+<rule pat="uptime|20|" state="9">drop; stateset 0;</rule>
+<rule pat="users|20|" state="9">drop; stateset 0;</rule>
+<rule pat="ver|20|" state="9">drop; stateset 0;</rule>
+<rule pat="verify|20|" state="9">drop; stateset 0;</rule>
+<rule pat="wget|20|" state="9">drop; stateset 0;</rule>
+<rule pat="whatis|20|" state="9">drop; stateset 0;</rule>
+<rule pat="whereis|20|" state="9">drop; stateset 0;</rule>
+<rule pat="who|20|" state="9">drop; stateset 0;</rule>
+<rule pat="whoami|20|" state="9">drop; stateset 0;</rule>
+<rule pat="xcopy|20|" state="9">drop; stateset 0;</rule>

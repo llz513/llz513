@@ -1,0 +1,1 @@
+﻿{ "name": "launcher-tools", "private": true, "type": "module", "description": "仅开发期静态检查用的依赖，运行时不依赖", "devDependencies": { "acorn": "^8", "acorn-walk": "^8" } }

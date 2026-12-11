@@ -1,0 +1,27 @@
+<!--
+rule_name: "Microsoft Skype for Business 安全漏洞（CVE-2023-41763）"
+author: "cyx"
+date: "2026-09-23"
+confidence: "5/5"
+poc: "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2023/CVE-2023-41763.yaml"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2023-41763"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="/lwa/Webpages/LwaClient.aspx?" state="1">stateset 2;</rule>
+
+<rule pat="meeturl=" state="2" dist="0">stateset 3;</rule>
+<rule pat="|26|meeturl=" state="2">stateset 3;</rule>
+
+<rule pat="aHR0cHM6Ly9tZWV0L" state="3">stateset 0;</rule>
+<rule pat="aHR0cDovL21lZXQu" state="3">stateset 0;</rule>
+
+<rule pat="aHR0cDovL2F0dGFja2VyLmV4YW1wbGUvP2lkPWFiYyUyNXsxMzM3KjEzMzd9Iy54eC8v" state="3">stateset 4;</rule>
+<rule pat="aHR0cDovL2NtZDRjdm5laTU2Z3U5ZXRnMjIwb3AxaGI3ZWV3eDZjdS5vYXN0LmZ1bi8" state="3">stateset 4;</rule>
+<rule pat="aHR0cDovL3t7aW50ZXJhY3RzaC11cmx9fS8/aWQ9e3tyYW5kX2Jhc2UoMyl9fSUyNXsxMzM3KjEzMzd9Iy54eC8v" state="3">stateset 4;</rule>
+
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">stateset 0; drop;</rule>

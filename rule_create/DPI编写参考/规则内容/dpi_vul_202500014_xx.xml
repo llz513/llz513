@@ -1,0 +1,22 @@
+<!--
+rule_name: "SonarSource SonarQube信息泄露漏洞(CVE-2020-27986)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-27986"
+Remark: "无"
+-->
+
+
+<uri pat="|2f|api|2f|settings|2f|values"> stateset 1;</uri>
+<bwd pat="200" state="1">pg</bwd>
+<bwd pat="|7b|" state="1">pg </bwd>
+<bwd pat="sonaranalyzer|2d|cs|2e|nuget|2e|packageVersion" state="1">pg </bwd>
+<bwd pat="sonar|2e|core|2e|id" state="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</bwd>

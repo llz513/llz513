@@ -1,0 +1,43 @@
+<!--
+rule_name: "检测到Webmin 远程命令执行漏洞 (CVE-2022-30708)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-30708"
+Remark: "无"
+-->
+
+
+<rule pat="POST"> stateset 1;</rule>
+<rule pat="/settings-editor_write.cgi" state="1"> stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2"> stateset 21;</rule>
+<rule pat="|0d 0a 0d 0a|" state="21">
+    load r7 0;
+    stateset 3;
+</rule>
+<rule pat="form-data;" state="3">stateset 4;</rule>
+<rule pat="filename=&quot;" state="4">stateset 5;</rule>
+<rule pat="file" state="5" distmax="5">stateset 6;</rule>
+<rule pat="data" state="5" distmax="5">stateset 6;</rule>
+<rule pat="system" state="6">stateset 13;</rule>
+<rule pat="ping" state="13">drop;</rule>
+<rule pat="curl" state="13">drop;</rule>
+<rule pat="wget" state="13">drop;</rule>
+<rule pat="bash" state="13">drop;</rule>
+<rule pat="cat" state="13">drop;</rule>
+<rule pat="echo" state="13">drop;</rule>
+<rule pat="chmod" state="13">drop;</rule>
+<rule pat="mkdir" state="13">drop;</rule>
+<rule pat="touch" state="13">drop;</rule>
+<rule pat="telnet" state="13">drop;</rule>
+<rule pat="nc" state="13">drop;</rule>
+<rule pat="id" state="13">drop;</rule>
+<rule pat="whoami" state="13">drop;</rule>
+<rule pat="ifconfig" state="13">drop;</rule>
+<rule pat="sleep" state="13">drop;</rule>
+<rule pat="exec" state="13">drop;</rule>
+<rule pat="ls" state="13">drop;</rule>
+<rule pat="reboot" state="13">drop;</rule>
+<rule pat="rm" state="13">drop;</rule>

@@ -1,0 +1,22 @@
+<!--
+rule_name: "wr_Apache Camel 安全漏洞（CVE-2026-33453）"
+author: "wr"
+date: "2026-08-27"
+confidence: "5/5"
+poc: "https://github.com/dinosn/CVE-2026-33453/blob/main/poc/exploits/exploit_cve_2026_33453_coap.py"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-33453"
+Remark: "无"
+-->
+
+<rule pat="|40 01|" offset="0">stateset 1;</rule>
+<rule pat="|41 01|" offset="0">stateset 1;</rule>
+<rule pat="|50 01|" offset="0">stateset 1;</rule>
+<rule pat="|51 01|" offset="0">stateset 1;</rule>
+<rule pat="|40 02|" offset="0">stateset 1;</rule>
+<rule pat="|41 02|" offset="0">stateset 1;</rule>
+<rule pat="CamelExecCommandExecutable|3d|" state="1" distmax="1500">drop; stateset 0;</rule>
+<rule pat="CamelExecCommandArgs|3d|" state="1" distmax="1500">drop; stateset 0;</rule>
+<rule pat="CamelExecCommandExecutable|25 33 44|" state="1" distmax="1500">drop; stateset 0;</rule>
+<rule pat="CamelExecCommandExecutable|25 33 64|" state="1" distmax="1500">drop; stateset 0;</rule>
+<rule pat="|25 34 33|amelExecCommand" state="1" distmax="1500">drop; stateset 0;</rule>

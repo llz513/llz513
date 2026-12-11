@@ -1,0 +1,97 @@
+<!--
+rule_name: "SAMSUNG MagicINFO 9 Server 安全漏洞（CVE-2025-4632）"
+author: "Cyx"
+date: "2026-03-10"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4632.yaml"
+requirements: "KEV漏洞常规增补"
+cvelist: "CVE-2025-4632"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r5 0;</rule>
+<rule pat="/MagicInfo/servlet/SWUpdateFileUploader?" dist="0,1" state="1">or r5 0x100;</rule>
+
+<rule pat="deviceType=">
+    !lt r5 0x100
+        stateset 11;
+</rule>
+<rule pat="Samsung" state="11">or r5 0x10;</rule>
+
+
+<rule pat="fileName=">
+    !lt r5 0x100
+        stateset 22;
+</rule>
+<rule pat="|2E 2E 2F|" state="22">or r5 0x1;</rule>
+<rule pat="|2E 2E 5C|" state="22">or r5 0x1;</rule>
+<rule pat="|2e 2e|%2f" state="22">or r5 0x1;</rule>
+<rule pat="|2e 2e|%252f" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%2e|2F|" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%2e%2f" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%2e%252f" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%252e|2F|" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%252e%2f" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%252e%252f" state="22">or r5 0x1;</rule>
+<rule pat="%2e|2E 2F|" state="22">or r5 0x1;</rule>
+<rule pat="%2e|2E|%2f" state="22">or r5 0x1;</rule>
+<rule pat="%2e|2E|%252f" state="22">or r5 0x1;</rule>
+<rule pat="%2e%2e|2F|" state="22">or r5 0x1;</rule>
+<rule pat="%2e%2e%2f" state="22">or r5 0x1;</rule>
+<rule pat="%2e%2e%252f" state="22">or r5 0x1;</rule>
+<rule pat="%2e%252e|2F|" state="22">or r5 0x1;</rule>
+<rule pat="%2e%252e%2f" state="22">or r5 0x1;</rule>
+<rule pat="%2e%252e%252f" state="22">or r5 0x1;</rule>
+<rule pat="%252e|2E 2F|" state="22">or r5 0x1;</rule>
+<rule pat="%252e|2E|%2f" state="22">or r5 0x1;</rule>
+<rule pat="%252e|2E|%252f" state="22">or r5 0x1;</rule>
+<rule pat="%252e%2e|2F|" state="22">or r5 0x1;</rule>
+<rule pat="%252e%2e%2f" state="22">or r5 0x1;</rule>
+<rule pat="%252e%2e%252f" state="22">or r5 0x1;</rule>
+<rule pat="%252e%252e|2F|" state="22">or r5 0x1;</rule>
+<rule pat="%252e%252e%2f" state="22">or r5 0x1;</rule>
+<rule pat="%252e%252e%252f" state="22">or r5 0x1;</rule>
+<rule pat="|2e 2e|%5c" state="22">or r5 0x1;</rule>
+<rule pat="|2e 2e|%255c" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%2e|5C|" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%2e%5c" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%2e%255c" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%252e|5C|" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%252e%5c" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%252e%255c" state="22">or r5 0x1;</rule>
+<rule pat="%2e|2E 5C|" state="22">or r5 0x1;</rule>
+<rule pat="%2e|2E|%5c" state="22">or r5 0x1;</rule>
+<rule pat="%2e|2E|%255c" state="22">or r5 0x1;</rule>
+<rule pat="%2e%2e|5C|" state="22">or r5 0x1;</rule>
+<rule pat="%2e%2e%5c" state="22">or r5 0x1;</rule>
+<rule pat="%2e%2e%255c" state="22">or r5 0x1;</rule>
+<rule pat="%2e%252e|5C|" state="22">or r5 0x1;</rule>
+<rule pat="%2e%252e%5c" state="22">or r5 0x1;</rule>
+<rule pat="%2e%252e%255c" state="22">or r5 0x1;</rule>
+<rule pat="%252e|2E 5C|" state="22">or r5 0x1;</rule>
+<rule pat="%252e|2E|%5c" state="22">or r5 0x1;</rule>
+<rule pat="%252e|2E|%255c" state="22">or r5 0x1;</rule>
+<rule pat="%252e%2e|5C|" state="22">or r5 0x1;</rule>
+<rule pat="%252e%2e%5c" state="22">or r5 0x1;</rule>
+<rule pat="%252e%2e%255c" state="22">or r5 0x1;</rule>
+<rule pat="%252e%252e|5C|" state="22">or r5 0x1;</rule>
+<rule pat="%252e%252e%5c" state="22">or r5 0x1;</rule>
+<rule pat="%252e%252e%255c" state="22">or r5 0x1;</rule>
+<rule pat="|2e 2e|%c0%af" state="22">or r5 0x1;</rule>
+<rule pat="|2e 2e|%c1%1c" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%2e%c0%af" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%2e%c1%1c" state="22">or r5 0x1;</rule>
+<rule pat="%2e|2E|%c0%af" state="22">or r5 0x1;</rule>
+<rule pat="%2e|2E|%c1%1c" state="22">or r5 0x1;</rule>
+<rule pat="%2e%2e%c0%af" state="22">or r5 0x1;</rule>
+<rule pat="%2e%2e%c1%1c" state="22">or r5 0x1;</rule>
+<rule pat="|2e 2e|%c1%9c" state="22">or r5 0x1;</rule>
+<rule pat="|2E|%2e%c1%9c" state="22">or r5 0x1;</rule>
+<rule pat="%2e|2E|%c1%9c" state="22">or r5 0x1;</rule>
+<rule pat="%2e%2e%c1%9c" state="22">or r5 0x1;</rule>
+
+<rule pat="|20|HTTP/">
+    eq r5 0x111
+        stateset 4;
+</rule>
+<rule pat="|0D 0A 0D 0A|" state="4">drop; stateset 0;</rule>

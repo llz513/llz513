@@ -1,0 +1,33 @@
+<!--
+rule_name: "WordPress plugin Medical Prescription Attachment Plugin for WooCommerce 代码问题漏洞(CVE-2025-29009)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/joshs-code/CVE-2025-29009-POC"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2025-29009"
+Remark: "无"
+-->
+
+
+<rule pat="POST">load r7 10; stateset 1;</rule>
+<rule pat="/wp-admin/admin-ajax.php" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="Content-Length:" state="3">add r7 1</rule>
+<rule pat="action">stateset 15;</rule>
+<rule pat="wkwcpa_handle_prescription_session" state="15">
+    add r7 1
+    eq r7 13
+        drop
+</rule>
+<rule pat="wkwc_pa_prescription_attachment">stateset 25;</rule>
+<rule pat=".php" state="25">stateset 26</rule>
+<rule pat=".pht" state="25">stateset 26</rule>
+<rule pat=".jsp" state="25">stateset 26</rule>
+<rule pat=".htm" state="25">stateset 26</rule>
+<rule pat=".war" state="25">stateset 26</rule>
+<rule pat="image/" state="26">
+    add r7 1
+    eq r7 13
+        drop
+</rule>

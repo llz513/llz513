@@ -1,0 +1,35 @@
+<!--
+rule_name: "Ivanti Endpoint Manager Mobile 安全漏洞（CVE-2025-4427）"
+author: "Cyx"
+date: "2026-03-11"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4427.yaml"
+requirements: "KEV漏洞常规增补"
+cvelist: "CVE-2025-4427"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/api/v2/featureusage" state="1">stateset 2;</rule>
+<rule pat="/api/v2/featureusage_history" state="1">stateset 2;</rule>
+
+<rule pat="\Wformat\W" state="2">stateset 3;</rule>
+
+<rule pat="${" state="3">stateset 4;</rule>
+<rule pat="#{" state="3">stateset 4;</rule>
+<rule pat="%23%7b" state="3">stateset 4;</rule>
+<rule pat="%24%7b" state="3">stateset 4;</rule>
+<rule pat="T(java.lang.Runtime)" state="3">stateset 4;</rule>
+<rule pat="T(java.lang.ProcessBuilder)" state="3">stateset 4;</rule>
+<rule pat="T(org.springframework.util.StreamUtils)" state="3">stateset 4;</rule>
+<rule pat="T(javax.script.ScriptEngineManager)" state="3">stateset 4;</rule>
+<rule pat="T(java.lang.Runtime)" state="3">stateset 4;</rule>
+<rule pat=".getClass(" state="3">stateset 4;</rule>
+<rule pat=".exec(" state="3">stateset 4;</rule>
+<rule pat=".invoke(" state="3">stateset 4;</rule>
+<rule pat=".getRuntime(" state="3">stateset 4;</rule>
+<rule pat="ClassLoader" state="3">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0D 0A 0D 0A|" state="5">drop; stateset 0;</rule>
+

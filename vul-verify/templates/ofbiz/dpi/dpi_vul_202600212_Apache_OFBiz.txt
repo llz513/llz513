@@ -1,0 +1,12 @@
+﻿<!--
+rule_name: "Apache OFBiz 未授权远程代码执行漏洞（CVE-2026-83542）- 利用成功确认"
+author: "cyx"
+date: "2026-11-10"
+confidence: "5/5"
+poc: "本地靶机 192.168.70.132 复现"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-83542"
+Remark: "响应侧利用成功确认：OFBiz 默认开启 widget 调试注释，被注入外部 descriptor 渲染时，HTML 注释直接打印 decorator 来源 '<!-- Begin section widgetfile:/proc/...'。合法 decorator 来源恒为 component://，出现 file: 来源即注入成功，零误报。反向（响应）方向，置 log 用于告警确认与溯源。"
+-->
+
+<bwd pat="Begin section widgetfile|3a|">log;</bwd>

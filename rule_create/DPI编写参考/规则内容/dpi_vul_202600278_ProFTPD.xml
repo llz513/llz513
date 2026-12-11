@@ -1,0 +1,55 @@
+<!--
+rule_name: "ProFTPD SQL注入漏洞（CVE-2026-42167）"
+author: "cyx"
+date: "2026-09-09"
+confidence: "5/5"
+poc: "https://www.exploit-db.com/exploits/52658"
+requirements: "2026-安全周报漏洞增补"
+cvelist: "CVE-2026-42167"
+Remark: ""
+-->
+
+<rule pat="USER|20|" offset="0">
+    connection_dest_port r4;
+    eq r4 21
+        stateset 1; 
+</rule>
+<rule pat="|27|" state="1" distmax="256">stateset 2;</rule>
+<rule pat="|0d 0a|" state="2" distmax="256">stateset 0; </rule>
+
+<!-- 单引号后128字节内出现SQL注入原语 → 阻断 -->
+<rule pat="\WCOPY\W" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+<rule pat="TO|20|PROGRAM" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+<rule pat="\WSELECT\W" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+<rule pat="\WINSERT\W" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+<rule pat="\WUNION\W" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+<rule pat="\WDELETE\W" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+<rule pat="\WDROP\W" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+<rule pat="|24 24|" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+<rule pat="1=1" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+<rule pat="|29 3b|" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+<rule pat="|2d 2d|" state="2" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql SQLi via USER"; stateset 0;</rule>
+
+
+<rule pat="STOR|20|" offset="0">stateset 11; </rule>
+<rule pat="RETR|20|" offset="0">stateset 11; </rule>
+<rule pat="DELE|20|" offset="0">stateset 11; </rule>
+<rule pat="RNFR|20|" offset="0">stateset 11; </rule>
+
+<rule pat="|27|" state="11" distmax="256">
+    connection_dest_port r4;
+    eq r4 21
+        stateset 12;
+</rule>
+<rule pat="|0d 0a|" state="12" distmax="256">stateset 0; </rule>
+<rule pat="\WCOPY\W" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>
+<rule pat="TO|20|PROGRAM" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>
+<rule pat="\WSELECT\W" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>
+<rule pat="\WINSERT\W" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>
+<rule pat="\WUNION\W" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>
+<rule pat="\WDELETE\W" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>
+<rule pat="\WDROP\W" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>
+<rule pat="|24 24|" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>
+<rule pat="1=1" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>
+<rule pat="|29 3b|" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>
+<rule pat="|2d 2d|" state="12" distmax="128">drop "CVE-2026-42167 ProFTPD mod_sql RCE via STOR/RETR"; stateset 0;</rule>

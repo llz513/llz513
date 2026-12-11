@@ -1,0 +1,37 @@
+<!--
+rule_name: "wr_WordPress 跨站脚本漏洞（CVE-2026-64638）"
+author: "wr"
+date: "2026-08-13"
+confidence: "5/5"
+poc: "https://github.com/HackSpeak/CVE-2026-64638"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-64638"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="_jsonp" state="1">stateset 2;</rule>
+<rule pat="|5f|jsonp" state="1">stateset 2;</rule>
+<rule pat="%5fjsonp" state="1">stateset 2;</rule>
+<rule pat="_json%70" state="1">stateset 2;</rule>
+<rule pat="window.opener" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="window|2e|opener" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="top.opener" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="top|2e|opener" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="self.opener" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="self|2e|opener" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="parent.opener" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="parent|2e|opener" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="opener.document" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="opener|2e|document" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="opener.frames" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="opener|2e|frames" state="2" distmax="50">drop; stateset 0;</rule>
+<rule pat="alert" state="2" distmax="30">drop; stateset 0;</rule>
+<rule pat="eval" state="2" distmax="30">drop; stateset 0;</rule>
+<rule pat="confirm" state="2" distmax="30">drop; stateset 0;</rule>
+<rule pat="prompt" state="2" distmax="30">drop; stateset 0;</rule>
+<rule pat="fetch" state="2" distmax="30">drop; stateset 0;</rule>
+<rule pat="document|2e|location" state="2" distmax="30">drop; stateset 0;</rule>
+<rule pat="document|2e|cookie" state="2" distmax="30">drop; stateset 0;</rule>
+<rule pat="XMLHttpRequest" state="2" distmax="30">drop; stateset 0;</rule>

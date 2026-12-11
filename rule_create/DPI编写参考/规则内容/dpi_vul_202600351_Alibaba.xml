@@ -1,0 +1,37 @@
+<!--
+rule_name: "Alibaba Qwen-Agent 路径遍历漏洞（CVE-2026-82275）"
+author: "cyx"
+date: "2026-10-21"
+confidence: "5/5"
+poc: "https://github.com/QwenLM/Qwen-Agent/blob/31a4d36d123688581a9e9744427272b33ce940e0/qwen_agent/tools/simple_doc_parser.py"
+requirements: "2026-AI专项漏洞增补"
+cvelist: "CVE-2026-82275"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0,1">stateset 1; </rule>
+<rule pat="/gradio_api/queue/join" state="1">stateset 2;</rule>
+<rule pat="/queue/join" state="1">stateset 2;</rule>
+<rule pat="/api/predict" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="\Wsimple_doc_parser\W" state="4">stateset 5;</rule>
+
+<rule pat="/etc/passwd" state="5">drop; stateset 0;</rule>
+<rule pat="/etc/shadow" state="5">drop; stateset 0;</rule>
+<rule pat="/etc/hosts" state="5">drop; stateset 0;</rule>
+<rule pat="/proc/self/environ" state="5">drop; stateset 0;</rule>
+<rule pat="/proc/self/cmdline" state="5">drop; stateset 0;</rule>
+
+<rule pat="%2fetc%2fpasswd" state="5">drop; stateset 0;</rule>
+<rule pat="%2fetc%2fshadow" state="5">drop; stateset 0;</rule>
+<rule pat="/etc%2fpasswd" state="5">drop; stateset 0;</rule>
+<rule pat="/etc%2fshadow" state="5">drop; stateset 0;</rule>
+
+<rule pat="win.ini" state="5">drop; stateset 0;</rule>
+<rule pat="boot.ini" state="5">drop; stateset 0;</rule>
+
+<rule pat="file:///etc/" state="5">drop; stateset 0;</rule>
+<rule pat="file://%2fetc" state="5">drop; stateset 0;</rule>

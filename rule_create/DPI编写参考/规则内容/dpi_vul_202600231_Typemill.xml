@@ -1,0 +1,23 @@
+<!--
+rule_name: "wr_Typemill授权问题漏洞（CVE-2026-71518）"
+author: "wr"
+date: "2026-08-20"
+confidence: "5/5"
+poc: "https://github.com/IlhomjonR/CVE-2026-71518"
+requirements: "2026-应急漏洞增补"
+cvelist: "CVE-2026-71518"
+Remark: "无"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1;</rule>
+<rule pat="/media/files/|2e|/" state="1">stateset 2;</rule>
+<rule pat="/media/files//" state="1">stateset 2;</rule>
+<rule pat="/media/files/%2e/" state="1">stateset 2;</rule>
+<rule pat="/media/files/%2E/" state="1">stateset 2;</rule>
+<rule pat="/media/files/%2f" state="1">stateset 2;</rule>
+<rule pat="/media/files/%2F" state="1">stateset 2;</rule>
+<rule pat="/media/files/|5c|" state="1">stateset 2;</rule>
+<rule pat="/media/files/%2e%2e" state="1">stateset 2;</rule>
+<rule pat="/media/files/%2E%2E" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2" distmax="1024">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">drop;stateset 0;</rule>

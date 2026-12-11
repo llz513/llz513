@@ -1,0 +1,52 @@
+<!--
+rule_name: "cPanel 安全漏洞（CVE-2026-29205）"
+author: "cyx"
+date: "2026-05-21"
+confidence: "5/5"
+poc: "https://slcyber.io/research-center/new-age-of-collisions-reading-arbitrary-files-pre-auth-as-root-in-cpanel-cve-2026-29205"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-29205"
+Remark: "无"
+-->
+
+
+<rule pat="GET|20|">
+    connection_dest_port r4;
+    eq r4 2079
+        stateset 1;
+    eq r4 2080
+        stateset 1;
+</rule>
+<rule pat="/calendars/" state="1">stateset 2; load r5 0x100;</rule>
+
+<rule pat="-attachment-">
+    !lt r5 0x100
+        or r5 0x10;
+</rule>
+<rule pat=".cpd/attachment-">
+    !lt r5 0x100
+        or r5 0x10;
+</rule>
+
+<rule pat="../">
+    !lt r5 0x100
+        or r5 0x1;
+</rule>
+<rule pat="..%2f">
+    !lt r5 0x100
+        or r5 0x1;
+</rule>
+<rule pat="..%252f">
+    !lt r5 0x100
+        or r5 0x1;
+</rule>
+<rule pat="%2e%2e%2f">
+    !lt r5 0x100
+        or r5 0x1;
+</rule>
+<rule pat="|20|HTTP/" state="2">
+    eq r5 0x111
+        stateset 3;
+    load r5 0;
+</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">drop; stateset 0;</rule>

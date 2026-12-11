@@ -1,0 +1,70 @@
+<!--
+rule_name: "Adobe Commerce 任意文件上传漏洞（CVE-2026-48356）"
+author: "cyx"
+date: "2026-10-29"
+confidence: "5/5"
+poc: "https://github.com/abraxas/CVE-2026-48356"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-48356"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0,1">stateset 1; </rule>
+<rule pat="/guest-carts/" state="1">stateset 2;</rule>
+<rule pat="/items" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="{" state="5">stateset 6;</rule>
+<rule pat="\WcartItem\W" state="6">stateset 7;</rule>
+<rule pat="\Wcustom_options\W" state="7">stateset 8;</rule>
+<rule pat="\Wfile_info\W" state="8">load r5 0x100; stateset 9;</rule>
+
+#condition 1
+<rule pat="\Wbase64_encoded_data\W">
+    !lt r5 0x100
+        stateset 11;
+</rule>
+<rule pat="\WR0lGODlh" state="11" distmax="10">
+    or r5 0x10;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="\WiVBORw0KGgo" state="11" distmax="10">
+    or r5 0x10;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="\W/9j/" state="11" distmax="10">
+    or r5 0x10;
+    eq r5 0x111
+        drop;
+</rule>
+
+#condition 2
+<rule pat="\Wname\W">
+    !lt r5 0x100
+        stateset 21;
+</rule>
+<rule pat="}" state="21">stateset 0;</rule>
+<rule pat=".php\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat=".phtml\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat=".phar\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat=".pht\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat=".php5\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat=".php7\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat=".inc\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat=".hta\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat=".html\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat=".htm\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat="\\u0070\\u0068\\u0070\W" state="21" distmax="128">stateset 22;</rule>
+<rule pat="\\u0070\\u0068\\u0074\\u006d\\u006c\W" state="21" distmax="128">stateset 22;</rule>
+
+<rule pat="}" state="22" >
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+
+
+

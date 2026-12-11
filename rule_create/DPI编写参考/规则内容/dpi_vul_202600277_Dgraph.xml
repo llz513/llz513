@@ -1,0 +1,25 @@
+<!--
+rule_name: "Dgraph 信息泄露漏洞（CVE-2026-41492）"
+author: "cyx"
+date: "2026-09-08"
+confidence: "5/5"
+poc: "https://github.com/advisories/GHSA-vvf7-6rmr-m29q"
+requirements: "2026-一线需求漏洞增补"
+cvelist: ""
+Remark: ""
+-->
+
+<fwd pat="GET|20|" offset="0">stateset 1; </fwd>
+<fwd pat="/debug/vars" state="1">stateset 2;</fwd>
+
+<fwd pat="|20|HTTP/" state="2" distmax="5">stateset 3;</fwd>
+<fwd pat="|0d 0a 0d 0a|" state="3">stateset 4;</fwd>
+
+<bwd pat="{" state="4">stateset 5;</bwd>
+
+<bwd pat="&quot;cmdline&quot;" state="5">stateset 6;</bwd>
+
+<bwd pat="dgraph" state="6">stateset 7;</bwd>
+
+<bwd pat="--security" state="7">stateset 8;</bwd>
+<bwd pat="token=" state="8" distmax="10">drop; stateset 0;</bwd>

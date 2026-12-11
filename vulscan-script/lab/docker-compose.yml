@@ -1,0 +1,30 @@
+version: "3.8"
+
+# CVE-2026-111057 本地复现环境
+# vuln:   mercury 3.2.3 (存在漏洞, /api/terminals 匿名可访问)
+# fixed:  mercury 3.2.4 (已修复, 用于对照验证扫描脚本无误报)
+#
+# 启动: docker compose up -d --build
+# vuln  -> http://127.0.0.1:8323
+# fixed -> http://127.0.0.1:8324
+
+services:
+  mercury-vuln:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MERCURY_VERSION: "3.2.3"
+    container_name: cve-2026-111057-vuln
+    ports:
+      - "8323:8323"
+
+  mercury-fixed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        MERCURY_VERSION: "3.2.4"
+    container_name: cve-2026-111057-fixed
+    ports:
+      - "8324:8324"

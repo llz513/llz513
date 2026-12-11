@@ -1,0 +1,28 @@
+<!--
+rule_name: "Apache Tomcat 输入验证错误漏洞（CVE-2024-24549）"
+author: "cyx"
+date: "2026-05-20"
+confidence: "5/5"
+poc: "https://hackerone.com/reports/2334401"
+requirements: "2026-一线需求"
+cvelist: "CVE-2024-24549"
+Remark: "https://asiainfo-sec.feishu.cn/wiki/ArE7w2of9i9KrxkZmimcgj2RnVb"
+-->
+
+<rule pat="|50 52 49 20 2A 20 48 54 54 50 2F 32 2E 30 0D 0A 0D 0A 53 4D 0D 0A 0D 0A|" offset="0">
+    stateset 1;
+</rule>
+<rule pat="|01 00 00 00 00 01|" state="1">stateset 2;</rule>
+<rule pat="|09 00 00 00 00 01|" state="2" distmin="4096">stateset 3;</rule>
+<rule pat="|09 04 00 00 00 01|" state="3" distmin="4096">stateset 4;</rule>
+
+<rule pat="|01 00 00 00 00 02|" state="4">stateset 5;</rule>
+<rule pat="|09 00 00 00 00 02|" state="5" distmin="4096">stateset 6;</rule>
+<rule pat="|09 04 00 00 00 02|" state="6" distmin="4096">stateset 7;</rule>
+
+<rule pat="|01 00 00 00 00 03|" state="7">stateset 8;</rule>
+<rule pat="|09 00 00 00 00 03|" state="8" distmin="4096">stateset 9;</rule>
+<rule pat="|09 04 00 00 00 03|" state="9" distmin="4096">stateset 10;</rule>
+
+<rule pat="|03 00 00 00 00 03|" state="10">drop; stateset 0;</rule>
+

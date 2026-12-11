@@ -1,0 +1,35 @@
+<!--
+rule_name: "Microsoft Exchange Server 代码问题漏洞（CVE-2021-26855）"
+author: "cyx"
+date: "2026-05-07"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-26855.yaml"
+requirements: "2026-xdr漏洞需求增补"
+cvelist: "CVE-2021-26855"
+Remark: "趋势已有规则，本规则保留"
+-->
+
+
+<rule pat="GET">stateset 1; load r5 0x0; load r6 0x0;</rule>
+<rule pat="/owa/auth/x.js" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2" distmax="1">stateset 3;</rule>
+
+<rule pat="|0d 0a|Cookie:" state="3">or r5 0x100; </rule>
+
+<rule pat="X-AnonResource=true">
+    eq r5 0x100
+        or r6 0x10;
+</rule>
+<rule pat="X-AnonResource-Backend=">stateset 11;</rule>
+<rule pat="/ecp/default.flt" state="11">
+    eq r5 0x100
+        or r6 0x1;
+</rule>
+
+
+<rule pat="|0d 0a 0d 0a|" state="3">
+    load r5 0x0;
+    eq r6 0x11
+        drop;
+    stateset 0;
+</rule>

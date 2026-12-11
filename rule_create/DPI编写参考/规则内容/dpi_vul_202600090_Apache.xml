@@ -1,0 +1,26 @@
+<!--
+rule_name: "Apache HTTP Server 安全漏洞（CVE-2024-38475）"
+author: "cyx"
+date: "2026-05-07"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-38475.yaml"
+requirements: "2026-xdr漏洞需求增补"
+cvelist: "CVE-2024-38475"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/" state="1">stateset 2;</rule>
+
+<rule pat="|3F|" state="2">stateset 3;</rule>
+<rule pat="%3F" state="2">stateset 3;</rule>
+<rule pat="%253F" state="2">stateset 3;</rule>
+
+<rule pat="." state="3" distmax="5">stateset 4;</rule>
+<rule pat="." state="4">stateset 5;</rule>
+<rule pat="." state="5">stateset 6;</rule>
+<rule pat="-" state="6">stateset 7;</rule>
+<rule pat=".css" state="7">stateset 8;</rule>
+
+<rule pat="|20|HTTP/" state="8" distmax="1">drop; stateset 0;</rule>

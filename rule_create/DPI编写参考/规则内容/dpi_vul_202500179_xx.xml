@@ -1,0 +1,15 @@
+<!--
+rule_name: "泛微OA E-Weaver weaver.common.Ctrl 任意文件上传漏洞(SDVD-2024-0104)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0104"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="weaver.common.Ctrl" state="1">stateset 2;</rule>
+<rule pat="=com.cloudstore.api.service.Service_CheckApp" state="2">stateset 0;drop;</rule>

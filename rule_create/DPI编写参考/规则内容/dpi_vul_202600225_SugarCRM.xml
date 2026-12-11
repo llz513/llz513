@@ -1,0 +1,54 @@
+<!--
+rule_name: "wr_SugarCRM输入验证错误漏洞（CVE-2023-22952）"
+author: "wr"
+date: "2026-08-13"
+confidence: "5/5"
+poc: "https://cn-sec.com/archives/1532854.html"
+requirements: "2026-勒索专项漏洞增补"
+cvelist: "CVE-2023-22952"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/index.php" state="1">stateset 2;</rule>
+<rule pat="multipart/form-data" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="AttachFiles" state="4">stateset 5;</rule>
+<rule pat="EmailTemplates" state="4">stateset 6;</rule>
+<rule pat="EmailTemplates" state="5">stateset 7;</rule>
+<rule pat="AttachFiles" state="6">stateset 7;</rule>
+<rule pat="filename=" state="7">stateset 8;</rule>
+<rule pat="|3c 3f|php" state="8" distmax="4096">stateset 9;</rule>
+<rule pat="|3c 3f 3d|" state="8" distmax="4096">stateset 9;</rule>
+<rule pat="|3c|script language=" state="8" distmax="4096">stateset 9;</rule>
+<rule pat="passthru(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="system(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="exec(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="shell_exec(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="popen(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="proc_open(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="pcntl_exec(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="eval(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="assert(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="call_user_func(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="create_function(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="array_map(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="array_filter(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="array_walk(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="usort(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="uasort(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="base64_decode(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="str_rot13(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="gzinflate(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="gzuncompress(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="str_replace(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="file_put_contents(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="file_get_contents(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="fwrite(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="fopen(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="copy(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="fsockopen(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="stream_socket_client(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="curl_exec(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="preg_replace(" state="9" distmax="1024">drop; stateset 0;</rule>
+<rule pat="mb_ereg_replace(" state="9" distmax="1024">drop; stateset 0;</rule>

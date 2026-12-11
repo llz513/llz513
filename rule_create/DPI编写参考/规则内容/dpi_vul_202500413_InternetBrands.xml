@@ -1,0 +1,18 @@
+<!--
+rule_name: "Internet Brands vBulletin 安全漏洞(CVE-2025-48827)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-48827.yaml"
+requirements: "ns覆盖常规增补"
+cvelist: "CVE-2025-48827"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/ajax/api/ad/replaceAdTemplate" state="1">stateset 2;</rule>
+<rule pat="/ajax/api/ad/wrapAdTemplate" state="1">stateset 2;</rule>
+<rule pat="/ajax/render/widget_tabbedcontainer_tab_panel" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|template=" state="3">drop; stateset 0;</rule>
+<rule pat="&amp;template=" state="3">drop; stateset 0;</rule>

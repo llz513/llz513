@@ -1,0 +1,32 @@
+<!--
+rule_name: "wr_PaperCut MF 代码注入漏洞（CVE-2026-82078）"
+author: "wr"
+date: "2026-09-10"
+confidence: "5/5"
+poc: "https://github.com/yora1928/PaperCut-CVE-2026-81578-82078"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-82078"
+Remark: "无"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; load r5 0;</rule>
+<rule pat="|0d 0a|Cookie:|20|">or r5 0x01;</rule>
+<rule pat="|0d 0a|Authorization:|20|">or r5 0x01;</rule>
+<rule pat="|0d 0a|Token:|20|">or r5 0x01;</rule>
+<rule pat="|0d 0a|X-API-Key:|20|">or r5 0x01;</rule>
+<rule pat="|0d 0a|session:|20|">or r5 0x01;</rule>
+<rule pat="|0d 0a|ApiSession:|20|">or r5 0x01;</rule>
+<rule pat="?component=ConfigEditor" state="1">stateset 2;</rule>
+<rule pat="?component=UserList" state="1">stateset 2;</rule>
+<rule pat="?component=AdminDashboard" state="1">stateset 2;</rule>
+<rule pat="|26|component=ConfigEditor" state="1">stateset 2;</rule>
+<rule pat="|26|component=UserList" state="1">stateset 2;</rule>
+<rule pat="|26|component=AdminDashboard" state="1">stateset 2;</rule>
+<rule pat="display=Error" state="2">stateset 3;</rule>
+<rule pat="display=Error" state="1">stateset 4;</rule>
+<rule pat="?component=ConfigEditor" state="4">stateset 3;</rule>
+<rule pat="|26|component=ConfigEditor" state="4">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+!eq r5 0x01
+stateset 0; drop
+</rule>

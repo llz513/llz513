@@ -1,0 +1,31 @@
+<!--
+rule_name: "Meta React Server Components 安全漏洞(CVE-2025-55183)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/EvtDanya/rsc-vulnerabilities/blob/main/poc-55183.py"
+requirements: "近期高危漏洞关注"
+cvelist: "CVE-2025-55183"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1; load r7 0</rule>
+<rule pat="/" state="1"> stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">xor r7 0x1</rule>
+<rule pat="Next-Action:">
+    xor r7 0x10
+    eq r7 0x111
+        stateset 3;
+</rule>
+<rule pat="text/x-component">
+    xor r7 0x100
+    eq r7 0x111
+        stateset 3;
+</rule>
+<rule pat="|0D 0A 0D 0A|" state="3">stateset 4;</rule>
+
+<rule pat="0=[&quot;$F1&quot;]" state="4">stateset 5;</rule>
+<rule pat="1={" state="5">stateset 6;</rule>
+<rule pat="&quot;id&quot;" state="6">stateset 7;</rule>
+
+<rule pat="&quot;bound&quot;" state="7" dist="42,48">drop; stateset 0;</rule>

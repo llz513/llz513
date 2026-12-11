@@ -1,0 +1,39 @@
+<!--
+rule_name: "wr_Ray 跨站请求伪造漏洞（CVE-2025-62593）"
+author: "wr"
+date: "2026-08-27"
+confidence: "5/5"
+poc: "https://github.com/ray-project/ray/security/advisories/GHSA-q279-jhrf-cc6v"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2025-62593"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+<rule pat="/api/jobs" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="|22|entrypoint|22|" state="4">stateset 5;</rule>
+<rule pat="calc.exe" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="gnome-calculator" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="kcalc" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="xcalc" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="/bin/sh" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="/bin/bash" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="bash|20|-i" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="sh|20|-i" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="nc|20|-e" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="nc|20|-c" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="ncat|20|-e" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="/dev/tcp/" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="/dev/udp/" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="mkfifo|20|" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="socat|20|" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="|7c|sh" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="|7c|bash" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="chmod|20|+x" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="powershell|20|-e" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="powershell|20|-w|20|hidden" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="pty.spawn" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="import|20|socket" state="5" distmax="512">drop; stateset 0;</rule>
+<rule pat="__import__|28|" state="5" distmax="512">drop; stateset 0;</rule>

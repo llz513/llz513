@@ -1,0 +1,21 @@
+<!--
+rule_name: "wr_AIL Framework跨站脚本漏洞（CVE-2026-74251）"
+author: "wr"
+date: "2026-08-20"
+confidence: "5/5"
+poc: "https://github.com/toanln-cov/CVE-2026-74251/tree/main"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-74251"
+Remark: "无"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1;</rule>
+<rule pat="option=com_phocacart" state="1">stateset 2;</rule>
+<rule pat="SLEEP%28" state="2">stateset 3;</rule>
+<rule pat="SLEEP|28|" state="2">stateset 3;</rule>
+<rule pat="BENCHMARK%28" state="2">stateset 3;</rule>
+<rule pat="BENCHMARK|28|" state="2">stateset 3;</rule>
+<rule pat="GET_LOCK%28" state="2">stateset 3;</rule>
+<rule pat="GET_LOCK|28|" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3" distmax="1024">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">drop;stateset 0;</rule>

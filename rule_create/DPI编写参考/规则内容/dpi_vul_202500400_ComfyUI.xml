@@ -1,0 +1,29 @@
+<!--
+rule_name: "ComfyUI-Manager 安全漏洞(CVE-2025-67303)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: ""
+requirements: "2026近期高危漏洞增补"
+cvelist: "CVE-2025-67303"
+Remark: "无"
+-->
+
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/userdata/" state="1">stateset 2;</rule>
+<rule pat="/userdata%2f" state="1">stateset 2;</rule>
+
+<rule pat="%2fconfig.ini" state="2">stateset 3;</rule>
+<rule pat="%252fconfig.ini" state="2">stateset 3;</rule>
+<rule pat="%25252fconfig.ini" state="2">stateset 3;</rule>
+
+
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="[default]" state="5">stateset 6;</rule>
+<rule pat="security_level" state="6">stateset 7;</rule>
+<rule pat="=" state="7" distmax="5">stateset 8;</rule>
+<rule pat="weak" state="8" distmax="5">drop; stateset 0;</rule>
+<rule pat="normal-" state="8" distmax="5">drop; stateset 0;</rule>

@@ -1,0 +1,21 @@
+<!--
+rule_name: "ZOHO ManageEngine Desktop Central MSP 授权问题漏洞（CVE-2021-44515）"
+author: "cyx"
+date: "2026-09-02"
+confidence: "5/5"
+poc: "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2021/CVE-2021-44515.yaml"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2021-44515"
+Remark: ""
+-->
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="/agentLogUploader" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2" distmax="5">stateset 3;</rule>
+
+<rule pat="|0d 0a|Cookie:" state="3">stateset 4;</rule>
+
+<rule pat="STATE_COOKIE=&amp;_REQS/_TIME/\d" state="4" distmax="5">stateset 5;</rule>
+
+
+<rule pat="|0d 0a 0d 0a|" state="5">drop; stateset 0;</rule>

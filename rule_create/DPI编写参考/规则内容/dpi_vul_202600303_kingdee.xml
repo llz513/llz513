@@ -1,0 +1,94 @@
+<!--
+rule_name: "金蝶星空云K3Cloud反序列化漏洞（AVE-2026-081783）"
+author: "cyx"
+date: "2026-09-23"
+confidence: "5/5"
+poc: "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2023/CVE-2023-41763.yaml"
+requirements: "2026-近期勒索漏洞增补"
+cvelist: "AVE-2026-081783"
+Remark: "https://mp.weixin.qq.com/s/CeamGBWwohwgcfBS9fC9EQ"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="K3Cloud.BOS.ServiceFacade.ServicesStub.DevReportService.SaveReport.common.kdsvc" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|Content-Type:" state="3">stateset 4;</rule>
+<rule pat="application/x-www-form-urlencoded" state="4">stateset 5;</rule>
+<rule pat="|0d 0a|" state="4">stateset 0;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="5">load r5 0x100;</rule>
+
+<rule pat="format=3">
+    !lt r5 0x100
+        or r5 0x10;
+    eq r5 0x111
+        drop;
+</rule>
+
+<rule pat="parameters=">
+    !lt r5 0x100
+        stateset 11;
+</rule>
+<rule pat="0001000000ffffffff01000000000000000c02000000" state="11">stateset 12;</rule>
+<rule pat="53797374656d2e446961676e6f73746963732e50726f63657373" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="50726f636573735374617274496e666f" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+
+<rule pat="53797374656d2e57696e646f77732e466f726d73" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="54797065436f6e6675736544656c6567617465" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="44656c656761746553657269616c697a6174696f6e486f6c646572" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="4d656d626572496e666f53657269616c697a6174696f6e486f6c646572" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="4f626a6563744461746150726f7669646572" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="41637469766974795375726d6761746553656c6563746f72" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="53797374656d2e5265666c656374696f6e" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="53797374656d2e52756e74696d652e53657269616c697a6174696f6e" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="53797374656d2e52756e74696d652e53657269616c697a6174696f6e2e466f726d6174746572732e42696e617279" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="53797374656d2e436f6e66696775726174696f6e2e496e7374616c6c" state="12">
+    or r5 0x1;
+    eq r5 0x111
+        drop;
+</rule>

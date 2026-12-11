@@ -1,0 +1,26 @@
+<!--
+rule_name: "Open WebUI 跨站脚本漏洞(CVE-2025-64495)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/open-webui/open-webui/security/advisories/GHSA-w7xj-8fx7-wfch"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2025-64495"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/prompts/create" state="1">stateset 3;</rule>
+<rule pat="/prompts/command/" state="1">stateset 21;</rule>
+<rule pat="/update" state="21">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="{" state="5">stateset 6;</rule>
+<rule pat="content" state="6">stateset 7;</rule>
+<rule pat="onerror=" state="7">stateset 8;</rule>
+<rule pat="/functions/create" state="7">stateset 8;</rule>
+<rule pat="eval(" state="7">stateset 8;</rule>
+<rule pat="os.system" state="7">stateset 8;</rule>
+<rule pat="subprocess.run" state="7">stateset 8;</rule>
+<rule pat="access_control" state="8">drop; stateset 0;</rule>

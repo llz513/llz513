@@ -1,0 +1,26 @@
+<!--
+rule_name: "wr_ServiceNow AI Platform 代码注入漏洞（CVE-2026-6875）"
+author: "wr"
+date: "2026-07-23"
+confidence: "5/5"
+poc: "https://github.com/HORKimhab/CVE-2026-6875"
+requirements: "2026-安全周报漏洞增补"
+cvelist: "CVE-2026-6875"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; </rule>
+<rule pat="/assessment_thanks.do" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="sysparm_assessable_type=" state="4">stateset 5;</rule>
+<rule pat="javascript:" state="5">drop; stateset 0;</rule>
+<rule pat="javascript%3A" state="5">drop; stateset 0;</rule>
+<rule pat="javascript%3a" state="5">drop; stateset 0;</rule>
+<rule pat="javascript%253A" state="5">drop; stateset 0;</rule>
+<rule pat="javascript%253a" state="5">drop; stateset 0;</rule>
+<rule pat="DiscoveryFunctions" state="5">drop; stateset 0;</rule>
+<rule pat="WorkflowIconsSCR" state="5">drop; stateset 0;</rule>
+<rule pat="AbstractAjaxProcessor" state="5">drop; stateset 0;</rule>
+<rule pat="java.lang.Runtime" state="5">drop; stateset 0;</rule>
+<rule pat="java%2elang%2eRuntime" state="5">drop; stateset 0;</rule>

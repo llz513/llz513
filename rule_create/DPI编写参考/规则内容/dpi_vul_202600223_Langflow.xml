@@ -1,0 +1,63 @@
+<!--
+rule_name: "IBM Langflow OSS 代码注入漏洞（CVE-2026-9198）"
+author: "cyx"
+date: "2026-08-12"
+confidence: "5/5"
+poc: "https://github.com/CuteeCat/CVE-2026-9198"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-9198"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/api/v1/validate/code" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="{" state="4">load r5 0x100;</rule>
+
+<rule pat="shell=True">
+    !lt r5 0x100
+        or r5 0x10;
+</rule>
+
+<rule pat="__import__">
+    !lt r5 0x100
+        stateset 21
+</rule>
+<rule pat="subprocess" state="21" distmax="20">or r5 0x1;</rule>
+
+<rule pat="from">
+    !lt r5 0x100
+        stateset 31
+</rule>
+<rule pat="subprocess" state="31" distmax="10">stateset 32;</rule>
+<rule pat="import" state="32" distmax="10">or r5 0x1;</rule>
+
+<rule pat="os.">
+    !lt r5 0x100
+        stateset 41
+</rule>
+<rule pat="system" state="41" distmax="10">or r5 0x1;</rule>
+<rule pat="popen" state="41" distmax="10">or r5 0x1;</rule>
+<rule pat="system" state="41" distmax="10">or r5 0x1;</rule>
+<rule pat="system" state="41" distmax="10">or r5 0x1;</rule>
+
+<rule pat="subprocess.">
+    !lt r5 0x100
+        stateset 51
+</rule>
+<rule pat="check_output" state="51" distmax="10">or r5 0x1;</rule>
+<rule pat="call" state="51" distmax="10">or r5 0x1;</rule>
+<rule pat="Popen" state="51" distmax="10">or r5 0x1;</rule>
+<rule pat="run" state="51" distmax="10">or r5 0x1;</rule>
+
+
+<rule pat="}">
+    eq r5 0x111
+        drop;
+    load r5 0;
+    stateset 0;
+</rule>
+

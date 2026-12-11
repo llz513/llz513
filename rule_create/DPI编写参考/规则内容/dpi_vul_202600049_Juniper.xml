@@ -1,0 +1,19 @@
+<!--
+rule_name: "Juniper Networks Junos OS EX 安全漏洞(CVE-2023-36844)"
+author: "Cyx"
+date: "2026-04-08"
+confidence: "5/5"
+poc: "https://github.com/watchtowrlabs/juniper-rce_cve-2023-36844/blob/main/watchtowr-vs-junos_juniper_2023-08-25.py"
+requirements: "2026KEV常规增补"
+cvelist: "CVE-2023-36844"
+Remark: ""
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/webauth_operation.php?" state="1" distmax="1">stateset 2;</rule>
+
+<rule pat="\WPHPRC=" state="2">stateset 3;</rule>
+<rule pat=".ini" state="3">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">drop; stateset 0;</rule>

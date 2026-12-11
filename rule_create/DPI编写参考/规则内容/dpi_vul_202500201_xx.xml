@@ -1,0 +1,27 @@
+<!--
+rule_name: "Apache Dubbo反序列化漏洞(CVE-2019-17564)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2019-17564"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/org.apache.dubbo" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 3; </rule>
+<rule pat="|ac ed 00 05|" state="3">stateset 4;load r7 10;</rule>
+<rule pat="java.rmi.server.RemoteObjectInvocationHandler" state="4">
+    add r7 1;
+    eq r7 12
+        setdrop
+</rule>
+<rule pat="java.lang.reflect.Proxy" state="4">
+    add r7 1;
+    eq r7 12
+        setdrop
+</rule>
+<rule pat="|73 72 00 37|org.apache.dubbo.rpc.protocol.http.HttpRemoteInvocation">sub r7 1;clrdrop;</rule>

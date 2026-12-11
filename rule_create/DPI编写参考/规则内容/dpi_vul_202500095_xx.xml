@@ -1,0 +1,13 @@
+<!--
+rule_name: "泛微E-office10 schema_mysql.sql敏感信息泄露漏洞(SDVD-2024-0072)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0072"
+Remark: "无"
+-->
+
+
+<rule pat="/eoffice10/empty_scene/db/schema_mysql.sql">stateset 0;drop;</rule>

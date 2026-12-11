@@ -1,0 +1,30 @@
+<!--
+rule_name: "Sonatype Nexus Repository 安全漏洞(CVE-2020-10204)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-10204"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/extdirect" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 3;</rule>
+<rule pat="NX-ANTI-CSRF-TOKEN" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 6;</rule>
+<rule pat="{" state="6">stateset 5;</rule>
+<rule pat="|22|action|22 3a|" state="5">pg</rule>
+<rule pat="|22|method|22 3a|" state="5">pg</rule>
+<rule pat="|22|data|22 3a|" state="5">pg</rule>
+<rule pat="|22|key|22|" state="5">pg</rule>
+<rule pat="|5b 22|$\\" state="5">pg</rule>
+<rule pat="java.lang.Runtime" state="5">pg</rule>
+<rule pat="}" state="5">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

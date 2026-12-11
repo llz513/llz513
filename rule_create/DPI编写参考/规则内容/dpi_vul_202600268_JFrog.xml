@@ -1,0 +1,40 @@
+<!--
+rule_name: "wr_JFrog Artifactory 路径遍历漏洞（CVE-2026-66384）"
+author: "wr"
+date: "2026-09-03"
+confidence: "5/5"
+poc: "https://github.com/HORKimhab/CVE-2026-66384"
+requirements: "2026-KEV常规增补"
+cvelist: "CVE-2026-66384"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="PUT|20|" offset="0">stateset 1; </rule>
+<rule pat="PATCH|20|" offset="0">stateset 1; </rule>
+<rule pat="/api/docker/" state="1">stateset 2;</rule>
+<rule pat="/artifactory/docker/" state="1">stateset 2;</rule>
+<rule pat="/v2/" state="2" distmax="128">stateset 3;</rule>
+<rule pat="../" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="..|5c|" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="..%2f" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="..%5c" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e%2e%2f" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e%2e/" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e%2e%5c" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%252e%252e%252f" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="..%252f" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="....//" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="\Wrepository\W" state="5">stateset 6;</rule>
+<rule pat="|5c|u0072epository" state="5">stateset 6;</rule>
+<rule pat="../" state="6" distmax="256">drop; stateset 0;</rule>
+<rule pat="..%2f" state="6" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e%2e%2f" state="6" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e%2e/" state="6" distmax="256">drop; stateset 0;</rule>
+<rule pat="%252e%252e%252f" state="6" distmax="256">drop; stateset 0;</rule>
+<rule pat="....//" state="6" distmax="256">drop; stateset 0;</rule>
+<rule pat="|5c|u002e|5c|u002e/" state="6" distmax="256">drop; stateset 0;</rule>
+<rule pat="|5c|u002e|5c|u002e|5c|u002f" state="6" distmax="256">drop; stateset 0;</rule>
+<rule pat="|5c|u002e|5c|u002e|5c|u005c" state="6" distmax="256">drop; stateset 0;</rule>

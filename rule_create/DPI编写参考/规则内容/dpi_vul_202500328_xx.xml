@@ -1,0 +1,21 @@
+<!--
+rule_name: "WordPress Plugin Gift Cards SQL注入漏洞(CVE-2023-28662)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2023/CVE-2023-3077.yaml"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-28662"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/wp-admin/admin-ajax.php" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="wpgv_doajax_voucher_pdf_save_func" state="4">stateset 5;</rule>
+<rule pat="template=" state="5">stateset 6;</rule>
+<rule pat="c2VsZWN0" state="6">drop; stateset 0;</rule>
+<rule pat="aW5zZXJ0" state="6">drop; stateset 0;</rule>
+<rule pat="YW5k" state="6">drop; stateset 0;</rule>

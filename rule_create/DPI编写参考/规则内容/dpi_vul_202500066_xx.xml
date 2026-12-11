@@ -1,0 +1,15 @@
+<!--
+rule_name: "VMware ESXi和VMware Horizon DaaS OpenSLP 缓冲区错误漏洞(CVE-2019-5544)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2019-5544"
+Remark: "无"
+-->
+
+
+<rule pat="|02 03|" offset="0,0">stateset 1;</rule>
+<rule pat="http://" state="1" dist="19,19">drop;stateset 0;</rule>
+<rule pat="https://" state="1" dist="19,19">drop;stateset 0;</rule>

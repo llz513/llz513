@@ -1,0 +1,33 @@
+<!--
+rule_name: "PostgreSQL 安全漏洞(CVE-2018-1058)"
+author: "AI生成，cyx审核"
+date: "2026-10-27"
+confidence: "5/5"
+poc: "https://github.com/ccchme/CVE-2018-1058"
+requirements: "浙江万马股份-DPI增补需求-20261014"
+cvelist: "CVE-2018-1058"
+Remark: ""
+-->
+
+<rule pat="CREATE">stateset 1;</rule>
+
+<!-- 2. 匹配 FUNCTION 关键字 (进入 State 2)，兼容 CREATE OR REPLACE FUNCTION 写法 -->
+<rule pat="FUNCTION" state="1">stateset 2;</rule>
+
+<!-- 3. 匹配显式限定的 public schema 前缀 (进入 State 3)，覆盖带双引号的标识符写法 -->
+<rule pat="public|2E|" state="2">stateset 3;</rule>
+<rule pat="|22|public|22 2E|" state="2">stateset 3;</rule>
+
+<!-- ================= 4. 影子内置函数名检测 (State 3，命中即 Drop) ================= -->
+<!-- 攻击者在 public 下创建的函数与 pg_catalog 内置函数同名即构成影子劫持，
+按常用可被劫持内置函数成体系覆盖；函数名后跟左括号 |28| 作为右边界，防止普通标识符子串误报 -->
+<rule pat="lower|28|" state="3">drop; stateset 0;</rule>
+<rule pat="upper|28|" state="3">drop; stateset 0;</rule>
+<rule pat="initcap|28|" state="3">drop; stateset 0;</rule>
+<rule pat="btrim|28|" state="3">drop; stateset 0;</rule>
+<rule pat="substring|28|" state="3">drop; stateset 0;</rule>
+<rule pat="position|28|" state="3">drop; stateset 0;</rule>
+<rule pat="split_part|28|" state="3">drop; stateset 0;</rule>
+<rule pat="translate|28|" state="3">drop; stateset 0;</rule>
+<rule pat="to_char|28|" state="3">drop; stateset 0;</rule>
+<rule pat="row_to_json|28|" state="3">drop; stateset 0;</rule>

@@ -1,0 +1,31 @@
+<!--
+rule_name: "GNOME librsvg 资源管理错误漏洞（CVE-2026-96889）"
+author: "cyx"
+date: "2026-10-29"
+confidence: "5/5"
+poc: "https://github.com/lion9453/CVE-2026-96889-nextjs-rce"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-96889"
+Remark: "规则仅针对当前公布的应用场景"
+-->
+<rule pat="GET|20|" offset="0,1">stateset 21; </rule>
+<rule pat="POST|20|" offset="0,1">stateset 11; </rule>
+<rule pat="PUT|20|" offset="0,1">stateset 11; </rule>
+
+<rule pat="/_next/image?" state="21">stateset 22;</rule>
+<rule pat="url=http%3A%2F%2F127.0.0.1" state="22">stateset 23;</rule>
+<rule pat=".svg" state="23">stateset 24;</rule>
+<rule pat="w=64|26|q=75" state="24">stateset 25;</rule>
+<rule pat="|20|HTTP/" state="25">stateset 26;</rule>
+<rule pat="|0d 0a 0d 0a|" state="26">drop; stateset 0;</rule>
+
+<rule pat="/" state="11">stateset 12;</rule>
+<rule pat="|20|HTTP/" state="12">stateset 13;</rule>
+<rule pat="|0d 0a 0d 0a|" state="13">stateset 14;</rule>
+
+<rule pat="|3C 21 2D 2D|ftypavif" state="14">stateset 15;</rule>
+<rule pat="|3C 21|DOCTYPE" state="15">stateset 16;</rule>
+<rule pat="\Wsvg\W" state="16">stateset 17;</rule>
+<rule pat="|3C 21|ENTITY" state="17">stateset 18;</rule>
+<rule pat="XInclude" state="18">drop; stateset 0;</rule>
+<rule pat="|3C|xi:include" state="18">drop; stateset 0;</rule>

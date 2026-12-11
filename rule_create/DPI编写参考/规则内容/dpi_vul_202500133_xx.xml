@@ -1,0 +1,19 @@
+<!--
+rule_name: "Adobe ColdFusion未授权RCE漏洞(CVE-2023-26360)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-26360"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/cf_scripts/scripts/ajax/ckeditor/plugins/filemanager/filemanager.cfc" state="1">stateset 2;</rule>
+<rule pat="|5f|cfclient|3d|true" state="2">stateset 3;</rule>
+<rule pat="|5f|variables|3d|" state="3">stateset 4;</rule>
+<rule pat="|7b 22 5f|metadata|22 3a|" state="4">stateset 5;</rule>
+<rule pat="|22|classname|22|" state="5">stateset 6;</rule>
+<rule pat="|2e 2e 2f 2e 2e 2f|" state="6" dist="0,20">stateset 0;drop;</rule>

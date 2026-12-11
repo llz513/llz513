@@ -1,0 +1,48 @@
+<!--
+rule_name: "n8n 输入验证错误漏洞(CVE-2026-21858)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://www.cyera.com/research-labs/ni8mare-unauthenticated-remote-code-execution-in-n8n-cve-2026-21858"
+requirements: "2026近期高危漏洞增补"
+cvelist: "CVE-2026-21858"
+Remark: "无"
+-->
+
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="|20|HTTP/" state="1">stateset 2;</rule>
+<rule pat="Content-Type:" state="2">stateset 3;</rule>
+
+<rule pat="application/json" state="3" distmax="5">stateset 4;</rule>
+<rule pat="/xml" state="3" distmax="20">stateset 4;</rule>
+<rule pat="+xml" state="3" distmax="20">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="{" state="5">stateset 11; load r5 0x100;</rule>
+<rule pat="&quot;files&quot;" state="11">stateset 12;</rule>
+<rule pat="&quot;field-\d" state="12">stateset 13;</rule>
+<rule pat="&quot;filepath&quot;" state="13">
+    xor r5 0x001
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="&quot;data&quot;">
+    !lt r5 0x100 
+        or r5 0x010
+        eq r5 0x111
+            drop;
+</rule>
+
+<rule pat="&lt;files&gt;" state="5">stateset 21; load r4 0x0;</rule>
+<rule pat="&lt;field-" state="21">stateset 22;</rule>
+<rule pat="&lt;filepath&gt;" state="22">
+    xor r4 0x01
+    eq r4 0x11
+        drop;
+</rule>
+<rule pat="&lt;data&gt;">
+    xor r4 0x10
+    eq r4 0x11
+        drop;
+</rule>

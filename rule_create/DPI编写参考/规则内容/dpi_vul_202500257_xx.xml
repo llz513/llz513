@@ -1,0 +1,17 @@
+<!--
+rule_name: "Thingsboard 注入漏洞（CVE-2020-27687）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-27687"
+Remark: "无"
+-->
+
+
+<rule pat="POST">load r7 10; stateset 1;</rule>
+<rule pat="/api/noauth/resetPasswordByEmail" state="1">stateset 2</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3</rule>
+<rule pat="{" state="3">stateset 4</rule>
+<rule pat="&quot;email&quot;" state="4">log; stateset 0;</rule>

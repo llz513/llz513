@@ -1,0 +1,27 @@
+<!--
+rule_name: "Adobe Commerce 代码问题漏洞(CVE-2024-34102)"
+author: "Cyx"
+date: "2026-03-30"
+confidence: "5/5"
+poc: "https://github.com/bughuntar/CVE-2024-34102"
+requirements: "2026KEV常规增补"
+cvelist: "CVE-2024-34102"
+Remark: ""
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/rest/V1/guest-carts/1/estimate-shipping-methods" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="application/json" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="address\W" state="5">stateset 6;</rule>
+<rule pat="collectorList\W" state="6">stateset 7;</rule>
+<rule pat="sourceData\W" state="7">stateset 8;</rule>
+<rule pat="data\W" state="8">stateset 9;</rule>
+
+<rule pat="&lt;!DOCTYPE" state="9">stateset 10;</rule>
+<rule pat="&lt;!ENTITY" state="10">stateset 11;</rule>
+<rule pat="SYSTEM" state="11">stateset 0; drop;</rule>
+

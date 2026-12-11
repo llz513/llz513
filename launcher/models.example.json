@@ -1,0 +1,88 @@
+{
+  "profiles": [
+    {
+      "name": "asiainfo-team",
+      "baseUrl": "https://llm.asiainfo-sec.com",
+      "model": "deepseek-v4-flash",
+      "apiKey": "<YOUR_API_KEY>",
+      "protocol": "openai",
+      "tier": "standard",
+      "priority": 70,
+      "windowTokens": 0,
+      "ratePerMin": 0,
+      "noRotate": false
+    },
+    {
+      "name": "Kimi-lc",
+      "baseUrl": "https://api.kimi.com/coding/",
+      "model": "K3",
+      "apiKey": "<YOUR_API_KEY>",
+      "protocol": "anthropic",
+      "tier": "strong",
+      "priority": 60,
+      "windowTokens": 0,
+      "ratePerMin": 0,
+      "noRotate": false
+    },
+    {
+      "name": "asiainfo",
+      "baseUrl": "https://llm.asiainfo-sec.com",
+      "model": "deepseek-v4-flash",
+      "apiKey": "<YOUR_API_KEY>",
+      "protocol": "openai",
+      "tier": "standard",
+      "priority": 50,
+      "windowTokens": 0,
+      "ratePerMin": 0,
+      "noRotate": false
+    },
+    {
+      "name": "deepseek-yjj",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "model": "deepseek-reasoner",
+      "apiKey": "<YOUR_API_KEY>",
+      "protocol": "openai",
+      "tier": "strong",
+      "priority": 40,
+      "windowTokens": 128000,
+      "ratePerMin": 0,
+      "noRotate": false
+    },
+    {
+      "name": "deepseek-flash",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "model": "deepseek-flash",
+      "apiKey": "<YOUR_API_KEY>",
+      "protocol": "openai",
+      "tier": "standard",
+      "priority": 30,
+      "windowTokens": 0,
+      "ratePerMin": 0,
+      "noRotate": false
+    },
+    {
+      "name": "kimi-yjj",
+      "baseUrl": "https://api.kimi.com/coding",
+      "model": "K3",
+      "apiKey": "<YOUR_API_KEY>",
+      "protocol": "anthropic",
+      "tier": "strong",
+      "priority": 20,
+      "windowTokens": 0,
+      "ratePerMin": 0,
+      "noRotate": false
+    },
+    {
+      "name": "deepseek-yjj-chat",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "model": "deepseek-chat",
+      "apiKey": "<YOUR_API_KEY>",
+      "protocol": "openai",
+      "tier": "strong",
+      "priority": 10,
+      "windowTokens": 128000,
+      "ratePerMin": 0,
+      "noRotate": false
+    }
+  ]
+}

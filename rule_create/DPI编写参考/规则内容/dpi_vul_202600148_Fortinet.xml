@@ -1,0 +1,21 @@
+<!--
+rule_name: "Fortinet多款产品 缓冲区错误漏洞（CVE-2025-32756）"
+author: "wr"
+date: "2026-06-17"
+confidence: "5/5"
+poc: "https://github.com/kn0x0x/CVE-2025-32756-POC"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2025-32756"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/remote/hostcheck_validate" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="enc=" state="4">stateset 5;</rule>
+<rule pat="ENC=" state="4">stateset 5;</rule>
+<rule pat="%65%6e%63=" state="4">stateset 5;</rule>
+<rule pat="%45%4e%43=" state="4">stateset 5;</rule>
+<rule pat="00690000890f" state="5">stateset 0; drop;</rule>
+<rule pat="00690000" state="5">stateset 0; drop;</rule>

@@ -1,0 +1,24 @@
+<!--
+rule_name: "瑞友天翼应用虚拟化系统 appsave SQL注入漏洞(SDVD-2024-0010)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0010"
+Remark: "无"
+-->
+
+
+<rule pat="hmrao|2e|php">stateset 1</rule>
+<rule pat="appsave|26|appid|3d|" state="1">stateset 2</rule>
+<rule pat="|29 3b|" state="2">pg;stateset 3</rule>
+<rule pat="|25 32 39 25 33 62|" state="2">pg;stateset 3</rule>
+<rule pat="|29 25 33 62|" state="2">pg;stateset 3</rule>
+<rule pat="|25 32 39 3b|" state="2">pg;stateset 3</rule>
+<rule pat="HTTP" state="3">
+pgany;
+drop;
+stateset 0;
+pgreset;
+</rule>

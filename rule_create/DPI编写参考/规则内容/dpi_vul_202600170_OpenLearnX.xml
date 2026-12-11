@@ -1,0 +1,38 @@
+<!--
+rule_name: "OpenLearnX 操作系统命令注入漏洞（CVE-2026-41900）"
+author: "wr"
+date: "2026-06-30"
+confidence: "5/5"
+poc: "https://github.com/Christbowel/CVE-2026-41900-POC"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2026-41900"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1;load r5 0;</rule>
+<rule pat="/api/compiler/execute" state="1">stateset 2;</rule>
+<rule pat="/api/coding/execute" state="1">stateset 2;</rule>
+<rule pat="/execute" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+!eq r5 0x11
+stateset 4;
+</rule>
+<rule pat="|22|code|22|:|22|" state="4">stateset 5;</rule>
+<rule pat="os.getuid" state="5">drop; stateset 0;</rule>
+<rule pat="os.getgid" state="5">drop; stateset 0;</rule>
+<rule pat="/app" state="5">stateset 7;</rule>
+<rule pat="os.listdir" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="glob.glob" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="subprocess." state="5">stateset 8;</rule>
+<rule pat="run|28|" state="8" distmax="5">drop; stateset 0;</rule>
+<rule pat="Popen|28|" state="8" distmax="5">drop; stateset 0;</rule>
+<rule pat="base64.b64encode" state="5">drop; stateset 0;</rule>
+<rule pat="open|28|" state="5">stateset 9;</rule>
+<rule pat="|22|rb|22|" state="9" distmax="10">drop; stateset 0;</rule>

@@ -1,0 +1,21 @@
+<!--
+rule_name: "Seowon远程命令执行漏洞(CVE-2021-42230)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-42230"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/cgi-bin/system_log.cgi" state="1">stateset 2</rule>
+<rule pat="queriesCnt=" state="2">stateset 3</rule>
+<rule pat="|3b|" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="|7c|" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="|60|" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="|24 28|" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="|3c 28|" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="|3e 28|" state="3" dist="0,30">stateset 0;drop;</rule>

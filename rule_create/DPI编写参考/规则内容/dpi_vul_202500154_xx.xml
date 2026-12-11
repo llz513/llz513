@@ -1,0 +1,18 @@
+<!--
+rule_name: "Movable Type lib/MT/Upgrade.pm 命令注入和SQL注入漏洞(CVE-2013-0209)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2013-0209"
+Remark: "无"
+-->
+
+
+<rule pat="POST"> stateset 1; </rule>
+<rule pat="/mt-upgrade.cgi" state="1" dist="0,30"> stateset 2;</rule>
+<rule pat="|0d 0a|" state="2" dist="0,20"> stateset 3;</rule>
+<rule pat="\W__mode=" state="3"> stateset 4;</rule>
+<rule pat="actions" state="4" dist="0,20"> stateset 5;</rule>
+<rule pat="installing" state="5" dist="0,20"> stateset 0;drop;</rule>

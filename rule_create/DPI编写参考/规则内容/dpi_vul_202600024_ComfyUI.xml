@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Export type="PayloadFilter2" date="2026-03-19 16:29" version="20.0.1875" productType="DSM">
+	<PayloadFilter2s>
+		<PayloadFilter2 id="10434">
+			<TBUID>a18fd42d-6c5b-4840-ab13-d871c86d070e</TBUID>
+			<Identifier>4000030</Identifier>
+			<Version>0</Version>
+			<Name>ComfyUI-Manager Injection Vulnerability (CVE-2026-22777)</Name>
+			<Description>ComfyUI-Manager is an extension developed by individual developer Dr.Lt.Data aimed at enhancing the usability of ComfyUI. Versions of ComfyUI-Manager prior to 3.39.2 and prior to 4.0.5 have an injection vulnerability, which arises from attackers being able to inject special characters into HTTP query parameters to add arbitrary configuration values to the config.ini file, potentially resulting in security setting tampering or modification of application behavior.</Description>
+			<Priority>2</Priority>
+			<ConnectionTypeID>533</ConnectionTypeID>
+			<ScheduleID isNull="true"/>
+			<DisableLog>false</DisableLog>
+			<LogPacketDrop>true</LogPacketDrop>
+			<LogPacketModify>true</LogPacketModify>
+			<IncludePacketData>false</IncludePacketData>
+			<RuleXML></RuleXML>
+			<Severity>3</Severity>
+			<Issued>1773907684297</Issued>
+			<Mode>1</Mode>
+			<MinimumAgentVersion></MinimumAgentVersion>
+			<UserEdited>true</UserEdited>
+			<LogFirstPduTimeout>300</LogFirstPduTimeout>
+			<RequiresConfiguration>false</RequiresConfiguration>
+			<RequiresTBUIDs></RequiresTBUIDs>
+			<CVECache>CVE-2026-22777</CVECache>
+			<Alert>false</Alert>
+			<DependedOn>false</DependedOn>
+			<RecommendationsMode>-1</RecommendationsMode>
+			<CvssScore>-1.00</CvssScore>
+			<RuleXMLCLOB>PHJ1bGUgcGF0PSJHRVR8MjB8Ij5zdGF0ZXNldCAxOzwvcnVsZT4NCjxydWxlIHBhdD0iL21hbmFnZXIvZGJfbW9kZSIgc3RhdGU9IjEiPnN0YXRlc2V0IDI7PC9ydWxlPg0KPHJ1bGUgcGF0PSIvbWFuYWdlci9wcmV2aWV3X21ldGhvZCIgc3RhdGU9IjEiPnN0YXRlc2V0IDI7PC9ydWxlPg0KPHJ1bGUgcGF0PSIvbWFuYWdlci9wb2xpY3kiIHN0YXRlPSIxIj5zdGF0ZXNldCAyOzwvcnVsZT4NCjxydWxlIHBhdD0iXFd2YWx1ZT0iIHN0YXRlPSIyIiBkaXN0bWF4PSIxMCI+c3RhdGVzZXQgMzs8L3J1bGU+DQoNCjxydWxlIHBhdD0iJTBEIiBzdGF0ZT0iMyI+c3RhdGVzZXQgNDs8L3J1bGU+DQo8cnVsZSBwYXQ9IiUwQSIgc3RhdGU9IjMiPnN0YXRlc2V0IDQ7PC9ydWxlPg0KDQo8cnVsZSBwYXQ9InNlY3VyaXR5X2xldmVsXFciIHN0YXRlPSI0Ij5zdGF0ZXNldCA1OzwvcnVsZT4NCjxydWxlIHBhdD0id2VhayIgc3RhdGU9IjUiIGRpc3RtYXg9IjEwIj5zdGF0ZXNldCA2OzwvcnVsZT4NCg0KPHJ1bGUgcGF0PSJ8MjB8SFRUUC8iIHN0YXRlPSI2Ij5zdGF0ZXNldCAwOyBkcm9wOzwvcnVsZT4=</RuleXMLCLOB>
+			<DebugMode>false</DebugMode>
+			<RuleContextID isNull="true"/>
+			<MSCache></MSCache>
+			<CVECacheClob>CVE-2026-22777</CVECacheClob>
+			<ZhName>ComfyUI-Manager 注入漏洞（CVE-2026-22777）</ZhName>
+			<ZhDescription>ComfyUI-Manager是Dr.Lt.Data个人开发者的一款旨在增强 ComfyUI 可用性的扩展程序。
+ComfyUI-Manager 3.39.2之前版本和4.0.5之前版本存在注入漏洞，该漏洞源于攻击者可以向HTTP查询参数注入特殊字符以向config.ini文件添加任意配置值，可能导致安全设置篡改或应用程序行为修改。</ZhDescription>
+		</PayloadFilter2>
+	</PayloadFilter2s>
+	<ConnectionTypes>
+		<ConnectionType id="533">
+			<TBUID>357a8086-c08d-474c-b4fc-e155ceff1385</TBUID>
+			<Name>Web Server All Port</Name>
+			<Description>所有web端口</Description>
+			<Direction>1</Direction>
+			<Protocol>6</Protocol>
+			<PortType>0</PortType>
+			<Ports></Ports>
+			<PortListID isNull="true"/>
+			<IcmpType1>8</IcmpType1>
+			<IcmpType2>0</IcmpType2>
+			<Version></Version>
+			<Type>1</Type>
+			<UserEdited>false</UserEdited>
+			<RequiresTBUIDs></RequiresTBUIDs>
+			<Category></Category>
+			<MinimumAgentVersion></MinimumAgentVersion>
+			<RecommendationsMode>-1</RecommendationsMode>
+		</ConnectionType>
+	</ConnectionTypes>
+	<PortLists/>
+	<Schedules/>
+	<ConnectionTypeMetadatas/>
+	<RuleContexts/>
+</Export>

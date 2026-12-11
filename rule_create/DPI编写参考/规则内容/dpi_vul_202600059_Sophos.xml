@@ -1,0 +1,35 @@
+<!--
+rule_name: "Sophos Firewall 授权问题漏洞（CVE-2022-1040）"
+author: "Cyx"
+date: "2026-04-15"
+confidence: "5/5"
+poc: ""
+requirements: "2026-KEV漏洞常规增补"
+cvelist: "CVE-2022-1040"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r5 0x0;</rule>
+<rule pat="/webconsole/Controller" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/userportal/Controller" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule >
+<rule pat="|0d 0a 0d 0a|" state="3">or r5 0x100;</rule>
+
+<rule pat="mode=151">
+    !lt r5 0x100
+        or r5 0x10
+    eq r5 0x111
+        drop
+</rule>
+<rule pat="json=">
+    !lt r5 0x100
+        stateset 11;
+</rule>
+<rule pat="\Wmode" state="11">stateset 12;</rule>
+
+<rule pat="\\u0000" state="12" distmax="5">stateset 13;</rule>
+<rule pat="716" state="13" distmax="6">
+    or r5 0x1;
+    eq r5 0x111
+        drop;   
+</rule>

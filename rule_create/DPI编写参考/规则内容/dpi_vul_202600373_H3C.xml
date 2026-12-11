@@ -1,0 +1,49 @@
+<!--
+rule_name: "H3C CVM 任意文件上传漏洞（CVE-2023-54405）"
+author: "cyx"
+date: "2026-11-05"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/vulnerabilities/other/h3c-cvm-arbitrary-file-upload.yaml"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2023-54405"
+Remark: ""
+-->
+
+<!-- Layer 1: 请求方法与产品端点（POST 请求行起点，端点后必须紧跟 ? 以排除 uploadFile 之类前缀碰撞） -->
+<rule pat="POST|20|" offset="0,1">stateset 1; </rule>
+<rule pat="/cas/fileUpload/upload?" state="1">stateset 2; </rule>
+
+<!-- Layer 2: 受影响的 token 参数（Java 参数名区分大小写） -->
+<rule pat="token=" state="2">stateset 3; </rule>
+
+<!-- Layer 3: token 参数值内的路径穿越序列（任一编码即可利用，OR 分支进入同一状态） -->
+<rule pat="|2E 2E 2F|" state="3" distmax="8">stateset 4; </rule>
+<rule pat="|2E 2E 5C|" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%2e%2e%2f" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%2e%2e%5c" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%2e%2e/" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%2e%2e|5C|" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%2e./" state="3" distmax="8">stateset 4; </rule>
+<rule pat=".%2e/" state="3" distmax="8">stateset 4; </rule>
+<rule pat="..%2f" state="3" distmax="8">stateset 4; </rule>
+<rule pat="..%5c" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%252e%252e%252f" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%252e%252e%255c" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%252e%252e/" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%252e%252e|5C|" state="3" distmax="8">stateset 4; </rule>
+<rule pat="..%252f" state="3" distmax="8">stateset 4; </rule>
+<rule pat="..%255c" state="3" distmax="8">stateset 4; </rule>
+<rule pat="..%c0%af" state="3" distmax="8">stateset 4; </rule>
+<rule pat="..%c1%1c" state="3" distmax="8">stateset 4; </rule>
+<rule pat="..%c0%2f" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%2e%2e%c0%af" state="3" distmax="8">stateset 4; </rule>
+<rule pat="%2e%2e%c1%1c" state="3" distmax="8">stateset 4; </rule>
+
+<!-- Layer 4: 穿越落点为 JSP 可执行文件（default 大小写不敏感，覆盖 .jsp/.jspx/.JSP） -->
+<rule pat=".jsp" state="4" distmax="192">drop; stateset 0; </rule>
+
+<!-- 生命周期回收：请求行结束仍未出现 .jsp 落点，回到初始状态，避免跨请求补齐 -->
+<rule pat="|20|HTTP/" state="1" distmax="512">stateset 0; </rule>
+<rule pat="|20|HTTP/" state="2" distmax="512">stateset 0; </rule>
+<rule pat="|20|HTTP/" state="3" distmax="512">stateset 0; </rule>
+<rule pat="|20|HTTP/" state="4" distmax="512">stateset 0; </rule>

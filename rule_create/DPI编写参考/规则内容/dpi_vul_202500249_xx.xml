@@ -1,0 +1,31 @@
+<!--
+rule_name: "Apache-Airflow敏感信息泄露漏洞(CVE-2020-13927)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-13927"
+Remark: "无"
+-->
+
+
+<fwd pat="GET">stateset 1; load r7 10;</fwd>
+<fwd pat="/api/experimental/latest_runs" state="1">stateset 2;</fwd>
+<fwd pat="/api/experimental/dags//dag_runs" state="1">stateset 2;</fwd>
+<fwd pat="|0d 0a|" state="2">stateset 3;</fwd>
+<bwd pat="dag_run_url" state="3">
+    add r7 1;
+    eq r7 13
+        drop;
+</bwd>
+<bwd pat="dag_id" state="3">
+    add r7 1;
+    eq r7 13
+        drop;
+</bwd>
+<bwd pat="items" state="3">
+    add r7 1;
+    eq r7 13
+        drop;
+</bwd>

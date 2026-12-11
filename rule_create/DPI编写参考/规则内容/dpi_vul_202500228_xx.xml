@@ -1,0 +1,16 @@
+<!--
+rule_name: "Apache Shiro身份认证绕过漏洞(CVE-2020-11989)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-11989"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="|25 32 35 25 33 32 25 36 36|" state="1">stateset 2;</rule>
+<rule pat="|2f 3b 2f|" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 0;log;</rule>

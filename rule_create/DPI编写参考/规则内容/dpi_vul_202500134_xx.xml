@@ -1,0 +1,25 @@
+<!--
+rule_name: "Apache Shiro权限绕过漏洞(CVE-2020-1957)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-1957"
+Remark: "无"
+-->
+
+
+<rule pat="|2F 2E 2E 3B 2F|"> stateset 1</rule>
+<rule pat="|3B 2F 2E 2E 2F|"> stateset 1</rule>
+<rule pat="ajax.do" state="1" dist="0,50">pg</rule>
+<rule pat=".js" state="1" dist="0,50">pg</rule>
+<rule pat=".html" state="1" dist="0,50">pg</rule>
+<rule pat=".jpg" state="1" dist="0,50">pg</rule>
+<rule pat=".png" state="1" dist="0,50">pg</rule>
+<rule pat="|0d 0a|" state="1" dist="0,50">
+pgnone;
+drop;
+stateset 0;
+pgreset;
+</rule>

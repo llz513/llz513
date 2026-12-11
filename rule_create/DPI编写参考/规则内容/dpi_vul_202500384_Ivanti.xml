@@ -1,0 +1,47 @@
+<!--
+rule_name: "Ivanti Virtual Traffic Manager 安全漏洞(CVE-2024-7593)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/D3N14LD15K/CVE-2024-7593_PoC_Exploit/blob/main/CVE-2024-7593.sh"
+requirements: "25年近期高危漏洞关注"
+cvelist: "CVE-2024-7593"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r7 0;</rule>
+<rule pat="/zxtm/wizard.fcgi" state="1">stateset 2;</rule>
+
+<rule pat="?section=" state="2">stateset 3;</rule>
+<rule pat="&amp;section=" state="2">stateset 3;</rule>
+<rule pat="Management:LocalUsers" state="3">stateset 4;</rule>
+<rule pat="Management%3aLocalUsers" state="3">stateset 4;</rule>
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="5">
+	eq r7 0
+		or r7 0x1
+</rule>
+
+<rule pat="create_user">stateset 6;</rule>
+<rule pat="Create" state="6" distmax="5">
+	or r7 0x10
+	eq r7 0x11111
+		drop;
+</rule>
+
+<rule pat="group">
+	or r7 0x100;
+	eq r7 0x11111
+		drop;
+</rule>
+<rule pat="newusername">
+	or r7 0x1000;
+	eq r7 0x11111
+		drop;
+</rule>
+<rule pat="password1">
+	or r7 0x10000;
+	eq r7 0x11111
+		drop;
+</rule>

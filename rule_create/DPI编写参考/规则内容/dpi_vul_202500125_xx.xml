@@ -1,0 +1,21 @@
+<!--
+rule_name: "科荣AIO管理系统PublicServlet任意文件读取漏洞(SDVD-2024-0097)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0097"
+Remark: "无"
+-->
+
+
+<rule pat="/PublicServlet?">stateset 1;</rule>
+<rule pat="operation=downloadFiles" state="1">stateset 2;</rule>
+<rule pat="\Wpath|3d|" state="2">stateset 3;</rule>
+<rule pat="\a|3a 2f|" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\a|3a 5c|" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="|2e 2e 2f|" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wwin.config" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="|2f|etc|2f|" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="|2f|proc|2f|" state="3" dist="0,30">stateset 0;drop;</rule>

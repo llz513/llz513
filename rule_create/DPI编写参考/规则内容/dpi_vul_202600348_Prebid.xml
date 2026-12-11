@@ -1,0 +1,52 @@
+<!--
+rule_name: "wr_Prebid Server 服务端请求伪造漏洞（CVE-2026-54734）"
+author: "wr"
+date: "2026-10-22"
+confidence: "5/5"
+poc: "https://github.com/prebid/prebid-server-java/security/advisories/GHSA-fr2c-g2f8-qchg"
+requirements: "2026-满分漏洞常规增补"
+cvelist: "CVE-2026-54734"
+Remark: "无"
+-->
+
+<rule pat="POST|20|/openrtb2/auction" offset="0">stateset 1;</rule>
+<rule pat="POST|20|/openrtb2/amp" offset="0">stateset 1;</rule>
+<rule pat="|20|HTTP/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="?" state="1" distmax="1">stateset 21;</rule>
+<rule pat="|20|HTTP/" state="21">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3;</rule>
+<rule pat="169.254.169.254" state="3">drop; stateset 0;</rule>
+<rule pat="metadata.google.internal" state="3">drop; stateset 0;</rule>
+<rule pat="oast.pro" state="3">drop; stateset 0;</rule>
+<rule pat="oast.live" state="3">drop; stateset 0;</rule>
+<rule pat="burpcollaborator.net" state="3">drop; stateset 0;</rule>
+<rule pat="interact.sh" state="3">drop; stateset 0;</rule>
+<rule pat="dnslog.cn" state="3">drop; stateset 0;</rule>
+<rule pat="ceye.io" state="3">drop; stateset 0;</rule>
+<rule pat="file://" state="3">drop; stateset 0;</rule>
+<rule pat="gopher://" state="3">drop; stateset 0;</rule>
+<rule pat="dict://" state="3">drop; stateset 0;</rule>
+<rule pat="ldap://" state="3">drop; stateset 0;</rule>
+<rule pat="ftp://" state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//127." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//localhost" state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//0." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//10." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//192.168." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//169.254." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.16." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.17." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.18." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.19." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.20." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.21." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.22." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.23." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.24." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.25." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.26." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.27." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.28." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.29." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.30." state="3">drop; stateset 0;</rule>
+<rule pat="|3A|//172.31." state="3">drop; stateset 0;</rule>

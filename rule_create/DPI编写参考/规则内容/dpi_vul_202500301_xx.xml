@@ -1,0 +1,40 @@
+<!--
+rule_name: "WordPress plugin The Events Calendar SQL注入漏洞（CVE-2024-8275）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/p33d/CVE-2024-8275/blob/main/Poc-CVE-2024-8275.py"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2024-8275"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/wp-admin/admin-ajax.php" state="1">stateset 21;</rule>
+<rule pat="order=" state="21">stateset 2;</rule>
+<rule pat="union" state="2">stateset 3;</rule>
+<rule pat="substr" state="2">stateset 3;</rule>
+<rule pat="ascii" state="2">stateset 3;</rule>
+<rule pat="sleep" state="2">stateset 3;</rule>
+<rule pat="outfile" state="2">stateset 3;</rule>
+<rule pat="updatexml" state="2">stateset 3;</rule>
+<rule pat="extractvalue" state="2">stateset 3;</rule>
+<rule pat="rand" state="2">stateset 3;</rule>
+<rule pat="concat" state="2">stateset 3;</rule>
+<rule pat="select" state="2">stateset 3;</rule>
+<rule pat="create" state="2">stateset 3;</rule>
+<rule pat="update" state="2">stateset 3;</rule>
+<rule pat="delete" state="2">stateset 3;</rule>
+<rule pat="insert" state="2">stateset 3;</rule>
+<rule pat="into" state="2">stateset 3;</rule>
+<rule pat="from" state="2">stateset 3;</rule>
+<rule pat="and" state="2">stateset 3;</rule>
+<rule pat="load" state="2">stateset 3;</rule>
+<rule pat="char" state="2">stateset 3;</rule>
+<rule pat="waitfor" state="2">stateset 3;</rule>
+<rule pat="md5" state="2">stateset 3;</rule>
+<rule pat="xp_" state="2">stateset 3;</rule>
+<rule pat="\Wor\W" state="2">stateset 3;</rule>
+<rule pat="\Wdrop\W" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">drop; stateset 0;</rule>

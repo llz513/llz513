@@ -1,0 +1,41 @@
+<!--
+rule_name: "wr_泛微e-office存在文件上传漏洞（CNVD-2021-49104）"
+author: "wr"
+date: "2026-07-30"
+confidence: "5/5"
+poc: ""
+requirements: "2026-勒索专项漏洞增补"
+cvelist: "CNVD-2021-49104"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r5 0;</rule>
+<rule pat="/general/index/UploadFile.php" state="1" distmax="1">stateset 2;</rule>
+<rule pat="m=uploadPicture" state="2">or r5 0x1;</rule>
+<rule pat="uploadType=eoffice_logo" state="2">or r5 0x10;</rule>
+<rule pat="|20|HTTP/" state="2">
+eq r5 0x11
+stateset 3;
+</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="filename" state="4">stateset 5;</rule>
+<rule pat=".php" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".pht" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".phtml" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".phar" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".php3" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".php4" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".php5" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".php7" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".phps" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".jsp" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".jspx" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".jspf" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".asp" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".aspx" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".asa" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".cer" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".cdx" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".ashx" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".asmx" state="5" distmax="100">drop; stateset 0;</rule>
+<rule pat=".war" state="5" distmax="100">drop; stateset 0;</rule>

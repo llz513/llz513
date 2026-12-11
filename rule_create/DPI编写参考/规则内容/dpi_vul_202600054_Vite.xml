@@ -1,0 +1,81 @@
+<!--
+rule_name: "Vite WebSocket 任意文件读取漏洞（CVE-2026-39363）"
+author: "Wr"
+date: "2026-04-09"
+confidence: "5/5"
+poc: "https://github.com/advisories/GHSA-p9ff-h696-f583"
+requirements: "高危漏洞应急增补"
+cvelist: "CVE-2026-39363"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/@fs/" state="1">stateset 2;</rule>
+
+<rule pat="/etc/passwd" state="2">stateset 3;</rule>
+<rule pat="/etc/shadow" state="2">stateset 3;</rule>
+<rule pat="/etc/group" state="2">stateset 3;</rule>
+<rule pat="/etc/master.passwd" state="2">stateset 3;</rule>
+<rule pat="/etc/sudoers" state="2">stateset 3;</rule>
+<rule pat="/etc/hosts" state="2">stateset 3;</rule>
+<rule pat="/etc/resolv.conf" state="2">stateset 3;</rule>
+<rule pat="/etc/crontab" state="2">stateset 3;</rule>
+<rule pat="/etc/cron.d/" state="2">stateset 3;</rule>
+<rule pat="/etc/cron.daily/" state="2">stateset 3;</rule>
+<rule pat="/etc/cron.hourly/" state="2">stateset 3;</rule>
+<rule pat="/etc/cron.weekly/" state="2">stateset 3;</rule>
+<rule pat="/etc/cron.monthly/" state="2">stateset 3;</rule>
+<rule pat="/etc/ssh/sshd_config" state="2">stateset 3;</rule>
+<rule pat="/etc/nginx/nginx.conf" state="2">stateset 3;</rule>
+<rule pat="/etc/apache2/apache2.conf" state="2">stateset 3;</rule>
+<rule pat="/etc/init.d/" state="2">stateset 3;</rule>
+<rule pat="/etc/rc.local" state="2">stateset 3;</rule>
+<rule pat="/etc/rc.d/" state="2">stateset 3;</rule>
+<rule pat="systemd/system/" state="2">stateset 3;</rule>
+
+<rule pat="/proc/self/environ" state="2">stateset 3;</rule>
+<rule pat="/proc/version" state="2">stateset 3;</rule>
+<rule pat="/proc/cmdline" state="2">stateset 3;</rule>
+<rule pat="/var/log/auth.log" state="2">stateset 3;</rule>
+<rule pat="/var/log/apache2/access.log" state="2">stateset 3;</rule>
+<rule pat="/var/spool/cron" state="2">stateset 3;</rule>
+
+<rule pat="/.bash_history" state="2">stateset 3;</rule>
+<rule pat="/root/.ssh/" state="2">stateset 3;</rule>
+<rule pat="/home/.ssh/" state="2">stateset 3;</rule>
+<rule pat="authorized_keys" state="2">stateset 3;</rule>
+<rule pat="id_rsa" state="2">stateset 3;</rule>
+
+<rule pat="C:\\Windows\\System32\\drivers\\etc\\hosts" state="2">stateset 3;</rule>
+<rule pat="C:\\Windows\\System32\\config\\SAM" state="2">stateset 3;</rule>
+<rule pat="C:\\Windows\\win.ini" state="2">stateset 3;</rule>
+<rule pat="C:\\boot.ini" state="2">stateset 3;</rule>
+<rule pat="C:\\Windows\\repair\\SAM" state="2">stateset 3;</rule>
+<rule pat="C:\\inetpub\\logs\\LogFiles\\" state="2">stateset 3;</rule>
+<rule pat="C:\Windows\System32" state="2">stateset 3;</rule>
+<rule pat="C:\Windows\Tasks" state="2">stateset 3;</rule>
+<rule pat="C:\Windows\Temp" state="2">stateset 3;</rule>
+<rule pat="\Windows\System32" state="2">stateset 3;</rule>
+<rule pat="\Windows\Tasks" state="2">stateset 3;</rule>
+<rule pat="boot.ini" state="2">stateset 3;</rule>
+<rule pat="win.ini" state="2">stateset 3;</rule>
+<rule pat="system.ini" state="2">stateset 3;</rule>
+
+<rule pat="httpd.conf" state="2">stateset 3;</rule>
+<rule pat="apache2.conf" state="2">stateset 3;</rule>
+<rule pat="nginx.conf" state="2">stateset 3;</rule>
+<rule pat=".htaccess" state="2">stateset 3;</rule>
+<rule pat="web.config" state="2">stateset 3;</rule>
+<rule pat="my.cnf" state="2">stateset 3;</rule>
+<rule pat="postgresql.conf" state="2">stateset 3;</rule>
+<rule pat="redis.conf" state="2">stateset 3;</rule>
+<rule pat="config.php" state="2">stateset 3;</rule>
+<rule pat="database.yml" state="2">stateset 3;</rule>
+<rule pat="settings.py" state="2">stateset 3;</rule>
+<rule pat="application.properties" state="2">stateset 3;</rule>
+<rule pat=".env" state="2">stateset 3;</rule>
+
+<rule pat="schtasks" state="2">stateset 3;</rule>
+
+<rule pat="|3f|raw" state="3">stateset 4;</rule>
+<rule pat="|20|HTTP/" state="4">stateset 0;drop</rule>

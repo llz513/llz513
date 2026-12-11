@@ -1,0 +1,24 @@
+<!--
+rule_name: "Fortinet多款产品 安全漏洞（CVE-2026-24858）"
+author: "cyx"
+date: "2026-06-25"
+confidence: "3/5"
+poc: " https://github.com/absholi7ly/CVE-2026-24858-FortiCloud-SSO-Authentication-Bypass"
+requirements: "2026-xdr需求增补""
+cvelist: "CVE-2026-24858"
+Remark: "https加密请求，且过程与正常登录无异，这里对User-Agent进行判定，此规则仅记录"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/remote/logincheck" state="1" distmax="2">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3; </rule>
+
+<rule pat="|0d 0a|User-Agent:" state="3">stateset 4; </rule>
+<rule pat="curl/" state="4" distmax="5">stateset 5; </rule>
+<rule pat="python-" state="4" distmax="5">stateset 5; </rule>
+<rule pat="Wget/" state="4" distmax="5">stateset 5; </rule>
+
+<rule pat="|0d 0a 0d 0a|" state="5">stateset 6; </rule>
+
+<rule pat="&lt;soapenv:" state="6">stateset 7; </rule>
+<rule pat="&lt;token&gt;" state="7">log; stateset 0; </rule>

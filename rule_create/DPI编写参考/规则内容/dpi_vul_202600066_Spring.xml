@@ -1,0 +1,33 @@
+<!--
+rule_name: "VMware Spring AI 安全漏洞（CVE-2026-22738）"
+author: "Cyx"
+date: "2026-04-21"
+confidence: "5/5"
+poc: "http://github.com/n0n4m3x41/CVE-2026-22738-POC/blob/main/exploit.py"
+requirements: "高危漏洞增补"
+cvelist: "CVE-2026-22738"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1; load r5 0x0;</rule>
+<rule pat="/search?" state="1">stateset 2;</rule>
+<rule pat="\WfilterKey=" state="2">stateset 4;</rule>
+
+<rule pat="T(java.lang.Runtime)" state="4">stateset 5;</rule>
+<rule pat="T(java.lang.ProcessBuilder)" state="4">stateset 5;</rule>
+<rule pat="T(org.springframework.util.StreamUtils)" state="4">stateset 5;</rule>
+<rule pat="T(javax.script.ScriptEngineManager)" state="4">stateset 5;</rule>
+<rule pat="T(java.lang.Runtime)" state="4">stateset 5;</rule>
+<rule pat=".getClass(" state="4">stateset 5;</rule>
+<rule pat=".exec(" state="4">stateset 5;</rule>
+<rule pat=".invoke(" state="4">stateset 5;</rule>
+<rule pat=".getRuntime(" state="4">stateset 5;</rule>
+<rule pat="ClassLoader" state="4">stateset 5;</rule>
+
+<rule pat="\WfilterValue=">or r5 0x1;</rule>
+
+<rule pat="|20|HTTP/" state="5">
+    eq r5 0x1
+        stateset 6;
+</rule>
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

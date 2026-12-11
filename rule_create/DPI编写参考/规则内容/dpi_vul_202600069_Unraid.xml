@@ -1,0 +1,23 @@
+<!--
+rule_name: "Unraid 安全漏洞（CVE-2020-5847）"
+author: "Cyx"
+date: "2026-04-23"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2020/CVE-2020-5847.yaml"
+requirements: "高危漏洞增补"
+cvelist: "CVE-2020-5847"
+Remark: "无"
+-->
+
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/webGui/images/" state="1">stateset 2;</rule>
+
+<rule pat="?path=" state="2">stateset 3;</rule>
+<rule pat="\Wsite[" state="3">stateset 4;</rule>
+
+<rule pat="%3C?php" state="4">stateset 5;</rule>
+<rule pat="|3C|?php" state="4">stateset 5;</rule>
+
+<rule pat="|20|HTTP/" state="5">stateset 6;</rule>
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

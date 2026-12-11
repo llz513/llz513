@@ -1,0 +1,27 @@
+<!--
+rule_name: "Synacor Zimbra Collaboration Server 跨站脚本漏洞（CVE-2023-34192）"
+author: "cyx"
+date: "2026-09-23"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/d546d8ad567d11fa9adbab63b6a58be0a3c9d1bb/http/cves/2023/CVE-2023-34192.yaml"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2023-34192"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="/h/autoSaveDraft?" state="1">stateset 2;</rule>
+
+<rule pat="draftid=" state="2" dist="0">stateset 3;</rule>
+<rule pat="|26|draftid=" state="2">stateset 3;</rule>
+
+<rule pat="|22 3e 3c|script" state="3" distmax="100">stateset 4;</rule>
+<rule pat="%22%3e%3cscript" state="3" distmax="150">stateset 4;</rule>
+<rule pat="%2522%253e%253cscript" state="3" distmax="150">stateset 4;</rule>
+
+<rule pat="|3c 2f|script" state="4" distmax="512">stateset 5;</rule>
+<rule pat="%3c%2fscript" state="4" distmax="640">stateset 5;</rule>
+<rule pat="%253c%252fscript" state="4" distmax="768">stateset 5;</rule>
+
+<rule pat="|20|HTTP/" state="5">stateset 6;</rule>
+<rule pat="|0d 0a 0d 0a|" state="6">stateset 0; drop;</rule>

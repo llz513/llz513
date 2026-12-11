@@ -1,0 +1,76 @@
+<!--
+rule_name: "Redis 资源管理错误漏洞（CVE-2025-49844 ）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/raminfp/redis_exploit"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2025-49844"
+Remark: "无"
+-->
+
+
+<!-- https://github.com/raminfp/redis_exploit -->
+<rule pat="|0d 0a 24|4|0d 0a|EVAL|0d 0a|">
+    stateset 10;
+    load r6 99;
+</rule>
+<rule pat="|0d 0a 24|7|0d 0a|EVALSHA|0d 0a|">
+    stateset 10;
+    load r6 99;
+</rule>
+#RESET on commands that can potentially have the below functions
+<rule pat="|0d 0a 24|7|0d 0a|EVAL_RO|0d 0a|">
+    <if> eq r6 99 <then/>
+        stateset 0
+    </if>
+</rule>
+<rule pat="|0d 0a 24|10|0d 0a|EVALSHA_RO|0d 0a|">
+    <if> eq r6 99 <then/>
+        stateset 0
+    </if>
+</rule>
+<rule pat="|0d 0a 24|5|0d 0a|FCALL|0d 0a|">
+    <if> eq r6 99 <then/>
+        stateset 0
+    </if>
+</rule>
+<rule pat="|0d 0a 24|8|0d 0a|FCALL_RO|0d 0a|">
+    <if> eq r6 99 <then/>
+        stateset 0
+    </if>
+</rule>
+<rule pat="|0d 0a 24|8|0d 0a|FUNCTION|0d 0a 24|4|0d 0a|DUMP|0d 0a|">
+    <if> eq r6 99 <then/>
+        stateset 0
+    </if>
+</rule>
+<rule pat="|0d 0a 24|8|0d 0a|FUNCTION|0d 0a 24|7|0d 0a|RESTORE|0d 0a|">
+    <if> eq r6 99 <then/>
+        stateset 0
+    </if>
+</rule>
+<rule pat="|0d 0a 24|8|0d 0a|FUNCTION|0d 0a 24|4|0d 0a|LIST|0d 0a|">
+    <if> eq r6 99 <then/>
+        stateset 0
+    </if>
+</rule>
+<rule pat="|0d 0a 24|8|0d 0a|FUNCTION|0d 0a 24|6|0d 0a|DELETE|0d 0a|">
+    <if> eq r6 99 <then/>
+        stateset 0
+    </if>
+</rule>
+<rule pat="|0d 0a 24|8|0d 0a|FUNCTION|0d 0a 24|4|0d 0a|LOAD|0d 0a|">
+    <if> eq r6 99 <then/>
+        stateset 0
+    </if>
+</rule>
+<rule pat="|0d 0a 24|6|0d 0a|SCRIPT|0d 0a 24|4|0d 0a|LOAD|0d 0a|">
+    <if> eq r6 99 <then/>
+        stateset 0
+    </if>
+</rule>
+<rule pat="__gc=" state="10"> stateset 11;</rule>
+<rule pat="__gc =" state="10"> stateset 11;</rule>
+<rule pat="setmetatable" state="11"> stateset 12;</rule>
+<rule pat="collectgarbage" state="12"> stateset 0; drop "CVE-2025-49844"</rule>

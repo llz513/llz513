@@ -1,0 +1,17 @@
+<!--
+rule_name: "NUUO Network Video Recorder命令执行漏洞(CVE-2019-9653)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2019-9653"
+Remark: "无"
+-->
+
+
+<rule pat="POST"> stateset 1; </rule>
+<rule pat="/handle_load_config.php" state="1" dist="0,10"> stateset 2;</rule>
+<rule pat="form-data; name=" state="2"> stateset 3;</rule>
+<rule pat="|27|&amp;&amp;" state="3" dist="0,30"> stateset 4;</rule>
+<rule pat="filename=|22|configuration.cfg|22|" state="4"> stateset 0;drop;</rule>

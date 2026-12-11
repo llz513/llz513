@@ -1,0 +1,44 @@
+<!--
+rule_name: "Eramba 任意代码执行漏洞(CVE-2023-36255)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-36255"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1; </rule>
+<rule pat="/settings/download-test-pdf" state="1"> stateset 2;</rule>
+<rule pat="path=" dist="0,30" state="2"> stateset 3;</rule>
+<rule pat="ping\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wecho\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wcurl\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="chmod" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="sleep" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wexec\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="telnet" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wnc\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wid\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="whoami" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wrm\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wbin\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wbash\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wwget\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wnet\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wbin\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wcat\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wcd\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wls\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="uname" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="ipconfig" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="shotdown" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="reboot" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="touch" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="mkdir" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wvim\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="\Wcp\W" state="3" dist="0,30">stateset 0;drop;</rule>
+<rule pat="find\W" state="3" dist="0,30">stateset 0;drop;</rule>

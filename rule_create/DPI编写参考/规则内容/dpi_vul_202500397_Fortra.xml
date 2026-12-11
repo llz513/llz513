@@ -1,0 +1,75 @@
+<!--
+rule_name: "Fortra GoAnywhere MFT 安全漏洞(CVE-2025-10035)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-10035.yaml"
+requirements: "应急漏洞补齐dpi"
+cvelist: "CVE-2025-10035"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r5 0;</rule>
+<rule pat="/api/remote" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="application/x-www-form-urlencoded" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 66;</rule>
+
+<rule pat="user=">
+    xor r5 0x10
+    eq r5 0x1111
+        drop;
+</rule>
+
+<rule pat="source=">
+    xor r5 0x100
+    eq r5 0x1111
+        drop;
+</rule>
+
+<rule pat="name=">
+    xor r5 0x1000
+    eq r5 0x1111
+        drop;
+</rule>
+
+<rule pat="data=" state="66">stateset 5;</rule>
+<rule pat="__import__" state="5">
+    xor r5 0x1
+    eq r5 0x1111
+        drop;
+</rule>
+<rule pat="__subclasses__" state="5">
+    xor r5 0x1
+    eq r5 0x1111
+        drop;
+</rule>
+<rule pat="system(" state="5">
+    xor r5 0x1
+    eq r5 0x1111
+        drop;
+</rule>
+<rule pat="popen(" state="5">
+    xor r5 0x1
+    eq r5 0x1111
+        drop;
+</rule>
+<rule pat="exec(" state="5">
+    xor r5 0x1
+    eq r5 0x1111
+        drop;
+</rule>
+<rule pat="compile(" state="5">
+    xor r5 0x1
+    eq r5 0x1111
+        drop;
+</rule>
+<rule pat="call(" state="5">
+    xor r5 0x1
+    eq r5 0x1111
+        drop;
+</rule><rule pat="check_output(" state="5">
+    xor r5 0x1
+    eq r5 0x1111
+        drop;
+</rule>

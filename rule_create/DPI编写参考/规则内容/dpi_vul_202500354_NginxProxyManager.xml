@@ -1,0 +1,42 @@
+<!--
+rule_name: "NginxProxyManager 安全漏洞(CVE-2024-46256)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/barttran2k/POC_CVE-2024-46256"
+requirements: "23-25年增补计划"
+cvelist: "CVE-2024-46256"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/nginx/certificates" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="{" state="4">stateset 5;</rule>
+<rule pat="&quot;domain_names&quot;" state="5">stateset 6;</rule>
+<rule pat="[" state="6" distmax="5">stateset 7;</rule>
+<rule pat="\\&quot;" state="7">stateset 8;</rule>
+<rule pat="\|\|" state="8">stateset 9;</rule>
+
+<rule pat="ping" state="9">stateset 0;drop;</rule>
+<rule pat="wget" state="9">stateset 0;drop;</rule>
+<rule pat="bash" state="9">stateset 0;drop;</rule>
+<rule pat="sh\W" state="9">stateset 0;drop;</rule>
+<rule pat="/usr/bin" state="9">stateset 0;drop;</rule>
+<rule pat="/bin" state="9">stateset 0;drop;</rule>
+<rule pat="chmod" state="9">stateset 0;drop;</rule>
+<rule pat="nc\W" state="9">stateset 0;drop;</rule>
+<rule pat="base64" state="9">stateset 0;drop;</rule>
+<rule pat="mkfifo" state="9">stateset 0;drop;</rule>
+<rule pat="telnet" state="9">stateset 0;drop;</rule>
+<rule pat="\Aid\W" state="9">stateset 0;drop;</rule>
+<rule pat="whoami" state="9">stateset 0;drop;</rule>
+<rule pat="echo" state="9">stateset 0;drop;</rule>
+<rule pat="dir" state="9">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="9">stateset 0;drop;</rule>
+<rule pat="curl" state="9">stateset 0;drop;</rule>
+<rule pat="wget" state="9">stateset 0;drop;</rule>
+<rule pat="uname" state="9">stateset 0;drop;</rule>
+<rule pat="sleep" state="9">stateset 0;drop;</rule>

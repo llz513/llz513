@@ -1,0 +1,1034 @@
+{
+    "basic_latest_index": {
+        "analysis.date": {
+            "fields": {
+                "last_analysis.date": "range"
+            },
+            "desc": "使用最后分析日期搜索",
+            "type": "范围搜索",
+            "example": "analysis.date=\"2026/07/01 00:00:00-2026/07/01 23:59:59\"",
+            "class": "static_analysis",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.md_confidence": {
+            "fields": {
+                "pop_threat_class.md_info.confidence": "term"
+            },
+            "desc": "使用亚信扫描器分类置信度搜索",
+            "type": "精确搜索",
+            "example": "analysis.md_confidence=\"A\"",
+            "class": "static_analysis",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.md_result": {
+            "fields": {
+                "pop_threat_class.md_info.result": "match_phrase"
+            },
+            "desc": "使用亚信扫描器分类结果搜索",
+            "type": "模糊搜索",
+            "example": "analysis.md_result=\"Trojan.HTML.Ramnit\"",
+            "class": "static_analysis",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.result_infos": {
+            "fields": {
+                "last_analysis.result_infos": "match_phrase"
+            },
+            "desc": "按字段 analysis.result_infos 查询（对应 ES 字段 last_analysis.result_infos）",
+            "type": "模糊搜索",
+            "example": "analysis.result_infos=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.results.category": {
+            "fields": {
+                "last_analysis.results.category": "term"
+            },
+            "desc": "按字段 last_analysis.results.category 查询",
+            "type": "精确搜索",
+            "example": "last_analysis.results.category=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.results.engine_name": {
+            "fields": {
+                "last_analysis.results.engine_name": "match_phrase"
+            },
+            "desc": "按字段 last_analysis.results.engine_name 查询",
+            "type": "模糊搜索",
+            "example": "last_analysis.results.engine_name=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.results.engine_update": {
+            "fields": {
+                "last_analysis.results.engine_update": "range"
+            },
+            "desc": "按字段 last_analysis.results.engine_update 查询",
+            "type": "范围搜索",
+            "example": "last_analysis.results.engine_update=\"2026/07/01 00:00:00-2026/07/01 23:59:59\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.results.engine_version": {
+            "fields": {
+                "last_analysis.results.engine_version": "match_phrase"
+            },
+            "desc": "按字段 last_analysis.results.engine_version 查询",
+            "type": "模糊搜索",
+            "example": "last_analysis.results.engine_version=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.results.method": {
+            "fields": {
+                "last_analysis.results.method": "term"
+            },
+            "desc": "按字段 last_analysis.results.method 查询",
+            "type": "精确搜索",
+            "example": "last_analysis.results.method=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.results.result": {
+            "fields": {
+                "last_analysis.results.result": "match_phrase"
+            },
+            "desc": "按字段 last_analysis.results.result 查询",
+            "type": "模糊搜索",
+            "example": "last_analysis.results.result=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.stats.harmless": {
+            "fields": {
+                "last_analysis.stats.harmless": "range"
+            },
+            "desc": "按字段 last_analysis.stats.harmless 查询",
+            "type": "范围搜索",
+            "example": "last_analysis.stats.harmless=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.stats.malicious": {
+            "fields": {
+                "last_analysis.stats.malicious": "range"
+            },
+            "desc": "按字段 last_analysis.stats.malicious 查询",
+            "type": "范围搜索",
+            "example": "last_analysis.stats.malicious=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.stats.suspicious": {
+            "fields": {
+                "last_analysis.stats.suspicious": "range"
+            },
+            "desc": "按字段 last_analysis.stats.suspicious 查询",
+            "type": "范围搜索",
+            "example": "last_analysis.stats.suspicious=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "analysis.stats.undetected": {
+            "fields": {
+                "last_analysis.stats.undetected": "range"
+            },
+            "desc": "按字段 last_analysis.stats.undetected 查询",
+            "type": "范围搜索",
+            "example": "last_analysis.stats.undetected=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "autostart_locations.entry": {
+            "fields": {
+                "autostart_locations.entry": "match_phrase"
+            },
+            "desc": "按字段 autostart_locations.entry 查询",
+            "type": "模糊搜索",
+            "example": "autostart_locations.entry=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "autostart_locations.location": {
+            "fields": {
+                "autostart_locations.location": "match_phrase"
+            },
+            "desc": "按字段 autostart_locations.location 查询",
+            "type": "模糊搜索",
+            "example": "autostart_locations.location=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "capabilities_tags": {
+            "fields": {
+                "capabilities_tags": "match_phrase"
+            },
+            "desc": "按字段 capabilities_tags 查询",
+            "type": "模糊搜索",
+            "example": "capabilities_tags=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "community_total_votes.harmless": {
+            "fields": {
+                "community_total_votes.harmless": "range"
+            },
+            "desc": "按字段 community_total_votes.harmless 查询",
+            "type": "范围搜索",
+            "example": "community_total_votes.harmless=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "community_total_votes.malicious": {
+            "fields": {
+                "community_total_votes.malicious": "range"
+            },
+            "desc": "按字段 community_total_votes.malicious 查询",
+            "type": "范围搜索",
+            "example": "community_total_votes.malicious=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_ids_results.alert_severity": {
+            "fields": {
+                "crowdsourced_ids_results.alert_severity": "term"
+            },
+            "desc": "按字段 crowdsourced_ids_results.alert_severity 查询",
+            "type": "精确搜索",
+            "example": "crowdsourced_ids_results.alert_severity=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_ids_results.rule_category": {
+            "fields": {
+                "crowdsourced_ids_results.rule_category": "match_phrase"
+            },
+            "desc": "按字段 crowdsourced_ids_results.rule_category 查询",
+            "type": "模糊搜索",
+            "example": "crowdsourced_ids_results.rule_category=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_ids_results.rule_id": {
+            "fields": {
+                "crowdsourced_ids_results.rule_id": "term"
+            },
+            "desc": "按字段 crowdsourced_ids_results.rule_id 查询",
+            "type": "精确搜索",
+            "example": "crowdsourced_ids_results.rule_id=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_ids_results.rule_msg": {
+            "fields": {
+                "crowdsourced_ids_results.rule_msg": "match_phrase"
+            },
+            "desc": "按字段 crowdsourced_ids_results.rule_msg 查询",
+            "type": "模糊搜索",
+            "example": "crowdsourced_ids_results.rule_msg=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_ids_stats.high": {
+            "fields": {
+                "crowdsourced_ids_stats.high": "range"
+            },
+            "desc": "按字段 crowdsourced_ids_stats.high 查询",
+            "type": "范围搜索",
+            "example": "crowdsourced_ids_stats.high=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_ids_stats.info": {
+            "fields": {
+                "crowdsourced_ids_stats.info": "range"
+            },
+            "desc": "按字段 crowdsourced_ids_stats.info 查询",
+            "type": "范围搜索",
+            "example": "crowdsourced_ids_stats.info=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_ids_stats.low": {
+            "fields": {
+                "crowdsourced_ids_stats.low": "range"
+            },
+            "desc": "按字段 crowdsourced_ids_stats.low 查询",
+            "type": "范围搜索",
+            "example": "crowdsourced_ids_stats.low=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_ids_stats.medium": {
+            "fields": {
+                "crowdsourced_ids_stats.medium": "range"
+            },
+            "desc": "按字段 crowdsourced_ids_stats.medium 查询",
+            "type": "范围搜索",
+            "example": "crowdsourced_ids_stats.medium=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_yara_results.match_date": {
+            "fields": {
+                "crowdsourced_yara_results.match_date": "range"
+            },
+            "desc": "按字段 crowdsourced_yara_results.match_date 查询",
+            "type": "范围搜索",
+            "example": "crowdsourced_yara_results.match_date=\"2026/07/01 00:00:00-2026/07/01 23:59:59\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_yara_results.match_in_subfile": {
+            "fields": {
+                "crowdsourced_yara_results.match_in_subfile": "term"
+            },
+            "desc": "按字段 crowdsourced_yara_results.match_in_subfile 查询",
+            "type": "精确搜索",
+            "example": "crowdsourced_yara_results.match_in_subfile=\"true\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_yara_results.rule_name": {
+            "fields": {
+                "crowdsourced_yara_results.rule_name": "term"
+            },
+            "desc": "按字段 crowdsourced_yara_results.rule_name 查询",
+            "type": "精确搜索",
+            "example": "crowdsourced_yara_results.rule_name=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "crowdsourced_yara_results.ruleset_id": {
+            "fields": {
+                "crowdsourced_yara_results.ruleset_id": "term"
+            },
+            "desc": "按字段 crowdsourced_yara_results.ruleset_id 查询",
+            "type": "精确搜索",
+            "example": "crowdsourced_yara_results.ruleset_id=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "detectiteasy.filetype": {
+            "fields": {
+                "detectiteasy.filetype": "match_phrase"
+            },
+            "desc": "按字段 detectiteasy.filetype 查询",
+            "type": "模糊搜索",
+            "example": "detectiteasy.filetype=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "detectiteasy.values.info": {
+            "fields": {
+                "detectiteasy.values.info": "match_phrase"
+            },
+            "desc": "按字段 detectiteasy.values.info 查询",
+            "type": "模糊搜索",
+            "example": "detectiteasy.values.info=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "detectiteasy.values.name": {
+            "fields": {
+                "detectiteasy.values.name": "match_phrase"
+            },
+            "desc": "按字段 detectiteasy.values.name 查询",
+            "type": "模糊搜索",
+            "example": "detectiteasy.values.name=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "detectiteasy.values.type": {
+            "fields": {
+                "detectiteasy.values.type": "match_phrase"
+            },
+            "desc": "按字段 detectiteasy.values.type 查询",
+            "type": "模糊搜索",
+            "example": "detectiteasy.values.type=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "detectiteasy.values.version": {
+            "fields": {
+                "detectiteasy.values.version": "match_phrase"
+            },
+            "desc": "按字段 detectiteasy.values.version 查询",
+            "type": "模糊搜索",
+            "example": "detectiteasy.values.version=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "first_collection_time": {
+            "fields": {
+                "first_collection_time": "range"
+            },
+            "desc": "按字段 first_collection_time 查询",
+            "type": "范围搜索",
+            "example": "first_collection_time=\"2026/07/01 00:00:00-2026/07/01 23:59:59\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "first_seen_date": {
+            "fields": {
+                "first_seen_date": "range"
+            },
+            "desc": "按字段 first_seen_date 查询",
+            "type": "范围搜索",
+            "example": "first_seen_date=\"2026/07/01 00:00:00-2026/07/01 23:59:59\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "first_submission_date": {
+            "fields": {
+                "first_submission_date": "range"
+            },
+            "desc": "按字段 first_submission_date 查询",
+            "type": "范围搜索",
+            "example": "first_submission_date=\"2026/07/01 00:00:00-2026/07/01 23:59:59\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "icon.md5": {
+            "fields": {
+                "icon.md5": "term"
+            },
+            "desc": "使用图标MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "icon.md5=\"82a03754d826ef1c52a3ec6fade62f92\"",
+            "class": "hash",
+            "class_desc": "基础字段通用查询"
+        },
+        "magika": {
+            "fields": {
+                "magika": "term"
+            },
+            "desc": "按字段 magika 查询",
+            "type": "精确搜索",
+            "example": "magika=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware.cate": {
+            "fields": {
+                "pop_threat_class.category": "match_phrase"
+            },
+            "desc": "使用恶意软件分类类别搜索",
+            "type": "模糊搜索",
+            "example": "malware.cate=\"trojan\"",
+            "class": "malware",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware.family": {
+            "fields": {
+                "pop_threat_class.name": "match_phrase"
+            },
+            "desc": "使用恶意软件家族搜索",
+            "type": "模糊搜索",
+            "example": "malware.family=\"ramnit\"",
+            "class": "malware",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.alt_names": {
+            "fields": {
+                "malware_config.alt_names": "match_phrase"
+            },
+            "desc": "按字段 malware_config.alt_names 查询",
+            "type": "模糊搜索",
+            "example": "malware_config.alt_names=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.campaign_ids": {
+            "fields": {
+                "malware_config.campaign_ids": "match_phrase"
+            },
+            "desc": "按字段 malware_config.campaign_ids 查询",
+            "type": "模糊搜索",
+            "example": "malware_config.campaign_ids=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.family": {
+            "fields": {
+                "malware_config.family": "match_phrase"
+            },
+            "desc": "按字段 malware_config.family 查询",
+            "type": "模糊搜索",
+            "example": "malware_config.family=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.mutexes": {
+            "fields": {
+                "malware_config.mutexes": "match_phrase"
+            },
+            "desc": "按字段 malware_config.mutexes 查询",
+            "type": "模糊搜索",
+            "example": "malware_config.mutexes=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.net_info.categories": {
+            "fields": {
+                "malware_config.net_info.categories": "match_phrase"
+            },
+            "desc": "按字段 malware_config.net_info.categories 查询",
+            "type": "模糊搜索",
+            "example": "malware_config.net_info.categories=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.net_info.domain": {
+            "fields": {
+                "malware_config.net_info.domain": "match_phrase"
+            },
+            "desc": "按字段 malware_config.net_info.domain 查询",
+            "type": "模糊搜索",
+            "example": "malware_config.net_info.domain=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.net_info.domain.suffix": {
+            "fields": {
+                "malware_config.net_info.domain.suffix": "match_phrase"
+            },
+            "desc": "按字段 malware_config.net_info.domain.suffix 查询",
+            "type": "模糊搜索",
+            "example": "malware_config.net_info.domain.suffix=\"example.com\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.net_info.ip": {
+            "fields": {
+                "malware_config.net_info.ip": "term"
+            },
+            "desc": "按字段 malware_config.net_info.ip 查询",
+            "type": "精确搜索",
+            "example": "malware_config.net_info.ip=\"1.1.1.1\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.net_info.port": {
+            "fields": {
+                "malware_config.net_info.port": "range"
+            },
+            "desc": "按字段 malware_config.net_info.port 查询",
+            "type": "范围搜索",
+            "example": "malware_config.net_info.port=\"0-65535\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.net_info.url": {
+            "fields": {
+                "malware_config.net_info.url": "match_phrase"
+            },
+            "desc": "按字段 malware_config.net_info.url 查询",
+            "type": "模糊搜索",
+            "example": "malware_config.net_info.url=\"http://example.com/a/b\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.registry.key": {
+            "fields": {
+                "malware_config.registry.key": "match_phrase"
+            },
+            "desc": "按字段 malware_config.registry.key 查询",
+            "type": "模糊搜索",
+            "example": "malware_config.registry.key=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "malware_config.registry.value": {
+            "fields": {
+                "malware_config.registry.value": "match_phrase"
+            },
+            "desc": "按字段 malware_config.registry.value 查询",
+            "type": "模糊搜索",
+            "example": "malware_config.registry.value=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "md5": {
+            "fields": {
+                "hash.md5": "term"
+            },
+            "desc": "使用MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "md5=\"3f1568f7d63e6a6ef75daddc32219973\"",
+            "class": "hash",
+            "class_desc": "基础字段通用查询"
+        },
+        "meaningful_name": {
+            "fields": {
+                "meaningful_name": "match_phrase"
+            },
+            "desc": "按字段 meaningful_name 查询",
+            "type": "模糊搜索",
+            "example": "meaningful_name=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "names": {
+            "fields": {
+                "names": "match_phrase"
+            },
+            "desc": "按字段 names 查询",
+            "type": "模糊搜索",
+            "example": "names=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "packers": {
+            "fields": {
+                "packers": "match_phrase"
+            },
+            "desc": "按字段 packers 查询",
+            "type": "模糊搜索",
+            "example": "packers=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "pop_threat_class.category": {
+            "fields": {
+                "pop_threat_class.category": "term"
+            },
+            "desc": "按字段 pop_threat_class.category 查询",
+            "type": "精确搜索",
+            "example": "pop_threat_class.category=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "pop_threat_class.md_info.confidence": {
+            "fields": {
+                "pop_threat_class.md_info.confidence": "term"
+            },
+            "desc": "按字段 pop_threat_class.md_info.confidence 查询",
+            "type": "精确搜索",
+            "example": "pop_threat_class.md_info.confidence=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "pop_threat_class.md_info.ml_confidence": {
+            "fields": {
+                "pop_threat_class.md_info.ml_confidence": "term"
+            },
+            "desc": "按字段 pop_threat_class.md_info.ml_confidence 查询",
+            "type": "精确搜索",
+            "example": "pop_threat_class.md_info.ml_confidence=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "pop_threat_class.md_info.ml_result": {
+            "fields": {
+                "pop_threat_class.md_info.ml_result": "match_phrase"
+            },
+            "desc": "按字段 pop_threat_class.md_info.ml_result 查询",
+            "type": "模糊搜索",
+            "example": "pop_threat_class.md_info.ml_result=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "pop_threat_class.md_info.result": {
+            "fields": {
+                "pop_threat_class.md_info.result": "match_phrase"
+            },
+            "desc": "按字段 pop_threat_class.md_info.result 查询",
+            "type": "模糊搜索",
+            "example": "pop_threat_class.md_info.result=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "pop_threat_class.md_info.yara_confidence": {
+            "fields": {
+                "pop_threat_class.md_info.yara_confidence": "term"
+            },
+            "desc": "按字段 pop_threat_class.md_info.yara_confidence 查询",
+            "type": "精确搜索",
+            "example": "pop_threat_class.md_info.yara_confidence=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "pop_threat_class.md_info.yara_result": {
+            "fields": {
+                "pop_threat_class.md_info.yara_result": "match_phrase"
+            },
+            "desc": "按字段 pop_threat_class.md_info.yara_result 查询",
+            "type": "模糊搜索",
+            "example": "pop_threat_class.md_info.yara_result=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "pop_threat_class.name": {
+            "fields": {
+                "pop_threat_class.name": "term"
+            },
+            "desc": "按字段 pop_threat_class.name 查询",
+            "type": "精确搜索",
+            "example": "pop_threat_class.name=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "pop_threat_class.suggested_threat_label": {
+            "fields": {
+                "pop_threat_class.suggested_threat_label": "match_phrase"
+            },
+            "desc": "按字段 pop_threat_class.suggested_threat_label 查询",
+            "type": "模糊搜索",
+            "example": "pop_threat_class.suggested_threat_label=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "reputation": {
+            "fields": {
+                "reputation": "range"
+            },
+            "desc": "按字段 reputation 查询",
+            "type": "范围搜索",
+            "example": "reputation=\"-100-100\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sandbox_verdicts.category": {
+            "fields": {
+                "sandbox_verdicts.category": "term"
+            },
+            "desc": "按字段 sandbox_verdicts.category 查询",
+            "type": "精确搜索",
+            "example": "sandbox_verdicts.category=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sandbox_verdicts.confidence": {
+            "fields": {
+                "sandbox_verdicts.confidence": "range"
+            },
+            "desc": "按字段 sandbox_verdicts.confidence 查询",
+            "type": "范围搜索",
+            "example": "sandbox_verdicts.confidence=\"0-100\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sandbox_verdicts.malware_classification": {
+            "fields": {
+                "sandbox_verdicts.malware_classification": "match_phrase"
+            },
+            "desc": "按字段 sandbox_verdicts.malware_classification 查询",
+            "type": "模糊搜索",
+            "example": "sandbox_verdicts.malware_classification=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sandbox_verdicts.malware_names": {
+            "fields": {
+                "sandbox_verdicts.malware_names": "match_phrase"
+            },
+            "desc": "按字段 sandbox_verdicts.malware_names 查询",
+            "type": "模糊搜索",
+            "example": "sandbox_verdicts.malware_names=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sandbox_verdicts.sandbox_name": {
+            "fields": {
+                "sandbox_verdicts.sandbox_name": "match_phrase"
+            },
+            "desc": "按字段 sandbox_verdicts.sandbox_name 查询",
+            "type": "模糊搜索",
+            "example": "sandbox_verdicts.sandbox_name=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sha1": {
+            "fields": {
+                "hash.sha1": "term"
+            },
+            "desc": "使用SHA1哈希搜索",
+            "type": "精确搜索",
+            "example": "sha1=\"e7fe164a2e2d52907db1df8754a3e0c35d2d1a66\"",
+            "class": "hash",
+            "class_desc": "基础字段通用查询"
+        },
+        "sha256": {
+            "fields": {
+                "hash.sha256": "term"
+            },
+            "desc": "使用SHA256哈希搜索",
+            "type": "精确搜索",
+            "example": "sha256=\"eaeb33407e812209aac58bd6bf3f681472ffe6badea4080b406b04df2fa955ce\"",
+            "class": "hash",
+            "class_desc": "基础字段通用查询"
+        },
+        "sigma_analysis_results.rule_id": {
+            "fields": {
+                "sigma_analysis_results.rule_id": "term"
+            },
+            "desc": "按字段 sigma_analysis_results.rule_id 查询",
+            "type": "精确搜索",
+            "example": "sigma_analysis_results.rule_id=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sigma_analysis_results.rule_level": {
+            "fields": {
+                "sigma_analysis_results.rule_level": "term"
+            },
+            "desc": "按字段 sigma_analysis_results.rule_level 查询",
+            "type": "精确搜索",
+            "example": "sigma_analysis_results.rule_level=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sigma_analysis_results.rule_title": {
+            "fields": {
+                "sigma_analysis_results.rule_title": "match_phrase"
+            },
+            "desc": "按字段 sigma_analysis_results.rule_title 查询",
+            "type": "模糊搜索",
+            "example": "sigma_analysis_results.rule_title=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sigma_analysis_stats.critical": {
+            "fields": {
+                "sigma_analysis_stats.critical": "range"
+            },
+            "desc": "按字段 sigma_analysis_stats.critical 查询",
+            "type": "范围搜索",
+            "example": "sigma_analysis_stats.critical=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sigma_analysis_stats.high": {
+            "fields": {
+                "sigma_analysis_stats.high": "range"
+            },
+            "desc": "按字段 sigma_analysis_stats.high 查询",
+            "type": "范围搜索",
+            "example": "sigma_analysis_stats.high=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sigma_analysis_stats.low": {
+            "fields": {
+                "sigma_analysis_stats.low": "range"
+            },
+            "desc": "按字段 sigma_analysis_stats.low 查询",
+            "type": "范围搜索",
+            "example": "sigma_analysis_stats.low=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sigma_analysis_stats.medium": {
+            "fields": {
+                "sigma_analysis_stats.medium": "range"
+            },
+            "desc": "按字段 sigma_analysis_stats.medium 查询",
+            "type": "范围搜索",
+            "example": "sigma_analysis_stats.medium=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "sim_hash.tlsh.tlsh": {
+            "fields": {
+                "sim_hash.tlsh.tlsh": "term"
+            },
+            "desc": "按字段 sim_hash.tlsh.tlsh 查询",
+            "type": "精确搜索",
+            "example": "sim_hash.tlsh.tlsh=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "source": {
+            "fields": {
+                "source": "match_phrase"
+            },
+            "desc": "按字段 source 查询",
+            "type": "模糊搜索",
+            "example": "source=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "ssdeep": {
+            "fields": {
+                "sim_hash.ssdeep.ssdeep": "term"
+            },
+            "desc": "使用ssdeep模糊哈希搜索",
+            "type": "精确搜索",
+            "example": "ssdeep=\"6144:pnLnp+SGhJJ67vlkaHICi/dvZj9JoaOu8Osa0CA8ztvwnoqdDQjes0061XibPpwv:BLnprGhS7vJk192aOuRM2ztvwnAjesd2\"",
+            "class": "sim_hash",
+            "class_desc": "基础字段通用查询"
+        },
+        "submission_date": {
+            "fields": {
+                "last_submission_date": "range"
+            },
+            "desc": "按字段 last_submission_date 查询",
+            "type": "范围搜索",
+            "example": "last_submission_date=\"2026/07/01 00:00:00-2026/07/01 23:59:59\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.data.can_be_detonated": {
+            "fields": {
+                "threat_severity.data.can_be_detonated": "term"
+            },
+            "desc": "按字段 threat_severity.data.can_be_detonated 查询",
+            "type": "精确搜索",
+            "example": "threat_severity.data.can_be_detonated=\"true\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.data.has_legit_tag": {
+            "fields": {
+                "threat_severity.data.has_legit_tag": "term"
+            },
+            "desc": "按字段 threat_severity.data.has_legit_tag 查询",
+            "type": "精确搜索",
+            "example": "threat_severity.data.has_legit_tag=\"true\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.data.num_av_detections": {
+            "fields": {
+                "threat_severity.data.num_av_detections": "range"
+            },
+            "desc": "按字段 threat_severity.data.num_av_detections 查询",
+            "type": "范围搜索",
+            "example": "threat_severity.data.num_av_detections=\"0-100\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.data.num_gav_detections": {
+            "fields": {
+                "threat_severity.data.num_gav_detections": "range"
+            },
+            "desc": "按字段 threat_severity.data.num_gav_detections 查询",
+            "type": "范围搜索",
+            "example": "threat_severity.data.num_gav_detections=\"0-100\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.data.popular_threat_category": {
+            "fields": {
+                "threat_severity.data.popular_threat_category": "match_phrase"
+            },
+            "desc": "按字段 threat_severity.data.popular_threat_category 查询",
+            "type": "模糊搜索",
+            "example": "threat_severity.data.popular_threat_category=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.data.type_tag": {
+            "fields": {
+                "threat_severity.data.type_tag": "term"
+            },
+            "desc": "按字段 threat_severity.data.type_tag 查询",
+            "type": "精确搜索",
+            "example": "threat_severity.data.type_tag=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.last_analysis_date": {
+            "fields": {
+                "threat_severity.last_analysis_date": "range"
+            },
+            "desc": "按字段 threat_severity.last_analysis_date 查询",
+            "type": "范围搜索",
+            "example": "threat_severity.last_analysis_date=\"2026/07/01 00:00:00-2026/07/01 23:59:59\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.level": {
+            "fields": {
+                "threat_severity.level": "term"
+            },
+            "desc": "按字段 threat_severity.level 查询",
+            "type": "精确搜索",
+            "example": "threat_severity.level=\"HIGH\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.level_description": {
+            "fields": {
+                "threat_severity.level_description": "match_phrase"
+            },
+            "desc": "按字段 threat_severity.level_description 查询",
+            "type": "模糊搜索",
+            "example": "threat_severity.level_description=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.level_raw": {
+            "fields": {
+                "threat_severity.level": "range"
+            },
+            "desc": "按字段 threat_severity.level 查询(数值范围版,用于兼容历史数据中 level=0/1/2/3/4 等)",
+            "type": "范围搜索",
+            "example": "threat_severity.level_raw=\"2-2\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "threat_severity.version": {
+            "fields": {
+                "threat_severity.version": "range"
+            },
+            "desc": "按字段 threat_severity.version 查询",
+            "type": "范围搜索",
+            "example": "threat_severity.version=\"0-10\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "times_submitted": {
+            "fields": {
+                "times_submitted": "range"
+            },
+            "desc": "按字段 times_submitted 查询",
+            "type": "范围搜索",
+            "example": "times_submitted=\"0-100\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "tlsh": {
+            "fields": {
+                "sim_hash.tlsh": "fuzzy_tlsh"
+            },
+            "desc": "使用TLSH相似哈希搜索",
+            "type": "模糊搜索",
+            "example": "tlsh=\"T1B2741282EA88DB8CDF7E01B088C3CC43073224E54A9D674BB9DE16147FE6B99565F11D\"",
+            "class": "sim_hash",
+            "class_desc": "基础字段通用查询"
+        },
+        "trid.file_type": {
+            "fields": {
+                "trid.file_type": "match_phrase"
+            },
+            "desc": "按字段 trid.file_type 查询",
+            "type": "模糊搜索",
+            "example": "trid.file_type=\"...\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "trid.probability": {
+            "fields": {
+                "trid.probability": "range"
+            },
+            "desc": "按字段 trid.probability 查询",
+            "type": "范围搜索",
+            "example": "trid.probability=\"0-100\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        },
+        "unique_sources": {
+            "fields": {
+                "unique_sources": "range"
+            },
+            "desc": "按字段 unique_sources 查询",
+            "type": "范围搜索",
+            "example": "unique_sources=\"0-100\"",
+            "class": "tier1",
+            "class_desc": "基础字段通用查询"
+        }
+    }
+}

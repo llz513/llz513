@@ -1,0 +1,65 @@
+<!--
+rule_name: "NUUO NVRmini 安全漏洞（CVE-2018-14933）"
+author: "Wr"
+date: "2026-04-16"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2018/CVE-2018-14933.yaml"
+requirements: "KEV漏洞常规增补"
+cvelist: "CVE-2018-14933"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/upgrade_handle.php" state="1">stateset 2;</rule>
+<rule pat="cmd=writeuploaddir" state="2">stateset 3;</rule>
+
+<rule pat="base64_decode(" state="3" distmax="200">stateset 4;</rule>
+<rule pat="touch" state="3" distmax="200">stateset 4;</rule>
+<rule pat="ping" state="3" distmax="200">stateset 4;</rule>
+<rule pat="wget" state="3" distmax="200">stateset 4;</rule>
+<rule pat="bash" state="3" distmax="200">stateset 4;</rule>
+<rule pat="sh\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="/usr/bin" state="3" distmax="200">stateset 4;</rule>
+<rule pat="/bin" state="3" distmax="200">stateset 4;</rule>
+<rule pat="chmod" state="3" distmax="200">stateset 4;</rule>
+<rule pat="nc\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="base64" state="3" distmax="200">stateset 4;</rule>
+<rule pat="mkfifo" state="3" distmax="200">stateset 4;</rule>
+<rule pat="telnet" state="3" distmax="200">stateset 4;</rule>
+<rule pat="\Aid\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="whoami" state="3" distmax="200">stateset 4;</rule>
+<rule pat="echo" state="3" distmax="200">stateset 4;</rule>
+<rule pat="dir" state="3" distmax="200">stateset 4;</rule>
+<rule pat="ifconfig" state="3" distmax="200">stateset 4;</rule>
+<rule pat="ipconfig" state="3" distmax="200">stateset 4;</rule>
+<rule pat="curl" state="3" distmax="200">stateset 4;</rule>
+<rule pat="uname" state="3" distmax="200">stateset 4;</rule>
+<rule pat="sleep" state="3" distmax="200">stateset 4;</rule>
+<rule pat="netcat" state="3" distmax="200">stateset 4;</rule>
+<rule pat="nslookup" state="3" distmax="200">stateset 4;</rule>
+<rule pat="chown" state="3" distmax="200">stateset 4;</rule>
+<rule pat="python" state="3" distmax="200">stateset 4;</rule>
+<rule pat="perl" state="3" distmax="200">stateset 4;</rule>
+<rule pat="ruby" state="3" distmax="200">stateset 4;</rule>
+<rule pat="php" state="3" distmax="200">stateset 4;</rule>
+<rule pat="node" state="3" distmax="200">stateset 4;</rule>
+<rule pat="ip\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="hostname" state="3" distmax="200">stateset 4;</rule>
+<rule pat="pwd" state="3" distmax="200">stateset 4;</rule>
+<rule pat="cat\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="less\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="more\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="head\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="tail\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="grep" state="3" distmax="200">stateset 4;</rule>
+<rule pat="find" state="3" distmax="200">stateset 4;</rule>
+<rule pat="ls\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="dir\W" state="3" distmax="200">stateset 4;</rule>
+<rule pat="printf" state="3" distmax="200">stateset 4;</rule>
+<rule pat="/etc/passwd" state="3" distmax="200">stateset 4;</rule>
+<rule pat="/etc/shadow" state="3" distmax="200">stateset 4;</rule>
+<rule pat="exec" state="3" distmax="200">stateset 4;</rule>
+<rule pat="eval" state="3" distmax="200">stateset 4;</rule>
+<rule pat="system" state="3" distmax="200">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 0;drop</rule>

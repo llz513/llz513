@@ -1,0 +1,34 @@
+<!--
+rule_name: "Cisco多款产品 安全漏洞（CVE-2026-20045）"
+author: "cyx"
+date: "2026-08-03"
+confidence: "5/5"
+poc: "https://github.com/dkstar11q/Ashwesker-CVE-2026-20045/blob/main/CVE-2026-20045.py"
+requirements: "2026-一线需求"
+cvelist: "CVE-2026-20045"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+
+<rule pat="/cucm-uds/" state="1">stateset 2;</rule>
+<rule pat="/cucm-uds/users" state="1">stateset 2;</rule>
+<rule pat="/cmplatform/" state="1">stateset 2;</rule>
+<rule pat="/ucmuser/" state="1">stateset 2;</rule>
+<rule pat="/unity/" state="1">stateset 2;</rule>
+<rule pat="/webexcalling/" state="1">stateset 2;</rule>
+
+<rule pat="\Wquery=" state="2">stateset 3;</rule>
+
+<rule pat="OyBiYXNo" state="3" distmax="1">stateset 4;</rule>
+<rule pat="Jzsg" state="3" distmax="1">stateset 4;</rule>
+<rule pat="Mj4mM" state="3" distmax="1">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+
+<rule pat="|0d 0a|X-Forwarded-For:" state="5">stateset 6;</rule>
+<rule pat="127.0.0.1" state="6" distmax="5">stateset 7;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="7">drop; stateset 0;</rule>
+
+

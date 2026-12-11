@@ -1,0 +1,73 @@
+<!--
+rule_name: "SOURCEFORGE Adminer 代码问题漏洞（CVE-2021-21311）"
+author: "wr"
+date: "2026-06-30"
+confidence: "5/5"
+poc: "https://github.com/llhala/CVE-2021-21311"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2021-21311"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="index.php" state="1">stateset 2;</rule>
+<rule pat="adminer.php" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2" distmax="1">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="auth[driver]=elastic" state="4">stateset 5;</rule>
+<rule pat="auth%5Bdriver%5D=elastic" state="4">stateset 5;</rule>
+<rule pat="auth%5bdriver%5d=elastic" state="4">stateset 5;</rule>
+<rule pat="auth[server]=" state="5">stateset 6;</rule>
+<rule pat="auth%5Bserver%5D=" state="5">stateset 6;</rule>
+<rule pat="http://" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="https://" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="ftp://" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="tftp://" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="file://" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="gopher://" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="dict://" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="ldap://" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="http%3a%2f%2f" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="https%3a%2f%2f" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="ftp%3a%2f%2f" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="file%3a%2f%2f" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="gopher%3a%2f%2f" state="6" distmax="50">drop; stateset 0;</rule>
+<rule pat="10." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="192.168." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.16." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.17." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.18." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.19." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.20." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.21." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.22." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.23." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.24." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.25." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.26." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.27." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.28." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.29." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.30." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="172.31." state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="127.0.0.1" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="localhost" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="0.0.0.0" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="oast.pro" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="oast.live" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="oast.site" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="oast.online" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="oast.fun" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="oast.me" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="burpcollaborator.net" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="interact.sh" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="canarytokens.com" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="dnslog.cn" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="ceye.io" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="::1" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat=".internal" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat=".local" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat=".corp" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat=".intranet" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="%31%36%39%2e%32%35%34" state="6" distmax="50">drop;stateset 0;</rule>
+<rule pat="%31%32%37%2e%30%2e%30%2e%31" state="6" distmax="50">drop;stateset 0;</rule>

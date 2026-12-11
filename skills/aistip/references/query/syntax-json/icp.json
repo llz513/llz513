@@ -1,0 +1,66 @@
+  {
+  "icp_latest_index": {
+    "unit_name": {
+      "fields": {
+        "unit_name": "match_phrase"
+      },
+      "desc": "使用备案单位名称搜索",
+      "type": "模糊搜索",
+      "example": "unit_name=\"公司\"",
+      "class":"icp",
+      "class_desc":"查询icp备案信息"
+    },
+    "main_licence": {
+      "fields": {
+        "main_licence": "term"
+      },
+      "desc": "使用主体备案号搜索",
+      "type": "精确搜索",
+      "example": "main_licence=\"沪ICP备xxxxxxxx号\"",
+      "class":"icp",
+      "class_desc":"查询icp备案信息"
+    },
+    "service_licence": {
+      "fields": {
+        "service_licence": "term"
+      },
+      "desc": "使用网站层级备案号搜索",
+      "type": "精确搜索",
+      "example": "service_licence=\"沪ICP备xxxxxxxx号-1\"",
+      "class":"icp",
+      "class_desc":"查询icp备案信息"
+    },
+    "domain": {
+      "fields": {
+        "domain.keyword": "term",
+        "home_site.keyword": "term"
+      },
+      "desc": "使用完整域名搜索",
+      "type": "精确搜索",
+      "example": "domain=\"www.example.com\"",
+      "class":"icp",
+      "class_desc":"查询icp备案信息"
+    },
+    "domain.suffix": {
+      "fields": {
+        "domain.suffix": "term"
+      },
+      "desc": "使用域名后缀搜索",
+      "type": "精确搜索",
+      "example": "domain.suffix=\"example.com\"",
+      "class":"icp",
+      "class_desc":"查询icp备案信息"
+    },
+    "domain.contains": {
+      "fields": {
+        "domain": "match_phrase",
+        "home_site": "match_phrase"
+      },
+      "desc": "使用域名包含字符串搜索",
+      "type": "模糊搜索",
+      "example": "domain.contains=\"example\"",
+      "class":"icp",
+      "class_desc":"查询icp备案信息"
+    }
+  }
+}

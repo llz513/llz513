@@ -1,0 +1,44 @@
+<!--
+rule_name: "Massimo Melina HFS 授权问题漏洞（CVE-2026-97360）"
+author: "cyx"
+date: "2026-10-21"
+confidence: "5/5"
+poc: "https://github.com/wgetnz/hfs2/blob/master/advisories/hfs2-template-macro-missing-authorization/README.md"
+requirements: "2026-满分漏洞增补"
+cvelist: "CVE-2026-97360"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0,1">stateset 1; </rule>
+<rule pat="/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|Content-Type:" state="3">stateset 4;</rule>
+<rule pat="multipart/form-data;" state="4">stateset 5;</rule>
+<rule pat="|0d 0a|" state="4">stateset 0;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">stateset 6;</rule>
+
+<rule pat="|0d 0a|--" state="6">stateset 7;</rule>
+<rule pat="\Wfilename=" state="7">stateset 8;</rule>
+
+<rule pat="|0d 0a|" state="8">stateset 0;</rule>
+<rule pat="{.load|7C|" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="{.save|7C|" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="{.append|7C|" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="{.delete|7C|" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="{.exists|7C|" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="{.filesize|7C|" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="{.mkdir|7C|" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="{.rename|7C|" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="{.move|7C|" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="{.copy|7C|" state="8" distmax="40">drop; stateset 0;</rule>
+
+<rule pat="{.chr|7C|92.}" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="{.chr|7C|58.}" state="8" distmax="40">drop; stateset 0;</rule>
+
+<rule pat="%7b.load%7c" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="%7b.save%7c" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="%7b.append%7c" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="%7b.delete%7c" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="%7b.exists%7c" state="8" distmax="40">drop; stateset 0;</rule>
+<rule pat="%7b.mkdir%7c" state="8" distmax="40">drop; stateset 0;</rule>

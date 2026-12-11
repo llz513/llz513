@@ -1,0 +1,21 @@
+<!--
+rule_name: "wr_IBM Langflow OSS 代码注入漏洞（CVE-2026-17632）"
+author: "wr"
+date: "2026-09-23"
+confidence: "5/5"
+poc: "https://github.com/Oscar-Collado/langflow-CVE-2026-17633-PoC"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-17632"
+Remark: "无"
+-->
+
+<fwd pat="POST|20|" offset="0">stateset 1;</fwd>
+<fwd pat="/api/v1/agentic/assist" state="1">stateset 2;</fwd>
+<bwd pat="component_code" state="2" case="1">stateset 3;</bwd>
+<bwd pat="__builtins__|5b 22|" state="3" case="1">drop; stateset 0;</bwd>
+<bwd pat="__builtins__|5b 5c 22|" state="3" case="1">drop; stateset 0;</bwd>
+<bwd pat="__builtins__|5b 27|" state="3" case="1">drop; stateset 0;</bwd>
+<bwd pat="__builtins__|5b 5c 27|" state="3" case="1">drop; stateset 0;</bwd>
+<bwd pat="vars|28 29 5b 22|__builtins__" state="3" case="1">drop; stateset 0;</bwd>
+<bwd pat="vars|28 29 5b 5c 22|__builtins__" state="3" case="1">drop; stateset 0;</bwd>
+<bwd pat="__import__" state="3" case="1">drop; stateset 0;</bwd>

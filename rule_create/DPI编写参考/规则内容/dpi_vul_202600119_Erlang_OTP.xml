@@ -1,0 +1,17 @@
+<!--
+rule_name: "Erlang/OTP 访问控制错误漏洞（CVE-2025-32433）"
+author: "wr"
+date: "2026-05-28"
+confidence: "5/5"
+poc: "https://github.com/ProDefense/CVE-2025-32433/tree/main"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2025-32433"
+Remark: "无"
+-->
+
+<rule pat="|62 00 00 00 00 00 00 00 04|exec">stateset 1;</rule>
+<rule pat="os:cmd" state="1">stateset 2;</rule>
+<rule pat="file:" state="1">stateset 2;</rule>
+<rule pat="base64:decode" state="1">stateset 2;</rule>
+<rule pat="rpc:call" state="1">stateset 2;</rule>
+<rule pat="|2e|" state="2" distmax="200">drop</rule>

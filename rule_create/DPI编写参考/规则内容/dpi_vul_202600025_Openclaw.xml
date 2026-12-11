@@ -1,0 +1,32 @@
+<!--
+rule_name: "OpenClaw 访问控制错误漏洞(CVE-2026-28472)"
+author: "Cyx"
+date: "2026-03-25"
+confidence: "5/5"
+poc: ""
+requirements: "2026-AI相关漏洞增补"
+cvelist: "CVE-2026-28472"
+Remark: "检测思路：对18789端口的请求进行auth.token=特征匹配，若后面连续数据小于20字节则判定为无效token，是漏洞利用攻击"
+-->
+
+<rule pat="POST|20|">
+    connection_dest_port r4;
+    eq r4 18789
+        stateset 1;
+</rule>
+<rule pat="GET|20|">
+    connection_dest_port r4;
+    eq r4 18789
+        stateset 1;
+</rule>
+
+<rule pat="/gateway" state="1">stateset 2;</rule>
+
+<rule pat="?auth.token=" state="2" distmax="5">stateset 21;</rule>
+<rule pat="|20|HTTP/" state="21" distmax="20">stateset 22;</rule>
+<rule pat="|0d 0a 0d 0a|" state="22">drop; stateset 0;</rule>
+
+<rule pat="|0d 0a|Cookie:" state="2">stateset 32;</rule>
+<rule pat="auth.token=" state="32" distmax="5">stateset 33;</rule>
+<rule pat="|0d 0a|" state="33" distmax="20">drop; stateset 0;</rule>
+

@@ -1,0 +1,32 @@
+<!--
+rule_name: "MajorDoMo thumb.php 未授权RCE漏洞(CNVD-2024-02175)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CNVD-2024-02175"
+Remark: "无"
+-->
+
+
+<rule pat="/modules/thumb/thumb.php">stateset 1;</rule>
+<rule pat="transport|3d|" state="1">stateset 2;</rule>
+<rule pat="touch" state="2">stateset 0;drop;</rule>
+<rule pat="wget" state="2">stateset 0;drop;</rule>
+<rule pat="bash" state="2">stateset 0;drop;</rule>
+<rule pat="sh\W" state="2">stateset 0;drop;</rule>
+<rule pat="/usr/bin" state="2">stateset 0;drop;</rule>
+<rule pat="/bin" state="2">stateset 0;drop;</rule>
+<rule pat="chmod" state="2">stateset 0;drop;</rule>
+<rule pat="nc\W" state="2">stateset 0;drop;</rule>
+<rule pat="base64" state="2">stateset 0;drop;</rule>
+<rule pat="mkfifo" state="2">stateset 0;drop;</rule>
+<rule pat="telnet" state="2">stateset 0;drop;</rule>
+<rule pat="\Wid\W" state="2">stateset 0;drop;</rule>
+<rule pat="whoami" state="2">stateset 0;drop;</rule>
+<rule pat="dir" state="2">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="2">stateset 0;drop;</rule>
+<rule pat="uname" state="2">stateset 0;drop;</rule>
+<rule pat="curl" state="2">stateset 0;drop;</rule>
+<rule pat="sleep" state="2">stateset 0;drop;</rule>

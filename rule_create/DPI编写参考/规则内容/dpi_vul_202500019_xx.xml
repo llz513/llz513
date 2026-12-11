@@ -1,0 +1,26 @@
+<!--
+rule_name: "XStream 反序列化漏洞(CVE-2021-39139)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-39139"
+Remark: "无"
+-->
+
+
+<rule pat="|3c|linked|2d|hash|2d|set">stateset 1</rule>
+<rule pat="|7b 22|linked|2d|hash|2d|set">stateset 2</rule>
+<rule pat="com|2e|sun|2e|org|2e|apache|2e|xalan|2e|internal|2e|xsltc|2e|trax|2e|TemplatesImpl" state="1">pg</rule>
+<rule pat="|5f|bytecodes" state="1">pg</rule>
+<rule pat="|2e 2e 2f|" state="1">pg</rule>
+<rule pat="|3c 2f|dynamic-proxy|3e|" state="1">
+pgall;
+drop "CVE-2021-39139_1";
+pgreset;
+</rule>
+<rule pat="com|2e|sun|2e|org|2e|apache|2e|xalan|2e|internal|2e|xsltc|2e|trax|2e|TemplatesImpl" state="2">stateset 3</rule>
+<rule pat="|5f|bytecodes" state="3">stateset 4</rule>
+<rule pat="byte|2d|array" state="4">stateset 5</rule>
+<rule pat="|7d 7d 7d|" state="5">stateset 0;drop "CVE-2021-39139_2";</rule>

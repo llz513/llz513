@@ -1,0 +1,19 @@
+<!--
+rule_name: "赛蓝企业管理系统GetCssFile任意文件读取漏洞(SDVD-2024-0067)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0067"
+Remark: "无"
+-->
+
+
+<rule pat="/Utility/GetCssFile">stateset 1;</rule>
+<rule pat="\WfilePath=" state="1">stateset 2;</rule>
+<rule pat="|2e 2e 2f|" state="2" dist="0,20">stateset 0;drop;</rule>
+<rule pat="/etc/" state="2" dist="0,20">stateset 0;drop;</rule>
+<rule pat="/proc/" state="2" dist="0,20">stateset 0;drop;</rule>
+<rule pat="|3a 2f|" state="2" dist="0,20">stateset 0;drop;</rule>
+<rule pat="|3a 5c|" state="2" dist="0,20">stateset 0;drop;</rule>

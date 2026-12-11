@@ -1,0 +1,39 @@
+<!--
+rule_name: "Splunk Cloud Platform和Splunk Enterprise 访问控制错误漏洞（CVE-2026-20253）"
+author: "cyx"
+date: "2026-06-17"
+confidence: "5/5"
+poc: "https://github.com/ROCm/aiter/issues/3076"
+requirements: "2026-应急团队高危漏洞增补"
+cvelist: "CVE-2026-20253"
+Remark: ""
+-->
+
+
+
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+<rule pat="/splunkd/__raw/v1/postgres/recovery/backup" state="1">stateset 2;</rule>
+<rule pat="/splunkd/__raw/v1/postgres/recovery/restore" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+
+<rule pat="{" state="4">stateset 5; load r5 0x10;</rule>
+
+<rule pat="\Wdatabase\W">
+    !lt r5 0x10
+        or r5 0x1;
+</rule>
+
+<rule pat="\WbackupFile\W" state="5">stateset 6;</rule>
+<rule pat="\W/etc/" state="6" distmax="10">stateset 7;</rule>
+<rule pat="\W/tmp/" state="6" distmax="10">stateset 7;</rule>
+<rule pat="\W/usr/" state="6" distmax="10">stateset 7;</rule>
+<rule pat="../" state="6" distmax="10">stateset 7;</rule>
+
+<rule pat="}" state="7">
+    eq r5 0x11
+        drop;
+</rule>

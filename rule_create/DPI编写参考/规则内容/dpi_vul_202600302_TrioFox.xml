@@ -1,0 +1,23 @@
+<!--
+rule_name: "wr_TrioFox 安全漏洞（CVE-2025-12480）"
+author: "wr"
+date: "2026-09-17"
+confidence: "5/5"
+poc: "https://github.com/ortod0x/vulnerability-poc-repository/tree/main/2025/CVE-2025-12480"
+requirements: "2026-KEV漏洞常规增补"
+cvelist: "CVE-2025-12480"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/InitialConfig.aspx" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/AjaxUserFactory.ashx" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/AjaxServiceProviderConfigure.ashx" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="AdminUsername=" state="4">stateset 5;</rule>
+<rule pat="AdminPassword=" state="4">stateset 6;</rule>
+<rule pat="AdminPassword=" state="5">drop; stateset 0;</rule>
+<rule pat="AdminUsername=" state="6">drop; stateset 0;</rule>
+<rule pat="tenantName=" state="4">drop; stateset 0;</rule>
+<rule pat="wizardStep=" state="4">drop; stateset 0;</rule>

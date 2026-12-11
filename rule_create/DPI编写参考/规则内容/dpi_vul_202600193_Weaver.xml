@@ -1,0 +1,50 @@
+<!--
+rule_name: "wr_泛微e-cology v9 SQL注入漏洞（CNVD-2023-12632）"
+author: "wr"
+date: "2026-07-23"
+confidence: "5/5"
+poc: ""
+requirements: "2026-勒索专项漏洞增补"
+cvelist: "CNVD-2023-12632"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; </rule>
+<rule pat="/mobile/plugin/browser.jsp" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="isDis=" state="4">stateset 5;</rule>
+<rule pat="browserTypeId=" state="5">stateset 6;</rule>
+<rule pat="keyword=" state="6">stateset 7;</rule>
+<rule pat="%25" state="7" distmax="50">stateset 8;</rule>
+<rule pat="%25" state="8" distmax="50">stateset 9;</rule>
+<rule pat="%25" state="9" distmax="50">drop;stateset 0;</rule>
+<rule pat="%2525" state="7" distmax="100">drop;stateset 0;</rule>
+<rule pat="%25%32%" state="7" distmax="100">drop;stateset 0;</rule>
+<rule pat="%25%33%" state="7" distmax="100">drop;stateset 0;</rule>
+<rule pat="%25%36%" state="7" distmax="100">drop;stateset 0;</rule>
+<rule pat="%25%32%35" state="7" distmax="100">drop;stateset 0;</rule>
+<rule pat="%25%32%37" state="7" distmax="100">drop;stateset 0;</rule>
+<rule pat="%25%32%30" state="7" distmax="100">drop;stateset 0;</rule>
+<rule pat="union" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="substr" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="ascii" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="outfile" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="updatexml" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="extractvalue" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="sleep" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="rand" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="concat" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="select" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="create" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="update" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="delete" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="insert" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="into" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="from" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="and" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="load" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="char" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="waitfor" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="md5" state="7" distmax="2048">drop;stateset 0;</rule>
+<rule pat="xp_" state="7" distmax="2048">drop;stateset 0;</rule>

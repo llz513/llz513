@@ -1,0 +1,55 @@
+<!--
+rule_name: "帆软 FineReport 命令注入漏洞(CNVD-2025-30834)-1"
+author: "Cyx"
+date: "Unkown"
+confidence: "3/5"
+poc: "https://mp.weixin.qq.com/s/RqWLLFcCwxQ8j2dHV_U4kg"
+requirements: "25年高危漏洞增补计划"
+cvelist: "CNVD-2025-30834"
+Remark: "检测sql注入，基于漏洞原理编写，支持拦截"
+-->
+
+<rule pat="GET">stateset 1; load r7 0;</rule>
+<rule pat="/largedataset/export/excel" state="1">stateset 2;</rule>
+
+<rule pat="functionParams=" >or r7 0x1;</rule>
+<rule pat="|0d 0a|functionParams:" >or r7 0x1;</rule>
+<rule pat="__parameters__=">or r7 0x10;</rule>
+<rule pat="|0d 0a|__parameters__:">or r7 0x10;</rule>
+<rule pat="?params=">or r7 0x100;</rule>
+<rule pat="&amp;params=">or r7 0x100;</rule>
+<rule pat="|0d 0a|params:">or r7 0x100;</rule>
+<rule pat="|0d 0a|sessionID:">or r7 0x1000;</rule>
+
+<rule pat="LargeDatasetExcelExportJS" state="2">stateset 3;</rule>
+<rule pat="sql" state="3">stateset 4;</rule>
+
+<rule pat="CONCATENATE" state="4">stateset 5;</rule>
+<rule pat="union" state="4">stateset 5;</rule>
+<rule pat="substr" state="4">stateset 5;</rule>
+<rule pat="ascii" state="4">stateset 5;</rule>
+<rule pat="sleep" state="4">stateset 5;</rule>
+<rule pat="outfile" state="4">stateset 5;</rule>
+<rule pat="updatexml" state="4">stateset 5;</rule>
+<rule pat="extractvalue" state="4">stateset 5;</rule>
+<rule pat="rand" state="4">stateset 5;</rule>
+<rule pat="concat" state="4">stateset 5;</rule>
+<rule pat="select" state="4">stateset 5;</rule>
+<rule pat="create" state="4">stateset 5;</rule>
+<rule pat="update" state="4">stateset 5;</rule>
+<rule pat="delete" state="4">stateset 5;</rule>
+<rule pat="insert" state="4">stateset 5;</rule>
+<rule pat="into" state="4">stateset 5;</rule>
+<rule pat="from" state="4">stateset 5;</rule>
+<rule pat="and" state="4">stateset 5;</rule>
+<rule pat="load" state="4">stateset 5;</rule>
+<rule pat="char" state="4">stateset 5;</rule>
+<rule pat="waitfor" state="4">stateset 5;</rule>
+<rule pat="md5" state="4">stateset 5;</rule>
+<rule pat="xp_" state="4">stateset 5;</rule>
+<rule pat="\Wor\W" state="4">stateset 5;</rule>
+<rule pat="\Wlog\W" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">
+    eq r7 0x1111
+        drop;
+</rule>

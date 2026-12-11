@@ -1,0 +1,21 @@
+<!--
+rule_name: "昂捷CRM Cwsfiledown任意文件读取漏洞(SDVD-2024-0096)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0096"
+Remark: "无"
+-->
+
+
+<rule pat="EnjoyRMIS_WS/WS/FileDown/cwsfiledown.asmx">stateset 1;</rule>
+<rule pat="&lt;DownFileBytes" state="1">stateset 2;</rule>
+<rule pat="&lt;sFileName&gt;" state="2">stateset 3;</rule>
+<rule pat="\a|3a 2f|" state="3" dist="0,50">stateset 0;drop;</rule>
+<rule pat="\a|3a 5c|" state="3" dist="0,50">stateset 0;drop;</rule>
+<rule pat="|2e 2e 2f|" state="3" dist="0,50">stateset 0;drop;</rule>
+<rule pat="\Wwin.config" state="3" dist="0,50">stateset 0;drop;</rule>
+<rule pat="|2f|etc|2f|" state="3" dist="0,50">stateset 0;drop;</rule>
+<rule pat="|2f|proc|2f|" state="3" dist="0,50">stateset 0;drop;</rule>

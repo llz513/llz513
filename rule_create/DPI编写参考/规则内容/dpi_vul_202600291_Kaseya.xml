@@ -1,0 +1,44 @@
+<!--
+rule_name: "Kaseya VSA ConnectWise ManagedITSync SQL注入漏洞（CVE-2017-18362）"
+author: "cyx"
+date: "2026-09-11"
+confidence: "5/5"
+poc: "https://github.com/kbni/owlky"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2017-18362"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+
+<rule pat="/ManagedIT.asmx|20|HTTP/" state="1">stateset 11;</rule>
+<rule pat="|0d 0a|SOAPAction:" state="11">stateset 12;</rule>
+<rule pat="ExecuteSQL" state="12" distmax="50">stateset 13;</rule>
+<rule pat="GetDataSet" state="12" distmax="50">stateset 13;</rule>
+<rule pat="GetAgentInformation" state="12" distmax="50">stateset 13;</rule>
+<rule pat="AddOrganization" state="12" distmax="50">stateset 13;</rule>
+<rule pat="UpdateAgent" state="12" distmax="50">stateset 13;</rule>
+
+<rule pat="ManagedIT.asmx/ExecuteSQL|20|" state="1">stateset 21;</rule>
+<rule pat="ManagedIT.asmx/ExecuteSQL|3F|" state="1">stateset 21;</rule>
+<rule pat="ManagedIT.asmx/GetDataSet|20|" state="1">stateset 21;</rule>
+<rule pat="ManagedIT.asmx/GetDataSet|3F|" state="1">stateset 21;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="13">stateset 14;</rule>
+<rule pat="|0d 0a 0d 0a|" state="21">stateset 22;</rule>
+
+<rule pat="&lt;soap:Envelope" state="14">stateset 15;</rule>
+<rule pat="&lt;sql&gt;" state="15">stateset 16;</rule>
+<rule pat="&lt;agentGuid&gt;" state="15">stateset 16;</rule>
+
+<rule pat="\Wsql=" state="22">stateset 16;</rule>
+<rule pat="&amp;sql=" state="22">stateset 16;</rule>
+
+<rule pat="EXEC\W" state="16" distmax="50">drop; stateset 0;</rule>
+<rule pat="UPDATE\W" state="16" distmax="50">drop; stateset 0;</rule>
+<rule pat="SELECT\W" state="16" distmax="50">drop; stateset 0;</rule>
+<rule pat="WAITFOR\W" state="16" distmax="50">drop; stateset 0;</rule>
+<rule pat="CONVERT(" state="16" distmax="50">drop; stateset 0;</rule>
+<rule pat="CAST(" state="16" distmax="50">drop; stateset 0;</rule>
+<rule pat="\WAND\W" state="16" distmax="50">drop; stateset 0;</rule>
+<rule pat="\WOR\W" state="16" distmax="50">drop; stateset 0;</rule>

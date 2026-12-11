@@ -1,0 +1,18 @@
+<!--
+rule_name: "Nginx UI 安全漏洞（CVE-2026-33032）"
+author: "Cyx"
+date: "2026-04-16"
+confidence: "5/5"
+poc: ""
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-33032"
+Remark: "无"
+-->
+<rule pat="POST|20|">stateset 1; load r5 0x0;</rule>
+<rule pat="GET|20|">stateset 1; load r5 0x0;</rule>
+<rule pat="/mcp_message?sessionId=" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">setdrop;</rule >
+
+<rule pat="|0d 0a|Cookie:">stateset 4;</rule>
+<rule pat="token=" state="4" distmax="5">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">clrdrop</rule>

@@ -1,0 +1,34 @@
+<!--
+rule_name: "Microsoft Exchange Server 代码注入漏洞（CVE-2021-28480）"
+author: "cyx"
+date: "2026-06-15"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/6e407152616cdde14f3e43a44ba1a9ebe6baa042/http/cves/2021/CVE-2021-28480.yaml"
+requirements: "2026-XDR需求增补"
+cvelist: "CVE-2021-28480"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; load r5 0x0;</rule>
+
+<rule pat="/owa/" state="1" distmax="2">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3; </rule>
+
+<rule pat="|0d 0a|Cookie:" state="3">stateset 4; or r5 0x11; </rule>
+<rule pat="X-BackEndCookie=" state="4">
+    eq r5 0x11
+        stateset 5; 
+</rule>
+<rule pat="|0d 0a|">
+    eq r5 0x11
+        stateset 0;
+</rule>
+
+<rule pat="=rJqNiZqNgY" state="5" distmax="2">
+    eq r5 0x11
+        load r5 0x0
+        stateset 6;
+</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0; </rule>
+

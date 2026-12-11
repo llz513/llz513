@@ -1,0 +1,98 @@
+
+<!--
+rule_name: "TVT数码科技 TVT NVMS-1000 路径遍历漏洞（CVE-2019-20085）"
+author: "Cyx"
+date: "2026-04-29"
+confidence: "5/5"
+poc: "https://github.com/AleDiBen/NVMS1000-Exploit/blob/master/nvms.py"
+requirements: "2026-KEV常规增补"
+cvelist: "CVE-2019-20085"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/" state="1" distmax="1">stateset 3;</rule>
+
+<rule pat="%25%2532%2565%25%2532%2565/" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%25%2532%2565/" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%25%32%65%25%32%65%25%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%25%32%65%25%32%65%/" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32%65%%32%65%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32%65%%32%65/" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%%32%65%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%%32%65/" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32%65.%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32%65./" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%2%65%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%2%65/" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2%65.%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2%65./" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%%32e%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%%32e/" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32e.%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32e./" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E 2E 2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E 2E 5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E 2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E 2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E|%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E|%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E 5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E 5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E|%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E|%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%c0%af" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%c1%1c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%c0%af" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%c1%1c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%c0%af" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%c1%1c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%c0%af" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%c1%1c" state="3" distmax="5">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule >
+<rule pat="|0d 0a 0d 0a|" state="5">drop; stateset 0;</rule >

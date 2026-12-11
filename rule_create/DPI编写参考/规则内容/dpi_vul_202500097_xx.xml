@@ -1,0 +1,20 @@
+<!--
+rule_name: "泛微云桥(e-Bridge)系统接口addResume存在任意文件上传漏洞(SDVD-2024-0074)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0074"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/wxclient/app/recruit/resume/addResume" state="1">stateset 2;</rule>
+<rule pat="fileElementId=" state="2">stateset 3;</rule>
+<rule pat="multipart/form-data" state="3">stateset 4;</rule>
+<rule pat="Content-Disposition" state="4">stateset 5;</rule>
+<rule pat="filename=" state="5">stateset 6;</rule>
+<rule pat=".jspx" state="6">stateset 0;drop;</rule>
+<rule pat=".jsp" state="6">stateset 0;drop;</rule>

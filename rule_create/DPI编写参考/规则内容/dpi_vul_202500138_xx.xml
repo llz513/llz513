@@ -1,0 +1,14 @@
+<!--
+rule_name: "Adobe ColdFusion反序列化漏洞(CVE-2018-15959)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2018-15959"
+Remark: "无"
+-->
+
+
+<rule pat="|AC ED 00 05|"> stateset 1; </rule>
+<rule pat="org.apache.commons.beanutils" state="1"> stateset 0;drop; </rule>

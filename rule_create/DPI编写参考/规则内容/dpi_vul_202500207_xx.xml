@@ -1,0 +1,18 @@
+<!--
+rule_name: "检测到泛微 V9.5 uploadify 任意文件上传漏洞(CVE-2023-2648)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-2648"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="|2F|inc|2F|jquery|2F|uploadify|2F|uploadify.php" state="1">stateset 2</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 3</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4</rule>
+<rule pat="filename=" state="4">stateset 5;</rule>
+<rule pat=".php." state="5">drop</rule>

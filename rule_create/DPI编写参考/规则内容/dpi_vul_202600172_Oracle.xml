@@ -1,0 +1,40 @@
+<!--
+rule_name: "Oracle Payments 安全漏洞（CVE-2026-46817）"
+author: "cyx"
+date: "2026-07-07"
+confidence: "5/5"
+poc: "https://www.helpnetsecurity.com/2026/06/30/oracle-payments-cve-2026-46817-exploitation/"
+requirements: "2026-安全周报28期增补""
+cvelist: "CVE-2026-46817"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/OA_HTML/ibytransmit" state="1">stateset 2;</rule>
+<rule pat="/oracle/payments" state="1">stateset 2;</rule>
+<rule pat="/OA_HTML/jsp/iby" state="1">stateset 2;</rule>
+<rule pat="/pls/ib" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="&lt;DeliveryRequest&gt;" state="4">stateset 5;</rule>
+<rule pat="&lt;TransmissionOption&gt;" state="5">stateset 6;</rule>
+<rule pat="oracle.apps.iby.net.FilePullFunction" state="6">stateset 7;</rule>
+
+<rule pat="transmit" state="7">stateset 8;</rule>
+<rule pat="FULL_FILE_PATH" state="8">stateset 9;</rule>
+
+<rule pat="/etc" state="9">drop; stateset 0;</rule>
+<rule pat="/bin" state="9">drop; stateset 0;</rule>
+<rule pat="/tmp" state="9">drop; stateset 0;</rule>
+<rule pat="/root" state="9">drop; stateset 0;</rule>
+<rule pat="/opt" state="9">drop; stateset 0;</rule>
+<rule pat="/usr" state="9">drop; stateset 0;</rule>
+<rule pat="/var" state="9">drop; stateset 0;</rule>
+<rule pat="/lib" state="9">drop; stateset 0;</rule>
+<rule pat="/home" state="9">drop; stateset 0;</rule>
+<rule pat="/boot" state="9">drop; stateset 0;</rule>
+<rule pat="/dev" state="9">drop; stateset 0;</rule>
+<rule pat="/proc" state="9">drop; stateset 0;</rule>
+<rule pat="/sys" state="9">drop; stateset 0;</rule>

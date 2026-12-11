@@ -1,0 +1,74 @@
+<!--
+rule_name: "Microsoft Exchange Server 安全漏洞（CVE-2023-21529）"
+author: "wr"
+date: "2026-07-09"
+confidence: "5/5"
+poc: "https://github.com/tr1pl3ight/CVE-2023-21529-POC"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2023-21529"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;load r5 0;</rule>
+<rule pat="/autodiscover/autodiscover.json" state="1">
+or r5 0x01;
+stateset 2;
+</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">
+stateset 3;
+</rule>
+<rule pat="&lt;s:Envelope" state="3">
+or r5 0x02;
+eq r5 0x0F
+drop;
+</rule>
+<rule pat="creationXml" state="3">
+or r5 0x04;
+eq r5 0x0F
+drop;
+</rule>
+<rule pat="ZXJpYWxpemF0aW9uVmVyc2lvb" state="3">
+or r5 0x08;
+eq r5 0x0F
+drop;
+</rule>
+<rule pat="lcmlhbGl6YXRpb25WZXJzaW9u" state="3">
+or r5 0x08;
+eq r5 0x0F
+drop;
+</rule>
+<rule pat="VyaWFsaXphdGlvblZlcnNpb2" state="3">
+or r5 0x08;
+eq r5 0x0F
+drop;
+</rule>
+<rule pat="eXN0ZW0uTWFuYWdlbWVudC5BdXRvbWF0aW9uLlJ1bnNwYWNlcy5QU1RocmVhZE9wdGlvbn" state="3">
+or r5 0x08;
+eq r5 0x0F
+drop;
+</rule>
+<rule pat="5c3RlbS5NYW5hZ2VtZW50LkF1dG9tYXRpb24uUnVuc3BhY2VzLlBTVGhyZWFkT3B0aW9uc" state="3">
+or r5 0x08;
+eq r5 0x0F
+drop;
+</rule>
+<rule pat="lzdGVtLk1hbmFnZW1lbnQuQXV0b21hdGlvbi5SdW5zcGFjZXMuUFNUaHJlYWRPcHRpb25z" state="3">
+or r5 0x08;
+eq r5 0x0F
+drop;
+</rule>
+<rule pat="cHBsaWNhdGlvbkFyZ3VtZW50c" state="3">
+or r5 0x08;
+eq r5 0x0F
+drop;
+</rule>
+<rule pat="wcGxpY2F0aW9uQXJndW1lbnRz" state="3">
+or r5 0x08;
+eq r5 0x0F
+drop;
+</rule>
+<rule pat="BwbGljYXRpb25Bcmd1bWVudH" state="3">
+or r5 0x08;
+eq r5 0x0F
+drop;
+</rule>

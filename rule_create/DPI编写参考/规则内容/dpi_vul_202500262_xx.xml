@@ -1,0 +1,20 @@
+<!--
+rule_name: "Fastjson 远程代码执行漏洞（CNNVD-201907-699）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CNNVD-201907-699"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="application/json" state="1">stateset 2;</rule>
+<rule pat="|7B|" state="2">stateset 3;</rule>
+<rule pat="@type" state="3">stateset 4;</rule>
+<rule pat="com.sun.rowset.JdbcRowSetImpl" state="4">stateset 5;</rule>
+<rule pat="dataSourceName" state="5">stateset 6;</rule>
+<rule pat="rmi://" state="6" distmax="5">stateset 7;</rule>
+<rule pat="|7D|" state="7">stateset 0;drop;</rule>

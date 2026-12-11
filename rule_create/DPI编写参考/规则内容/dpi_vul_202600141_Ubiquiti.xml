@@ -1,0 +1,137 @@
+<!--
+rule_name: "Ubiquiti UniFi OS Server 安全漏洞（CVE-2026-34908）"
+author: "wr"
+date: "2026-06-11"
+confidence: "5/5"
+poc: "https://github.com/BishopFox/CVE-2026-34908-check"
+requirements: "2026-满分漏洞 常规增补"
+cvelist: "CVE-2026-34908"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/api/auth/validate-sso/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 0;</rule>
+<rule pat="..%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%2e" state="2">stateset 0; drop;</rule>
+<rule pat="%252e" state="2">stateset 0; drop;</rule>
+<rule pat="..;/" state="2">stateset 0; drop;</rule>
+<rule pat=";/" state="2">stateset 0; drop;</rule>
+<rule pat="%3b/" state="2">stateset 0; drop;</rule>
+<rule pat="%253b/" state="2">stateset 0; drop;</rule>
+<rule pat=";%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%3b%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%253b%252f" state="2">stateset 0; drop;</rule>
+<rule pat=";/." state="2">stateset 0; drop;</rule>
+<rule pat=";%2f." state="2">stateset 0; drop;</rule>
+<rule pat="%3b%2f." state="2">stateset 0; drop;</rule>
+<rule pat=";//" state="2">stateset 0; drop;</rule>
+<rule pat=";%2f%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%3b%2f%2f" state="2">stateset 0; drop;</rule>
+<rule pat="../" state="2">stateset 0; drop;</rule>
+<rule pat="..\\" state="2">stateset 0; drop;</rule>
+<rule pat=".%2e%2e%2f" state="2">stateset 0; drop;</rule>
+<rule pat=".%2e%2e%5c" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%2e%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%2e%5c" state="2">stateset 0; drop;</rule>
+<rule pat="..%5c" state="2">stateset 0; drop;</rule>
+<rule pat="..%252f" state="2">stateset 0; drop;</rule>
+<rule pat="..%255c" state="2">stateset 0; drop;</rule>
+<rule pat="..%2f%2f" state="2">stateset 0; drop;</rule>
+<rule pat="..%5c%5c" state="2">stateset 0; drop;</rule>
+<rule pat="/." state="2">stateset 0; drop;</rule>
+<rule pat="/./ " state="2">stateset 0; drop;</rule>
+<rule pat="%2f%2e" state="2">stateset 0; drop;</rule>
+<rule pat="%2f%2e%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%252f%252e%252f" state="2">stateset 0; drop;</rule>
+<rule pat="/.%2f" state="2">stateset 0; drop;</rule>
+<rule pat="/%2e/" state="2">stateset 0; drop;</rule>
+<rule pat="/%2e%2f" state="2">stateset 0; drop;</rule>
+<rule pat="/./." state="2">stateset 0; drop;</rule>
+<rule pat="/././" state="2">stateset 0; drop;</rule>
+<rule pat="/./" state="2">stateset 0; drop;</rule>
+<rule pat="%252E%252E%252F" state="2">stateset 0; drop;</rule>
+<rule pat="%c0%af%c0%af%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%ef%bc%8f%ef%bc%8f%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%c0%af%2e%c0%af" state="2">stateset 0; drop;</rule>
+<rule pat="%ef%bc%8f%2e%ef%bc%8f" state="2">stateset 0; drop;</rule>
+<rule pat="%25253B%25252F" state="2">stateset 0; drop;</rule>
+<rule pat="%ef%bc%8b%ef%bc%8f" state="2">stateset 0; drop;</rule>
+<rule pat="%ef%bc%9b%ef%bc%8f" state="2">stateset 0; drop;</rule>
+<rule pat="%25%2532%2565%25%2532%2565/" state="2">stateset 0; drop;</rule>
+<rule pat=".%25%2532%2565/" state="2">stateset 0; drop;</rule>
+<rule pat="%25%32%65%25%32%65%25%32%66" state="2">stateset 0; drop;</rule>
+<rule pat="%25%32%65%25%32%65%/" state="2">stateset 0; drop;</rule>
+<rule pat="%%32%65%%32%65%%32%66" state="2">stateset 0; drop;</rule>
+<rule pat="%%32%65%%32%65/" state="2">stateset 0; drop;</rule>
+<rule pat=".%%32%65%%32%66" state="2">stateset 0; drop;</rule>
+<rule pat=".%%32%65/" state="2">stateset 0; drop;</rule>
+<rule pat="%%32%65.%%32%66" state="2">stateset 0; drop;</rule>
+<rule pat="%%32%65./" state="2">stateset 0; drop;</rule>
+<rule pat=".%2%65%%32%66" state="2">stateset 0; drop;</rule>
+<rule pat=".%2%65/" state="2">stateset 0; drop;</rule>
+<rule pat="%2%65.%%32%66" state="2">stateset 0; drop;</rule>
+<rule pat="%2%65./" state="2">stateset 0; drop;</rule>
+<rule pat=".%%32e%%32%66" state="2">stateset 0; drop;</rule>
+<rule pat=".%%32e/" state="2">stateset 0; drop;</rule>
+<rule pat="%%32e.%%32%66" state="2">stateset 0; drop;</rule>
+<rule pat="%%32e./" state="2">stateset 0; drop;</rule>
+<rule pat="|2E 2E 2F|" state="2">stateset 0; drop;</rule>
+<rule pat="|2E 2E 5C|" state="2">stateset 0; drop;</rule>
+<rule pat="|2e 2e|%2f" state="2">stateset 0; drop;</rule>
+<rule pat="|2e 2e|%252f" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%2e|2F|" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%2e%2f" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%2e%252f" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%252e|2F|" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%252e%2f" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%252e%252f" state="2">stateset 0; drop;</rule>
+<rule pat="%2e|2E 2F|" state="2">stateset 0; drop;</rule>
+<rule pat="%2e|2E|%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%2e|2E|%252f" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%2e|2F|" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%2e%252f" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%252e|2F|" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%252e%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%252e%252f" state="2">stateset 0; drop;</rule>
+<rule pat="%252e|2E 2F|" state="2">stateset 0; drop;</rule>
+<rule pat="%252e|2E|%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%252e|2E|%252f" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%2e|2F|" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%2e%2f" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%2e%252f" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%252e|2F|" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%252e%2f" state="2">stateset 0; drop;</rule>
+<rule pat="|2e 2e|%5c" state="2">stateset 0; drop;</rule>
+<rule pat="|2e 2e|%255c" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%2e|5C|" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%2e%5c" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%2e%255c" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%252e|5C|" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%252e%5c" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%252e%255c" state="2">stateset 0; drop;</rule>
+<rule pat="%2e|2E 5C|" state="2">stateset 0; drop;</rule>
+<rule pat="%2e|2E|%5c" state="2">stateset 0; drop;</rule>
+<rule pat="%2e|2E|%255c" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%2e|5C|" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%2e%255c" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%252e|5C|" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%252e%5c" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%252e%255c" state="2">stateset 0; drop;</rule>
+<rule pat="%252e|2E 5C|" state="2">stateset 0; drop;</rule>
+<rule pat="%252e|2E|%5c" state="2">stateset 0; drop;</rule>
+<rule pat="%252e|2E|%255c" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%2e|5C|" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%2e%5c" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%2e%255c" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%252e|5C|" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%252e%5c" state="2">stateset 0; drop;</rule>
+<rule pat="%252e%252e%255c" state="2">stateset 0; drop;</rule>
+<rule pat="|2e 2e|%c0%af" state="2">stateset 0; drop;</rule>
+<rule pat="|2e 2e|%c1%1c" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%2e%c0%af" state="2">stateset 0; drop;</rule>
+<rule pat="|2E|%2e%c1%1c" state="2">stateset 0; drop;</rule>
+<rule pat="%2e|2E|%c0%af" state="2">stateset 0; drop;</rule>
+<rule pat="%2e|2E|%c1%1c" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%2e%c0%af" state="2">stateset 0; drop;</rule>
+<rule pat="%2e%2e%c1%1c" state="2">stateset 0; drop;</rule>

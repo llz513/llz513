@@ -1,0 +1,16 @@
+<!--
+rule_name: "泛微E-Cology 管理员访问令牌泄露漏洞(SDVD-2024-0036)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0036"
+Remark: "无"
+-->
+
+
+<rule pat="/papi/passport/rest/appThirdLogin">stateset 1;</rule>
+<rule pat="\Wusername=sysadmin" state="1">stateset 2;</rule>
+<rule pat="\Wusername=13661633641" state="1">stateset 2;</rule>
+<rule pat="loginType=third" state="2">stateset 0;drop;</rule>

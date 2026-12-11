@@ -1,0 +1,16 @@
+<!--
+rule_name: "章管家saveUser.htm任意用户创建漏洞(SDVD-2024-0060)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0060"
+Remark: "无"
+-->
+
+
+<rule pat="/personSeal_jdy/saveUser.htm">stateset 1;</rule>
+<rule pat="|22|mobile|22|" state="1">stateset 2;</rule>
+<rule pat="|22|password|22|" state="2">stateset 3;</rule>
+<rule pat="|22|name|22|" state="3">stateset ;drop;</rule>

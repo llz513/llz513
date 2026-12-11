@@ -1,0 +1,17 @@
+<!--
+rule_name: "Ivanti Endpoint Manager 安全漏洞（CVE-2026-1603）"
+author: "Wr"
+date: "2026-04-23"
+confidence: "5/5"
+poc: "https://rss.biu.life/ti/Ivanti%20Endpoint%20Manager%20/RemoteControlAuth/api/Auth%20%E6%9D%83%E9%99%90%E7%BB%95%E8%BF%87%E6%BC%8F%E6%B4%9E%EF%BC%88CVE-2026-1603%EF%BC%89"
+requirements: "KEV常规增补"
+cvelist: "CVE-2026-1603"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/RemoteControlAuth/api/Auth" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="&quot;logintype&quot;" state="3">stateset 4;</rule>
+<rule pat="&quot;username&quot;" state="4">stateset 5;</rule>
+<rule pat="&quot;administrator&quot;" state="5">stateset 0;drop</rule>

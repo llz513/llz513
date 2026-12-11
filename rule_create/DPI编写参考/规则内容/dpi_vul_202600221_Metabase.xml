@@ -1,0 +1,40 @@
+<!--
+rule_name: "Metabase SQL注入漏洞（CVE-2026-72898）"
+author: "cyx"
+date: "2026-08-12"
+confidence: "5/5"
+poc: "https://mp.weixin.qq.com/s/sdfDPVvM97LSAuB394RhZQ"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-72898"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/api/session/reset_password" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="{" state="4">load r5 0x1000;</rule>
+
+<rule pat="\Wtoken\W">
+    !lt r5 0x1000
+        or r5 0x100;
+</rule>
+<rule pat="\Wpassword\W">
+    !lt r5 0x1000
+        or r5 0x10;
+</rule>
+<rule pat="\Wuser-id\W">
+    !lt r5 0x1000
+        stateset 22;
+</rule>
+<rule pat="\Wraw\W" state="22" distmax="20">or r5 0x1;</rule>
+
+
+<rule pat="}">
+    eq r5 0x1111
+        drop;
+    load r5 0;
+    stateset 0;
+</rule>

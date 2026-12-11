@@ -1,0 +1,68 @@
+<!--
+rule_name: "N-able n-central 代码注入漏洞（CVE-2026-86218）"
+author: "AI开发，cyx评审"
+date: "2026-10-14"
+confidence: "5/5"
+poc: "https://github.com/super-meuw/CVE-2026-86218"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2026-86218"
+Remark: ""
+-->
+
+
+<!-- 1. 匹配 POST 方法 (进入 State 1) -->
+<rule pat="POST|20|">stateset 1;</rule>
+
+<!-- 2. 匹配三个可被替换为 CGI 的 holder 通配映射触发路径 (进入 State 2)，URI 紧跟方法 -->
+<rule pat="/LogRetrieval/WEB-INF/web.xml" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/FileTransfer/WEB-INF/web.xml" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/AutomationManagerDownload/WEB-INF/web.xml" state="1" distmax="1">stateset 2;</rule>
+
+<!-- 3. 匹配 HTTP 协议版本，确认请求行完整 (进入 State 3) -->
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<!-- 4. 头体边界定位，把 shell 脚本 Payload 约束在正文内 (进入 State 4) -->
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<!-- 5. Body 中 CGI shell 脚本特征检测：命中即 drop -->
+<!-- 5.1 极强特征：向 CGI 标准输入写入伪造 HTTP 响应头，是 CGI 利用的标志性行为 -->
+<rule pat="printf &apos;Content-Type: text/plain|5C 72 5C 6E 5C 72 5C 6E|&apos;" state="4">drop; stateset 0;</rule>
+<rule pat="printf &quot;Content-Type: text/plain|5C 72 5C 6E 5C 72 5C 6E|&quot;" state="4">drop; stateset 0;</rule>
+
+<!-- 5.2 shell 命令特征（覆盖命令替换/后台执行/编码变形及常见高危命令，双边界防误报） -->
+<rule pat="|28 2F|bin|2F|sh" state="4">drop; stateset 0;</rule>
+<rule pat="/bin/sh|20|-c" state="4">drop; stateset 0;</rule>
+<rule pat="/bin/bash|20|-c" state="4">drop; stateset 0;</rule>
+<rule pat="\Wid\W" state="4">drop; stateset 0;</rule>
+<rule pat="whoami" state="4">drop; stateset 0;</rule>
+<rule pat="uname|20|-" state="4">drop; stateset 0;</rule>
+<rule pat="/etc/passwd" state="4">drop; stateset 0;</rule>
+<rule pat="/etc/shadow" state="4">drop; stateset 0;</rule>
+<rule pat="nc|20|-e" state="4">drop; stateset 0;</rule>
+<rule pat="ncat|20|-e" state="4">drop; stateset 0;</rule>
+<rule pat="bash|20|-i" state="4">drop; stateset 0;</rule>
+<rule pat="/dev/tcp/" state="4">drop; stateset 0;</rule>
+<rule pat="mkfifo" state="4">drop; stateset 0;</rule>
+<rule pat="base64|20|-d" state="4">drop; stateset 0;</rule>
+<rule pat="curl|20|http" state="4">drop; stateset 0;</rule>
+<rule pat="wget|20|http" state="4">drop; stateset 0;</rule>
+<rule pat="nohup|20|/bin/sh" state="4">drop; stateset 0;</rule>
+
+<!-- ========== 分支二：multipart 竞态篡改报文检测（同流共享状态机） ========== -->
+<!-- 两个并发 multipart POST 与 CGI 触发 POST 共享同一 JSESSIONID 会话，处于同一 TCP 流，
+状态机可覆盖：multipart boundary + BeanUtils 属性字段名（heldClass/CGI 类名）组合即恶意 -->
+
+<!-- 6. multipart/form-data 请求头特征 (State 3 复用，进入 State 5) -->
+<rule pat="multipart/form-data|3B 20|boundary=" state="3">stateset 5;</rule>
+
+<!-- 7. multipart 正文中的 BeanUtils/Jetty CGI 篡改字段 (State 5 及之后命中即 drop) -->
+<rule pat="org.eclipse.jetty.servlets.CGI" state="5">drop; stateset 0;</rule>
+<rule pat="heldClass" state="5">drop; stateset 0;</rule>
+<rule pat="initParameter(commandPrefix)" state="5">drop; stateset 0;</rule>
+<rule pat="initParameter(cgibinResourceRoot)" state="5">drop; stateset 0;</rule>
+<rule pat="multipartRequestHandler" state="5">drop; stateset 0;</rule>
+
+<!-- 8. 请求体边界后同样捕获篡改字段（防止特征出现在 header 之后才被引擎扫描到） (State 4 复用) -->
+<rule pat="org.eclipse.jetty.servlets.CGI" state="4">drop; stateset 0;</rule>
+<rule pat="heldClass" state="4">drop; stateset 0;</rule>
+<rule pat="multipartRequestHandler" state="4">drop; stateset 0;</rule>

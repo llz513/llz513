@@ -1,0 +1,26 @@
+<!--
+rule_name: "Adobe ColdFunsion 远程代码执行 (CVE-2023-29300)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-29300"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/CFIDE/adminapi/base.cfc" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 21;</rule>
+<rule pat="|0d 0a 0d 0a|" state="21">stateset 3;</rule>
+<rule pat="argumentCollection=" state="3">stateset 4;</rule>
+<rule pat="type" state="4">pg</rule>
+<rule pat="xcom.sun.rowset.JdbcRowSetImplx" state="4">pg</rule>
+<rule pat="dataSourceName" state="4">pg</rule>
+<rule pat="autoCommit" state="4">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

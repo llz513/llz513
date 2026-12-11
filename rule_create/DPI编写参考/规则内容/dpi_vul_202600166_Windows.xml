@@ -1,0 +1,21 @@
+<!--
+rule_name: "Microsoft Windows Print Spooler Components 安全漏洞（CVE-2021-1675）"
+author: "cyx"
+date: "2026-06-30"
+confidence: "5/5"
+poc: ""
+requirements: "2026-poc需求增补""
+cvelist: "CVE-2021-1675"
+Remark: "TCP传输利用"
+-->
+
+
+
+<rule pat="|05 00 00|" offset="0" >stateset 2;</rule> 
+
+<rule pat="|59 00|" state="2" dist="19">stateset 3;</rule> 
+<rule pat="|27 00|" state="2" dist="19">stateset 3;</rule>
+
+
+<rule pat="|78 56 34 12 34 12 cd ab ef 00 01 23 45 67 89 ab|" state="3" dist="0">drop; stateset 0;</rule>
+<rule pat="|96 3f f0 76 fd cd fc 44 a2 2c 64 95 0a 00 12 09|" state="3" dist="0">drop; stateset 0;</rule>

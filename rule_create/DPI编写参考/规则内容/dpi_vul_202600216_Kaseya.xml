@@ -1,0 +1,25 @@
+<!--
+rule_name: "wr_Kaseya VSA 输入验证错误漏洞（CVE-2021-30116）"
+author: "wr"
+date: "2026-08-06"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-30116.yaml"
+requirements: "2026-勒索专项漏洞增补"
+cvelist: "CVE-2021-30116"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1; load r5 0;</rule>
+<rule pat="/dl.asp" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Cookie:" state="3">or r5 1;</rule>
+<rule pat="|0d 0a|Authorization:" state="3">or r5 1;</rule>
+<rule pat="|0d 0a|token:" state="3">or r5 1;</rule>
+<rule pat="|0d 0a|session:" state="3">or r5 1;</rule>
+<rule pat="|0d 0a|X-API-Key:" state="3">or r5 1;</rule>
+<rule pat="|0d 0a|KSession:" state="3">or r5 1;</rule>
+<rule pat="|0d 0a|X-Kaseya:" state="3">or r5 1;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+eq r5 0
+drop;
+</rule>

@@ -1,0 +1,25 @@
+<!--
+rule_name: "Metabase任意文件读取漏洞(CVE-2021-41277)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-41277"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> load r7 10; stateset 1;</rule>
+<rule pat="/api/geojson?url=file:/" state="1">
+    add r7 1;
+    stateset 2;
+</rule>
+<rule pat="|0d 0a|" state="2">
+    eq r7 11
+        setdrop;
+</rule>
+<rule pat="If-Modified-Since">
+    sub r7 1;
+    clrdrop;
+</rule>

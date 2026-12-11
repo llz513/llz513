@@ -1,0 +1,44 @@
+<!--
+rule_name: "JCE Joomla Component 访问控制错误漏洞（CVE-2026-48907）"
+author: "wr"
+date: "2026-06-17"
+confidence: "5/5"
+poc: "https://github.com/webshellseo8/CVE-2026-48907-Unauthenticated-RCE-in-JCE"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-48907"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/index.php" state="1">stateset 2;</rule>
+<rule pat="=com_jce" state="2">stateset 3;</rule>
+<rule pat="=plugin.rpc" state="3">stateset 4;</rule>
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule >
+<rule pat="X-Requested-With" state="5">stateset 6;</rule >
+<rule pat="json=" state="6">stateset 7;</rule >
+<rule pat="renameItem" state="7">stateset 8;</rule>
+<rule pat=".jsp" state="8">stateset 0;drop;</rule>
+<rule pat=".jspx" state="8">stateset 0;drop;</rule>
+<rule pat=".war" state="8">stateset 0;drop;</rule>
+<rule pat=".asa" state="8">stateset 0;drop;</rule>
+<rule pat=".ascx" state="8">stateset 0;drop;</rule>
+<rule pat=".ashx" state="8">stateset 0;drop;</rule>
+<rule pat=".asmx" state="8">stateset 0;drop;</rule>
+<rule pat=".asp" state="8">stateset 0;drop;</rule>
+<rule pat=".aspx" state="8">stateset 0;drop;</rule>
+<rule pat=".axd" state="8">stateset 0;drop;</rule>
+<rule pat=".browser" state="8">stateset 0;drop;</rule>
+<rule pat=".cdx" state="8">stateset 0;drop;</rule>
+<rule pat=".cer" state="8">stateset 0;drop;</rule>
+<rule pat=".cshtml" state="8">stateset 0;drop;</rule>
+<rule pat=".hta" state="8">stateset 0;drop;</rule>
+<rule pat=".inc" state="8">stateset 0;drop;</rule>
+<rule pat=".js" state="8">stateset 0;drop;</rule>
+<rule pat=".jspf" state="8">stateset 0;drop;</rule>
+<rule pat=".jsv" state="8">stateset 0;drop;</rule>
+<rule pat=".jsw" state="8">stateset 0;drop;</rule>
+<rule pat=".master" state="8">stateset 0;drop;</rule>
+<rule pat=".phar" state="8">stateset 0;drop;</rule>
+<rule pat=".php" state="8">stateset 0;drop;</rule>
+<rule pat=".phtml" state="8">stateset 0;drop;</rule>
+<rule pat=".vbhtml" state="8">stateset 0;drop;</rule>

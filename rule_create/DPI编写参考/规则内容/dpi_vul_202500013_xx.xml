@@ -1,0 +1,25 @@
+<!--
+rule_name: "Apache Spark rest api 未授权致代码执行漏洞(SDVD-402-0002)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-402-0002"
+Remark: "无"
+-->
+
+
+<uri pat="|2f|v1|2f|submissions|2f|create"> stateset 1;</uri>
+<rule pat="application|2f|json" state="1">pg</rule>
+<rule pat="|7b|" state="1">pg </rule>
+<rule pat="action" state="1">pg</rule>
+<rule pat="appArgs" state="1">pg</rule>
+<rule pat="appResource" state="1">pg</rule>
+<rule pat="environmentVariables" state="1">pg</rule>
+<rule pat="mainClass" state="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

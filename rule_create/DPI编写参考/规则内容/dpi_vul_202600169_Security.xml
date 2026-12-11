@@ -1,0 +1,26 @@
+<!--
+rule_name: "多款Hikvision产品安全漏洞（CVE-2017-7921）"
+author: "wr"
+date: "2026-06-30"
+confidence: "5/5"
+poc: "https://github.com/K3ysTr0K3R/CVE-2017-7921-EXPLOIT/tree/main"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2017-7921"
+Remark: "无"
+-->
+
+<rule pat="GET">stateset 1; load r5 0;</rule>
+<rule pat="/System/configurationFile" state="1">stateset 2;</rule>
+<rule pat="auth=YWRtaW46MTEK" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">
+!eq r5 0x11
+drop;
+stateset 0;
+</rule>

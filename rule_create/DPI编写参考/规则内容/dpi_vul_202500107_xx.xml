@@ -1,0 +1,49 @@
+<!--
+rule_name: "用友U8 CRM系统attrlist.php SQL注入漏洞(SDVD-2024-0084)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0084"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/tools/attrlist.php?" state="1">stateset 2;</rule>
+<rule pat="DontCheckLogin=" state="2">stateset 3;</rule>
+<rule pat="isquery=" state="3">stateset 4;</rule>
+<rule pat="\Wobj_type=" state="4">stateset 5;</rule>
+<rule pat="user_name()" state="5">stateset 0;drop;</rule>
+<rule pat="db_name" state="5">stateset 0;drop;</rule>
+<rule pat="sys_usr" state="5">stateset 0;drop;</rule>
+<rule pat="schema_name" state="5">stateset 0;drop;</rule>
+<rule pat="ascii" state="5">stateset 0;drop;</rule>
+<rule pat="col_name" state="5">stateset 0;drop;</rule>
+<rule pat="updatexml" state="5">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="5">stateset 0;drop;</rule>
+<rule pat="outfile" state="5">stateset 0;drop;</rule>
+<rule pat="app_name" state="5">stateset 0;drop;</rule>
+<rule pat="type_name" state="5">stateset 0;drop;</rule>
+<rule pat="select" state="5">stateset 0;drop;</rule>
+<rule pat="create" state="5">stateset 0;drop;</rule>
+<rule pat="char" state="5">stateset 0;drop;</rule>
+<rule pat="update" state="5">stateset 0;drop;</rule>
+<rule pat="delete" state="5">stateset 0;drop;</rule>
+<rule pat="union" state="5">stateset 0;drop;</rule>
+<rule pat="rand" state="5">stateset 0;drop;</rule>
+<rule pat="into" state="5">stateset 0;drop;</rule>
+<rule pat="sleep" state="5">stateset 0;drop;</rule>
+<rule pat="if" state="5">stateset 0;drop;</rule>
+<rule pat="concat" state="5">stateset 0;drop;</rule>
+<rule pat="substr" state="5">stateset 0;drop;</rule>
+<rule pat="from" state="5">stateset 0;drop;</rule>
+<rule pat="and" state="5">stateset 0;drop;</rule>
+<rule pat="insert" state="5">stateset 0;drop;</rule>
+<rule pat="md5" state="5">stateset 0;drop;</rule>
+<rule pat="load" state="5">stateset 0;drop;</rule>
+<rule pat="@@" state="5">stateset 0;drop;</rule>
+<rule pat="waitfor" state="5">stateset 0;drop;</rule>
+<rule pat="xp_" state="5">stateset 0;drop;</rule>
+<rule pat="--" state="5">stateset 0;drop;</rule>

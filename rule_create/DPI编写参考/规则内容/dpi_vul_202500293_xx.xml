@@ -1,0 +1,105 @@
+<!--
+rule_name: "Apache Tomcat 安全漏洞（CVE-2025-55752）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/TAM-K592/CVE-2025-55752"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2025-55752"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1; load r7 0x100;</rule>
+<rule pat="/" state="1">load r6 0x999;</rule>
+<rule pat="WEB-INF"> or r7 0x01; </rule>
+<rule pat="META-INF"> or r7 0x01; </rule>
+<rule pat="..%2f"> or r7 0x10; </rule>
+<rule pat="..%3b"> or r7 0x10; </rule>
+<rule pat="%25%2532%2565%25%2532%2565/">or r7 0x10;</rule>
+<rule pat=".%25%2532%2565/">or r7 0x10;</rule>
+<rule pat="%25%32%65%25%32%65%25%32%66">or r7 0x10;</rule>
+<rule pat="%25%32%65%25%32%65%/">or r7 0x10;</rule>
+<rule pat="%%32%65%%32%65%%32%66">or r7 0x10;</rule>
+<rule pat="%%32%65%%32%65/">or r7 0x10;</rule>
+<rule pat=".%%32%65%%32%66">or r7 0x10;</rule>
+<rule pat=".%%32%65/">or r7 0x10;</rule>
+<rule pat="%%32%65.%%32%66">or r7 0x10;</rule>
+<rule pat="%%32%65./">or r7 0x10;</rule>
+<rule pat=".%2%65%%32%66">or r7 0x10;</rule>
+<rule pat=".%2%65/">or r7 0x10;</rule>
+<rule pat="%2%65.%%32%66">or r7 0x10;</rule>
+<rule pat="%2%65./">or r7 0x10;</rule>
+<rule pat=".%%32e%%32%66">or r7 0x10;</rule>
+<rule pat=".%%32e/">or r7 0x10;</rule>
+<rule pat="%%32e.%%32%66">or r7 0x10;</rule>
+<rule pat="%%32e./">or r7 0x10;</rule>
+<rule pat="|2E 2E 2F|">or r7 0x10;</rule>
+<rule pat="|2E 2E 5C|">or r7 0x10;</rule>
+<rule pat="|2e 2e|%2f">or r7 0x10;</rule>
+<rule pat="|2e 2e|%252f">or r7 0x10;</rule>
+<rule pat="|2E|%2e|2F|">or r7 0x10;</rule>
+<rule pat="|2E|%2e%2f">or r7 0x10;</rule>
+<rule pat="|2E|%2e%252f">or r7 0x10;</rule>
+<rule pat="|2E|%252e|2F|">or r7 0x10;</rule>
+<rule pat="|2E|%252e%2f">or r7 0x10;</rule>
+<rule pat="|2E|%252e%252f">or r7 0x10;</rule>
+<rule pat="%2e|2E 2F|">or r7 0x10;</rule>
+<rule pat="%2e|2E|%2f">or r7 0x10;</rule>
+<rule pat="%2e|2E|%252f">or r7 0x10;</rule>
+<rule pat="%2e%2e|2F|">or r7 0x10;</rule>
+<rule pat="%2e%2e%2f">or r7 0x10;</rule>
+<rule pat="%2e%2e%252f">or r7 0x10;</rule>
+<rule pat="%2e%252e|2F|">or r7 0x10;</rule>
+<rule pat="%2e%252e%2f">or r7 0x10;</rule>
+<rule pat="%2e%252e%252f">or r7 0x10;</rule>
+<rule pat="%252e|2E 2F|">or r7 0x10;</rule>
+<rule pat="%252e|2E|%2f">or r7 0x10;</rule>
+<rule pat="%252e|2E|%252f">or r7 0x10;</rule>
+<rule pat="%252e%2e|2F|">or r7 0x10;</rule>
+<rule pat="%252e%2e%2f">or r7 0x10;</rule>
+<rule pat="%252e%2e%252f">or r7 0x10;</rule>
+<rule pat="%252e%252e|2F|">or r7 0x10;</rule>
+<rule pat="%252e%252e%2f">or r7 0x10;</rule>
+<rule pat="%252e%252e%252f">or r7 0x10;</rule>
+<rule pat="|2e 2e|%5c">or r7 0x10;</rule>
+<rule pat="|2e 2e|%255c">or r7 0x10;</rule>
+<rule pat="|2E|%2e|5C|">or r7 0x10;</rule>
+<rule pat="|2E|%2e%5c">or r7 0x10;</rule>
+<rule pat="|2E|%2e%255c">or r7 0x10;</rule>
+<rule pat="|2E|%252e|5C|">or r7 0x10;</rule>
+<rule pat="|2E|%252e%5c">or r7 0x10;</rule>
+<rule pat="|2E|%252e%255c">or r7 0x10;</rule>
+<rule pat="%2e|2E 5C|">or r7 0x10;</rule>
+<rule pat="%2e|2E|%5c">or r7 0x10;</rule>
+<rule pat="%2e|2E|%255c">or r7 0x10;</rule>
+<rule pat="%2e%2e|5C|">or r7 0x10;</rule>
+<rule pat="%2e%2e%5c">or r7 0x10;</rule>
+<rule pat="%2e%2e%255c">or r7 0x10;</rule>
+<rule pat="%2e%252e|5C|">or r7 0x10;</rule>
+<rule pat="%2e%252e%5c">or r7 0x10;</rule>
+<rule pat="%2e%252e%255c">or r7 0x10;</rule>
+<rule pat="%252e|2E 5C|">or r7 0x10;</rule>
+<rule pat="%252e|2E|%5c">or r7 0x10;</rule>
+<rule pat="%252e|2E|%255c">or r7 0x10;</rule>
+<rule pat="%252e%2e|5C|">or r7 0x10;</rule>
+<rule pat="%252e%2e%5c">or r7 0x10;</rule>
+<rule pat="%252e%2e%255c">or r7 0x10;</rule>
+<rule pat="%252e%252e|5C|">or r7 0x10;</rule>
+<rule pat="%252e%252e%5c">or r7 0x10;</rule>
+<rule pat="%252e%252e%255c">or r7 0x10;</rule>
+<rule pat="|2e 2e|%c0%af">or r7 0x10;</rule>
+<rule pat="|2e 2e|%c1%1c">or r7 0x10;</rule>
+<rule pat="|2E|%2e%c0%af">or r7 0x10;</rule>
+<rule pat="|2E|%2e%c1%1c">or r7 0x10;</rule>
+<rule pat="%2e|2E|%c0%af">or r7 0x10;</rule>
+<rule pat="%2e|2E|%c1%1c">or r7 0x10;</rule>
+<rule pat="%2e%2e%c0%af">or r7 0x10;</rule>
+<rule pat="%2e%2e%c1%1c">or r7 0x10;</rule>
+<rule pat="HTTP/">
+    <if> eq r6 0x999 <then/>
+        <if> eq r7 0x111 <then/>
+            drop;
+        </if>
+    </if>
+</rule>

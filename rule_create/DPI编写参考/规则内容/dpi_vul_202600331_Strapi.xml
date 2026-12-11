@@ -1,0 +1,46 @@
+<!--
+rule_name: "Strapi 安全漏洞（CVE-2023-22894）"
+author: "cyx"
+date: "2026-09-14"
+confidence: "5/5"
+poc: "https://github.com/maxntv/CVE-2023-22894-PoC/blob/main/CVE-2023-22894.py"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2023-22894"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1;</rule>
+<rule pat="/api/" state="1">stateset 2;</rule>
+
+<rule pat="filters|5B|" state="2">stateset 3;</rule>
+<rule pat="filters%5B" state="2">stateset 3;</rule>
+
+<rule pat="createdBy" state="3">stateset 4;</rule>
+<rule pat="updatedBy" state="3">stateset 4;</rule>
+
+<rule pat="password|5D 5B 24|" state="4">stateset 5;</rule>
+<rule pat="reset_password_token|5D 5B 24|" state="4">stateset 5;</rule>
+<rule pat="resetPasswordToken|5D 5B 24|" state="4">stateset 5;</rule>
+<rule pat="email|5D 5B 24|" state="4">stateset 5;</rule>
+<rule pat="password|5D|%5B|24|" state="4">stateset 5;</rule>
+<rule pat="reset_password_token|5D|%5B|24|" state="4">stateset 5;</rule>
+<rule pat="resetPasswordToken|5D|%5B|24|" state="4">stateset 5;</rule>
+<rule pat="email|5D|%5B|24|" state="4">stateset 5;</rule>
+<rule pat="password%5D|5B 24|" state="4">stateset 5;</rule>
+<rule pat="reset_password_token%5D|5B 24|" state="4">stateset 5;</rule>
+<rule pat="resetPasswordToken%5D|5B 24|" state="4">stateset 5;</rule>
+<rule pat="email%5D|5B 24|" state="4">stateset 5;</rule>
+<rule pat="password%5D%5B|24|" state="4">stateset 5;</rule>
+<rule pat="reset_password_token%5D%5B|24|" state="4">stateset 5;</rule>
+<rule pat="resetPasswordToken%5D%5B|24|" state="4">stateset 5;</rule>
+<rule pat="email%5D%5B|24|" state="4">stateset 5;</rule>
+<rule pat="password%5D%5B%24" state="4">stateset 5;</rule>
+<rule pat="reset_password_token%5D%5B%24" state="4">stateset 5;</rule>
+<rule pat="resetPasswordToken%5D%5B%24" state="4">stateset 5;</rule>
+<rule pat="email%5D%5B%24" state="4">stateset 5;</rule>
+
+<rule pat="$contains" state="5" >stateset 6;</rule>
+<rule pat="$startsWith" state="5" >stateset 6;</rule>
+<rule pat="$eq" state="5" >stateset 6;</rule>
+
+<rule pat="|20|HTTP/" state="6" >drop; stateset 0;</rule>

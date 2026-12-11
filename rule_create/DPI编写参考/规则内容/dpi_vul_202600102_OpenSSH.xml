@@ -1,0 +1,21 @@
+<!--
+rule_name: "OpenSSH 竞争条件问题漏洞（CVE-2024-6387）"
+author: "cyx"
+date: "2026-05-20"
+confidence: "5/5"
+poc: "https://github.com/mrxoder/regreSSHion/blob/master/7etsuo-regreSSHion.c"
+requirements: "2026-一线需求"
+cvelist: "CVE-2024-6387"
+Remark: "https://asiainfo-sec.feishu.cn/wiki/ArE7w2of9i9KrxkZmimcgj2RnVb"
+-->
+
+
+<rule pat="|32|" offset="4">
+    connection_dest_port r4;
+    eq r4 22
+        stateset 1;
+</rule>
+<rule pat="ssh-rsa|20|" state="1" dist="0">stateset 2;</rule>
+
+<rule pat="|00 00 00 00 00 00|" state="2" distmin="2050">drop; stateset 0;</rule>
+

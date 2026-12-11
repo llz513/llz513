@@ -1,0 +1,19 @@
+<!--
+rule_name: "禅道ZenTaoPMS 文件上传漏洞（CNVD-C-2020-121325）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CNVD-C-2020-121325"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/www/index.php" state="1">stateset 2</rule>
+<rule pat="/www/client-download-" state="1">stateset 22;</rule>
+<rule pat="client" state="2">stateset 3;</rule>
+<rule pat="download" state="3">stateset 4;</rule>
+<rule pat="link" state="4">stateset 22;</rule>
+<rule pat="|0d 0a|" state="22">stateset 0;drop;</rule>

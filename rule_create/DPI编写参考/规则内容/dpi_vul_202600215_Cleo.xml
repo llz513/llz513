@@ -1,0 +1,19 @@
+<!--
+rule_name: "wr_Cleo多款产品安全漏洞（CVE-2024-55956）"
+author: "wr"
+date: "2026-08-06"
+confidence: "5/5"
+poc: "https://github.com/fl4m3-s/Cleo_Unauth_RCE/tree/master"
+requirements: "2026-勒索专项漏洞增补"
+cvelist: "CVE-2024-55956"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/Synchronization" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|VLSync:" state="3">stateset 4;</rule>
+<rule pat="ADD" state="4">stateset 5;</rule>
+<rule pat="path=" state="5">stateset 6;</rule>
+<rule pat="|0d 0a 0d 0a|" state="6">stateset 7;</rule>
+<rule pat="|50 4b|" state="7" distmax="10">drop; stateset 0;</rule>

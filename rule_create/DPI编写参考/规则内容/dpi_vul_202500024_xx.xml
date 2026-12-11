@@ -1,0 +1,22 @@
+<!--
+rule_name: "Nacos derby  远程命令执行漏洞(SDVD-2024-0012)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0012"
+Remark: "无"
+-->
+
+
+<uri pat="|2f|nacos|2f|v1|2f|cs|2f|ops|2f|data|2f|removal"> stateset 1;</uri>
+<uri pat="|2f|nacos|2f|v1|2f|cs|2f|ops|2f|derby">stateset 10;</uri>
+<rule pat="name|3d|" state="1">stateset 2;</rule>
+<rule pat="sqlj|2e|install|5f|jar" state="2">stateset 3;</rule>
+<rule pat="|3a 2f 2f|" state="3">stateset 4;</rule>
+<rule pat="derby|2e|database|2e|classpath" state="4">stateset 5;</rule>
+<rule pat="JAVA" state="5">stateset 0;drop "nacos_1";</rule>
+<uriquery pat="sql|3d|" state="10">stateset 11;</uriquery>
+<uriquery pat="from" state="11">stateset 12;</uriquery>
+<uriquery pat="config|5f|info" state="12">stateset 0;drop "nacos_2";</uriquery>

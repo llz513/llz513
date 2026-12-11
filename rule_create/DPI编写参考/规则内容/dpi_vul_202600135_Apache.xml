@@ -1,0 +1,36 @@
+<!--
+rule_name: "Apache HTTP Server 缓冲区错误漏洞（CVE-2021-44790）"
+author: "cyx"
+date: "2026-06-10"
+confidence: "5/5"
+poc: "https://www.exploit-db.com/exploits/51193"
+requirements: "2026-XDR需求增补"
+cvelist: "CVE-2021-44790"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+
+<rule pat="/" state="1" distmax="2">stateset 2;</rule>
+<rule pat=".lua" state="2">stateset 4;</rule>
+<rule pat="|20|HTTP/" state="4" distmax="3">stateset 5; </rule>
+
+<rule pat="|0d 0a|Content-Type:" state="5">stateset 6; </rule>
+<rule pat="multipart/form-data" state="6" distmax="20">stateset 7; </rule>
+<rule pat="|0d 0a 0d 0a|" state="7">stateset 8; </rule>
+
+<rule pat="|0d 0a|Content-Disposition:" state="8">stateset 9; </rule>
+<rule pat="|0d 0a 0d 0a|" state="9">stateset 10; </rule>
+<rule pat="|0d 0a|" state="10" distmax="10">
+    setdrop;
+    stateset 11; 
+</rule>
+
+<rule pat="--" state="11">
+    clrdrop;
+    stateset 0; 
+</rule>
+<rule pat="|0d 0a|" state="11" distmin="20">
+    clrdrop;
+    stateset 0; 
+</rule>

@@ -1,0 +1,37 @@
+<!--
+rule_name: "BladeX企业级开发平台/usual/list接口SQL注入漏洞(SDVD-2024-0046)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0046"
+Remark: "无"
+-->
+
+
+<rule pat="/blade-log/usual/list|3f|">stateset 1;</rule>
+<rule pat="union" state="1">stateset 0;drop;</rule>
+<rule pat="substr" state="1">stateset 0;drop;</rule>
+<rule pat="ascii" state="1">stateset 0;drop;</rule>
+<rule pat="sleep" state="1">stateset 0;drop;</rule>
+<rule pat="outfile" state="1">stateset 0;drop;</rule>
+<rule pat="updatexml" state="1">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="1">stateset 0;drop;</rule>
+<rule pat="rand" state="1">stateset 0;drop;</rule>
+<rule pat="concat" state="1">stateset 0;drop;</rule>
+<rule pat="select" state="1">stateset 0;drop;</rule>
+<rule pat="create" state="1">stateset 0;drop;</rule>
+<rule pat="update" state="1">stateset 0;drop;</rule>
+<rule pat="delete" state="1">stateset 0;drop;</rule>
+<rule pat="insert" state="1">stateset 0;drop;</rule>
+<rule pat="into\W" state="1">stateset 0;drop;</rule>
+<rule pat="from" state="1">stateset 0;drop;</rule>
+<rule pat="and" state="1">stateset 0;drop;</rule>
+<rule pat="load" state="1">stateset 0;drop;</rule>
+<rule pat="char" state="1">stateset 0;drop;</rule>
+<rule pat="waitfor" state="1">stateset 0;drop;</rule>
+<rule pat="md5" state="1">stateset 0;drop;</rule>
+<rule pat="xp_" state="1">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="1">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="1">stateset 0;drop;</rule>

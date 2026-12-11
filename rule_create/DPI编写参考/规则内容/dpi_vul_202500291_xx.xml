@@ -1,0 +1,18 @@
+<!--
+rule_name: "pyload 代码注入漏洞(CVE-2023-0297)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/bAuh0lz/CVE-2023-0297_Pre-auth_RCE_in_pyLoad"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-0297"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/addcrypted2" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="jk=" state="4">stateset 5;</rule>
+<rule pat="pyimport" state="5" distmax="5">drop; stateset 0;</rule>

@@ -1,0 +1,19 @@
+<!--
+rule_name: "CWP授权机制不正确漏洞（CVE-2021-45466）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-45466"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/api/?key=" state="1">stateset 2</rule>
+<rule pat="api=add_server" state="1">stateset 2</rule>
+<rule pat="DHCP=" state="2">stateset 3;</rule>
+<rule pat="%3C?=" state="3" distmax="2">stateset 4;</rule>
+<rule pat="?%3E" state="4">stateset 5;</rule>
+<rule pat="|0d 0a|Host" state="5">log;</rule>

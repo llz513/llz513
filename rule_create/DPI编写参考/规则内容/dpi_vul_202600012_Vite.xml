@@ -1,0 +1,47 @@
+<!--
+rule_name: "Vite 安全漏洞（CVE-2025-31125）"
+author: "Cyx"
+date: "2026-03-11"
+confidence: "5/5"
+poc: "https://github.com/0xgh057r3c0n/CVE-2025-31125"
+requirements: "KEV漏洞常规增补"
+cvelist: "CVE-2025-31125"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/@fs/" distmax="1" state="1">stateset 2; load r7 0;</rule>
+
+<rule pat="../" state="2">stateset 3</rule>
+<rule pat="C:" state="2">stateset 3</rule>
+<rule pat="D:" state="2">stateset 3</rule>
+<rule pat="E:" state="2">stateset 3</rule>
+<rule pat="bin/" state="2">stateset 3</rule>
+<rule pat="etc/" state="2">stateset 3</rule>
+<rule pat="dev/" state="2">stateset 3</rule>
+<rule pat="home/" state="2">stateset 3</rule>
+<rule pat="lib" state="2">stateset 3</rule>
+<rule pat="opt/" state="2">stateset 3</rule>
+<rule pat="proc/" state="2">stateset 3</rule>
+<rule pat="root/" state="2">stateset 3</rule>
+<rule pat="sbin/" state="2">stateset 3</rule>
+<rule pat="srv/" state="2">stateset 3</rule>
+<rule pat="usr/" state="2">stateset 3</rule>
+<rule pat="tmp/" state="2">stateset 3</rule>
+<rule pat="var/" state="2">stateset 3</rule>
+<rule pat="www/" state="2">stateset 3</rule>
+
+<rule pat=".svg">add r7 1;</rule>
+<rule pat=".wasm?init">add r7 1;</rule>
+<rule pat="?import">add r7 1;</rule>
+<rule pat="?inline=1">add r7 1;</rule>
+<rule pat=".wasm?init">add r7 1;</rule>
+
+<rule pat="|20|HTTP/" state="3">
+    eq r7 2
+        stateset 4;
+    eq r7 3
+        stateset 4;
+</rule>
+<rule pat="|0D 0A 0D 0A|" state="4">drop; stateset 0;</rule>
+

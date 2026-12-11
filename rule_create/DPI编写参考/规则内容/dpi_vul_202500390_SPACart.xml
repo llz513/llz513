@@ -1,0 +1,44 @@
+<!--
+rule_name: "SPA-Cart eCommerce CMS SQL注入漏洞(CVE-2023-4548)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://packetstorm.news/files/id/174344"
+requirements: "23-25年计划增补"
+cvelist: "CVE-2023-4548"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1; load r7 0;</rule>
+<rule pat="/search" state="1">stateset 2;</rule>
+
+<rule pat="&amp;filter[brandid]=" state="2">stateset 3;</rule>
+<rule pat="?filter[brandid]=" state="2">stateset 3;</rule>
+
+<rule pat="union" state="3">stateset 4;</rule>
+<rule pat="substr" state="3">stateset 4;</rule>
+<rule pat="ascii" state="3">stateset 4;</rule>
+<rule pat="sleep" state="3">stateset 4;</rule>
+<rule pat="outfile" state="3">stateset 4;</rule>
+<rule pat="updatexml" state="3">stateset 4;</rule>
+<rule pat="extractvalue" state="3">stateset 4;</rule>
+<rule pat="rand" state="3">stateset 4;</rule>
+<rule pat="concat" state="3">stateset 4;</rule>
+<rule pat="select" state="3">stateset 4;</rule>
+<rule pat="create" state="3">stateset 4;</rule>
+<rule pat="update" state="3">stateset 4;</rule>
+<rule pat="delete" state="3">stateset 4;</rule>
+<rule pat="insert" state="3">stateset 4;</rule>
+<rule pat="into" state="3">stateset 4;</rule>
+<rule pat="from" state="3">stateset 4;</rule>
+<rule pat="and" state="3">stateset 4;</rule>
+<rule pat="load" state="3">stateset 4;</rule>
+<rule pat="char" state="3">stateset 4;</rule>
+<rule pat="waitfor" state="3">stateset 4;</rule>
+<rule pat="md5" state="3">stateset 4;</rule>
+<rule pat="xp_" state="3">stateset 4;</rule>
+<rule pat="\Wor\W" state="3">stateset 4;</rule>
+<rule pat="\Wdrop\W" state="3">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">drop; stateset 0;</rule>
+

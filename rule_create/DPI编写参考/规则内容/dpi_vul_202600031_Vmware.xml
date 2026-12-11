@@ -1,0 +1,30 @@
+<!--
+rule_name: "VMware 多款产品代码注入漏洞(CVE-2022-22954)"
+author: "Cyx"
+date: "2026-03-25"
+confidence: "5/5"
+poc: "https://github.com/axingde/CVE-2022-22954-POC/blob/main/poc-yaml-vm-CVE-2022-22954-RCE.yml"
+requirements: "2026KEV常规增补"
+cvelist: "CVE-2022-22954"
+Remark: ""
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+
+<rule pat="/catalog-portal/ui/oauth/verify?" state="1" distmax="1">stateset 2;</rule>
+
+<rule pat="error=&amp;" state="2">stateset 3;</rule>
+<rule pat="deviceUdid=" state="3">stateset 4;</rule>
+
+<rule pat=".utility.Execute" state="4">stateset 5;</rule>
+<rule pat=".exec(" state="4">stateset 5;</rule>
+<rule pat=".newInstance(" state="4">stateset 5;</rule>
+<rule pat="java.lang.ProcessBuilder" state="4">stateset 5;</rule>
+<rule pat="%2E%75%74%69%6C%69%74%79%2E%45%78%65%63%75%74%65" state="4">stateset 5;</rule>
+<rule pat="%2E%65%78%65%63%28" state="4">stateset 5;</rule>
+<rule pat="%2E%6E%65%77%49%6E%73%74%61%6E%63%65%28" state="4">stateset 5;</rule>
+<rule pat="%6A%61%76%61%2E%6C%61%6E%67%2E%50%72%6F%63%65%73%73%42%75%69%6C%64%65%72" state="4">stateset 5;</rule>
+
+
+<rule pat="|20|HTTP/" state="5">stateset 6;</rule>
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

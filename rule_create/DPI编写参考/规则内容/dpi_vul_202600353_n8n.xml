@@ -1,0 +1,57 @@
+<!--
+rule_name: "n8n 代码问题漏洞（CVE-2026-21877）"
+author: "cyx"
+date: "2026-10-21"
+confidence: "5/5"
+poc: "https://github.com/monkeontheroof/cve-2026-21877-rce"
+requirements: "2026-AI专项漏洞增补"
+cvelist: "CVE-2026-21877"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0,1">stateset 1; </rule>
+<rule pat="PUT|20|" offset="0,1">stateset 1; </rule>
+<rule pat="PATCH|20|" offset="0,1">stateset 1; </rule>
+<rule pat="/rest/workflows" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="{" state="4">load r5 0x100;</rule>
+
+<rule pat="\Wtype\W">
+    !lt r5 0x100
+        stateset 11;
+</rule>
+<rule pat="n8n-nodes-base.git&quot;" state="11">
+    or r5 0x10
+    eq r5 0x111
+        drop;
+</rule>
+<rule pat="n8n-nodes-base.git%22" state="11">
+    or r5 0x10
+    eq r5 0x111
+        drop;
+</rule>
+
+
+<rule pat="\WtargetPath\W">
+    !lt r5 0x100
+        stateset 21;
+</rule>
+<rule pat=".git/hooks/" state="21">stateset 22;</rule>
+<rule pat=".git%2fhooks%2f" state="21">stateset 22;</rule>
+<rule pat="authorized_keys" state="21">stateset 22;</rule>
+<rule pat="/.ssh/" state="21">stateset 22;</rule>
+<rule pat="/etc/cron" state="21">stateset 22;</rule>
+<rule pat="/var/spool/cron" state="21">stateset 22;</rule>
+<rule pat=".bashrc" state="21">stateset 22;</rule>
+<rule pat=".bash_profile" state="21">stateset 22;</rule>
+<rule pat=".profile&quot;" state="21">stateset 22;</rule>
+<rule pat="package.json&quot;" state="21">stateset 22;</rule>
+<rule pat="node_modules/" state="21">stateset 22;</rule>
+
+<rule pat="}" state="22">
+    or r5 0x1
+    eq r5 0x111
+        drop;
+</rule>

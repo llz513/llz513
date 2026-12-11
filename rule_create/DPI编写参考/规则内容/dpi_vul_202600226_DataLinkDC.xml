@@ -1,0 +1,36 @@
+<!--
+rule_name: "wr_DataLinkDC Dinky 授权问题漏洞（CVE-2026-70559）"
+author: "wr"
+date: "2026-08-13"
+confidence: "5/5"
+poc: "https://github.com/codeb0ssx/CVE-2026-70559-PoC"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-70559"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">load r5 0;stateset 1;</rule>
+<rule pat="HEAD|20|">load r5 0;stateset 1;</rule>
+<rule pat="/api/sysConfig/getAll" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+<rule pat="|0d 0a|satoken:">or r5 0x11;</rule>
+<rule pat="|0d 0a|sa-token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-Auth-Token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-Token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-Access-Token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Bearer ">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+!eq r5 0x11
+drop;
+stateset 0;
+</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+eq r5 0x11
+stateset 0;
+</rule>

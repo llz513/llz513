@@ -1,0 +1,36 @@
+<!--
+rule_name: "jackson-databind < 2.9.10.7 静态代码注入漏洞（CVE-2020-35490）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-35490"
+Remark: "无"
+-->
+
+
+<rule pat="HTTP">stateset 1</rule>
+<rule pat="|0d 0a|Host">stateset 2;load r7 10;</rule>
+<rule pat="application/json" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="org.apache.tomcat.dbcp.dbcp2.datasources.PerUserPoolDataSource">
+    add r7 1;
+    eq r7 13
+        log;
+</rule>
+<rule pat="dataSourceName">
+    add r7 1;
+    eq r7 13
+        log;
+</rule>
+<rule pat="ldap">stateset 5</rule>
+<rule pat="rmi">stateset 5</rule>
+<rule pat="jndi">stateset 5</rule>
+<rule pat="jrmp">stateset 5</rule>
+<rule pat="dns">stateset 5</rule>
+<rule pat="\x3a\x2f\x2f" state="5">
+    add r7 1;
+    eq r7 13
+        log;
+</rule>

@@ -1,0 +1,25 @@
+<!--
+rule_name: "Zimbra Collaboration 安全漏洞(CVE-2025-68645)"
+author: "Cyx"
+date: "2026-03-03"
+confidence: "5/5"
+poc: "https://mp.weixin.qq.com/s/Wimt1Lou1mm0U8-nWreRuA"
+requirements: "近期高危漏洞应急增补"
+cvelist: "CVE-2025-68645"
+Remark: "无"
+-->
+
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/h/rest?" state="1" dist="0">stateset 2;</rule>
+
+<rule pat="/WEB-INF/" state="2">stateset 3;</rule>
+<rule pat="/META-INF/" state="2">stateset 3;</rule>
+<rule pat="/WEB-INF/" state="2">stateset 3;</rule>
+<rule pat=".class" state="2">stateset 13;</rule>
+<rule pat="%2eclass" state="2">stateset 13;</rule>
+
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|20|HTTP/" state="13" dist="0">stateset 4;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="4">drop; stateset 0;</rule>

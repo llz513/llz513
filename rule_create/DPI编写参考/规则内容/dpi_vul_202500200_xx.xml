@@ -1,0 +1,79 @@
+<!--
+rule_name: "Jolokia 跨站脚本漏洞（CVE-2018-1000129）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2018-1000129"
+Remark: "无"
+-->
+
+
+<rule  pat="GET">
+    load r7 0;
+    load r6 0;
+    stateset 1;
+</rule>
+<rule pat="/api/jolokia/read" state="1">stateset 3;</rule>
+<rule pat="document|2E|write" state="3">add r7 1;stateset 4;</rule>
+<rule pat="document|2E|cookie" state="3">add r7 1;stateset 4;</rule>
+<rule pat="eval|28|" state="3">add r7 1;stateset 4;</rule>
+<rule pat="eval%28" state="3">add r7 1;stateset 4;</rule>
+<rule pat="&lt;script" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%3cscript" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%253e:1(" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%26lt%3B" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%26gt%3B:1'" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%22:1script\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="javascript\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="vbscript\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="object\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="iframe" state="3">add r7 1;stateset 4;</rule>
+<rule pat="applet\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="embed\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="style" state="3">add r7 1;stateset 4;</rule>
+<rule pat="svg\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="img\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="body\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="audio\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="video\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="image\W:2OnLoad" state="3">add r7 1;stateset 4;</rule>
+<rule pat="OnError" state="3">add r7 1;stateset 4;</rule>
+<rule pat="OnMouse" state="3">add r7 1;stateset 4;</rule>
+<rule pat="OnClick" state="3">add r7 1;stateset 4;</rule>
+<rule pat="OnKey:1.src=" state="3">add r7 1;stateset 4;</rule>
+<rule pat=".src%3d" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%2esrc=" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%2esrc%3d" state="3">add r7 1;stateset 4;</rule>
+<rule pat=" src=" state="3">add r7 1;stateset 4;</rule>
+<rule pat=" src%3d" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%20src=" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%20src%3d" state="3">add r7 1;stateset 4;</rule>
+<rule pat="+src=" state="3">add r7 1;stateset 4;</rule>
+<rule pat="+src%3d" state="3">add r7 1;stateset 4;</rule>
+<rule pat="&lt;form" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%3cform" state="3">add r7 1;stateset 4;</rule>
+<rule pat=".submit" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%2esubmit:1eval(" state="3">add r7 1;stateset 4;</rule>
+<rule pat="eval%28" state="3">add r7 1;stateset 4;</rule>
+<rule pat="&lt;~/" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%3c~/" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%3c~%2F:1XMLHTTPRequest" state="3">add r7 1;stateset 4;</rule>
+<rule pat=".XMLHTTP" state="3">add r7 1;stateset 4;</rule>
+<rule pat="%2eXMLHTTP" state="3">add r7 1;stateset 4;</rule>
+<rule pat="OnReadyStateChange" state="3">add r7 1;stateset 4;</rule>
+<rule pat="Window.location.:1document.write" state="3">add r7 1;stateset 4;</rule>
+<rule pat="document.cookie" state="3">add r7 1;stateset 4;</rule>
+<rule pat="document.getElementsByTagName" state="3">add r7 1;stateset 4;</rule>
+<rule pat="alert\W" state="3">add r7 1;stateset 4;</rule>
+<rule pat="confirm\W:1" state="3">add r7 1;stateset 4;</rule>
+<rule pat="|0d 0a|" state="4">
+    eq r6 1
+        drop;
+</rule>
+<rule pat="?mimeType=text/html">
+    add r6 1;
+    eq r7 1
+        drop;
+</rule>

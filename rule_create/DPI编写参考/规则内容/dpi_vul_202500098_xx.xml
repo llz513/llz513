@@ -1,0 +1,19 @@
+<!--
+rule_name: "MoticDSM任意文件读取漏洞(SDVD-2024-0075)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0075"
+Remark: "无"
+-->
+
+
+<rule pat="/UploadService/Page/style?">stateset 1;</rule>
+<rule pat="\Wf=" state="1">stateset 2;</rule>
+<rule pat="|2e 2e 2f|" state="2">stateset 0;drop;</rule>
+<rule pat="/etc/" state="2" dist="0,50">stateset 0;drop;</rule>
+<rule pat="/proc/" state="2" dist="0,50">stateset 0;drop;</rule>
+<rule pat="\a:|2f|" state="2" dist="0,50">stateset 0;drop;</rule>
+<rule pat="\a:|5c|" state="2" dist="0,50">stateset 0;drop;</rule>

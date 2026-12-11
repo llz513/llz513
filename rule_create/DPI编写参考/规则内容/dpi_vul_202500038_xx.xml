@@ -1,0 +1,23 @@
+<!--
+rule_name: "用友U9 UMWebService.asmx 任意文件读取(SDVD-2024-0023)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0023"
+Remark: "无"
+-->
+
+
+<!-- TEMPLATE_START_END_PATTERNS -->
+<rule pat="|2f|u9|2f|OnLine|2f|UMWebService|2e|asmx">stateset 1</rule>
+<rule pat="|3c|GetLogContent" state="1">pg</rule>
+<rule pat="|3c|fileName|3e|" state="1">pg</rule>
+<rule pat="|2e 2e 2f|" state="1">pg</rule>
+<rule pat="|3c 2f|fileName|3e|" state="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

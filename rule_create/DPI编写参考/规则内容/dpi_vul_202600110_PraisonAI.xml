@@ -1,0 +1,61 @@
+<!--
+rule_name: "PraisonAI 代码问题漏洞（CVE-2026-40114）"
+author: "wr"
+date: "2026-05-21"
+confidence: "5/5"
+poc: "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-8frj-8q3m-xhgm"
+requirements: "2026-满分漏洞 常规增补"
+cvelist: "CVE-2026-40114"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/api/v1/runs" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="&quot;prompt&quot;" state="3">stateset 4;</rule>
+<rule pat="&quot;webhook_url&quot;" state="3">stateset 4;</rule>
+<rule pat="://10." state="4">stateset 0;drop</rule>
+<rule pat="://192.168." state="4">stateset 0;drop</rule>
+<rule pat="://172.16." state="4">stateset 0;drop</rule>
+<rule pat="://172.17." state="4">stateset 0;drop</rule>
+<rule pat="://172.18." state="4">stateset 0;drop</rule>
+<rule pat="://172.19." state="4">stateset 0;drop</rule>
+<rule pat="://172.20." state="4">stateset 0;drop</rule>
+<rule pat="://172.21." state="4">stateset 0;drop</rule>
+<rule pat="://172.22." state="4">stateset 0;drop</rule>
+<rule pat="://172.23." state="4">stateset 0;drop</rule>
+<rule pat="://172.24." state="4">stateset 0;drop</rule>
+<rule pat="://172.25." state="4">stateset 0;drop</rule>
+<rule pat="://172.26." state="4">stateset 0;drop</rule>
+<rule pat="://172.27." state="4">stateset 0;drop</rule>
+<rule pat="://172.28." state="4">stateset 0;drop</rule>
+<rule pat="://172.29." state="4">stateset 0;drop</rule>
+<rule pat="://172.30." state="4">stateset 0;drop</rule>
+<rule pat="://172.31." state="4">stateset 0;drop</rule>
+<rule pat="://127.0.0.1" state="4">stateset 0;drop</rule>
+<rule pat="://169.254" state="4">stateset 0;drop</rule>
+<rule pat="://localhost" state="4">stateset 0;drop</rule>
+<rule pat="://0.0.0.0" state="4">stateset 0;drop</rule>
+<rule pat="oast.pro" state="4">stateset 0;drop</rule>
+<rule pat="oast.live" state="4">stateset 0;drop</rule>
+<rule pat="oast.site" state="4">stateset 0;drop</rule>
+<rule pat="oast.online" state="4">stateset 0;drop</rule>
+<rule pat="oast.fun" state="4">stateset 0;drop</rule>
+<rule pat="oast.me" state="4">stateset 0;drop</rule>
+<rule pat="burpcollaborator.net" state="4">stateset 0;drop</rule>
+<rule pat="interact.sh" state="4">stateset 0;drop</rule>
+<rule pat="canarytokens.com" state="4">stateset 0;drop</rule>
+<rule pat="dnslog.cn" state="4">stateset 0;drop</rule>
+<rule pat="ceye.io" state="4">stateset 0;drop</rule>
+<rule pat="file://" state="4">stateset 0;drop</rule>
+<rule pat="gopher://" state="4">stateset 0;drop</rule>
+<rule pat="dict://" state="4">stateset 0;drop</rule>
+<rule pat="ftp://" state="4">stateset 0;drop</rule>
+<rule pat="tftp://" state="4">stateset 0;drop</rule>
+<rule pat="ldap://" state="4">stateset 0;drop</rule>
+<rule pat=".internal" state="4">stateset 0;drop</rule>
+<rule pat=".local" state="4">stateset 0;drop</rule>
+<rule pat=".corp" state="4">stateset 0;drop</rule>
+<rule pat=".intranet" state="4">stateset 0;drop</rule>
+<rule pat="%31%36%39%2e%32%35%34" state="4">stateset 0;drop</rule>
+<rule pat="%31%32%37%2e%30%2e%30%2e%31" state="4">stateset 0;drop</rule>

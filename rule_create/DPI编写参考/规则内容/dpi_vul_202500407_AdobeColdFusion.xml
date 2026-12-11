@@ -1,0 +1,18 @@
+<!--
+rule_name: "Adobe ColdFusion 安全漏洞(CVE-2023-29298)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2023/CVE-2023-29298.yaml"
+requirements: "应急漏洞对齐增补"
+cvelist: "CVE-2023-29298"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/CFIDE/" state="1">stateset 2;</rule>
+<rule pat="&amp;_cfclient=true" state="2">stateset 3;</rule>
+<rule pat="?_cfclient=true" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">setdrop;stateset 4;</rule>
+
+<rule pat="JSESSIONID=" state="4">clrdrop;</rule>

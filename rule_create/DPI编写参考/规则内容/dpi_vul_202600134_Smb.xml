@@ -1,0 +1,51 @@
+<!--
+rule_name: "Microsoft Windows SMB Server 输入验证错误漏洞（CVE-2017-0143）"
+author: "cyx"
+date: "2026-06-09"
+confidence: "5/5"
+poc: "https://github.com/h3x0v3rl0rd/MS17-010_CVE-2017-0143"
+requirements: "2026-KEV需求增补"
+cvelist: "CVE-2017-0143"
+Remark: ""
+-->
+
+<rule pat="|FF 53 4d 42|">
+    load r5 0x0;
+    load r6 0x0;
+    connection_dest_port r4
+    eq r4 0x1BD
+        stateset 1;
+</rule>
+
+<rule pat="|A0|" state="1" dist="0">stateset 2;</rule>
+<rule pat="|00 00 00 00|" state="2" dist="0">stateset 3;</rule>
+
+<rule pat="|18 01 40|" state="3" dist="0">stateset 4;</rule>
+<rule pat="|18 00 40|" state="3" dist="0">stateset 4;</rule>
+
+<rule pat="|00 00 00|" state="4" dist="21">
+    loadle r5 4 1;
+    loadle r6 4 9;
+    stateset 5;
+</rule>
+
+<rule pat="|05 00|" state="5" dist="33">
+    gt r6 r5
+        sub r6 r5
+        !lt r6 0x1000
+            drop;
+    gt r5 r6
+        sub r5 r6
+        !lt r5 0x1000
+            drop;
+</rule>
+<rule pat="|01 00|" state="5" dist="33">
+    gt r6 r5
+        sub r6 r5
+        !lt r6 0x1000
+            drop;
+    gt r5 r6
+        sub r5 r6
+        !lt r5 0x1000
+            drop;
+</rule>

@@ -1,0 +1,36 @@
+<!--
+rule_name: "GeoServer Jiffle远程代码执行漏洞(CVE-2022-24816)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-24816"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/geoserver/wms" state="1">stateset 21;</rule>
+<rule pat="|0d 0a|Host" state="21">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3;load r7 10</rule>
+<rule pat="wps|3a|Data|3e|" state="3">
+    add r7 1;
+    eq r7 14
+        log;
+</rule>
+<rule pat="wps|3a|LiteralData|3e|" state="3">
+    add r7 1;
+    eq r7 14
+        log;
+</rule>
+<rule pat="java.lang.Runtime.getRuntime()" state="3">
+    add r7 1;
+    eq r7 14
+        log;
+</rule>
+<rule pat="java.io.BufferedReader(" state="3">
+    add r7 1;
+    eq r7 14
+        log;
+</rule>

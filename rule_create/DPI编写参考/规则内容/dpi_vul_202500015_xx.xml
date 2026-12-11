@@ -1,0 +1,23 @@
+<!--
+rule_name: "骑士CMS文件包含导致远程代码执行(SDVD-2020-1229)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2020-1229"
+Remark: "无"
+-->
+
+
+<uri pat="/index.php"> stateset 1;</uri>
+<uriquery pat="m|3d|home"  state="1">pg;</uriquery>
+<uriquery pat="c|3d|index"  state="1">pg;</uriquery>
+<uriquery pat="a|3d|assign|5f|resume|5f|tpl"  state="1">pg</uriquery>
+<uriquery pat="|26|variable|3d|1"  state="1">pg;</uriquery>
+<uriquery pat="|26|tpl|3d|"  state="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</uriquery>

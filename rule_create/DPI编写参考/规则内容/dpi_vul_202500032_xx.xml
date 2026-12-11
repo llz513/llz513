@@ -1,0 +1,21 @@
+<!--
+rule_name: "方天云智慧平台系统 Upload.ashx 任意文件上传漏洞 (SDVD-2024-0018)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0018"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="|2f|Upload|2e|ashx" state="1">stateset 2;</rule>
+<rule pat="form-data|3b|\sname|3d 22|file|22 3b|\sfilename|3d 22|" state="2">stateset 3;</rule>
+<rule pat="|2e|aspx" state="3">stateset 0;drop;</rule>
+<rule pat="|2e|ashx" state="3">stateset 0;drop;</rule>
+<rule pat="|2e|asp" state="3">stateset 0;drop;</rule>
+<rule pat="|2e|asmx" state="3">stateset 0;drop;</rule>
+<rule pat="|2e|ascx" state="3">stateset 0;drop;</rule>
+<rule pat="|2e|txt" state="3">stateset 0;drop;</rule>

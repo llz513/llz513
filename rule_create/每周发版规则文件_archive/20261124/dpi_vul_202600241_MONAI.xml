@@ -1,0 +1,38 @@
+<!--
+rule_name: "wr_Project MONAI MONAI Label 路径穿越远程代码执行漏洞（CVE-2026-133968）"
+author: "wr"
+date: "2026-11-24"
+confidence: "5/5"
+poc: "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94"
+requirements: "应急漏洞增补"
+cvelist: "CVE-2026-133968"
+Remark: "PUT /datastore/image 的 image 与 /datastore/label 的 tag 写侧路径穿越检测（state 链请求侧 drop，双写点覆盖）；静态校验 0 错 0 警 + DSC 编译通过；离线 pcap 回放漏洞包/修复对照包同点命中，12 条真实请求行 0 误伤基线；DSM 20.0.1875 在线阻止模式验证通过（事件 1844/1845 重置）"
+-->
+
+<rule pat="PUT|20|" offset="0">stateset 1;</rule>
+<rule pat="|0d 0a|PUT|20|">stateset 1;</rule>
+<rule pat="datastore" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="1">stateset 0;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 0;</rule>
+<rule pat="|2F 2E 2E 2F|" state="2">drop; stateset 0;</rule>
+<rule pat="|25 32 46 2E 2E 2F|" state="2">drop; stateset 0;</rule>
+<rule pat="|2F 2E 2E 25 32 46|" state="2">drop; stateset 0;</rule>
+<rule pat="|25 32 46 2E 2E 25 32 46|" state="2">drop; stateset 0;</rule>
+<rule pat="image|3d 2E 2E 2F|" state="2">drop; stateset 0;</rule>
+<rule pat="image|3d 2E 2E 25 32 46|" state="2">drop; stateset 0;</rule>
+<rule pat="image|3d 2E 2E 5C|" state="2">drop; stateset 0;</rule>
+<rule pat="image|3d 2E 2E 25 35 43|" state="2">drop; stateset 0;</rule>
+<rule pat="image|3d 25 32 45 25 32 45 25 32 46|" state="2">drop; stateset 0;</rule>
+<rule pat="image|3d 2F|" state="2">drop; stateset 0;</rule>
+<rule pat="image|3d 25 32 46|" state="2">drop; stateset 0;</rule>
+<rule pat="image|3d 5C|" state="2">drop; stateset 0;</rule>
+<rule pat="image|3d 25 35 43|" state="2">drop; stateset 0;</rule>
+<rule pat="tag|3d 2E 2E 2F|" state="2">drop; stateset 0;</rule>
+<rule pat="tag|3d 2E 2E 25 32 46|" state="2">drop; stateset 0;</rule>
+<rule pat="tag|3d 2E 2E 5C|" state="2">drop; stateset 0;</rule>
+<rule pat="tag|3d 2E 2E 25 35 43|" state="2">drop; stateset 0;</rule>
+<rule pat="tag|3d 25 32 45 25 32 45 25 32 46|" state="2">drop; stateset 0;</rule>
+<rule pat="tag|3d 2F|" state="2">drop; stateset 0;</rule>
+<rule pat="tag|3d 25 32 46|" state="2">drop; stateset 0;</rule>
+<rule pat="tag|3d 5C|" state="2">drop; stateset 0;</rule>
+<rule pat="tag|3d 25 35 43|" state="2">drop; stateset 0;</rule>

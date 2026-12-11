@@ -1,0 +1,21 @@
+<!--
+rule_name: "Lucee服务器授权问题漏洞(CVE-2021-21307)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-21307"
+Remark: "无"
+-->
+
+
+<rule pat="POST"> stateset 1; </rule>
+<rule pat="/lucee/admin/imgProcess.cfm?file=" state="1" dist="0,10"> stateset 2;</rule>
+<rule pat="|2e 2e 2f|" state="2" dist="0,20"> stateset 3;</rule>
+<rule pat="%2f%2e%2e%2f" state="2" dist="0,20"> stateset 3;</rule>
+<rule pat="%2f|2e 2e|%2f" state="2" dist="0,20"> stateset 3;</rule>
+<rule pat="|2f|%2e%2e|2f|" state="2" dist="0,20"> stateset 3;</rule>
+<rule pat=".cfm" state="3"> stateset 4;</rule>
+<rule pat="|0d 0a|" state="4" dist="0,20"> stateset 5;</rule>
+<rule pat="\WimgSrc=" state="5"> stateset 0;drop;</rule>

@@ -1,0 +1,66 @@
+<!--
+rule_name: "Ivanti Cloud Services Appliance 安全漏洞（CVE-2024-8190）"
+author: "wr"
+date: "2026-05-21"
+confidence: "5/5"
+poc: "https://github.com/horizon3ai/CVE-2024-8190/tree/main"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2024-8190"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/gsb/datetime.php" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="dateTimeFormSubmitted=" state="3">stateset 4;</rule>
+<rule pat="TIMEZONE=" state="4">stateset 5;</rule>
+<rule pat="%60" state="5">stateset 6;</rule>
+<rule pat="/bin/bash)" state="6">stateset 0;drop</rule>
+<rule pat="base64_decode(" state="6">stateset 0;drop</rule>
+<rule pat="touch" state="6">stateset 0;drop</rule>
+<rule pat="ping" state="6">stateset 0;drop</rule>
+<rule pat="wget" state="6">stateset 0;drop</rule>
+<rule pat="bash" state="6">stateset 0;drop</rule>
+<rule pat="sh" state="6">stateset 0;drop</rule>
+<rule pat="/usr/bin" state="6">stateset 0;drop</rule>
+<rule pat="/bin" state="6">stateset 0;drop</rule>
+<rule pat="chmod" state="6">stateset 0;drop</rule>
+<rule pat="nc" state="6">stateset 0;drop</rule>
+<rule pat="base64" state="6">stateset 0;drop</rule>
+<rule pat="mkfifo" state="6">stateset 0;drop</rule>
+<rule pat="telnet" state="6">stateset 0;drop</rule>
+<rule pat="id" state="6">stateset 0;drop</rule>
+<rule pat="whoami" state="6">stateset 0;drop</rule>
+<rule pat="echo" state="6">stateset 0;drop</rule>
+<rule pat="dir" state="6">stateset 0;drop</rule>
+<rule pat="ifconfig" state="6">stateset 0;drop</rule>
+<rule pat="ipconfig" state="6">stateset 0;drop</rule>
+<rule pat="curl" state="6">stateset 0;drop</rule>
+<rule pat="uname" state="6">stateset 0;drop</rule>
+<rule pat="sleep" state="6">stateset 0;drop</rule>
+<rule pat="netcat" state="6">stateset 0;drop</rule>
+<rule pat="nslookup" state="6">stateset 0;drop</rule>
+<rule pat="chown" state="6">stateset 0;drop</rule>
+<rule pat="python" state="6">stateset 0;drop</rule>
+<rule pat="perl" state="6">stateset 0;drop</rule>
+<rule pat="ruby" state="6">stateset 0;drop</rule>
+<rule pat="php" state="6">stateset 0;drop</rule>
+<rule pat="node" state="6">stateset 0;drop</rule>
+<rule pat="ip" state="6">stateset 0;drop</rule>
+<rule pat="hostname" state="6">stateset 0;drop</rule>
+<rule pat="pwd" state="6">stateset 0;drop</rule>
+<rule pat="cat" state="6">stateset 0;drop</rule>
+<rule pat="less" state="6">stateset 0;drop</rule>
+<rule pat="more" state="6">stateset 0;drop</rule>
+<rule pat="head" state="6">stateset 0;drop</rule>
+<rule pat="tail" state="6">stateset 0;drop</rule>
+<rule pat="grep" state="6">stateset 0;drop</rule>
+<rule pat="find" state="6">stateset 0;drop</rule>
+<rule pat="ls" state="6">stateset 0;drop</rule>
+<rule pat="dir" state="6">stateset 0;drop</rule>
+<rule pat="printf" state="6">stateset 0;drop</rule>
+<rule pat="/etc/passwd" state="6">stateset 0;drop</rule>
+<rule pat="/etc/shadow" state="6">stateset 0;drop</rule>
+<rule pat="exec" state="6">stateset 0;drop</rule>
+<rule pat="eval" state="6">stateset 0;drop</rule>
+<rule pat="system" state="6">stateset 0;drop</rule>

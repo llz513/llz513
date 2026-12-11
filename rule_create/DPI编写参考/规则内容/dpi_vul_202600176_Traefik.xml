@@ -1,0 +1,89 @@
+<!--
+rule_name: "Traefik 数据伪造问题漏洞（CVE-2026-35051）"
+author: "wr"
+date: "2026-07-09"
+confidence: "5/5"
+poc: "https://www.ipbuf.com/static/cve/2026/CVE-2026-39858_en.html"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-35051"
+Remark: "无"
+-->
+
+<rule pat="GET ">stateset 1;load r5 0;</rule>
+<rule pat="POST ">stateset 1;load r5 0;</rule>
+<rule pat="PUT ">stateset 1;load r5 0;</rule>
+<rule pat="DELETE ">stateset 1;load r5 0;</rule>
+<rule pat="HEAD ">stateset 1;load r5 0;</rule>
+<rule pat="OPTIONS ">stateset 1;load r5 0;</rule>
+<rule pat="PATCH ">stateset 1;load r5 0;</rule>
+
+<rule pat="|20|HTTP/" state="1">stateset 2;</rule>
+
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+
+<rule pat="|0d 0a|X-Forwarded-For:" state="2">
+    !eq r5 0x11
+        stateset 3;
+</rule>
+<rule pat="|0d 0a|X-Forwarded-Host:" state="2">
+    !eq r5 0x11
+        stateset 3;
+</rule>
+<rule pat="|0d 0a|X-Forwarded-Proto:" state="2">
+    !eq r5 0x11
+        stateset 3;
+</rule>
+<rule pat="|0d 0a|X-Real-IP:" state="2">
+    !eq r5 0x11
+        stateset 3;
+</rule>
+
+<rule pat="192.168." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.16." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.17." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.18." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.19." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.20." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.21." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.22." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.23." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.24." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.25." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.26." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.27." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.28." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.29." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.30." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="172.31." state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="127.0.0.1" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="localhost" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="0.0.0.0" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="oast.pro" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="oast.live" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="oast.site" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="oast.online" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="oast.fun" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="oast.me" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="burpcollaborator.net" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="interact.sh" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="canarytokens.com" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="dnslog.cn" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="ceye.io" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="::1" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat=".internal" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat=".intranet" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="%31%36%39%2e%32%35%34" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+<rule pat="%31%32%37%2e%30%2e%30%2e%31" state="3" distmax="256">or r5 0x22;stateset 2;</rule>
+
+<rule pat="|0d 0a|" state="3" distmax="256">stateset 2;</rule>
+
+<rule pat="|0d 0a 0d 0a|">
+    eq r5 0x22
+        drop;
+    stateset 0;
+</rule>

@@ -1,0 +1,18 @@
+<!--
+rule_name: "Superwebmailer 代码注入漏洞 (CVE-2020-11546)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-11546"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/mailingupgrade.php" state="1">stateset 2</rule>
+<rule pat="|0d 0a|" state="2">stateset 3</rule>
+<rule pat="application/x-www-form-urlencoded" state="3">stateset 4;</rule>
+<rule pat="step=" state="4">stateset 5</rule>
+<rule pat="Language=de{${system" state="5">stateset 0;drop;</rule>

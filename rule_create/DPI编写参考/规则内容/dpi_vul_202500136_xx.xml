@@ -1,0 +1,22 @@
+<!--
+rule_name: "Apache OFBiz getJSONuiLabel任意文件属性读取及SSRF漏洞(CVE-2023-50968)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-50968"
+Remark: "无"
+-->
+
+
+<rule pat="POST"> stateset 1; </rule>
+<rule pat="/control/getJSONuiLabelArray" state="1"> stateset 2; </rule>
+<rule pat="\WrequiredLabels=" state="2"> stateset 3; </rule>
+<rule pat="\WrequiredLabel=" state="2"> stateset 3; </rule>
+<rule pat="\Whttp:" state="3" dist="0,50"> stateset 0;drop; </rule>
+<rule pat="\Wetc" state="3" dist="0,50"> stateset 0;drop; </rule>
+<rule pat="\Wroot" state="3" dist="0,50"> stateset 0;drop; </rule>
+<rule pat="\Wweb" state="3" dist="0,50"> stateset 0;drop; </rule>
+<rule pat="\Wvar" state="3" dist="0,50"> stateset 0;drop; </rule>
+<rule pat="\Wfile:" state="3" dist="0,50"> stateset 0;drop; </rule>

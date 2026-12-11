@@ -1,0 +1,49 @@
+<!--
+rule_name: "Apache SkyWalking SQL注入尝试(CVE-2020-13921)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-13921"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/graphql" state="1">stateset 11;</rule>
+<rule pat="|0d 0a|Host" state="11">stateset 2;</rule>
+<rule pat="Content-Type|3a 20|application|2f|json" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="query|22|" state="4">stateset 5;</rule>
+<rule pat="queryLogs($condition: LogQueryCondition" state="5">stateset 6;</rule>
+<rule pat="queryAlarms($keyword: String" state="5">stateset 6;</rule>
+<rule pat="union" state="6">stateset 0;drop;</rule>
+<rule pat="substr" state="6">stateset 0;drop;</rule>
+<rule pat="ascii" state="6">stateset 0;drop;</rule>
+<rule pat="sleep" state="6">stateset 0;drop;</rule>
+<rule pat="outfile" state="6">stateset 0;drop;</rule>
+<rule pat="updatexml" state="6">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="6">stateset 0;drop;</rule>
+<rule pat="rand" state="6">stateset 0;drop;</rule>
+<rule pat="concat" state="6">stateset 0;drop;</rule>
+<rule pat="select" state="6">stateset 0;drop;</rule>
+<rule pat="create" state="6">stateset 0;drop;</rule>
+<rule pat="update" state="6">stateset 0;drop;</rule>
+<rule pat="delete" state="6">stateset 0;drop;</rule>
+<rule pat="insert" state="6">stateset 0;drop;</rule>
+<rule pat="into" state="6">stateset 0;drop;</rule>
+<rule pat="from" state="6">stateset 0;drop;</rule>
+<rule pat="and" state="6">stateset 0;drop;</rule>
+<rule pat="load" state="6">stateset 0;drop;</rule>
+<rule pat="char" state="6">stateset 0;drop;</rule>
+<rule pat="waitfor" state="6">stateset 0;drop;</rule>
+<rule pat="md5" state="6">stateset 0;drop;</rule>
+<rule pat="xp_" state="6">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="6">stateset 0;drop;</rule>
+<rule pat="\Wlimit\W" state="6">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="6">stateset 0;drop;</rule>
+<rule pat="having" state="6">stateset 0;drop;</rule>
+<rule pat="base64_decode|28|" state="6">stateset 0;drop;</rule>
+<rule pat="group by" state="6">stateset 0;drop;</rule>
+<rule pat="benchmark" state="6">stateset 0;drop;</rule>

@@ -1,0 +1,1616 @@
+{
+    "pe_latest_index": {
+        "authentihash": {
+            "fields": {
+                "hash.authentihash": "term"
+            },
+            "desc": "使用Authentihash搜索",
+            "type": "精确搜索",
+            "example": "authentihash=\"d3fba1e8681f3696f2e6689a859d2c0241c8efee51841ca62eba765d4859504a\"",
+            "class": "hash",
+            "class_desc": "查询使用不同的哈希算法来精确定位文件或其组成部分"
+        },
+        "rich_pe_header_hash": {
+            "fields": {
+                "hash.rich_pe_header_hash": "term"
+            },
+            "desc": "使用Rich PE头哈希搜索",
+            "type": "精确搜索",
+            "example": "rich_pe_header_hash=\"a38a5aa41c1ebb7edbe065226fd1e502\"",
+            "class": "hash",
+            "class_desc": "查询使用不同的哈希算法来精确定位文件或其组成部分"
+        },
+        "imphash": {
+            "fields": {
+                "hash.imphash": "term"
+            },
+            "desc": "使用导入哈希搜索",
+            "type": "精确搜索",
+            "example": "imphash=\"18aa3bfaa84be1ab53e88f32ed87270c\"",
+            "class": "hash",
+            "class_desc": "查询使用不同的哈希算法来精确定位文件或其组成部分"
+        },
+        "ssdeep_ngram": {
+            "fields": {
+                "sim_hash.ssdeep.ssdeep_ngram": "fuzzy_ssdeep_ngram"
+            },
+            "desc": "使用ssdeep ngram相似度搜索",
+            "type": "模糊搜索",
+            "example": "ssdeep_ngram=\"pnLnp+SGhJJ67vlkaHICi/dvZj9JoaOu8Osa0CA8ztvwnoqdDQjes0061XibPpwvBLnprGhS7vJk192aOuRM2ztvwnAjesd2\"",
+            "class": "sim_hash",
+            "class_desc": "查询基于文件相似哈希的搜索结果"
+        },
+        "dhash": {
+            "fields": {
+                "icon.dhash": "fuzzy_dhash"
+            },
+            "desc": "使用图标dhash感知哈希相似搜索",
+            "type": "模糊搜索",
+            "example": "dhash=\"004000736ce6cae4\"",
+            "class": "sim_hash",
+            "class_desc": "查询基于文件相似哈希的搜索结果"
+        },
+        "icon.dhash": {
+            "fields": {
+                "icon.dhash": "fuzzy_dhash"
+            },
+            "desc": "使用图标dhash感知哈希相似搜索",
+            "type": "模糊搜索",
+            "example": "icon.dhash=\"004000736ce6cae4\"",
+            "class": "sim_hash",
+            "class_desc": "查询基于文件相似哈希的搜索结果"
+        },
+        "autostart.entry": {
+            "fields": {
+                "autostart_locations.entry": "match_phrase"
+            },
+            "desc": "使用自启动条目路径搜索",
+            "type": "精确搜索",
+            "example": "autostart.entry=\"Au_.exe\"",
+            "class": "malware",
+            "class_desc": "查询专门用于搜索特定的恶意软件行为指标"
+        },
+        "autostart.location": {
+            "fields": {
+                "autostart_locations.location": "term"
+            },
+            "desc": "使用自启动注册表位置搜索",
+            "type": "精确搜索",
+            "example": "autostart.location=\"HKCU\\\\Control Panel\\\\Desktop\"",
+            "class": "malware",
+            "class_desc": "查询专门用于搜索特定的恶意软件行为指标"
+        },
+        "sig.signing_date": {
+            "fields": {
+                "signature.signing_date": "range"
+            },
+            "desc": "使用签名日期搜索",
+            "type": "范围搜索",
+            "example": "sig.signing_date=\"2020/01/01-2025/01/01\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.verified": {
+            "fields": {
+                "signature.verified": "term"
+            },
+            "desc": "使用签名校验信息搜索",
+            "type": "精确搜索",
+            "example": "sig.verified=\"Signed\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.signer_from": {
+            "fields": {
+                "signature.cert_info.from": "range"
+            },
+            "desc": "使用签名证书起始时间搜索",
+            "type": "范围搜索",
+            "example": "sig.signer_from=\"2020/01/01-2025/01/01\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.signer_to": {
+            "fields": {
+                "signature.cert_info.to": "range"
+            },
+            "desc": "使用签名证书结束时间搜索",
+            "type": "范围搜索",
+            "example": "sig.signer_to=\"2020/01/01-2025/01/01\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.signer_name": {
+            "fields": {
+                "signature.cert_info.name": "match_phrase"
+            },
+            "desc": "使用签名证书名称搜索",
+            "type": "模糊搜索",
+            "example": "sig.signer_name=\"NetSarang Computer, Inc\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.signer_issuer": {
+            "fields": {
+                "signature.cert_info.issuer": "match_phrase"
+            },
+            "desc": "使用签名证书颁发者搜索",
+            "type": "模糊搜索",
+            "example": "sig.signer_issuer=\"VeriSign\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.signer_status": {
+            "fields": {
+                "signature.cert_info.status": "match_phrase"
+            },
+            "desc": "使用签名证书状态搜索",
+            "type": "模糊搜索",
+            "example": "sig.signer_status=\"valid\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.signer_algorithm": {
+            "fields": {
+                "signature.cert_info.algorithm": "term"
+            },
+            "desc": "使用签名证书算法搜索",
+            "type": "精确搜索",
+            "example": "sig.signer_algorithm=\"sha1RSA\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.signer_thumbprint": {
+            "fields": {
+                "signature.cert_info.thumbprint": "term"
+            },
+            "desc": "使用签名证书指纹搜索",
+            "type": "精确搜索",
+            "example": "sig.signer_thumbprint=\"B13B89BABC4F77D681ADEFB714EE6090146079D1\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.signer_serialnumber": {
+            "fields": {
+                "signature.cert_info.serialnumber": "term"
+            },
+            "desc": "使用签名证书序列号搜索",
+            "type": "精确搜索",
+            "example": "sig.signer_serialnumber=\"14 D4 78 5D 09 B3 8E E8 D2 52 EB C0 2F B1 1E C1\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.signer_usage": {
+            "fields": {
+                "signature.cert_info.usage": "term"
+            },
+            "desc": "使用签名证书用途搜索",
+            "type": "精确搜索",
+            "example": "sig.signer_usage=\"Code Signing\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "magic_desc": {
+            "fields": {
+                "fileinfo.magic_desc": "match_phrase"
+            },
+            "desc": "使用文件魔术描述搜索",
+            "type": "模糊搜索",
+            "example": "magic_desc=\"PE32 executable\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "size": {
+            "fields": {
+                "fileinfo.size": "range"
+            },
+            "desc": "使用文件大小搜索",
+            "type": "范围搜索",
+            "example": "size=\"100-5000\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "machine": {
+            "fields": {
+                "fileinfo.machine_type": "term"
+            },
+            "desc": "使用机器类型搜索",
+            "type": "精确搜索",
+            "example": "machine=\"332\"",
+            "class": "pe_info",
+            "class_desc": "查询其他PE结构信息"
+        },
+        "compiler": {
+            "fields": {
+                "fileinfo.compiler_product_versions": "match_phrase",
+                "detectiteasy.values.name": "match_phrase"
+            },
+            "desc": "使用编译器产品版本搜索",
+            "type": "模糊搜索",
+            "example": "compiler=\"VC++ 6.0\"",
+            "class": "compile",
+            "class_desc": "查询关注文件的构建过程信息"
+        },
+        "filetype": {
+            "fields": {
+                "fileinfo.vt_filetype.type_tags.keyword": "term",
+                "detectiteasy.filetype": "match_phrase"
+            },
+            "desc": "使用文件类型分类字符串搜索",
+            "type": "模糊搜索",
+            "example": "filetype=\"peexe\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "subsystem_ver": {
+            "fields": {
+                "exiftool.target_environment.subsystem_version.keyword": "term"
+            },
+            "desc": "搜索特定windows版本对应的样本",
+            "type": "精确搜索",
+            "example": "subsystem_ver=\"10.0\"",
+            "class": "pe_info",
+            "class_desc": "查询其他PE结构信息"
+        },
+        "filetype_desc": {
+            "fields": {
+                "fileinfo.vt_filetype.type_desc": "match_phrase"
+            },
+            "desc": "使用文件类型描述搜索",
+            "type": "模糊搜索",
+            "example": "filetype_desc=\"Win32 DLL\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "pdb": {
+            "fields": {
+                "fileinfo.debug.codeview.name": "match_phrase"
+            },
+            "desc": "使用调试pdb名称路径搜索",
+            "type": "模糊搜索",
+            "example": "pdb=\"CNEXT.pdb\"",
+            "class": "compile",
+            "class_desc": "查询主要关注文件的构建过程信息"
+        },
+        "entry_point": {
+            "fields": {
+                "fileinfo.entry_point": "range"
+            },
+            "desc": "使用入口点地址搜索",
+            "type": "范围搜索",
+            "example": "entry_point=\"0x1000-0x2000\"",
+            "class": "pe_info",
+            "class_desc": "查询其他PE结构信息"
+        },
+        "exports": {
+            "fields": {
+                "fileinfo.exports": "match_phrase"
+            },
+            "desc": "使用导出函数搜索",
+            "type": "模糊搜索",
+            "example": "exports=\"InstallHook\"",
+            "class": "import_export",
+            "class_desc": "查询导入导出信息"
+        },
+        "import_libname": {
+            "fields": {
+                "fileinfo.import_list.lib_name": "match_phrase"
+            },
+            "desc": "使用导入库名称搜索",
+            "type": "模糊搜索",
+            "example": "import_libname=\"KERNEL32.dll\"",
+            "class": "import_export",
+            "class_desc": "查询导入导出信息"
+        },
+        "imports": {
+            "fields": {
+                "fileinfo.import_list.imported_funcs": "match_phrase"
+            },
+            "desc": "使用导入函数搜索",
+            "type": "模糊搜索",
+            "example": "imports=\"Sleep\"",
+            "class": "import_export",
+            "class_desc": "查询导入导出信息"
+        },
+        "overlay.chi2": {
+            "fields": {
+                "fileinfo.overlay.chi2": "range"
+            },
+            "desc": "使用覆盖区chi2值搜索",
+            "type": "范围搜索",
+            "example": "overlay.chi2=\"1000.22-16515.5\"",
+            "class": "overlay",
+            "class_desc": "查询覆盖区信息"
+        },
+        "overlay.entropy": {
+            "fields": {
+                "fileinfo.overlay.entropy": "range"
+            },
+            "desc": "使用覆盖区熵值搜索",
+            "type": "范围搜索",
+            "example": "overlay.entropy=\"6.0-8.0\"",
+            "class": "overlay",
+            "class_desc": "查询覆盖区信息"
+        },
+        "overlay.md5": {
+            "fields": {
+                "fileinfo.overlay.md5": "term"
+            },
+            "desc": "使用覆盖区MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "overlay.md5=\"82dc6b164bc518cfaa018117acd39f5d\"",
+            "class": "overlay",
+            "class_desc": "查询覆盖区信息"
+        },
+        "overlay.offset": {
+            "fields": {
+                "fileinfo.overlay.offset": "range"
+            },
+            "desc": "使用覆盖区偏移搜索",
+            "type": "范围搜索",
+            "example": "overlay.offset=\"51000-52000\"",
+            "class": "overlay",
+            "class_desc": "查询覆盖区信息"
+        },
+        "overlay.size": {
+            "fields": {
+                "fileinfo.overlay.size": "range"
+            },
+            "desc": "使用覆盖区大小搜索",
+            "type": "范围搜索",
+            "example": "overlay.size=\"1000-2000\"",
+            "class": "overlay",
+            "class_desc": "查询覆盖区信息"
+        },
+        "resource.chi2": {
+            "fields": {
+                "fileinfo.resource_details.chi2": "range"
+            },
+            "desc": "使用资源chi2值搜索",
+            "type": "范围搜索",
+            "example": "resource.chi2=\"51336.23-55336.23\"",
+            "class": "resource",
+            "class_desc": "查询资源信息"
+        },
+        "resource.entropy": {
+            "fields": {
+                "fileinfo.resource_details.entropy": "range"
+            },
+            "desc": "使用资源熵值搜索",
+            "type": "范围搜索",
+            "example": "resource.entropy=\"6.0-8.0\"",
+            "class": "resource",
+            "class_desc": "查询资源信息"
+        },
+        "resource.filetype": {
+            "fields": {
+                "fileinfo.resource_details.filetype": "term"
+            },
+            "desc": "使用资源文件类型搜索",
+            "type": "精确搜索",
+            "example": "resource.filetype=\"XML\"",
+            "class": "resource",
+            "class_desc": "查询资源信息"
+        },
+        "resource.lang": {
+            "fields": {
+                "fileinfo.resource_details.lang": "match_phrase"
+            },
+            "desc": "使用资源语言搜索",
+            "type": "模糊搜索",
+            "example": "resource.lang=\"CHINESE SIMPLIFIED\"",
+            "class": "resource",
+            "class_desc": "查询资源信息"
+        },
+        "resource.sha256": {
+            "fields": {
+                "fileinfo.resource_details.sha256": "term"
+            },
+            "desc": "使用资源SHA256哈希搜索",
+            "type": "精确搜索",
+            "example": "resource.sha256=\"4bb79dcea0a901f7d9eac5aa05728ae92acb42e0cb22e5dd14134f4421a3d8df\"",
+            "class": "resource",
+            "class_desc": "查询资源信息"
+        },
+        "section.name": {
+            "fields": {
+                "fileinfo.sections.name": "match_phrase"
+            },
+            "desc": "使用节名称搜索",
+            "type": "模糊搜索",
+            "example": "section.name=\".text\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.md5": {
+            "fields": {
+                "fileinfo.sections.md5": "term"
+            },
+            "desc": "使用节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.entropy": {
+            "fields": {
+                "fileinfo.sections.entropy": "range"
+            },
+            "desc": "使用节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.raw_size": {
+            "fields": {
+                "fileinfo.sections.raw_size": "range"
+            },
+            "desc": "使用节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.virtual_addr": {
+            "fields": {
+                "fileinfo.sections.virtual_address": "range"
+            },
+            "desc": "使用节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.virtual_size": {
+            "fields": {
+                "fileinfo.sections.virtual_size": "range"
+            },
+            "desc": "使用节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.chi2": {
+            "fields": {
+                "fileinfo.sections.chi2": "range"
+            },
+            "desc": "使用节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.flags": {
+            "fields": {
+                "fileinfo.sections.flags.keyword": "term"
+            },
+            "desc": "使用节标志搜索",
+            "type": "精确搜索",
+            "example": "section.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.text.md5": {
+            "fields": {
+                "fileinfo.sections_common.text.md5": "term"
+            },
+            "desc": "使用代码节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.text.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.text.entropy": {
+            "fields": {
+                "fileinfo.sections_common.text.entropy": "range"
+            },
+            "desc": "使用代码节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.text.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.text.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.text.raw_size": "range"
+            },
+            "desc": "使用代码节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.text.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.text.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.text.virtual_address": "range"
+            },
+            "desc": "使用代码节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.text.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.text.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.text.virtual_size": "range"
+            },
+            "desc": "使用代码节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.text.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.text.chi2": {
+            "fields": {
+                "fileinfo.sections_common.text.chi2": "range"
+            },
+            "desc": "使用代码节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.text.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.text.flags": {
+            "fields": {
+                "fileinfo.sections_common.text.flags.keyword": "term"
+            },
+            "desc": "使用代码节标志搜索",
+            "type": "精确搜索",
+            "example": "section.text.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.data.md5": {
+            "fields": {
+                "fileinfo.sections_common.data.md5": "term"
+            },
+            "desc": "使用数据节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.data.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.data.entropy": {
+            "fields": {
+                "fileinfo.sections_common.data.entropy": "range"
+            },
+            "desc": "使用数据节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.data.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.data.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.data.raw_size": "range"
+            },
+            "desc": "使用数据节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.data.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.data.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.data.virtual_address": "range"
+            },
+            "desc": "使用数据节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.data.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.data.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.data.virtual_size": "range"
+            },
+            "desc": "使用数据节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.data.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.data.chi2": {
+            "fields": {
+                "fileinfo.sections_common.data.chi2": "range"
+            },
+            "desc": "使用数据节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.data.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.data.flags": {
+            "fields": {
+                "fileinfo.sections_common.data.flags.keyword": "term"
+            },
+            "desc": "使用数据节标志搜索",
+            "type": "精确搜索",
+            "example": "section.data.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rdata.md5": {
+            "fields": {
+                "fileinfo.sections_common.rdata.md5": "term"
+            },
+            "desc": "使用只读数据节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.rdata.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rdata.entropy": {
+            "fields": {
+                "fileinfo.sections_common.rdata.entropy": "range"
+            },
+            "desc": "使用只读数据节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.rdata.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rdata.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.rdata.raw_size": "range"
+            },
+            "desc": "使用只读数据节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.rdata.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rdata.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.rdata.virtual_address": "range"
+            },
+            "desc": "使用只读数据节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.rdata.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rdata.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.rdata.virtual_size": "range"
+            },
+            "desc": "使用只读数据节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.rdata.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rdata.chi2": {
+            "fields": {
+                "fileinfo.sections_common.rdata.chi2": "range"
+            },
+            "desc": "使用只读数据节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.rdata.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rdata.flags": {
+            "fields": {
+                "fileinfo.sections_common.rdata.flags.keyword": "term"
+            },
+            "desc": "使用只读数据节标志搜索",
+            "type": "精确搜索",
+            "example": "section.rdata.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.bss.md5": {
+            "fields": {
+                "fileinfo.sections_common.bss.md5": "term"
+            },
+            "desc": "使用未初始化数据节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.bss.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.bss.entropy": {
+            "fields": {
+                "fileinfo.sections_common.bss.entropy": "range"
+            },
+            "desc": "使用未初始化数据节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.bss.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.bss.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.bss.raw_size": "range"
+            },
+            "desc": "使用未初始化数据节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.bss.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.bss.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.bss.virtual_address": "range"
+            },
+            "desc": "使用未初始化数据节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.bss.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.bss.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.bss.virtual_size": "range"
+            },
+            "desc": "使用未初始化数据节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.bss.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.bss.chi2": {
+            "fields": {
+                "fileinfo.sections_common.bss.chi2": "range"
+            },
+            "desc": "使用未初始化数据节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.bss.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.bss.flags": {
+            "fields": {
+                "fileinfo.sections_common.bss.flags.keyword": "term"
+            },
+            "desc": "使用未初始化数据节标志搜索",
+            "type": "精确搜索",
+            "example": "section.bss.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.idata.md5": {
+            "fields": {
+                "fileinfo.sections_common.idata.md5": "term"
+            },
+            "desc": "使用导入数据节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.idata.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.idata.entropy": {
+            "fields": {
+                "fileinfo.sections_common.idata.entropy": "range"
+            },
+            "desc": "使用导入数据节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.idata.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.idata.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.idata.raw_size": "range"
+            },
+            "desc": "使用导入数据节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.idata.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.idata.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.idata.virtual_address": "range"
+            },
+            "desc": "使用导入数据节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.idata.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.idata.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.idata.virtual_size": "range"
+            },
+            "desc": "使用导入数据节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.idata.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.idata.chi2": {
+            "fields": {
+                "fileinfo.sections_common.idata.chi2": "range"
+            },
+            "desc": "使用导入数据节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.idata.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.idata.flags": {
+            "fields": {
+                "fileinfo.sections_common.idata.flags.keyword": "term"
+            },
+            "desc": "使用导入数据节标志搜索",
+            "type": "精确搜索",
+            "example": "section.idata.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.edata.md5": {
+            "fields": {
+                "fileinfo.sections_common.edata.md5": "term"
+            },
+            "desc": "使用导出数据节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.edata.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.edata.entropy": {
+            "fields": {
+                "fileinfo.sections_common.edata.entropy": "range"
+            },
+            "desc": "使用导出数据节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.edata.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.edata.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.edata.raw_size": "range"
+            },
+            "desc": "使用导出数据节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.edata.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.edata.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.edata.virtual_address": "range"
+            },
+            "desc": "使用导出数据节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.edata.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.edata.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.edata.virtual_size": "range"
+            },
+            "desc": "使用导出数据节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.edata.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.edata.chi2": {
+            "fields": {
+                "fileinfo.sections_common.edata.chi2": "range"
+            },
+            "desc": "使用导出数据节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.edata.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.edata.flags": {
+            "fields": {
+                "fileinfo.sections_common.edata.flags.keyword": "term"
+            },
+            "desc": "使用导出数据节标志搜索",
+            "type": "精确搜索",
+            "example": "section.edata.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rsrc.md5": {
+            "fields": {
+                "fileinfo.sections_common.rsrc.md5": "term"
+            },
+            "desc": "使用资源节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.rsrc.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rsrc.entropy": {
+            "fields": {
+                "fileinfo.sections_common.rsrc.entropy": "range"
+            },
+            "desc": "使用资源节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.rsrc.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rsrc.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.rsrc.raw_size": "range"
+            },
+            "desc": "使用资源节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.rsrc.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rsrc.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.rsrc.virtual_address": "range"
+            },
+            "desc": "使用资源节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.rsrc.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rsrc.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.rsrc.virtual_size": "range"
+            },
+            "desc": "使用资源节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.rsrc.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rsrc.chi2": {
+            "fields": {
+                "fileinfo.sections_common.rsrc.chi2": "range"
+            },
+            "desc": "使用资源节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.rsrc.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.rsrc.flags": {
+            "fields": {
+                "fileinfo.sections_common.rsrc.flags.keyword": "term"
+            },
+            "desc": "使用资源节标志搜索",
+            "type": "精确搜索",
+            "example": "section.rsrc.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.reloc.md5": {
+            "fields": {
+                "fileinfo.sections_common.reloc.md5": "term"
+            },
+            "desc": "使用重定位节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.reloc.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.reloc.entropy": {
+            "fields": {
+                "fileinfo.sections_common.reloc.entropy": "range"
+            },
+            "desc": "使用重定位节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.reloc.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.reloc.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.reloc.raw_size": "range"
+            },
+            "desc": "使用重定位节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.reloc.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.reloc.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.reloc.virtual_address": "range"
+            },
+            "desc": "使用重定位节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.reloc.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.reloc.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.reloc.virtual_size": "range"
+            },
+            "desc": "使用重定位节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.reloc.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.reloc.chi2": {
+            "fields": {
+                "fileinfo.sections_common.reloc.chi2": "range"
+            },
+            "desc": "使用重定位节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.reloc.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.reloc.flags": {
+            "fields": {
+                "fileinfo.sections_common.reloc.flags.keyword": "term"
+            },
+            "desc": "使用重定位节标志搜索",
+            "type": "精确搜索",
+            "example": "section.reloc.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.pdata.md5": {
+            "fields": {
+                "fileinfo.sections_common.pdata.md5": "term"
+            },
+            "desc": "使用异常节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.pdata.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.pdata.entropy": {
+            "fields": {
+                "fileinfo.sections_common.pdata.entropy": "range"
+            },
+            "desc": "使用异常节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.pdata.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.pdata.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.pdata.raw_size": "range"
+            },
+            "desc": "使用异常节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.pdata.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.pdata.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.pdata.virtual_address": "range"
+            },
+            "desc": "使用异常节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.pdata.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.pdata.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.pdata.virtual_size": "range"
+            },
+            "desc": "使用异常节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.pdata.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.pdata.chi2": {
+            "fields": {
+                "fileinfo.sections_common.pdata.chi2": "range"
+            },
+            "desc": "使用异常节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.pdata.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.pdata.flags": {
+            "fields": {
+                "fileinfo.sections_common.pdata.flags.keyword": "term"
+            },
+            "desc": "使用异常节标志搜索",
+            "type": "精确搜索",
+            "example": "section.pdata.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.tls.md5": {
+            "fields": {
+                "fileinfo.sections_common.tls.md5": "term"
+            },
+            "desc": "使用线程节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.tls.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.tls.entropy": {
+            "fields": {
+                "fileinfo.sections_common.tls.entropy": "range"
+            },
+            "desc": "使用线程节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.tls.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.tls.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.tls.raw_size": "range"
+            },
+            "desc": "使用线程节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.tls.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.tls.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.tls.virtual_address": "range"
+            },
+            "desc": "使用线程节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.tls.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.tls.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.tls.virtual_size": "range"
+            },
+            "desc": "使用线程节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.tls.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.tls.chi2": {
+            "fields": {
+                "fileinfo.sections_common.tls.chi2": "range"
+            },
+            "desc": "使用线程节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.tls.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.tls.flags": {
+            "fields": {
+                "fileinfo.sections_common.tls.flags.keyword": "term"
+            },
+            "desc": "使用线程节标志搜索",
+            "type": "精确搜索",
+            "example": "section.tls.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.cormeta.md5": {
+            "fields": {
+                "fileinfo.sections_common.cormeta.md5": "term"
+            },
+            "desc": "使用公共语言节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.cormeta.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.cormeta.entropy": {
+            "fields": {
+                "fileinfo.sections_common.cormeta.entropy": "range"
+            },
+            "desc": "使用公共语言节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.cormeta.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.cormeta.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.cormeta.raw_size": "range"
+            },
+            "desc": "使用公共语言节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.cormeta.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.cormeta.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.cormeta.virtual_address": "range"
+            },
+            "desc": "使用公共语言节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.cormeta.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.cormeta.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.cormeta.virtual_size": "range"
+            },
+            "desc": "使用公共语言节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.cormeta.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.cormeta.chi2": {
+            "fields": {
+                "fileinfo.sections_common.cormeta.chi2": "range"
+            },
+            "desc": "使用公共语言节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.cormeta.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.cormeta.flags": {
+            "fields": {
+                "fileinfo.sections_common.cormeta.flags.keyword": "term"
+            },
+            "desc": "使用公共语言节标志搜索",
+            "type": "精确搜索",
+            "example": "section.cormeta.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.debug.md5": {
+            "fields": {
+                "fileinfo.sections_common.debug.md5": "term"
+            },
+            "desc": "使用调试节MD5哈希搜索",
+            "type": "精确搜索",
+            "example": "section.debug.md5=\"4faa69869dd0e70e7b976fff6181d570\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.debug.entropy": {
+            "fields": {
+                "fileinfo.sections_common.debug.entropy": "range"
+            },
+            "desc": "使用调试节熵值搜索",
+            "type": "范围搜索",
+            "example": "section.debug.entropy=\"6.0-8.0\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.debug.raw_size": {
+            "fields": {
+                "fileinfo.sections_common.debug.raw_size": "range"
+            },
+            "desc": "使用调试节原始大小搜索",
+            "type": "范围搜索",
+            "example": "section.debug.raw_size=\"1000-2000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.debug.virtual_addr": {
+            "fields": {
+                "fileinfo.sections_common.debug.virtual_address": "range"
+            },
+            "desc": "使用调试节虚拟地址搜索",
+            "type": "范围搜索",
+            "example": "section.debug.virtual_addr=\"4096-4096\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.debug.virtual_size": {
+            "fields": {
+                "fileinfo.sections_common.debug.virtual_size": "range"
+            },
+            "desc": "使用调试节虚拟大小搜索",
+            "type": "范围搜索",
+            "example": "section.debug.virtual_size=\"10000-20000\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.debug.chi2": {
+            "fields": {
+                "fileinfo.sections_common.debug.chi2": "range"
+            },
+            "desc": "使用调试节chi2值搜索",
+            "type": "范围搜索",
+            "example": "section.debug.chi2=\"10000.01-100000.02\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "section.debug.flags": {
+            "fields": {
+                "fileinfo.sections_common.debug.flags.keyword": "term"
+            },
+            "desc": "使用调试节标志搜索",
+            "type": "精确搜索",
+            "example": "section.debug.flags=\"rx\"",
+            "class": "section",
+            "class_desc": "查询节信息"
+        },
+        "compile_time": {
+            "fields": {
+                "fileinfo.compile_time": "range"
+            },
+            "desc": "使用编译时间搜索",
+            "type": "范围搜索",
+            "example": "compile_time=\"2020/01/01-2020/05/01\"",
+            "class": "compile",
+            "class_desc": "查询关注文件的构建过程信息"
+        },
+        "times_submit": {
+            "fields": {
+                "times_submitted": "range"
+            },
+            "desc": "使用文件提交次数搜索",
+            "type": "范围搜索",
+            "example": "times_submit=\"1-10\"",
+            "class": "submission",
+            "class_desc": "查询用于获取文件的提交相关信息"
+        },
+        "last_submission_date": {
+            "fields": {
+                "last_submission_date": "range"
+            },
+            "desc": "使用最后提交日期搜索",
+            "type": "范围搜索",
+            "example": "last_submission_date=\"2023/01/01-2023/12/31\"",
+            "class": "submission",
+            "class_desc": "查询用于获取文件的提交相关信息"
+        },
+        "analysis.malicious": {
+            "fields": {
+                "last_analysis.stats.malicious": "range"
+            },
+            "desc": "使用恶意检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.malicious=\"10-50\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.suspicious": {
+            "fields": {
+                "last_analysis.stats.suspicious": "range"
+            },
+            "desc": "使用可疑检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.suspicious=\"5-20\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.harmless": {
+            "fields": {
+                "last_analysis.stats.harmless": "range"
+            },
+            "desc": "使用无害检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.harmless=\"0-5\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.undetected": {
+            "fields": {
+                "last_analysis.stats.undetected": "range"
+            },
+            "desc": "使用未检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.undetected=\"0-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.type-unsupported": {
+            "fields": {
+                "last_analysis.stats.type-unsupported": "range"
+            },
+            "desc": "使用不支持的文件类型数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.type-unsupported=\"1-5\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.timeout": {
+            "fields": {
+                "last_analysis.stats.timeout": "range"
+            },
+            "desc": "使用超时数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.timeout=\"1-5\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.failure": {
+            "fields": {
+                "last_analysis.stats.failure": "range"
+            },
+            "desc": "使用失败数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.failure=\"1-5\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.confirmed-timeout": {
+            "fields": {
+                "last_analysis.stats.confirmed-timeout": "range"
+            },
+            "desc": "使用确认超时数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.confirmed-timeout=\"1-5\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.md_ml_confidence": {
+            "fields": {
+                "pop_threat_class.md_info.ml_confidence": "term"
+            },
+            "desc": "使用亚信扫描器机器学习分类置信度搜索",
+            "type": "精确搜索",
+            "example": "analysis.md_ml_confidence=\"A\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.md_ml_result": {
+            "fields": {
+                "pop_threat_class.md_info.ml_result": "match_phrase"
+            },
+            "desc": "使用亚信扫描器机器学习分类结果搜索",
+            "type": "模糊搜索",
+            "example": "analysis.md_ml_result=\"Malware\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.md_yara_confidence": {
+            "fields": {
+                "pop_threat_class.md_info.yara_confidence": "term"
+            },
+            "desc": "使用亚信扫描器YARA分类置信度搜索",
+            "type": "精确搜索",
+            "example": "analysis.md_yara_confidence=\"A\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.md_yara_result": {
+            "fields": {
+                "pop_threat_class.md_info.yara_result": "match_phrase"
+            },
+            "desc": "使用亚信扫描器YARA分类结果搜索",
+            "type": "模糊搜索",
+            "example": "analysis.md_yara_result=\"Greyware\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "filename": {
+            "fields": {
+                "names": "match_phrase"
+            },
+            "desc": "使用文件名称搜索",
+            "type": "模糊搜索",
+            "example": "filename=\"XPKey\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "malware.mutexes": {
+            "fields": {
+                "malware_config.mutexes": "term"
+            },
+            "desc": "使用互斥体搜索",
+            "type": "精确搜索",
+            "example": "malware.mutexes=\")!VoqA.I2\"",
+            "class": "malware",
+            "class_desc": "查询专门用于搜索特定的恶意软件行为指标"
+        },
+        "ip": {
+            "fields": {
+                "malware_config.net_info.ip": "term"
+            },
+            "desc": "使用恶意软件反连的网络IP地址搜索",
+            "type": "精确搜索",
+            "example": "ip=\"185.156.72.96\"",
+            "class": "network",
+            "class_desc": "查询关注文件执行期间产生的网络活动"
+        },
+        "domain": {
+            "fields": {
+                "malware_config.net_info.domain": "match_phrase"
+            },
+            "desc": "使用恶意软件反连的网络域名搜索",
+            "type": "模糊搜索",
+            "example": "domain=\"host.screenconnectsoftware.com\"",
+            "class": "network",
+            "class_desc": "查询关注文件执行期间产生的网络活动"
+        },
+        "domain.suffix": {
+            "fields": {
+                "malware_config.net_info.domain.suffix": "term"
+            },
+            "desc": "使用恶意软件反连的网络域名后缀搜索",
+            "type": "后缀搜索",
+            "example": "domain.suffix=\"screenconnectsoftware.com\"",
+            "class": "network",
+            "class_desc": "查询关注文件执行期间产生的网络活动"
+        },
+        "port": {
+            "fields": {
+                "malware_config.net_info.port": "term"
+            },
+            "desc": "使用恶意软件反连网络端口搜索",
+            "type": "范围搜索",
+            "example": "port=\"443\"",
+            "class": "network",
+            "class_desc": "查询关注文件执行期间产生的网络活动"
+        },
+        "malware.registry.key": {
+            "fields": {
+                "malware_config.registry.key": "match_phrase"
+            },
+            "desc": "使用恶意软件创建注册表键搜索",
+            "type": "模糊搜索",
+            "example": "malware.registry.key=\"Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\"",
+            "class": "malware",
+            "class_desc": "查询专门用于搜索特定的恶意软件行为指标"
+        },
+        "malware.registry.value": {
+            "fields": {
+                "malware_config.registry.value": "match_phrase"
+            },
+            "desc": "使用恶意软件创建注册表值搜索",
+            "type": "模糊搜索",
+            "example": "malware.registry.value=\"8VCXBFE7-MUN-76BY-4IP3-6D8PBZW7MP3X\"",
+            "class": "malware",
+            "class_desc": "查询专门用于搜索特定的恶意软件行为指标"
+        },
+        "sandbox.name": {
+            "fields": {
+                "sandbox_verdicts.sandbox_name": "term"
+            },
+            "desc": "使用沙箱名称搜索",
+            "type": "精确搜索",
+            "example": "sandbox.name=\"Zenbox\"",
+            "class": "sandbox",
+            "class_desc": "查询基于文件在沙箱环境中执行后的行为分析结果"
+        },
+        "sandbox.cate": {
+            "fields": {
+                "sandbox_verdicts.category": "term"
+            },
+            "desc": "使用沙箱类别搜索",
+            "type": "精确搜索",
+            "example": "sandbox.cate=\"malicious\"",
+            "class": "sandbox",
+            "class_desc": "查询基于文件在沙箱环境中执行后的行为分析结果"
+        },
+        "sandbox.confidence": {
+            "fields": {
+                "sandbox_verdicts.confidence": "range"
+            },
+            "desc": "使用沙箱置信度搜索",
+            "type": "范围搜索",
+            "example": "sandbox.confidence=\"90-100\"",
+            "class": "sandbox",
+            "class_desc": "查询基于文件在沙箱环境中执行后的行为分析结果"
+        },
+        "sandbox.malware_names": {
+            "fields": {
+                "sandbox_verdicts.malware_names": "term"
+            },
+            "desc": "使用沙箱恶意软件名称搜索",
+            "type": "精确搜索",
+            "example": "sandbox.malware_names=\"AgentTesla\"",
+            "class": "sandbox",
+            "class_desc": "查询基于文件在沙箱环境中执行后的行为分析结果"
+        },
+        "sandbox.malware_classification": {
+            "fields": {
+                "sandbox_verdicts.malware_classification": "term"
+            },
+            "desc": "使用沙箱恶意软件分类搜索",
+            "type": "精确搜索",
+            "example": "sandbox.malware_classification=\"TROJAN\"",
+            "class": "sandbox",
+            "class_desc": "查询基于文件在沙箱环境中执行后的行为分析结果"
+        }
+    }
+}

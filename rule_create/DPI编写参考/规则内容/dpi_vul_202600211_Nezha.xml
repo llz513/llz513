@@ -1,0 +1,27 @@
+<!--
+rule_name: "Nezha Monitoring 路径遍历漏洞（CVE-2026-53519）"
+author: "cyx"
+date: "2026-08-04"
+confidence: "5/5"
+poc: "https://github.com/tar-xz/CVE-2026-53519-PoC"
+requirements: "2026-一线需求"
+cvelist: "CVE-2026-53519"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+
+<rule pat="/dashboard../" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/dashboard%2e%2e/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/dashboard%252e%252e/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/dashboard%25%32%65%25%32%65/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/dashboard%25%32e%25%32e/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/dashboard%u002e%u002e/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/dashboard%ef%bc%8e%ef%bc%8e/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/dashboard\x2e\x2e/" state="1" distmax="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="3">drop; stateset 0;</rule>
+
+

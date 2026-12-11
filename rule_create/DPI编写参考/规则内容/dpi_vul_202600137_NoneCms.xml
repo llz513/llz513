@@ -1,0 +1,31 @@
+<!--
+rule_name: "NoneCms 安全漏洞（CVE-2018-20062）"
+author: "cyx"
+date: "2026-06-10"
+confidence: "5/5"
+poc: "https://github.com/yilin1203/CVE-2018-20062"
+requirements: "2026-KEV常规增补"
+cvelist: "CVE-2018-20062"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 11; </rule>
+
+<rule pat="index.php" state="11">stateset 12;</rule>
+<rule pat="?s=" state="12">stateset 13;</rule>
+<rule pat="|20|HTTP/" state="13">stateset 14; </rule>
+
+<rule pat="|0d 0a|_method=" state="14">stateset 15; </rule>
+<rule pat="__construct" state="15">stateset 16; </rule>
+
+<rule pat="filter[]=" state="16">drop; stateset 0;</rule>
+
+
+
+<rule pat="GET|20|" offset="0">stateset 21; </rule>
+<rule pat="index.php" state="21">stateset 22;</rule>
+
+<rule pat="?s=" state="22">stateset 23;</rule>
+<rule pat="invokefunction" state="23">stateset 24;</rule>
+<rule pat="vars[" state="24">drop; stateset 0; </rule>
+<rule pat="function=" state="24">drop; stateset 0; </rule>

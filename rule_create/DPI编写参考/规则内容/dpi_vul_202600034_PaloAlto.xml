@@ -1,0 +1,41 @@
+<!--
+rule_name: "Palo Alto Networks Expedition 安全漏洞(CVE-2024-5910)"
+author: "Cyx"
+date: "2026-03-30"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-5910.yaml"
+requirements: "2026KEV常规增补"
+cvelist: "CVE-2024-5910"
+Remark: ""
+-->
+
+<rule pat="POST|20|">stateset 1; load r5 0x0;</rule>
+
+<rule pat="/OS/startup/restore/restoreAdmin.php" state="1" distmax="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">or r5 0x1000;</rule>
+
+<rule pat="action=">
+    !lt r5 0x1000
+        stateset 11;
+</rule>
+<rule pat="restore" state="11">
+    or r5 0x100;
+    eq r5 0x1111
+        drop;
+</rule>
+
+<rule pat="adminuser=">
+    !lt r5 0x1000
+        or r5 0x10;
+    eq r5 0x1111
+        drop;
+</rule>
+
+<rule pat="password=">
+    !lt r5 0x1000
+        or r5 0x1;
+    eq r5 0x1111
+        drop;
+</rule>

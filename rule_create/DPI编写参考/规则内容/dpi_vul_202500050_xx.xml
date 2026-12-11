@@ -1,0 +1,15 @@
+<!--
+rule_name: "致远互联AnalyticsCloud分析云存在任意文件读取漏洞(SDVD-2024-0034)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0034"
+Remark: "无"
+-->
+
+
+<rule pat="/.%252e/.%252e/.%252e">stateset 1;</rule>
+<rule pat="/c:/windows" state="1">stateset 0;drop;</rule>
+<rule pat="/etc" state="1">stateset 0;drop;</rule>

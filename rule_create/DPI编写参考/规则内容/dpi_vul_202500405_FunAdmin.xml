@@ -1,0 +1,43 @@
+<!--
+rule_name: "FunAdmin SQL注入漏洞(CVE-2023-24775)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/csffs/CVE-2023-24775-and-CVE-2023-24780/blob/main/sqli_poc.py"
+requirements: "一线需求增补"
+cvelist: "CVE-2023-24775"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 2;</rule>
+<rule pat="/backend/member.memberLevel/index" state="2">stateset 3;</rule>
+<rule pat="?selectFields[value]" state="3">stateset 4;</rule>
+<rule pat="&amp;selectFields" state="3">stateset 4;</rule>
+
+<rule pat="union" state="4">stateset 5;</rule>
+<rule pat="substr" state="4">stateset 5;</rule>
+<rule pat="ascii" state="4">stateset 5;</rule>
+<rule pat="sleep" state="4">stateset 5;</rule>
+<rule pat="outfile" state="4">stateset 5;</rule>
+<rule pat="updatexml" state="4">stateset 5;</rule>
+<rule pat="extractvalue" state="4">stateset 5;</rule>
+<rule pat="rand" state="4">stateset 5;</rule>
+<rule pat="concat" state="4">stateset 5;</rule>
+<rule pat="select" state="4">stateset 5;</rule>
+<rule pat="create" state="4">stateset 5;</rule>
+<rule pat="update" state="4">stateset 5;</rule>
+<rule pat="delete" state="4">stateset 5;</rule>
+<rule pat="insert" state="4">stateset 5;</rule>
+<rule pat="into" state="4">stateset 5;</rule>
+<rule pat="from" state="4">stateset 5;</rule>
+<rule pat="and" state="4">stateset 5;</rule>
+<rule pat="load" state="4">stateset 5;</rule>
+<rule pat="char" state="4">stateset 5;</rule>
+<rule pat="waitfor" state="4">stateset 5;</rule>
+<rule pat="md5" state="4">stateset 5;</rule>
+<rule pat="xp_" state="4">stateset 5;</rule>
+<rule pat="\Wor\W" state="4">stateset 5;</rule>
+<rule pat="\Wdrop\W" state="4">stateset 5;</rule>
+
+<rule pat="|20|HTTP/" state="5">stateset 6;</rule>
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

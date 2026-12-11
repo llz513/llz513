@@ -1,0 +1,18 @@
+<!--
+rule_name: "Spring Data MongoDB SpEL 表达式注入漏洞(CVE-2022-22980)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-22980"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="|0d 0a 0d 0a|" state="1">stateset 2;</rule>
+<rule pat="T(java.lang." state="2">stateset 3;</rule>
+<rule pat="java.lang.Runtime" state="3">log;</rule>
+<rule pat="java.lang.ProcessBuilder" state="3">log;</rule>
+<rule pat="java.lang.ProcessImpl" state="3">log;</rule>

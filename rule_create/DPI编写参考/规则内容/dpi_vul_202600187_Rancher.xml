@@ -1,0 +1,57 @@
+<!--
+rule_name: "SUSE rancher 代码注入漏洞（CVE-2026-44939）"
+author: "cyx"
+date: "2026-07-16"
+confidence: "5/5"
+poc: "https://github.com/rancher/rancher/security/advisories/GHSA-mhc6-2gfq-xx62"
+requirements: "2026-安全周报漏洞增补""
+cvelist: "CVE-2026-44939"
+Remark: ""
+-->
+
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+
+<rule pat="/v3/import/" state="1">stateset 2;</rule>
+<rule pat="_" state="2">stateset 3;</rule>
+
+<rule pat=".yaml?" state="3">stateset 4;</rule>
+<rule pat="authImage=" state="4">stateset 5;</rule>
+
+<rule pat="%0A" state="5" distmax="20">stateset 6;</rule>
+<rule pat="%0D" state="5" distmax="20">stateset 6;</rule>
+<rule pat="%0D%0A" state="5" distmax="20">stateset 6;</rule>
+<rule pat="%250A" state="5" distmax="20">stateset 6;</rule>
+<rule pat="%250D" state="5" distmax="20">stateset 6;</rule>
+<rule pat="%250D%250A" state="5" distmax="20">stateset 6;</rule>
+
+<rule pat="command" state="6">stateset 7;</rule>
+
+<rule pat="%3A" state="7">stateset 8;</rule>
+<rule pat="%253A" state="7">stateset 8;</rule>
+
+<rule pat="touch" state="8" distmax="20">stateset 9;</rule>
+<rule pat="ping" state="8" distmax="20">stateset 9;</rule>
+<rule pat="wget" state="8" distmax="20">stateset 9;</rule>
+<rule pat="bash" state="8" distmax="20">stateset 9;</rule>
+<rule pat="sh\W" state="8" distmax="20">stateset 9;</rule>
+<rule pat="/usr/bin" state="8" distmax="20">stateset 9;</rule>
+<rule pat="/bin" state="8" distmax="20">stateset 9;</rule>
+<rule pat="chmod" state="8" distmax="20">stateset 9;</rule>
+<rule pat="nc\W" state="8" distmax="20">stateset 9;</rule>
+<rule pat="base64" state="8" distmax="20">stateset 9;</rule>
+<rule pat="mkfifo" state="8" distmax="20">stateset 9;</rule>
+<rule pat="telnet" state="8" distmax="20">stateset 9;</rule>
+<rule pat="\Aid\W" state="8" distmax="20">stateset 9;</rule>
+<rule pat="whoami" state="8" distmax="20">stateset 9;</rule>
+<rule pat="echo" state="8" distmax="20">stateset 9;</rule>
+<rule pat="dir" state="8" distmax="20">stateset 9;</rule>
+<rule pat="ifconfig" state="8" distmax="20">stateset 9;</rule>
+<rule pat="curl" state="8" distmax="20">stateset 9;</rule>
+<rule pat="wget" state="8" distmax="20">stateset 9;</rule>
+<rule pat="uname" state="8" distmax="20">stateset 9;</rule>
+<rule pat="sleep" state="8" distmax="20">stateset 9;</rule>
+
+<rule pat="|20|HTTP/" state="9">stateset 10;</rule>
+<rule pat="|0d 0a 0d 0a|" state="10">drop; stateset 0;</rule>
+

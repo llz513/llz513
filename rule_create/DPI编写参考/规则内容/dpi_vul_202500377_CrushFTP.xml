@@ -1,0 +1,40 @@
+<!--
+rule_name: "Crushftp 安全漏洞(CVE-2025-54309)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/issamjr/CVE-2025-54309-EXPLOIT"
+requirements: "25年高危漏洞增补计划"
+cvelist: "CVE-2025-54309"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/WebInterface/function" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 4;</rule>
+<rule pat="AS2-To:" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">stateset 6;</rule>
+
+<rule pat="command=" state="6">stateset 7;</rule>
+<rule pat="Createdirectory" state="7">drop; stateset 0;</rule>
+<rule pat="Deletefile" state="7">drop; stateset 0;</rule>
+<rule pat="Deleteuseritem" state="7">drop; stateset 0;</rule>
+<rule pat="Downloadfile" state="7">drop; stateset 0;</rule>
+<rule pat="Editjobitem" state="7">drop; stateset 0;</rule>
+<rule pat="Executecommand" state="7">drop; stateset 0;</rule>
+<rule pat="Getfilelist" state="7">drop; stateset 0;</rule>
+<rule pat="Getjoblist" state="7">drop; stateset 0;</rule>
+<rule pat="Getlogdata" state="7">drop; stateset 0;</rule>
+<rule pat="Getserveritem" state="7">drop; stateset 0;</rule>
+<rule pat="Getuseritem" state="7">drop; stateset 0;</rule>
+<rule pat="Getvfslist" state="7">drop; stateset 0;</rule>
+<rule pat="Movefile" state="7">drop; stateset 0;</rule>
+<rule pat="Renamefile" state="7">drop; stateset 0;</rule>
+<rule pat="Restartserver" state="7">drop; stateset 0;</rule>
+<rule pat="Runjobnow" state="7">drop; stateset 0;</rule>
+<rule pat="Savevfsitem" state="7">drop; stateset 0;</rule>
+<rule pat="Setuseritem" state="7">drop; stateset 0;</rule>
+<rule pat="Shutdownserver" state="7">drop; stateset 0;</rule>
+<rule pat="Updateserver" state="7">drop; stateset 0;</rule>
+<rule pat="Uploadfile" state="7">drop; stateset 0;</rule>
+<rule pat="Viewfile" state="7">drop; stateset 0;</rule>

@@ -1,0 +1,25 @@
+<!--
+rule_name: "Harbor任意管理员注册漏洞(CVE-2019-16097)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2019-16097"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/api/users" state="1" dist="0,10">stateset 2;</rule>
+<rule pat="|0d 0a|" state="2">stateset 3;</rule>
+<rule pat="username" state="3">pg</rule>
+<rule pat="password" state="3">pg</rule>
+<rule pat="has_admin_role" state="3">pg</rule>
+<rule pat="true" state="3">pg</rule>
+<rule pat="}" state="3">
+    pgall;
+    drop;
+    pgreset;
+    stateset 0;
+</rule>

@@ -1,0 +1,31 @@
+<!--
+rule_name: "Ivanti EPM 安全漏洞（CVE-2024-13160）"
+author: "cyx"
+date: "2026-09-20"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/d546d8ad567d11fa9adbab63b6a58be0a3c9d1bb/http/cves/2024/CVE-2024-13160.yaml"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2024-13160"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/WSVulnerabilityCore/VulCore.asmx" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|SOAPAction:" state="3">stateset 4;</rule>
+<rule pat="/GetHashForWildcard" state="4">stateset 5;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="5">stateset 6;</rule>
+
+
+<rule pat="&lt;soap:Body&gt;" state="6">stateset 7;</rule>
+
+<rule pat="&lt;GetHashForWildcard\W" state="7">stateset 8;</rule>
+<rule pat="&lt;wildcard&gt;" state="8">stateset 9;</rule>
+
+<rule pat="&lt;/wildcard&gt;" state="9">stateset 0;</rule>
+<rule pat="|5c 5c|" state="9" distmax="4">stateset 0; drop;</rule>
+<rule pat="%5c%5c" state="9" distmax="8">stateset 0; drop;</rule>
+<rule pat="%255c%255c" state="9" distmax="12">stateset 0; drop ;</rule>
+<rule pat="&amp;#92;&amp;#92;" state="9" distmax="10">stateset 0; drop;</rule>

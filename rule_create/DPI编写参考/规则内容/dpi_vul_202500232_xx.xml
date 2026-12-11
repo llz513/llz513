@@ -1,0 +1,35 @@
+<!--
+rule_name: "Apache Kylin命令注入漏洞(CVE-2022-44621)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-44621"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/kylin/api/diag/project/" state="1">stateset 2;</rule>
+<rule pat="wget" state="2">stateset 3</rule>
+<rule pat="sh" state="2">stateset 3</rule>
+<rule pat="bin" state="2">stateset 3</rule>
+<rule pat="chmod" state="2">stateset 3</rule>
+<rule pat="nc" state="2">stateset 3</rule>
+<rule pat="base" state="2">stateset 3</rule>
+<rule pat="tmp" state="2">stateset 3</rule>
+<rule pat="dev" state="2">stateset 3</rule>
+<rule pat=">" state="2">stateset 3</rule>
+<rule pat=";" state="2">stateset 3</rule>
+<rule pat="`" state="2">stateset 3</rule>
+<rule pat="$" state="2">stateset 3</rule>
+<rule pat="{" state="2">stateset 3</rule>
+<rule pat="mkfifo" state="2">stateset 3</rule>
+<rule pat="\n" state="2">stateset 3</rule>
+<rule pat="telnetd" state="2">stateset 3</rule>
+<rule pat="id" state="2">stateset 3</rule>
+<rule pat="whoami" state="2">stateset 3</rule>
+<rule pat="echo" state="2">stateset 3</rule>
+<rule pat="base64" state="2">stateset 3</rule>
+<rule pat="|0d 0a|Host" state="3">drop;</rule>

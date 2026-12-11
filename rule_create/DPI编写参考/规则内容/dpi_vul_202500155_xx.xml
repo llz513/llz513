@@ -1,0 +1,23 @@
+<!--
+rule_name: "Netsweeper命令注入漏洞(CVE-2020-13167)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-13167"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1; </rule>
+<rule pat="/webadmin/tools/unixlogin.php" state="1" dist="0,10"> stateset 2;</rule>
+<rule pat="login=admin" state="2">stateset 3;</rule>
+<rule pat="password=g" state="3" dist="0,15">stateset 4;</rule>
+<rule pat="|27|" state="4" dist="0,1">stateset 5;</rule>
+<rule pat="%27" state="4" dist="0,1">stateset 5;</rule>
+<rule pat="%2c" state="5" dist="0,1">stateset 6;</rule>
+<rule pat="|2c|" state="5" dist="0,1">stateset 6;</rule>
+<rule pat="system" state="6">stateset 7;</rule>
+<rule pat="timeout=" state="7">stateset 8;</rule>
+<rule pat="|0d 0a|" state="8" dist="0,20">stateset 0;drop;</rule>

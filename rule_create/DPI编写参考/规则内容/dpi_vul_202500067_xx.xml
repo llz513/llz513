@@ -1,0 +1,16 @@
+<!--
+rule_name: "赛蓝企业管理系统AuthToken/Index身份认证绕过漏洞(SDVD-2024-0047)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0047"
+Remark: "无"
+-->
+
+
+<rule pat="/AuthToken/Index?">stateset 1;</rule>
+<rule pat="loginName|3d|" state="1">stateset 2;</rule>
+<rule pat="token|3d|" state="2">stateset 3;</rule>
+<rule pat="HTTP" state="3">stateset 0;drop;</rule>

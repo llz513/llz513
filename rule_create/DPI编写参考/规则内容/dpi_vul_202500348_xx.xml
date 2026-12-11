@@ -1,0 +1,16 @@
+<!--
+rule_name: "Apache RocketMQ 代码注入漏洞(CVE-2023-37582)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://mp.weixin.qq.com/s/ceIYUUcx7AwyIdR3NY9A3w"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-37582"
+Remark: "无"
+-->
+
+
+<rule pat="|7B 22 63 6F 64 65 22 3A 33 31 38|" offset="8">stateset 1;</rule>
+<rule pat="|63 6F 6E 66 69 67 53 74 6F 72 65 50 61 74 68 3D|" state="1">stateset 2;</rule>
+<rule pat="/" state="2" distmax="2">stateset 3;</rule>
+<rule pat="|5C 6E|" state="3">drop; stateset 0</rule>

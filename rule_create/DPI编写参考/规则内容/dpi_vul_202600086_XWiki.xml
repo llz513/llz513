@@ -1,0 +1,48 @@
+<!--
+rule_name: "XWiki Full Calendar Macro SQL注入漏洞（CVE-2025-65091）"
+author: "cyx"
+date: "2026-05-06"
+confidence: "5/5"
+poc: "https://cvereports.com/reports/CVE-2025-65091"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2025-65091"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/Calendar/JSONService?" state="1">stateset 2;</rule>
+
+<rule pat="\Wsql\W" state="2">stateset 3;</rule>
+<rule pat="\Wfromsql\W" state="2">stateset 3;</rule>
+<rule pat="\Wwheresql\W" state="2">stateset 3;</rule>
+
+<rule pat="union" state="3" distmax="8">stateset 4;</rule>
+<rule pat="substr" state="3" distmax="8">stateset 4;</rule>
+<rule pat="ascii" state="3" distmax="8">stateset 4;</rule>
+<rule pat="sleep" state="3" distmax="8">stateset 4;</rule>
+<rule pat="outfile" state="3" distmax="8">stateset 4;</rule>
+<rule pat="updatexml" state="3" distmax="8">stateset 4;</rule>
+<rule pat="extractvalue" state="3" distmax="8">stateset 4;</rule>
+<rule pat="rand" state="3" distmax="8">stateset 4;</rule>
+<rule pat="concat" state="3" distmax="8">stateset 4;</rule>
+<rule pat="select" state="3" distmax="8">stateset 4;</rule>
+<rule pat="create" state="3" distmax="8">stateset 4;</rule>
+<rule pat="update" state="3" distmax="8">stateset 4;</rule>
+<rule pat="delete" state="3" distmax="8">stateset 4;</rule>
+<rule pat="insert" state="3" distmax="8">stateset 4;</rule>
+<rule pat="into" state="3" distmax="8">stateset 4;</rule>
+<rule pat="from" state="3" distmax="8">stateset 4;</rule>
+<rule pat="and" state="3" distmax="8">stateset 4;</rule>
+<rule pat="load" state="3" distmax="8">stateset 4;</rule>
+<rule pat="char" state="3" distmax="8">stateset 4;</rule>
+<rule pat="waitfor" state="3" distmax="8">stateset 4;</rule>
+<rule pat="md5" state="3" distmax="8">stateset 4;</rule>
+<rule pat="xp_" state="3" distmax="8">stateset 4;</rule>
+<rule pat="\Wor\W" state="3" distmax="8">stateset 4;</rule>
+<rule pat="\Wdrop\W" state="3" distmax="8">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">drop; stateset 0;</rule>
+
+

@@ -1,0 +1,55 @@
+<!--
+rule_name: "Palo Alto Networks Expedition 安全漏洞（CVE-2024-9465）"
+author: "Wr"
+date: "2026-04-09"
+confidence: "5/5"
+poc: "https://github.com/horizon3ai/CVE-2024-9465/blob/main/CVE-2024-9465.py"
+requirements: "高危漏洞应急增补"
+cvelist: "CVE-2024-9465"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/bin/configurations/parsers/Checkpoint/CHECKPOINT.php" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="action=import" state="3">stateset 4;</rule>
+<rule pat="project=pandbRBAC" state="4">stateset 5;</rule>
+<rule pat="signatureid=" state="5">stateset 6;</rule>
+
+<rule pat="union" state="6">stateset 0;drop;</rule>
+<rule pat="substr" state="6">stateset 0;drop;</rule>
+<rule pat="ascii" state="6">stateset 0;drop;</rule>
+<rule pat="sleep" state="6">stateset 0;drop;</rule>
+<rule pat="outfile" state="6">stateset 0;drop;</rule>
+<rule pat="updatexml" state="6">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="6">stateset 0;drop;</rule>
+<rule pat="rand" state="6">stateset 0;drop;</rule>
+<rule pat="concat" state="6">stateset 0;drop;</rule>
+<rule pat="select" state="6">stateset 0;drop;</rule>
+<rule pat="create" state="6">stateset 0;drop;</rule>
+<rule pat="update" state="6">stateset 0;drop;</rule>
+<rule pat="delete" state="6">stateset 0;drop;</rule>
+<rule pat="insert" state="6">stateset 0;drop;</rule>
+<rule pat="into" state="6">stateset 0;drop;</rule>
+<rule pat="from" state="6">stateset 0;drop;</rule>
+<rule pat="and" state="6">stateset 0;drop;</rule>
+<rule pat="load" state="6">stateset 0;drop;</rule>
+<rule pat="char" state="6">stateset 0;drop;</rule>
+<rule pat="waitfor" state="6">stateset 0;drop;</rule>
+<rule pat="md5" state="6">stateset 0;drop;</rule>
+<rule pat="xp_" state="6">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="6">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="6">stateset 0;drop;</rule>
+<rule pat="xp_cmdshell" state="6">stateset 0;drop;</rule>
+<rule pat="load_file" state="6">stateset 0;drop;</rule>
+<rule pat="dumpfile" state="6">stateset 0;drop;</rule>
+<rule pat="infile" state="6">stateset 0;drop;</rule>
+<rule pat="information_schema" state="6">stateset 0;drop;</rule>
+<rule pat="table_schema" state="6">stateset 0;drop;</rule>
+<rule pat="table_name" state="6">stateset 0;drop;</rule>
+<rule pat="column_name" state="6">stateset 0;drop;</rule>
+<rule pat="@@version" state="6">stateset 0;drop;</rule>
+<rule pat="@@datadir" state="6">stateset 0;drop;</rule>
+<rule pat="database()" state="6">stateset 0;drop;</rule>
+<rule pat="declare\W.*\Wcursor" state="6">stateset 0;drop;</rule>
+<rule pat="fetch\W.*\Winto" state="6">stateset 0;drop;</rule>

@@ -1,0 +1,170 @@
+<!--
+rule_name: "Ivanti Endpoint Manager Mobile 代码注入漏洞(CVE-2026-1281 & CVE-2026-1340)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://labs.watchtowr.com/someone-knows-bash-far-too-well-and-we-love-it-ivanti-epmm-pre-auth-rces-cve-2026-1281-cve-2026-1340/"
+requirements: "近期高危应急增补"
+cvelist: "CVE-2026-1281,CVE-2026-1340"
+Remark: "。"
+-->
+
+<rule pat="GET|20|">stateset 1; load r4 0; load r5 0;</rule>
+<rule pat="/mifs/c/appstore/fob/3/" state="1">stateset 2;</rule>
+<rule pat="/mifs/c/aftstore/fob/3/" state="1">stateset 2;</rule>
+<rule pat="/sha256:" state="2">load r4 0x10;</rule>
+
+<rule pat="kid=">
+    eq r4 0x10
+        or r5 0x10
+</rule>
+<rule pat="kid%">
+    eq r4 0x10
+        or r5 0x10
+</rule>
+
+<rule pat="st=">
+    eq r4 0x10
+        stateset 11;
+</rule>
+<rule pat="et=">
+    eq r4 0x10
+        stateset 11;
+</rule>
+<rule pat="st%">
+    eq r4 0x10
+        stateset 11;
+</rule>
+<rule pat="et%">
+    eq r4 0x10
+        stateset 11;
+</rule>
+<rule pat="theValue%" state="11" distmax="4">
+    eq r4 0x10
+        or r5 0x1
+</rule>
+
+<rule pat=",h=">
+    eq r4 0x10
+        stateset 21;
+</rule>
+<rule pat=",h%">
+    eq r4 0x10
+        stateset 21;
+</rule>
+<rule pat="2Ch=">
+    eq r4 0x10
+        stateset 21;
+</rule>
+<rule pat="2Ch%">
+    eq r4 0x10
+        stateset 21;
+</rule>
+<rule pat="[" state="21">stateset 22;</rule>
+<rule pat="%5b" state="21">stateset 22;</rule>
+<rule pat="%60" state="22">stateset 23;</rule>
+<rule pat="%2560" state="22">stateset 23;</rule>
+
+<rule pat="cal\W" state="23">stateset 5;</rule>
+<rule pat="cat\W" state="23">stateset 5;</rule>
+<rule pat="chmod\W" state="23">stateset 5;</rule>
+<rule pat="chown\W" state="23">stateset 5;</rule>
+<rule pat="cls\W" state="23">stateset 5;</rule>
+<rule pat="copy\W" state="23">stateset 5;</rule>
+<rule pat="cp\W" state="23">stateset 5;</rule>
+<rule pat="crontab\W" state="23">stateset 5;</rule>
+<rule pat="curl\W" state="23">stateset 5;</rule>
+<rule pat="del\W" state="23">stateset 5;</rule>
+<rule pat="df\W" state="23">stateset 5;</rule>
+<rule pat="dir\W" state="23">stateset 5;</rule>
+<rule pat="du\W" state="23">stateset 5;</rule>
+<rule pat="echo\W" state="23">stateset 5;</rule>
+<rule pat="erase\W" state="23">stateset 5;</rule>
+<rule pat="exe\W" state="23">stateset 5;</rule>
+<rule pat="exec\W" state="23">stateset 5;</rule>
+<rule pat="exit\W" state="23">stateset 5;</rule>
+<rule pat="fdisk\W" state="23">stateset 5;</rule>
+<rule pat="format\W" state="23">stateset 5;</rule>
+<rule pat="ftp\W" state="23">stateset 5;</rule>
+<rule pat="head\W" state="23">stateset 5;</rule>
+<rule pat="hostname\W" state="23">stateset 5;</rule>
+<rule pat="id\W" state="23">stateset 5;</rule>
+<rule pat="ifconfig\W" state="23">stateset 5;</rule>
+<rule pat="ipconfig\W" state="23">stateset 5;</rule>
+<rule pat="locate\W" state="23">stateset 5;</rule>
+<rule pat="ls\W" state="23">stateset 5;</rule>
+<rule pat="md\W" state="23">stateset 5;</rule>
+<rule pat="mem\W" state="23">stateset 5;</rule>
+<rule pat="mkdir\W" state="23">stateset 5;</rule>
+<rule pat="more\W" state="23">stateset 5;</rule>
+<rule pat="msd\W" state="23">stateset 5;</rule>
+<rule pat="mv\W" state="23">stateset 5;</rule>
+<rule pat="net\W" state="23">stateset 5;</rule>
+<rule pat="netstat\W" state="23">stateset 5;</rule>
+<rule pat="passwd\W" state="23">stateset 5;</rule>
+<rule pat="pause\W" state="23">stateset 5;</rule>
+<rule pat="ping\W" state="23">stateset 5;</rule>
+<rule pat="print\W" state="23">stateset 5;</rule>
+<rule pat="ps\W" state="23">stateset 5;</rule>
+<rule pat="pwd\W" state="23">stateset 5;</rule>
+<rule pat="rd\W" state="23">stateset 5;</rule>
+<rule pat="ren\W" state="23">stateset 5;</rule>
+<rule pat="rm\W" state="23">stateset 5;</rule>
+<rule pat="rmdir\W" state="23">stateset 5;</rule>
+<rule pat="sleep\W" state="23">stateset 5;</rule>
+<rule pat="service\W" state="23">stateset 5;</rule>
+<rule pat="set\W" state="23">stateset 5;</rule>
+<rule pat="shutdown\W" state="23">stateset 5;</rule>
+<rule pat="sort\W" state="23">stateset 5;</rule>
+<rule pat="subst\W" state="23">stateset 5;</rule>
+<rule pat="sys\W" state="23">stateset 5;</rule>
+<rule pat="tail\W" state="23">stateset 5;</rule>
+<rule pat="tasklist\W" state="23">stateset 5;</rule>
+<rule pat="time\W" state="23">stateset 5;</rule>
+<rule pat="top\W" state="23">stateset 5;</rule>
+<rule pat="touch\W" state="23">stateset 5;</rule>
+<rule pat="type\W" state="23">stateset 5;</rule>
+<rule pat="uname\W" state="23">stateset 5;</rule>
+<rule pat="uptime\W" state="23">stateset 5;</rule>
+<rule pat="users\W" state="23">stateset 5;</rule>
+<rule pat="ver\W" state="23">stateset 5;</rule>
+<rule pat="verify\W" state="23">stateset 5;</rule>
+<rule pat="wget\W" state="23">stateset 5;</rule>
+<rule pat="whatis\W" state="23">stateset 5;</rule>
+<rule pat="whereis\W" state="23">stateset 5;</rule>
+<rule pat="who\W" state="23">stateset 5;</rule>
+<rule pat="whoami\W" state="23">stateset 5;</rule>
+<rule pat="xcopy\W" state="23">stateset 5;</rule>
+<rule pat="%2fbin%2fbash" state="23">stateset 5;</rule>
+<rule pat="%2fbin%2fksh" state="23">stateset 5;</rule>
+<rule pat="%2fbin%2fsh" state="23">stateset 5;</rule>
+<rule pat="/bin/bash" state="23">stateset 5;</rule>
+<rule pat="/bin/sh" state="23">stateset 5;</rule>
+<rule pat="eval%28" state="23">stateset 5;</rule>
+<rule pat="eval|28|" state="23">stateset 5;</rule>
+<rule pat="exec%28" state="23">stateset 5;</rule>
+<rule pat="exec|28|" state="23">stateset 5;</rule>
+<rule pat="java%20|2D|" state="23">stateset 5;</rule>
+<rule pat="java|20 2D|" state="23">stateset 5;</rule>
+<rule pat="java|2b 2D|" state="23">stateset 5;</rule>
+<rule pat="perl|20 2D|" state="23">stateset 5;</rule>
+<rule pat="perl|2b 2D|" state="23">stateset 5;</rule>
+<rule pat="popen%28" state="23">stateset 5;</rule>
+<rule pat="popen|28|" state="23">stateset 5;</rule>
+<rule pat="powershell|20 2D|" state="23">stateset 5;</rule>
+<rule pat="powershell|2b 2D|" state="23">stateset 5;</rule>
+<rule pat="python|20 2D|" state="23">stateset 5;</rule>
+<rule pat="python|2b 2D|" state="23">stateset 5;</rule>
+<rule pat="ruby|20 2D|" state="23">stateset 5;</rule>
+<rule pat="ruby|2b 2D|" state="23">stateset 5;</rule>
+<rule pat="shell%28" state="23">stateset 5;</rule>
+<rule pat="shell|28|" state="23">stateset 5;</rule>
+<rule pat="system%28" state="23">stateset 5;</rule>
+<rule pat="system|28|" state="23">stateset 5;</rule>
+
+<rule pat="|20|HTTP/" state="5">
+    load r4 0;
+    eq r5 0x11
+        stateset 6;
+</rule>
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

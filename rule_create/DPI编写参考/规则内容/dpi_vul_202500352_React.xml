@@ -1,0 +1,42 @@
+<!--
+rule_name: "Meta React Server Components远程代码执行漏洞(CVE-2025-55182)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://mp.weixin.qq.com/s/CLIEkPplM9Yu9V9ilYOS0A；https://mp.weixin.qq.com/s/co1PmbQer-iC2fGJ7yAJKg；https://mp.weixin.qq.com/s/AxKnfVFvFP1TL62_DPnITA"
+requirements: "25年新型高危漏洞增补"
+cvelist: "CVE-2025-55182"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+
+<rule pat="/formaction" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="multipart/form-data" state="3">stateset 5;</rule>
+
+<rule pat="$ACTION_0" state="5">stateset 6;</rule>
+<rule pat="{" state="6">stateset 7;</rule>
+<rule pat="id" state="7">stateset 8;</rule>
+
+<rule pat="vm#runInNewContext" state="8">stateset 9;</rule>
+<rule pat="vm#runInThisContext" state="8">stateset 9;</rule>
+<rule pat="fs#readFileSync" state="8">stateset 9;</rule>
+<rule pat="fs#writeFileSync" state="8">stateset 9;</rule>
+<rule pat="child_process#execSync" state="8">stateset 9;</rule>
+<rule pat="module#createRequire" state="8">stateset 9;</rule>
+<rule pat="util#promisify" state="8">stateset 9;</rule>
+
+<rule pat="}" state="9">drop; stateset 0;</rule>
+
+
+<rule pat="|20|HTTP/" state="1">stateset 22;</rule>
+<rule pat="Next-Action" state="22">stateset 23;</rule>
+<rule pat="multipart/form-data" state="23">stateset 24;</rule>
+<rule pat="boundary=" state="24">stateset 25;</rule>
+<rule pat="{" state="25">stateset 26;</rule>
+<rule pat="&quot;then&quot;" state="26">stateset 27;</rule>
+<rule pat="__proto__" state="27">stateset 28;</rule>
+<rule pat="&quot;_formData&quot;" state="28">stateset 29;</rule>
+<rule pat="constructor" state="29">drop; stateset 0;</rule>

@@ -1,0 +1,26 @@
+<!--
+rule_name: "wr_JFrog Artifactory 授权问题漏洞（CVE-2026-42018）"
+author: "wr"
+date: "2026-10-22"
+confidence: "5/5"
+poc: "https://www.wiz.io/blog/artifactory-under-attack-in-the-wild-exploitation-of-cve-2026-42016-cve-2026-4201"
+requirements: "2026-KEV漏洞常规增补"
+cvelist: "CVE-2026-42018"
+Remark: "无"
+-->
+
+<rule pat="POST|20|/access/api/v1/aws/token" offset="0">stateset 1; load r5 0;</rule>
+<rule pat="|20|HTTP/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/|20|HTTP/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="?" state="1" distmax="1">stateset 11;</rule>
+<rule pat="/?" state="1" distmax="1">stateset 11;</rule>
+<rule pat="%2f|20|HTTP/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="%2f?" state="1" distmax="1">stateset 11;</rule>
+<rule pat="%252f|20|HTTP/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="%252f?" state="1" distmax="1">stateset 11;</rule>
+<rule pat="|20|HTTP/" state="11">stateset 2;</rule>
+<rule pat="|0d 0a|Authorization:" state="2">or r5 0x1;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">
+eq r5 0x0
+drop; stateset 0;
+</rule>

@@ -1,0 +1,18 @@
+<!--
+rule_name: "Microsoft Windows Netlogon 安全特征问题漏洞（CVE-2020-1472）"
+author: "cyx"
+date: "2026-06-30"
+confidence: "5/5"
+poc: ""
+requirements: "2026-poc需求增补""
+cvelist: "CVE-2020-1472"
+Remark: ""
+-->
+
+
+
+<rule pat="|05 00 00 03 10 00 00 00|" offset="0" >stateset 2;</rule> 
+
+<rule pat="|04 00|" state="2" dist="14"> stateset 3;</rule> 
+<rule pat="|00 00 00 00 00 00 00 00|" state="3" > stateset 4;</rule>
+<bwd pat="|05 00 02 03|" state="4" offset="0"> drop; stateset 0;</bwd>

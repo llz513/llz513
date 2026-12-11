@@ -1,0 +1,37 @@
+<!--
+rule_name: "wr_LiteSpeed cPanel 插件符号链接漏洞（CVE-2026-54420）"
+author: "wr"
+date: "2026-08-06"
+confidence: "5/5"
+poc: "https://github.com/HORKimhab/CVE-2026-54420"
+requirements: "2027-KEV常规增补"
+cvelist: "CVE-2026-54420"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/api/render" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="template" state="4">stateset 5;</rule>
+<rule pat="{{" state="5">stateset 6;</rule>
+<rule pat="{%" state="5">stateset 6;</rule>
+<rule pat="__class__" state="6">drop; stateset 0;</rule>
+<rule pat="__mro__" state="6">drop; stateset 0;</rule>
+<rule pat="__subclasses__" state="6">drop; stateset 0;</rule>
+<rule pat="__bases__" state="6">drop; stateset 0;</rule>
+<rule pat="__globals__" state="6">drop; stateset 0;</rule>
+<rule pat="__builtins__" state="6">drop; stateset 0;</rule>
+<rule pat="__import__" state="6">drop; stateset 0;</rule>
+<rule pat="%5f%5fclass%5f%5f" state="6">drop; stateset 0;</rule>
+<rule pat="%5f%5fmro%5f%5f" state="6">drop; stateset 0;</rule>
+<rule pat="%5f%5fsubclasses%5f%5f" state="6">drop; stateset 0;</rule>
+<rule pat="%5f%5fbases%5f%5f" state="6">drop; stateset 0;</rule>
+<rule pat="%5f%5fglobals%5f%5f" state="6">drop; stateset 0;</rule>
+<rule pat="%5f%5fbuiltins%5f%5f" state="6">drop; stateset 0;</rule>
+<rule pat="%5f%5fimport%5f%5f" state="6">drop; stateset 0;</rule>
+<rule pat="os.popen" state="6">drop; stateset 0;</rule>
+<rule pat="subprocess" state="6">drop; stateset 0;</rule>
+<rule pat="eval(" state="6">drop; stateset 0;</rule>
+<rule pat="exec(" state="6">drop; stateset 0;</rule>
+<rule pat="system(" state="6">drop; stateset 0;</rule>

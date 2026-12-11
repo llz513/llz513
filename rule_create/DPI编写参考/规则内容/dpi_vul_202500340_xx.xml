@@ -1,0 +1,22 @@
+<!--
+rule_name: "Apache Pinot 安全漏洞(CVE-2024-56325)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://mp.weixin.qq.com/s/4o_I_MKFTweE6B8gmZTdmA"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2024-56325"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/" state="1">stateset 2;</rule>
+<rule pat=";." state="2">stateset 3;</rule>
+<rule pat=";," state="2">stateset 3;</rule>
+<rule pat=";:" state="2">stateset 3;</rule>
+<rule pat="%3b." state="2">stateset 3;</rule>
+<rule pat=";%2e" state="2">stateset 3;</rule>
+<rule pat="%3b%2e" state="2">stateset 3;</rule>
+<rule pat="%253b." state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">log; stateset 0;</rule>

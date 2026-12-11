@@ -1,0 +1,18 @@
+<!--
+rule_name: "用友NC Cloud 接口 blobRefClassSea 反序列化漏洞(SDVD-2024-0014)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0014"
+Remark: "无"
+-->
+
+
+<uri pat="/ncchr/pm/ref/indiIssued/blobRefClassSearch">stateset 1;</uri>
+<rule pat="application/json" state="1">stateset 2;</rule>
+<rule pat="|7b|" state="2">stateset 3;</rule>
+<rule pat="clientParam" state="3">stateset 4;</rule>
+<rule pat="@type" state="4">stateset 5;</rule>
+<rule pat="java|2e|" state="5">stateset 6;drop;</rule>

@@ -1,0 +1,62 @@
+<!--
+rule_name: "Zabbix远程命令执行漏洞(CVE-2024-22116)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2024-22116"
+Remark: "无"
+-->
+
+
+<rule pat="/zabbix.php">stateset 1;</rule>
+<rule pat="action=host." state="1">stateset 2;</rule>
+<rule pat="\Waction=host.create" state="2">stateset 3;</rule>
+<rule pat="\Waction=host.update" state="2">stateset 3;</rule>
+<rule pat="host|3d|" state="3">stateset 4;</rule>
+<rule pat="interfaces[" state="4">stateset 5;</rule>
+<rule pat="macros[" state="5">stateset 6;</rule>
+<rule pat="[value]=[" state="6">stateset 7;</rule>
+<rule pat="ping" state="7">stateset 0;drop;</rule>
+<rule pat="sh" state="7">stateset 0;drop;</rule>
+<rule pat="ssh" state="7">stateset 0;drop;</rule>
+<rule pat="ls\W" state="7">stateset 0;drop;</rule>
+<rule pat="cat\W" state="7">stateset 0;drop;</rule>
+<rule pat="bin" state="7">stateset 0;drop;</rule>
+<rule pat="chmod" state="7">stateset 0;drop;</rule>
+<rule pat="nc" state="7">stateset 0;drop;</rule>
+<rule pat="base" state="7">stateset 0;drop;</rule>
+<rule pat="tmp" state="7">stateset 0;drop;</rule>
+<rule pat="dev" state="7">stateset 0;drop;</rule>
+<rule pat="mkfifo" state="7">stateset 0;drop;</rule>
+<rule pat="telnet" state="7">stateset 0;drop;</rule>
+<rule pat="etc" state="7">stateset 0;drop;</rule>
+<rule pat="dir\W" state="7">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="7">stateset 0;drop;</rule>
+<rule pat="ipconfig" state="7">stateset 0;drop;</rule>
+<rule pat="ps\W" state="7">stateset 0;drop;</rule>
+<rule pat="sleep" state="7">stateset 0;drop;</rule>
+<rule pat="exec" state="7">stateset 0;drop;</rule>
+<rule pat="rm\W" state="7">stateset 0;drop;</rule>
+<rule pat="bash\W" state="7">stateset 0;drop;</rule>
+<rule pat="wget" state="7">stateset 0;drop;</rule>
+<rule pat="net" state="7">stateset 0;drop;</rule>
+<rule pat="cd\W" state="7">stateset 0;drop;</rule>
+<rule pat="uname" state="7">stateset 0;drop;</rule>
+<rule pat="ipconfig" state="7">stateset 0;drop;</rule>
+<rule pat="shotdown" state="7">stateset 0;drop;</rule>
+<rule pat="reboot" state="7">stateset 0;drop;</rule>
+<rule pat="touch" state="7">stateset 0;drop;</rule>
+<rule pat="mkdir" state="7">stateset 0;drop;</rule>
+<rule pat="vim" state="7">stateset 0;drop;</rule>
+<rule pat="cp\W" state="7">stateset 0;drop;</rule>
+<rule pat="find" state="7">stateset 0;drop;</rule>
+<rule pat="echo\W" state="7">stateset 0;drop;</rule>
+<rule pat="whoami" state="7">stateset 0;drop;</rule>
+<rule pat="id\W" state="7">stateset 0;drop;</rule>
+<rule pat="printf" state="7">stateset 0;drop;</rule>
+<rule pat="curl" state="7">stateset 0;drop;</rule>
+<rule pat="mount" state="7">stateset 0;drop;</rule>
+<rule pat="sysctl" state="7">stateset 0;drop;</rule>
+<rule pat="cmd" state="7">stateset 0;drop;</rule>

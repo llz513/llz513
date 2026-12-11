@@ -1,0 +1,152 @@
+# Type-specific fields: elf
+
+Source: authoring `syntax/elf.json` (latest index, 2026-08-04).
+Query token = table **Field**; ES mapping is backend only (do not put ES path in `-q` unless example shows it).
+
+## Index: `elf_latest_index`
+
+| Field | Search kind | Example | ES (info) |
+|-------|-------------|---------|-----------|
+| `analysis.confirmed-timeout` | 范围搜索 | `analysis.confirmed-timeout="1-5"` | last_analysis.stats.confirmed-timeout=range |
+| `analysis.failure` | 范围搜索 | `analysis.failure="1-5"` | last_analysis.stats.failure=range |
+| `analysis.harmless` | 范围搜索 | `analysis.harmless="0-5"` | last_analysis.stats.harmless=range |
+| `analysis.malicious` | 范围搜索 | `analysis.malicious="10-50"` | last_analysis.stats.malicious=range |
+| `analysis.suspicious` | 范围搜索 | `analysis.suspicious="5-20"` | last_analysis.stats.suspicious=range |
+| `analysis.timeout` | 范围搜索 | `analysis.timeout="1-5"` | last_analysis.stats.timeout=range |
+| `analysis.type-unsupported` | 范围搜索 | `analysis.type-unsupported="1-5"` | last_analysis.stats.type-unsupported=range |
+| `analysis.undetected` | 范围搜索 | `analysis.undetected="0-10"` | last_analysis.stats.undetected=range |
+| `domain` | 模糊搜索 | `domain="host.screenconnectsoftware.com"` | malware_config.net_info.domain=match_phrase |
+| `domain.suffix` | 后缀搜索 | `domain.suffix="screenconnectsoftware.com"` | malware_config.net_info.domain.suffix=term |
+| `entrypoint` | 范围搜索 | `entrypoint="400000-410000"` | fileinfo.header.entrypoint=range |
+| `filename` | 模糊搜索 | `filename="XPKey"` | names=match_phrase |
+| `filetype` | 模糊搜索 | `filetype="shared-lib"` | fileinfo.vt_filetype.type_tags.keyword=term, de... |
+| `filetype_desc` | 模糊搜索 | `filetype_desc="ELF"` | fileinfo.vt_filetype.type_desc=match_phrase |
+| `header.class` | 精确搜索 | `header.class="ELF32"` | fileinfo.header.class=term |
+| `header.data` | 精确搜索 | `header.data="little endian"` | fileinfo.header.data=match_phrase |
+| `header.machine` | 精确搜索 | `header.machine="ARM"` | fileinfo.header.machine=term |
+| `header.num_sections` | 范围搜索 | `header.num_sections="10-20"` | fileinfo.header.num_section_headers=range |
+| `header.num_segments` | 范围搜索 | `header.num_segments="5-10"` | fileinfo.header.num_prog_headers=range |
+| `header.os_abi` | 精确搜索 | `header.os_abi="UNIX - System V"` | fileinfo.header.os_abi=match_phrase |
+| `header.type` | 精确搜索 | `header.type="DYN"` | fileinfo.header.type=term |
+| `import_name` | 模糊搜索 | `import_name="sleep"` | fileinfo.import_list.name=match_phrase |
+| `import_type` | 模糊搜索 | `import_type="FUNC"` | fileinfo.import_list.type=term |
+| `ip` | 精确搜索 | `ip="185.156.72.96"` | malware_config.net_info.ip=term |
+| `last_submission_date` | 范围搜索 | `last_submission_date="2023/01/01-2023/12/31"` | last_submission_date=range |
+| `magic_desc` | 模糊搜索 | `magic_desc="ELF 32-bit LSB executable, ARM"` | fileinfo.magic_desc=match_phrase |
+| `malware.mutexes` | 精确搜索 | `malware.mutexes=")!VoqA.I2"` | malware_config.mutexes=term |
+| `malware.registry.key` | 模糊搜索 | `malware.registry.key="Software\\Microsoft\\Windows\\CurrentVersion\\Run"` | malware_config.registry.key=match_phrase |
+| `malware.registry.value` | 模糊搜索 | `malware.registry.value="8VCXBFE7-MUN-76BY-4IP3-6D8PBZW7MP3X"` | malware_config.registry.value=match_phrase |
+| `port` | 范围搜索 | `port="443"` | malware_config.net_info.port=term |
+| `sandbox.cate` | 精确搜索 | `sandbox.cate="malicious"` | sandbox_verdicts.category=term |
+| `sandbox.confidence` | 范围搜索 | `sandbox.confidence="90-100"` | sandbox_verdicts.confidence=range |
+| `sandbox.malware_classification` | 精确搜索 | `sandbox.malware_classification="TROJAN"` | sandbox_verdicts.malware_classification=term |
+| `sandbox.malware_names` | 精确搜索 | `sandbox.malware_names="AgentTesla"` | sandbox_verdicts.malware_names=term |
+| `sandbox.name` | 精确搜索 | `sandbox.name="Zenbox"` | sandbox_verdicts.sandbox_name=term |
+| `section.bss.flags` | 精确搜索 | `section.bss.flags="rw"` | fileinfo.sections_common.bss.flags=term |
+| `section.bss.offset` | 范围搜索 | `section.bss.offset="1500-1500"` | fileinfo.sections_common.bss.physical_offset=range |
+| `section.bss.size` | 范围搜索 | `section.bss.size="500-1000"` | fileinfo.sections_common.bss.size=range |
+| `section.bss.type` | 精确搜索 | `section.bss.type="NOBITS"` | fileinfo.sections_common.bss.section_type=term |
+| `section.bss.virtual_addr` | 范围搜索 | `section.bss.virtual_addr="16384-20480"` | fileinfo.sections_common.bss.virtual_address=range |
+| `section.data.flags` | 精确搜索 | `section.data.flags="rw"` | fileinfo.sections_common.data.flags=term |
+| `section.data.offset` | 范围搜索 | `section.data.offset="500-1000"` | fileinfo.sections_common.data.physical_offset=r... |
+| `section.data.size` | 范围搜索 | `section.data.size="1000-2000"` | fileinfo.sections_common.data.size=range |
+| `section.data.type` | 精确搜索 | `section.data.type="PROGBITS"` | fileinfo.sections_common.data.section_type=term |
+| `section.data.virtual_addr` | 范围搜索 | `section.data.virtual_addr="8192-12288"` | fileinfo.sections_common.data.virtual_address=r... |
+| `section.dynamic.flags` | 精确搜索 | `section.dynamic.flags="rw"` | fileinfo.sections_common.dynamic.flags=term |
+| `section.dynamic.offset` | 范围搜索 | `section.dynamic.offset="4000-4500"` | fileinfo.sections_common.dynamic.physical_offse... |
+| `section.dynamic.size` | 范围搜索 | `section.dynamic.size="100-300"` | fileinfo.sections_common.dynamic.size=range |
+| `section.dynamic.type` | 精确搜索 | `section.dynamic.type="DYNAMIC"` | fileinfo.sections_common.dynamic.section_type=term |
+| `section.dynamic.virtual_addr` | 范围搜索 | `section.dynamic.virtual_addr="28672-32768"` | fileinfo.sections_common.dynamic.virtual_addres... |
+| `section.dynstr.flags` | 精确搜索 | `section.dynstr.flags="r"` | fileinfo.sections_common.dynstr.flags=term |
+| `section.dynstr.offset` | 范围搜索 | `section.dynstr.offset="5000-5500"` | fileinfo.sections_common.dynstr.physical_offset... |
+| `section.dynstr.size` | 范围搜索 | `section.dynstr.size="100-500"` | fileinfo.sections_common.dynstr.size=range |
+| `section.dynstr.type` | 精确搜索 | `section.dynstr.type="STRTAB"` | fileinfo.sections_common.dynstr.section_type=term |
+| `section.dynstr.virtual_addr` | 范围搜索 | `section.dynstr.virtual_addr="36864-40960"` | fileinfo.sections_common.dynstr.virtual_address... |
+| `section.dynsym.flags` | 精确搜索 | `section.dynsym.flags="r"` | fileinfo.sections_common.dynsym.flags=term |
+| `section.dynsym.offset` | 范围搜索 | `section.dynsym.offset="4500-5000"` | fileinfo.sections_common.dynsym.physical_offset... |
+| `section.dynsym.size` | 范围搜索 | `section.dynsym.size="100-500"` | fileinfo.sections_common.dynsym.size=range |
+| `section.dynsym.type` | 精确搜索 | `section.dynsym.type="DYNSYM"` | fileinfo.sections_common.dynsym.section_type=term |
+| `section.dynsym.virtual_addr` | 范围搜索 | `section.dynsym.virtual_addr="32768-36864"` | fileinfo.sections_common.dynsym.virtual_address... |
+| `section.fini.flags` | 精确搜索 | `section.fini.flags="rx"` | fileinfo.sections_common.fini.flags=term |
+| `section.fini.offset` | 范围搜索 | `section.fini.offset="6600-6700"` | fileinfo.sections_common.fini.physical_offset=r... |
+| `section.fini.size` | 范围搜索 | `section.fini.size="20-100"` | fileinfo.sections_common.fini.size=range |
+| `section.fini.type` | 精确搜索 | `section.fini.type="PROGBITS"` | fileinfo.sections_common.fini.section_type=term |
+| `section.fini.virtual_addr` | 范围搜索 | `section.fini.virtual_addr="53248-57344"` | fileinfo.sections_common.fini.virtual_address=r... |
+| `section.fini_array.flags` | 精确搜索 | `section.fini_array.flags="rw"` | fileinfo.sections_common.fini_array.flags=term |
+| `section.fini_array.offset` | 范围搜索 | `section.fini_array.offset="6800-6900"` | fileinfo.sections_common.fini_array.physical_of... |
+| `section.fini_array.size` | 范围搜索 | `section.fini_array.size="8-64"` | fileinfo.sections_common.fini_array.size=range |
+| `section.fini_array.type` | 精确搜索 | `section.fini_array.type="FINI_ARRAY"` | fileinfo.sections_common.fini_array.section_typ... |
+| `section.fini_array.virtual_addr` | 范围搜索 | `section.fini_array.virtual_addr="61440-65536"` | fileinfo.sections_common.fini_array.virtual_add... |
+| `section.flags` | 精确搜索 | `section.flags="AX"` | fileinfo.sections_list.flags=term |
+| `section.got.flags` | 精确搜索 | `section.got.flags="rw"` | fileinfo.sections_common.got.flags=term |
+| `section.got.offset` | 范围搜索 | `section.got.offset="5500-6000"` | fileinfo.sections_common.got.physical_offset=range |
+| `section.got.size` | 范围搜索 | `section.got.size="50-200"` | fileinfo.sections_common.got.size=range |
+| `section.got.type` | 精确搜索 | `section.got.type="PROGBITS"` | fileinfo.sections_common.got.section_type=term |
+| `section.got.virtual_addr` | 范围搜索 | `section.got.virtual_addr="40960-45056"` | fileinfo.sections_common.got.virtual_address=range |
+| `section.init.flags` | 精确搜索 | `section.init.flags="rx"` | fileinfo.sections_common.init.flags=term |
+| `section.init.offset` | 范围搜索 | `section.init.offset="6500-6600"` | fileinfo.sections_common.init.physical_offset=r... |
+| `section.init.size` | 范围搜索 | `section.init.size="20-100"` | fileinfo.sections_common.init.size=range |
+| `section.init.type` | 精确搜索 | `section.init.type="PROGBITS"` | fileinfo.sections_common.init.section_type=term |
+| `section.init.virtual_addr` | 范围搜索 | `section.init.virtual_addr="49152-53248"` | fileinfo.sections_common.init.virtual_address=r... |
+| `section.init_array.flags` | 精确搜索 | `section.init_array.flags="rw"` | fileinfo.sections_common.init_array.flags=term |
+| `section.init_array.offset` | 范围搜索 | `section.init_array.offset="6700-6800"` | fileinfo.sections_common.init_array.physical_of... |
+| `section.init_array.size` | 范围搜索 | `section.init_array.size="8-64"` | fileinfo.sections_common.init_array.size=range |
+| `section.init_array.type` | 精确搜索 | `section.init_array.type="INIT_ARRAY"` | fileinfo.sections_common.init_array.section_typ... |
+| `section.init_array.virtual_addr` | 范围搜索 | `section.init_array.virtual_addr="57344-61440"` | fileinfo.sections_common.init_array.virtual_add... |
+| `section.name` | 模糊搜索 | `section.name=".text"` | fileinfo.sections_list.name=match_phrase |
+| `section.offset` | 范围搜索 | `section.offset="0-1000"` | fileinfo.sections_list.physical_offset=range |
+| `section.plt.flags` | 精确搜索 | `section.plt.flags="rx"` | fileinfo.sections_common.plt.flags=term |
+| `section.plt.offset` | 范围搜索 | `section.plt.offset="6000-6500"` | fileinfo.sections_common.plt.physical_offset=range |
+| `section.plt.size` | 范围搜索 | `section.plt.size="100-500"` | fileinfo.sections_common.plt.size=range |
+| `section.plt.type` | 精确搜索 | `section.plt.type="PROGBITS"` | fileinfo.sections_common.plt.section_type=term |
+| `section.plt.virtual_addr` | 范围搜索 | `section.plt.virtual_addr="45056-49152"` | fileinfo.sections_common.plt.virtual_address=range |
+| `section.rel_dyn.flags` | 精确搜索 | `section.rel_dyn.flags="r"` | fileinfo.sections_common.rel_dyn.flags=term |
+| `section.rel_dyn.offset` | 范围搜索 | `section.rel_dyn.offset="3000-3500"` | fileinfo.sections_common.rel_dyn.physical_offse... |
+| `section.rel_dyn.size` | 范围搜索 | `section.rel_dyn.size="50-200"` | fileinfo.sections_common.rel_dyn.size=range |
+| `section.rel_dyn.type` | 精确搜索 | `section.rel_dyn.type="REL"` | fileinfo.sections_common.rel_dyn.section_type=term |
+| `section.rel_dyn.virtual_addr` | 范围搜索 | `section.rel_dyn.virtual_addr="20480-24576"` | fileinfo.sections_common.rel_dyn.virtual_addres... |
+| `section.rel_plt.flags` | 精确搜索 | `section.rel_plt.flags="r"` | fileinfo.sections_common.rel_plt.flags=term |
+| `section.rel_plt.offset` | 范围搜索 | `section.rel_plt.offset="3500-4000"` | fileinfo.sections_common.rel_plt.physical_offse... |
+| `section.rel_plt.size` | 范围搜索 | `section.rel_plt.size="50-200"` | fileinfo.sections_common.rel_plt.size=range |
+| `section.rel_plt.type` | 精确搜索 | `section.rel_plt.type="REL"` | fileinfo.sections_common.rel_plt.section_type=term |
+| `section.rel_plt.virtual_addr` | 范围搜索 | `section.rel_plt.virtual_addr="24576-28672"` | fileinfo.sections_common.rel_plt.virtual_addres... |
+| `section.rela_dyn.flags` | 精确搜索 | `section.rela_dyn.flags="r"` | fileinfo.sections_common.rela_dyn.flags=term |
+| `section.rela_dyn.offset` | 范围搜索 | `section.rela_dyn.offset="3000-3500"` | fileinfo.sections_common.rela_dyn.physical_offs... |
+| `section.rela_dyn.size` | 范围搜索 | `section.rela_dyn.size="50-200"` | fileinfo.sections_common.rela_dyn.size=range |
+| `section.rela_dyn.type` | 精确搜索 | `section.rela_dyn.type="RELA"` | fileinfo.sections_common.rela_dyn.section_type=... |
+| `section.rela_dyn.virtual_addr` | 范围搜索 | `section.rela_dyn.virtual_addr="20480-24576"` | fileinfo.sections_common.rela_dyn.virtual_addre... |
+| `section.rela_plt.flags` | 精确搜索 | `section.rela_plt.flags="r"` | fileinfo.sections_common.rela_plt.flags=term |
+| `section.rela_plt.offset` | 范围搜索 | `section.rela_plt.offset="3500-4000"` | fileinfo.sections_common.rela_plt.physical_offs... |
+| `section.rela_plt.size` | 范围搜索 | `section.rela_plt.size="50-200"` | fileinfo.sections_common.rela_plt.size=range |
+| `section.rela_plt.type` | 精确搜索 | `section.rela_plt.type="RELA"` | fileinfo.sections_common.rela_plt.section_type=... |
+| `section.rela_plt.virtual_addr` | 范围搜索 | `section.rela_plt.virtual_addr="24576-28672"` | fileinfo.sections_common.rela_plt.virtual_addre... |
+| `section.rodata.flags` | 精确搜索 | `section.rodata.flags="r"` | fileinfo.sections_common.rodata.flags=term |
+| `section.rodata.offset` | 范围搜索 | `section.rodata.offset="1000-1500"` | fileinfo.sections_common.rodata.physical_offset... |
+| `section.rodata.size` | 范围搜索 | `section.rodata.size="100-500"` | fileinfo.sections_common.rodata.size=range |
+| `section.rodata.type` | 精确搜索 | `section.rodata.type="PROGBITS"` | fileinfo.sections_common.rodata.section_type=term |
+| `section.rodata.virtual_addr` | 范围搜索 | `section.rodata.virtual_addr="12288-16384"` | fileinfo.sections_common.rodata.virtual_address... |
+| `section.shstrtab.flags` | 精确搜索 | `section.shstrtab.flags=""` | fileinfo.sections_common.shstrtab.flags=term |
+| `section.shstrtab.offset` | 范围搜索 | `section.shstrtab.offset="2500-3000"` | fileinfo.sections_common.shstrtab.physical_offs... |
+| `section.shstrtab.size` | 范围搜索 | `section.shstrtab.size="50-200"` | fileinfo.sections_common.shstrtab.size=range |
+| `section.shstrtab.type` | 精确搜索 | `section.shstrtab.type="STRTAB"` | fileinfo.sections_common.shstrtab.section_type=... |
+| `section.shstrtab.virtual_addr` | 范围搜索 | `section.shstrtab.virtual_addr="0-0"` | fileinfo.sections_common.shstrtab.virtual_addre... |
+| `section.size` | 范围搜索 | `section.size="1000-2000"` | fileinfo.sections_list.size=range |
+| `section.strtab.flags` | 精确搜索 | `section.strtab.flags=""` | fileinfo.sections_common.strtab.flags=term |
+| `section.strtab.offset` | 范围搜索 | `section.strtab.offset="1500-2500"` | fileinfo.sections_common.strtab.physical_offset... |
+| `section.strtab.size` | 范围搜索 | `section.strtab.size="100-1000"` | fileinfo.sections_common.strtab.size=range |
+| `section.strtab.type` | 精确搜索 | `section.strtab.type="STRTAB"` | fileinfo.sections_common.strtab.section_type=term |
+| `section.strtab.virtual_addr` | 范围搜索 | `section.strtab.virtual_addr="0-0"` | fileinfo.sections_common.strtab.virtual_address... |
+| `section.text.flags` | 精确搜索 | `section.text.flags="rx"` | fileinfo.sections_common.text.flags=term |
+| `section.text.offset` | 范围搜索 | `section.text.offset="100-500"` | fileinfo.sections_common.text.physical_offset=r... |
+| `section.text.size` | 范围搜索 | `section.text.size="1000-2000"` | fileinfo.sections_common.text.size=range |
+| `section.text.type` | 精确搜索 | `section.text.type="PROGBITS"` | fileinfo.sections_common.text.section_type=term |
+| `section.text.virtual_addr` | 范围搜索 | `section.text.virtual_addr="4096-8192"` | fileinfo.sections_common.text.virtual_address=r... |
+| `section.type` | 精确搜索 | `section.type="PROGBITS"` | fileinfo.sections_list.section_type=term |
+| `section.virtual_address` | 范围搜索 | `section.virtual_address="400000-410000"` | fileinfo.sections_list.virtual_address=range |
+| `segment.resources` | 模糊搜索 | `segment.resources=".init"` | fileinfo.segment_list.resources=match_phrase |
+| `segment.type` | 精确搜索 | `segment.type="LOAD"` | fileinfo.segment_list.segment_type=term |
+| `size` | 范围搜索 | `size="100-5000"` | fileinfo.size=range |
+| `ssdeep_ngram` | 模糊搜索 | `ssdeep_ngram="eq+MlXO2R+boJa8hKJAObSgVzk0tnFuSwh+eXLR+CyLVzDFuS"` | sim_hash.ssdeep.ssdeep_ngram=fuzzy_ssdeep_ngram |
+| `telfhash` | 模糊搜索 | `telfhash="t10511d5b279d52d94f1fff963a616f06859781eb501f035f2aab658b7e7207c008a4823"` | sim_hash.telfhash=fuzzy_telfhash |
+| `times_submit` | 范围搜索 | `times_submit="1-10"` | times_submitted=range |
+

@@ -1,0 +1,41 @@
+<!--
+rule_name: "wr_Dassault Systèmes DELMIA Apriso 安全漏洞（CVE-2025-6204）"
+author: "wr"
+date: "2026-09-23"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/d546d8ad567d11fa9adbab63b6a58be0a3c9d1bb/http/cves/2025/CVE-2025-6204.yaml"
+requirements: "2026-KEV常规增补"
+cvelist: "CVE-2025-6204"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+<rule pat="GET|20|" offset="0">stateset 1;</rule>
+<rule pat="/Apriso/webservices/" state="1">stateset 2;</rule>
+<rule pat="/UploadFile?filename=" state="2" distmax="1024">stateset 3;</rule>
+<!-- 原始形态 -->
+<rule pat="|2e 2e 5c|" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="|2e 2e 2f|" state="3" distmax="256">drop; stateset 0;</rule>
+<!-- 全编码（小写/大写） -->
+<rule pat="%2e%2e%5c" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e%2e%2f" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2E%2E%5C" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2E%2E%2F" state="3" distmax="256">drop; stateset 0;</rule>
+<!-- 编码点 + 原始斜杠 -->
+<rule pat="%2e%2e|5c|" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e%2e|2f|" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2E%2E|5c|" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2E%2E|2f|" state="3" distmax="256">drop; stateset 0;</rule>
+<!-- 原始点 + 编码组合 -->
+<rule pat="|2e 2e|%5c" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="|2e 2e|%2f" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="|2e|%2e%5c" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="|2e|%2e%2f" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e|2e|%5c" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e|2e|%2f" state="3" distmax="256">drop; stateset 0;</rule>
+<!-- 双重编码 -->
+<rule pat="%252e%252e%255c" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%252e%252e%252f" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%252e%252e|5c|" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="%252e%252e|2f|" state="3" distmax="256">drop; stateset 0;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 0;</rule>

@@ -1,0 +1,47 @@
+<!--
+rule_name: "PHP 资源管理错误漏洞（CVE-2026-109618）"
+author: "cyx"
+date: "2026-10-22"
+confidence: "5/5"
+poc: "https://github.com/ikow/php2shell-poc/tree/main/detection"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-109618"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0,1">stateset 1; </rule>
+<rule pat="/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|Content-Type:" state="3">stateset 4;</rule>
+<rule pat="multipart/form-data|3B|" state="4">stateset 5;</rule>
+<rule pat="|0d 0a|" state="4">stateset 0;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="5">load r5 0x0; load r6 0x0;stateset 6;</rule>
+
+<rule pat="Content-Disposition:" state="6">stateset 7;</rule>
+<rule pat="form-data|3B|" state="7">stateset 8;</rule>
+<rule pat="name=|22|" state="8">stateset 9;</rule>
+
+#分支1
+<rule pat="|0d 0a|" state="9">stateset 11;</rule>
+<rule pat="\w:" state="11">stateset 12;</rule>
+<rule pat="|0d 0a|" state="12" distmax="30">
+    add r5 0x1;
+    !lt r5 0x5000
+        drop;
+    stateset 11;
+</rule>
+
+#分支2
+<rule pat="][" state="9">stateset 21;</rule>
+<rule pat="name=|22|" state="21">stateset 22;</rule>
+<rule pat="][" state="22">stateset 23;</rule>
+<rule pat="filename=|22|" state="23">stateset 24;</rule>
+<rule pat="|0d 0a|--" state="24" distmax="30">
+    add r6 0x1;
+    !lt r6 0x5000
+        drop;
+    stateset 21;
+</rule>
+

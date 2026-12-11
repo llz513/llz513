@@ -1,0 +1,41 @@
+<!--
+rule_name: "E-cology产品 安全漏洞（CNVD-2025-07886）"
+author: "yrj"
+date: "2026-07-16"
+confidence: "5/5"
+poc: "https://mp.weixin.qq.com/s/-TDUI3ddRIizJ_MQAARf_g"
+requirements: "2026-信创漏洞"
+cvelist: "CNVD-2025-07886"
+Remark: "上海泛微网络科技股份有限公司e-cology存在命令执行漏洞，攻击者可利用该漏洞向数据库中写入数据，并利用Ole组件导出为Webshell，实现远程代码执行，进而获取服务器权限。"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/weaver/bsh.servlet.BshServlet" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="bsh.script" state="4" distmax="5">stateset 5;</rule>
+<rule pat="BSH.SCRIPT" state="4" distmax="5">stateset 5;</rule>
+<rule pat="bsh%2escript" state="4" distmax="5">stateset 5;</rule>
+<rule pat="bsh%2Escript" state="4" distmax="5">stateset 5;</rule>
+
+<rule pat="touch" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="ping" state="5" distmax="10">stateset 0; drop;</rule> 
+<rule pat="wget" state="5" distmax="10">stateset 0; drop;</rule> 
+<rule pat="bash" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="sh\W" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="/usr/bin" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="/bin" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="chmod" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="nc\W" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="base64" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="mkfifo" state="5" distmax="10">stateset 0; drop;</rule> 
+<rule pat="telnet" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="\Aid\W" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="whoami" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="echo" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="dir" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="ifconfig" state="5" distmax="10">stateset 0;drop;</rule> 
+<rule pat="curl" state="5" distmax="10">stateset 0;drop;</rule>  
+<rule pat="wget" state="5" distmax="10">stateset 0; drop;</rule>
+<rule pat="uname" state="5" distmax="10">stateset 0;drop;</rule>
+<rule pat="sleep" state="5" distmax="10">stateset 0;drop;</rule>

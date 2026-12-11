@@ -1,0 +1,22 @@
+<!--
+rule_name: "GNU Inetutils telnetd 远程认证绕过漏洞(CVE-2026-24061)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/rohmatariow/CVE-2026-22812-exploit"
+requirements: "近期高危漏洞应急增补"
+cvelist: "CVE-2026-24061"
+Remark: "无"
+-->
+
+<rule pat="|ff fa 27|">
+    connection_dest_port r4;
+    eq r4 23
+        stateset 1;
+</rule>
+<rule pat="|00 00 55 53 45 52 01|" state="1" distmax="2">stateset 2;</rule>
+
+<rule pat="-f|20|" state="2" distmax="5">stateset 3;</rule>
+<rule pat="root" state="3" distmax="5">stateset 4;</rule>
+
+<rule pat="|ff f0|" state="4" distmax="5">drop; stateset 0;</rule>

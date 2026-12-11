@@ -1,0 +1,49 @@
+<!--
+rule_name: "Oracle Java SE JMX RMI 反序列化漏洞（CVE-2016-3427）"
+author: "ai生成，cyx审核"
+date: "2026-11-04"
+confidence: "4/5"
+poc: "https://mogwailabs.de/en/blog/2019/04/attacking-rmi-based-jmx-services/"
+requirements: "亿帆医药-DPI增补-20260920"
+cvelist: "CVE-2016-3427"
+Remark: ""
+-->
+
+<!-- Layer 1: JRMP 连接头 "JRMI"+version，锚定 RMI 协议连接起点 -->
+<rule pat="|4A 52 4D 49 00|" offset="0">stateset 1;</rule>
+
+<!-- Layer 2: JRMP Call(0x50) 之后的 Java 序列化流头 AC ED 00 05 -->
+<rule pat="|AC ED 00 05|" state="1" distmax="256">stateset 2;</rule>
+
+<!-- Layer 3: 反序列化 gadget 类描述符（OR，进入执行原语检查） -->
+<rule pat="org.apache.commons.collections.functors.InvokerTransformer" state="2" distmax="8192">stateset 3;</rule>
+<rule pat="org.apache.commons.collections4.functors.InvokerTransformer" state="2" distmax="8192">stateset 3;</rule>
+<rule pat="org.apache.commons.collections.functors.ChainedTransformer" state="2" distmax="8192">stateset 3;</rule>
+<rule pat="org.apache.commons.collections4.functors.ChainedTransformer" state="2" distmax="8192">stateset 3;</rule>
+<rule pat="org.apache.commons.beanutils.BeanComparator" state="2" distmax="8192">stateset 3;</rule>
+<rule pat="org.codehaus.groovy.runtime.ConvertedClosure" state="2" distmax="8192">stateset 3;</rule>
+<rule pat="org.codehaus.groovy.runtime.MethodClosure" state="2" distmax="8192">stateset 3;</rule>
+<rule pat="com.sun.rowset.JdbcRowSetImpl" state="2" distmax="8192">stateset 3;</rule>
+
+<!-- Layer 3b: TemplatesImpl 字节码链（Jdk7u21/Jdk8u20/Beanutils 变体） -->
+<rule pat="com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl" state="2" distmax="8192">stateset 4;</rule>
+<rule pat="org.apache.xalan.xsltc.trax.TemplatesImpl" state="2" distmax="8192">stateset 4;</rule>
+
+<!-- 新的序列化消息头出现时放弃上一 Call 的 gadget 进度，避免跨 Call 拼接 -->
+<rule pat="|AC ED 00 05|" state="3">stateset 2;</rule>
+<rule pat="|AC ED 00 05|" state="4">stateset 2;</rule>
+
+<!-- Layer 4: 同类对象流内的执行原语（Runtime/ProcessBuilder 调用名） -->
+<rule pat="getRuntime" state="3" distmax="2048">drop "CVE-2016-3427-JMX-RMI-DESER";</rule>
+<rule pat="java.lang.Runtime" state="3" distmax="2048">drop "CVE-2016-3427-JMX-RMI-DESER";</rule>
+<rule pat="java.lang.ProcessBuilder" state="3" distmax="2048">drop "CVE-2016-3427-JMX-RMI-DESER";</rule>
+<rule pat="ProcessBuilder" state="3" distmax="2048">drop "CVE-2016-3427-JMX-RMI-DESER";</rule>
+<rule pat="exec" state="3" distmax="2048">drop "CVE-2016-3427-JMX-RMI-DESER";</rule>
+
+<!-- Layer 4b: JdbcRowSetImpl 的 JNDI 二次跳转 -->
+<rule pat="ldap|3A 2F 2F|" state="3" distmax="2048">drop "CVE-2016-3427-JMX-RMI-JNDI";</rule>
+<rule pat="rmi|3A 2F 2F|" state="3" distmax="2048">drop "CVE-2016-3427-JMX-RMI-JNDI";</rule>
+
+<!-- Layer 4c: TemplatesImpl 必须是 AbstractTranslet 子类才可加载执行字节码 -->
+<rule pat="com.sun.org.apache.xalan.internal.xsltc.runtime.AbstractTranslet" state="4" distmax="2048">drop "CVE-2016-3427-JMX-RMI-TRANSLET";</rule>
+<rule pat="org.apache.xalan.xsltc.runtime.AbstractTranslet" state="4" distmax="2048">drop "CVE-2016-3427-JMX-RMI-TRANSLET";</rule>

@@ -1,0 +1,23 @@
+<!--
+rule_name: "Microsoft Exchange Server 服务端请求伪造漏洞（CVE-2026-45504）"
+author: "cyx"
+date: "2026-07-07"
+confidence: "5/5"
+poc: "https://github.com/hawktrace/CVE-2026-45504/blob/main/CVE-2026-45504.py"
+requirements: "2026-安全周报28期增补""
+cvelist: "CVE-2026-45504"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<bwd pat="&lt;?xml" state="4">stateset 5;</bwd>
+<bwd pat="&lt;d:WebApplicationUrl&gt;" state="5">stateset 6;</bwd>
+
+<bwd pat="file://" state="6" distmax="6">stateset 7;</bwd>
+
+<bwd pat="&lt;/d:WebApplicationUrl&gt;" state="7">stateset 8;</bwd>
+<bwd pat="&lt;d:AccessToken&gt;" state="8">drop; stateset 0;</bwd>

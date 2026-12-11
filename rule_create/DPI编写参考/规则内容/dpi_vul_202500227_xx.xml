@@ -1,0 +1,21 @@
+<!--
+rule_name: "Apache Solr任意文件读取漏洞(CVE-2020-13941)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-13941"
+Remark: "无"
+-->
+
+
+<rule pat="/solr">stateset 1;</rule>
+<rule pat="?action=" state="1">stateset 11;</rule>
+<rule pat="?command=" state="1">stateset 11;</rule>
+<rule pat="CREATE" state="11">stateset 2;</rule>
+<rule pat="RESTORE" state="11">stateset 2;</rule>
+<rule pat="BACKUP" state="11">stateset 2;</rule>
+<rule pat="location=" state="2">stateset 3;</rule>
+<rule pat="instanceDir=" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|" state="3">drop;</rule>

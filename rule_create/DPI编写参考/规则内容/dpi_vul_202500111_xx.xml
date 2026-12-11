@@ -1,0 +1,43 @@
+<!--
+rule_name: "用友U8 Cloud BusinessRefAction SQL注入漏洞(SDVD-2024-0088)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0088"
+Remark: "无"
+-->
+
+
+<rule pat="GET" offset="0,1">stateset 1;</rule>
+<rule pat="/service/~iufo/com.ufida.web.action.ActionServlet" state="1">stateset 2;</rule>
+<rule pat="action=nc.ui.iufo.web.reference.BusinessRefAction" state="2">stateset 3;</rule>
+<rule pat="taskId=" state="3">stateset 4;</rule>
+<rule pat="union" state="4">stateset 0;drop;</rule>
+<rule pat="substr" state="4">stateset 0;drop;</rule>
+<rule pat="ascii" state="4">stateset 0;drop;</rule>
+<rule pat="sleep" state="4">stateset 0;drop;</rule>
+<rule pat="outfile" state="4">stateset 0;drop;</rule>
+<rule pat="updatexml" state="4">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="4">stateset 0;drop;</rule>
+<rule pat="rand" state="4">stateset 0;drop;</rule>
+<rule pat="concat" state="4">stateset 0;drop;</rule>
+<rule pat="select" state="4">stateset 0;drop;</rule>
+<rule pat="create" state="4">stateset 0;drop;</rule>
+<rule pat="update" state="4">stateset 0;drop;</rule>
+<rule pat="delete" state="4">stateset 0;drop;</rule>
+<rule pat="insert" state="4">stateset 0;drop;</rule>
+<rule pat="into" state="4">stateset 0;drop;</rule>
+<rule pat="from" state="4">stateset 0;drop;</rule>
+<rule pat="and" state="4">stateset 0;drop;</rule>
+<rule pat="load" state="4">stateset 0;drop;</rule>
+<rule pat="char" state="4">stateset 0;drop;</rule>
+<rule pat="waitfor" state="4">stateset 0;drop;</rule>
+<rule pat="md5" state="4">stateset 0;drop;</rule>
+<rule pat="xp_" state="4">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="4">stateset 0;drop;</rule>
+<rule pat="\Wlimit\W" state="4">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="4">stateset 0;drop;</rule>
+<rule pat="having" state="4">stateset 0;drop;</rule>
+<rule pat="group by" state="4">stateset 0;drop;</rule>

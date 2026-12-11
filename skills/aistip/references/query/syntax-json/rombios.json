@@ -1,0 +1,595 @@
+{
+    "rombios_latest_index": {
+        "timestamp": {
+            "fields": {
+                "@timestamp": "range"
+            },
+            "desc": "使用文档采集时间搜索",
+            "type": "范围搜索",
+            "example": "timestamp=\"2026/03/01 00:00:00-2026/03/31 23:59:59\"",
+            "class": "file",
+            "class_desc": "查询基于样本文档采集时间的搜索结果"
+        },
+        "ssdeep_ngram": {
+            "fields": {
+                "sim_hash.ssdeep.ssdeep_ngram": "fuzzy_ssdeep_ngram"
+            },
+            "desc": "使用ssdeep ngram相似度搜索",
+            "type": "模糊搜索",
+            "example": "ssdeep_ngram=\"BaieWesVyaZsBeWes\"",
+            "class": "sim_hash",
+            "class_desc": "查询基于文件相似哈希的搜索结果"
+        },
+        "icon.dhash": {
+            "fields": {
+                "icon.dhash.dhash": "term"
+            },
+            "desc": "使用图标dhash感知哈希搜索",
+            "type": "精确搜索",
+            "example": "icon.dhash=\"0000280000000020\"",
+            "class": "sim_hash",
+            "class_desc": "查询基于文件相似哈希的搜索结果"
+        },
+        "magic_desc": {
+            "fields": {
+                "fileinfo.magic_desc": "match_phrase"
+            },
+            "desc": "使用文件魔术描述搜索",
+            "type": "模糊搜索",
+            "example": "magic_desc=\"data\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "size": {
+            "fields": {
+                "fileinfo.size": "range"
+            },
+            "desc": "使用文件大小搜索",
+            "type": "范围搜索",
+            "example": "size=\"1000-50000000\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "filetype": {
+            "fields": {
+                "fileinfo.vt_filetype.type_tags.keyword": "term",
+                "fileinfo.vt_filetype.type_desc": "match_phrase"
+            },
+            "desc": "使用文件类型搜索",
+            "type": "模糊搜索",
+            "example": "filetype=\"rom\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "filetype_desc": {
+            "fields": {
+                "fileinfo.vt_filetype.type_desc": "match_phrase"
+            },
+            "desc": "使用文件类型描述搜索",
+            "type": "模糊搜索",
+            "example": "filetype_desc=\"ROM BIOS\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "filetype_ext": {
+            "fields": {
+                "fileinfo.vt_filetype.type_extension": "term"
+            },
+            "desc": "使用文件扩展名搜索",
+            "type": "精确搜索",
+            "example": "filetype_ext=\"rom\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "times_submit": {
+            "fields": {
+                "times_submitted": "range"
+            },
+            "desc": "使用文件提交次数搜索",
+            "type": "范围搜索",
+            "example": "times_submit=\"1-1000\"",
+            "class": "submission",
+            "class_desc": "查询用于获取文件的提交相关信息"
+        },
+        "last_submission_date": {
+            "fields": {
+                "last_submission_date": "range"
+            },
+            "desc": "使用最后提交日期搜索",
+            "type": "范围搜索",
+            "example": "last_submission_date=\"2026/01/01-2026/12/31\"",
+            "class": "submission",
+            "class_desc": "查询用于获取文件的提交相关信息"
+        },
+        "community.malicious": {
+            "fields": {
+                "community_total_votes.malicious": "range"
+            },
+            "desc": "使用社区恶意投票数搜索",
+            "type": "范围搜索",
+            "example": "community.malicious=\"0-10\"",
+            "class": "community",
+            "class_desc": "查询基于社区投票结果的搜索结果"
+        },
+        "community.harmless": {
+            "fields": {
+                "community_total_votes.harmless": "range"
+            },
+            "desc": "使用社区无害投票数搜索",
+            "type": "范围搜索",
+            "example": "community.harmless=\"0-10\"",
+            "class": "community",
+            "class_desc": "查询基于社区投票结果的搜索结果"
+        },
+        "analysis.malicious": {
+            "fields": {
+                "last_analysis.stats.malicious": "range"
+            },
+            "desc": "使用恶意检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.malicious=\"0-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.suspicious": {
+            "fields": {
+                "last_analysis.stats.suspicious": "range"
+            },
+            "desc": "使用可疑检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.suspicious=\"0-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.harmless": {
+            "fields": {
+                "last_analysis.stats.harmless": "range"
+            },
+            "desc": "使用无害检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.harmless=\"0-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.undetected": {
+            "fields": {
+                "last_analysis.stats.undetected": "range"
+            },
+            "desc": "使用未检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.undetected=\"1-100\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.type-unsupported": {
+            "fields": {
+                "last_analysis.stats.type-unsupported": "range"
+            },
+            "desc": "使用不支持的文件类型数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.type-unsupported=\"1-100\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.timeout": {
+            "fields": {
+                "last_analysis.stats.timeout": "range"
+            },
+            "desc": "使用超时数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.timeout=\"0-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.failure": {
+            "fields": {
+                "last_analysis.stats.failure": "range"
+            },
+            "desc": "使用失败数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.failure=\"0-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.confirmed-timeout": {
+            "fields": {
+                "last_analysis.stats.confirmed-timeout": "range"
+            },
+            "desc": "使用确认超时数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.confirmed-timeout=\"0-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "threat.level": {
+            "fields": {
+                "threat_severity.level": "term"
+            },
+            "desc": "使用威胁等级搜索",
+            "type": "精确搜索",
+            "example": "threat.level=\"SEVERITY_NONE\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "threat.last_analysis_date": {
+            "fields": {
+                "threat_severity.last_analysis_date": "range"
+            },
+            "desc": "使用威胁等级分析时间搜索",
+            "type": "范围搜索",
+            "example": "threat.last_analysis_date=\"2026/01/01-2026/12/31\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "threat.level_description": {
+            "fields": {
+                "threat_severity.level_description": "match_phrase"
+            },
+            "desc": "使用威胁等级描述搜索",
+            "type": "模糊搜索",
+            "example": "threat.level_description=\"No severity score data\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "threat.version": {
+            "fields": {
+                "threat_severity.version": "range"
+            },
+            "desc": "使用威胁评分版本搜索",
+            "type": "范围搜索",
+            "example": "threat.version=\"1-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "filename": {
+            "fields": {
+                "names": "match_phrase"
+            },
+            "desc": "使用文件名称搜索",
+            "type": "模糊搜索",
+            "example": "filename=\"FA506ICB.307\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "rombios.format": {
+            "fields": {
+                "fileinfo.rombios_info.format": "term"
+            },
+            "desc": "使用固件格式搜索",
+            "type": "精确搜索",
+            "example": "rombios.format=\"SUSPICIOUS_VOLUME_HEADERS\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.contained_hash": {
+            "fields": {
+                "fileinfo.rombios_info.contained_hash": "term"
+            },
+            "desc": "使用固件内组合哈希搜索",
+            "type": "精确搜索",
+            "example": "rombios.contained_hash=\"435881b40ab3083489b0b1a4e3031cd88bfccd86e09fcc624732a635764b450c\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.executable_files": {
+            "fields": {
+                "fileinfo.rombios_info.executable_files": "range"
+            },
+            "desc": "使用可执行文件数量搜索",
+            "type": "范围搜索",
+            "example": "rombios.executable_files=\"1-10000\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.firmware_volumes": {
+            "fields": {
+                "fileinfo.rombios_info.firmware_volumes": "range"
+            },
+            "desc": "使用固件卷数量搜索",
+            "type": "范围搜索",
+            "example": "rombios.firmware_volumes=\"1-1000\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.sections": {
+            "fields": {
+                "fileinfo.rombios_info.sections": "range"
+            },
+            "desc": "使用节区数量搜索",
+            "type": "范围搜索",
+            "example": "rombios.sections=\"1-100000\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.raw_sections": {
+            "fields": {
+                "fileinfo.rombios_info.raw_sections": "range"
+            },
+            "desc": "使用原始节区数量搜索",
+            "type": "范围搜索",
+            "example": "rombios.raw_sections=\"1-100000\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.raw_objects": {
+            "fields": {
+                "fileinfo.rombios_info.raw_objects": "range"
+            },
+            "desc": "使用原始对象数量搜索",
+            "type": "范围搜索",
+            "example": "rombios.raw_objects=\"1-1000\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.win32_files": {
+            "fields": {
+                "fileinfo.rombios_info.win32_files": "range"
+            },
+            "desc": "使用Win32文件数量搜索",
+            "type": "范围搜索",
+            "example": "rombios.win32_files=\"0-1000\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.max_tree_level": {
+            "fields": {
+                "fileinfo.rombios_info.max_tree_level": "range"
+            },
+            "desc": "使用嵌套最大深度搜索",
+            "type": "范围搜索",
+            "example": "rombios.max_tree_level=\"1-100\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.extra": {
+            "fields": {
+                "fileinfo.rombios_info.extra": "match_phrase"
+            },
+            "desc": "使用固件解析摘要信息搜索",
+            "type": "模糊搜索",
+            "example": "rombios.extra=\"EFI_FIRMWARE_FILESYSTEM2_GUID\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.nvar": {
+            "fields": {
+                "fileinfo.rombios_info.nvar_variable_names.keyword": "term"
+            },
+            "desc": "使用NVRAM变量名搜索",
+            "type": "精确搜索",
+            "example": "rombios.nvar=\"AMITSESetup\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "rombios.acpi": {
+            "fields": {
+                "fileinfo.rombios_info.acpi_tables": "term"
+            },
+            "desc": "使用ACPI表名搜索",
+            "type": "精确搜索",
+            "example": "rombios.acpi=\"DSDT\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "bios.vendor": {
+            "fields": {
+                "fileinfo.rombios_info.bios_information.vendor": "match_phrase"
+            },
+            "desc": "使用BIOS供应商搜索",
+            "type": "模糊搜索",
+            "example": "bios.vendor=\"American Megatrends\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "bios.version": {
+            "fields": {
+                "fileinfo.rombios_info.bios_information.version": "term"
+            },
+            "desc": "使用BIOS版本搜索",
+            "type": "精确搜索",
+            "example": "bios.version=\"5.16\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "bios.release": {
+            "fields": {
+                "fileinfo.rombios_info.bios_information.bios_release": "term"
+            },
+            "desc": "使用BIOS发布版本搜索",
+            "type": "精确搜索",
+            "example": "bios.release=\"5.16\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "bios.release_date": {
+            "fields": {
+                "fileinfo.rombios_info.bios_information.release_date": "range"
+            },
+            "desc": "使用BIOS发布日期搜索",
+            "type": "范围搜索",
+            "example": "bios.release_date=\"2022/01/01-2023/12/31\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "bios.rom_size": {
+            "fields": {
+                "fileinfo.rombios_info.bios_information.rom_size": "term"
+            },
+            "desc": "使用ROM容量搜索",
+            "type": "精确搜索",
+            "example": "bios.rom_size=\"16.0MB\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "bios.runtime_size": {
+            "fields": {
+                "fileinfo.rombios_info.bios_information.runtime_size": "term"
+            },
+            "desc": "使用运行时大小搜索",
+            "type": "精确搜索",
+            "example": "bios.runtime_size=\"64.0KB\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "bios.characteristics": {
+            "fields": {
+                "fileinfo.rombios_info.bios_information.characteristics.keyword": "term"
+            },
+            "desc": "使用BIOS特性搜索",
+            "type": "精确搜索",
+            "example": "bios.characteristics=\"UEFI supported\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "sys.manufacturer": {
+            "fields": {
+                "fileinfo.rombios_info.system_information.manufacturer": "match_phrase"
+            },
+            "desc": "使用硬件制造商搜索",
+            "type": "模糊搜索",
+            "example": "sys.manufacturer=\"ASUSTeK\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "sys.product_name": {
+            "fields": {
+                "fileinfo.rombios_info.system_information.product_name": "match_phrase"
+            },
+            "desc": "使用硬件型号搜索",
+            "type": "模糊搜索",
+            "example": "sys.product_name=\"ASUS TUF Gaming\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "sys.family": {
+            "fields": {
+                "fileinfo.rombios_info.system_information.family": "match_phrase"
+            },
+            "desc": "使用产品家族搜索",
+            "type": "模糊搜索",
+            "example": "sys.family=\"TUF Gaming\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "sys.serial_number": {
+            "fields": {
+                "fileinfo.rombios_info.system_information.serial_number": "term"
+            },
+            "desc": "使用设备序列号搜索",
+            "type": "精确搜索",
+            "example": "sys.serial_number=\"SSN12345678901234567\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "sys.sku": {
+            "fields": {
+                "fileinfo.rombios_info.system_information.sku": "term"
+            },
+            "desc": "使用SKU搜索",
+            "type": "精确搜索",
+            "example": "sys.sku=\"Default string\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "sys.uuid": {
+            "fields": {
+                "fileinfo.rombios_info.system_information.uuid": "term"
+            },
+            "desc": "使用UUID搜索",
+            "type": "精确搜索",
+            "example": "sys.uuid=\"03000200-0400-0500-0006-000700080009\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "sys.version": {
+            "fields": {
+                "fileinfo.rombios_info.system_information.version": "term"
+            },
+            "desc": "使用硬件版本号搜索",
+            "type": "精确搜索",
+            "example": "sys.version=\"1.0\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "smbios.version": {
+            "fields": {
+                "fileinfo.rombios_info.smbios_data.version": "term"
+            },
+            "desc": "使用SMBIOS版本搜索",
+            "type": "精确搜索",
+            "example": "smbios.version=\"3.2\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "smbios.structures_count": {
+            "fields": {
+                "fileinfo.rombios_info.smbios_data.structures_count": "range"
+            },
+            "desc": "使用SMBIOS结构体数量搜索",
+            "type": "范围搜索",
+            "example": "smbios.structures_count=\"1-1000\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "cert.issuer": {
+            "fields": {
+                "fileinfo.rombios_info.certs.issuer": "match_phrase"
+            },
+            "desc": "使用固件证书颁发者搜索",
+            "type": "模糊搜索",
+            "example": "cert.issuer=\"Microsoft\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "cert.subject": {
+            "fields": {
+                "fileinfo.rombios_info.certs.subject": "match_phrase"
+            },
+            "desc": "使用固件证书主体搜索",
+            "type": "模糊搜索",
+            "example": "cert.subject=\"ASUSTeK\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "cert.valid_from": {
+            "fields": {
+                "fileinfo.rombios_info.certs.valid_from": "range"
+            },
+            "desc": "使用固件证书生效时间搜索",
+            "type": "范围搜索",
+            "example": "cert.valid_from=\"2010/01/01-2030/12/31\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "cert.valid_to": {
+            "fields": {
+                "fileinfo.rombios_info.certs.valid_to": "range"
+            },
+            "desc": "使用固件证书过期时间搜索",
+            "type": "范围搜索",
+            "example": "cert.valid_to=\"2010/01/01-2050/12/31\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "vendor.name": {
+            "fields": {
+                "fileinfo.rombios_info.manufacturer_strings.vendor": "match_phrase"
+            },
+            "desc": "使用固件中出现的厂商名称搜索",
+            "type": "模糊搜索",
+            "example": "vendor.name=\"Lenovo\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        },
+        "vendor.count": {
+            "fields": {
+                "fileinfo.rombios_info.manufacturer_strings.count": "range"
+            },
+            "desc": "使用厂商名称出现频次搜索",
+            "type": "范围搜索",
+            "example": "vendor.count=\"1-1000\"",
+            "class": "rombios",
+            "class_desc": "查询BIOS/UEFI固件的深度静态解析特征"
+        }
+    }
+}

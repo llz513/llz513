@@ -1,0 +1,285 @@
+{
+    "android_latest_index": {
+        "timestamp": {
+            "fields": {
+                "@timestamp": "range"
+            },
+            "desc": "使用文档采集时间搜索",
+            "type": "范围搜索",
+            "example": "timestamp=\"2026/03/01 00:00:00-2026/03/31 23:59:59\"",
+            "class": "file",
+            "class_desc": "查询基于样本文档采集时间的搜索结果"
+        },
+        "permhash": {
+            "fields": {
+                "hash.permhash": "term"
+            },
+            "desc": "使用Permhash搜索",
+            "type": "精确搜索",
+            "example": "permhash=\"f720508ae0ddf3df3efa76ba8ee24e6b0e2f41b09b2ffa3b7828654ee367c62f\"",
+            "class": "hash",
+            "class_desc": "查询使用不同的哈希算法来精确定位文件或其组成部分"
+        },
+        "ssdeep_ngram": {
+            "fields": {
+                "sim_hash.ssdeep.ssdeep_ngram": "fuzzy_ssdeep_ngram"
+            },
+            "desc": "使用ssdeep ngram相似度搜索",
+            "type": "模糊搜索",
+            "example": "ssdeep_ngram=\"v8PXmy9MV9JXM9fN30yDShgFKeqBbXCwr\"",
+            "class": "sim_hash",
+            "class_desc": "查询基于文件相似哈希的搜索结果"
+        },
+        "dhash": {
+            "fields": {
+                "icon.dhash": "fuzzy_dhash"
+            },
+            "desc": "使用图标dhash感知哈希相似搜索",
+            "type": "模糊搜索",
+            "example": "dhash=\"0000001e1e170600\"",
+            "class": "sim_hash",
+            "class_desc": "查询基于文件相似哈希的搜索结果"
+        },
+        "icon.dhash": {
+            "fields": {
+                "icon.dhash": "fuzzy_dhash"
+            },
+            "desc": "使用图标dhash感知哈希相似搜索",
+            "type": "模糊搜索",
+            "example": "icon.dhash=\"0000001e1e170600\"",
+            "class": "sim_hash",
+            "class_desc": "查询基于文件相似哈希的搜索结果"
+        },
+        "sig.signer": {
+            "fields": {
+                "signature.cert_info.name": "match_phrase"
+            },
+            "desc": "使用签名者名称搜索",
+            "type": "模糊搜索",
+            "example": "sig.signer=\"NetSarang\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.issuer": {
+            "fields": {
+                "signature.cert_info.issuer": "match_phrase"
+            },
+            "desc": "使用证书颁发者搜索",
+            "type": "模糊搜索",
+            "example": "sig.issuer=\"Thawte Code Signing\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.thumbprint": {
+            "fields": {
+                "signature.cert_info.thumbprint": "term"
+            },
+            "desc": "使用证书指纹搜索",
+            "type": "精确搜索",
+            "example": "sig.thumbprint=\"A706BA1ECAB6A2AB18699FC0D7DD8C7DE36F290F\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "sig.serialnumber": {
+            "fields": {
+                "signature.cert_info.serialnumber": "term"
+            },
+            "desc": "使用证书序列号搜索",
+            "type": "精确搜索",
+            "example": "sig.serialnumber=\"38 25 D7 FA F8 61 AF 9E F4 90 E7 26 B5 D6 5A D5\"",
+            "class": "signature",
+            "class_desc": "查询用于检索文件的数字签名和证书详情"
+        },
+        "magic_desc": {
+            "fields": {
+                "fileinfo.magic_desc": "match_phrase"
+            },
+            "desc": "使用文件魔术描述搜索",
+            "type": "模糊搜索",
+            "example": "magic_desc=\"Zip archive data\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "size": {
+            "fields": {
+                "fileinfo.size": "range"
+            },
+            "desc": "使用文件大小搜索",
+            "type": "范围搜索",
+            "example": "size=\"1000-50000000\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "filetype": {
+            "fields": {
+                "fileinfo.vt_filetype.type_tags.keyword": "term",
+                "fileinfo.vt_filetype.type_desc": "match_phrase"
+            },
+            "desc": "使用文件类型搜索",
+            "type": "模糊搜索",
+            "example": "filetype=\"apk\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "filetype_desc": {
+            "fields": {
+                "fileinfo.vt_filetype.type_desc": "match_phrase"
+            },
+            "desc": "使用文件类型描述搜索",
+            "type": "模糊搜索",
+            "example": "filetype_desc=\"APK\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "filetype_ext": {
+            "fields": {
+                "fileinfo.vt_filetype.type_extension": "term"
+            },
+            "desc": "使用文件扩展名搜索",
+            "type": "精确搜索",
+            "example": "filetype_ext=\"apk\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "andro.package": {
+            "fields": {
+                "fileinfo.androguard.package": "term"
+            },
+            "desc": "使用安卓包名搜索",
+            "type": "精确搜索",
+            "example": "andro.package=\"com.secure.banking.app\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.main_activity": {
+            "fields": {
+                "fileinfo.androguard.main_activity": "match_phrase"
+            },
+            "desc": "使用Android主入口Activity搜索",
+            "type": "模糊搜索",
+            "example": "andro.main_activity=\"MainActivity\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.version_code": {
+            "fields": {
+                "fileinfo.androguard.android_version_code": "range"
+            },
+            "desc": "使用Android版本号(version_code)搜索",
+            "type": "范围搜索",
+            "example": "andro.version_code=\"1-999999\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.version_name": {
+            "fields": {
+                "fileinfo.androguard.android_version_name": "match_phrase"
+            },
+            "desc": "使用Android版本名称(version_name)搜索",
+            "type": "模糊搜索",
+            "example": "andro.version_name=\"1.0.2\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.min_sdk": {
+            "fields": {
+                "fileinfo.androguard.min_sdk_version": "range"
+            },
+            "desc": "使用Android最低SDK版本搜索",
+            "type": "范围搜索",
+            "example": "andro.min_sdk=\"16-34\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.target_sdk": {
+            "fields": {
+                "fileinfo.androguard.target_sdk_version": "range"
+            },
+            "desc": "使用Android目标SDK版本搜索",
+            "type": "范围搜索",
+            "example": "andro.target_sdk=\"16-34\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.activities": {
+            "fields": {
+                "fileinfo.androguard.activities": "match_phrase"
+            },
+            "desc": "使用Android Activities搜索",
+            "type": "模糊搜索",
+            "example": "andro.activities=\"LoginActivity\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.services": {
+            "fields": {
+                "fileinfo.androguard.services": "match_phrase"
+            },
+            "desc": "使用Android Services搜索",
+            "type": "模糊搜索",
+            "example": "andro.services=\"UpdateService\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.receivers": {
+            "fields": {
+                "fileinfo.androguard.receivers": "match_phrase"
+            },
+            "desc": "使用Android Receivers搜索",
+            "type": "模糊搜索",
+            "example": "andro.receivers=\"BootReceiver\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.providers": {
+            "fields": {
+                "fileinfo.androguard.providers": "match_phrase"
+            },
+            "desc": "使用Android Providers搜索",
+            "type": "模糊搜索",
+            "example": "andro.providers=\"DataProvider\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.libraries": {
+            "fields": {
+                "fileinfo.androguard.libraries": "match_phrase"
+            },
+            "desc": "使用Android依赖库搜索",
+            "type": "模糊搜索",
+            "example": "andro.libraries=\"libnative-lib.so\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "andro.strings": {
+            "fields": {
+                "fileinfo.androguard.strings_information": "match_phrase"
+            },
+            "desc": "使用Android敏感字符串搜索",
+            "type": "模糊搜索",
+            "example": "andro.strings=\"https://\"",
+            "class": "android",
+            "class_desc": "查询Android静态分析特征"
+        },
+        "filename": {
+            "fields": {
+                "names": "match_phrase"
+            },
+            "desc": "使用文件名称搜索",
+            "type": "模糊搜索",
+            "example": "filename=\"bank\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "last_submission_date": {
+            "fields": {
+                "last_submission_date": "range"
+            },
+            "desc": "使用最近提交时间搜索",
+            "type": "范围搜索",
+            "example": "last_submission_date=\"2026/01/01 00:00:00-2026/12/31 23:59:59\"",
+            "class": "file",
+            "class_desc": "查询基于文件属性的搜索结果"
+        }
+    }
+}

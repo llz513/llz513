@@ -1,0 +1,27 @@
+<!--
+rule_name: "wr_Microsoft SharePoint 输入验证错误漏洞（CVE-2026-63520）"
+author: "wr"
+date: "2026-08-27"
+confidence: "5/5"
+poc: "https://www.rapid7.com/blog/post/ra-microsoft-sharepoint-remote-code-execution-cve-2026-63520/"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-63520"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+<rule pat=".bdcm" state="1" distmax="2048">stateset 2;</rule>
+<rule pat="ObjectDataProvider" state="2">stateset 3;</rule>
+<rule pat="System.Windows.Data.ObjectDataProvider" state="2">stateset 3;</rule>
+<rule pat="WindowsIdentity" state="2">stateset 3;</rule>
+<rule pat="AssemblyInstaller" state="2">stateset 3;</rule>
+<rule pat="ActivitySurrogateSelector" state="2">stateset 3;</rule>
+<rule pat="RolePrincipal" state="2">stateset 3;</rule>
+<rule pat="System.Diagnostics.Process" state="3" distmax="2048">drop; stateset 0;</rule>
+<rule pat="ProcessStartInfo" state="3" distmax="2048">drop; stateset 0;</rule>
+<rule pat="System.Reflection.Assembly" state="3" distmax="2048">drop; stateset 0;</rule>
+<rule pat="System.IO.File" state="3" distmax="2048">drop; stateset 0;</rule>
+<rule pat="System.IO.FileInfo" state="3" distmax="2048">drop; stateset 0;</rule>
+<rule pat="MethodName" state="3" distmax="128">drop; stateset 0;</rule>
+<rule pat="cmd.exe" state="3" distmax="2048">drop; stateset 0;</rule>
+<rule pat="powershell" case="1" state="3" distmax="2048">drop; stateset 0;</rule>

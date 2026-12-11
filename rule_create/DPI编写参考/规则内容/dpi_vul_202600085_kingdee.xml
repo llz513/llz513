@@ -1,0 +1,236 @@
+<!--
+rule_name: "金蝶 EAS BSHService 文件上传漏洞（AVE-2026-031608）"
+author: "wr,cyx"
+date: "2026-04-25"
+confidence: "5/5"
+poc: ""
+requirements: "2026-热门漏洞应急增补"
+cvelist: "AVE-2026-031608"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1; load r5 0;</rule>
+<rule pat="/ormrpc/services/BSHService" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="3">
+    !eq r5 0x11
+        stateset 4;
+</rule>
+
+
+<rule pat=".asa&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".ascx&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".ashx&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".asmx&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".asp&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".aspx&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".axd&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".browser&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".cdx&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".cer&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".cshtml&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".hta&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".inc&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".js&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".jsp&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".jspf&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".jspx&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".jsv&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".jsw&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".master&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".phar&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".php&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".phtml&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".vbhtml&quot;" state="4">stateset 0;drop</rule>
+<rule pat=".war&quot;" state="4">stateset 0;drop</rule>
+
+<rule pat="%25%2532%2565%25%2532%2565/" state="4">stateset 0;drop</rule>
+<rule pat=".%25%2532%2565/" state="4">stateset 0;drop</rule>
+<rule pat="%25%32%65%25%32%65%25%32%66" state="4">stateset 0;drop</rule>
+<rule pat="%25%32%65%25%32%65%/" state="4">stateset 0;drop</rule>
+<rule pat="%%32%65%%32%65%%32%66" state="4">stateset 0;drop</rule>
+<rule pat="%%32%65%%32%65/" state="4">stateset 0;drop</rule>
+<rule pat=".%%32%65%%32%66" state="4">stateset 0;drop</rule>
+<rule pat=".%%32%65/" state="4">stateset 0;drop</rule>
+<rule pat="%%32%65.%%32%66" state="4">stateset 0;drop</rule>
+<rule pat="%%32%65./" state="4">stateset 0;drop</rule>
+<rule pat=".%2%65%%32%66" state="4">stateset 0;drop</rule>
+<rule pat=".%2%65/" state="4">stateset 0;drop</rule>
+<rule pat="%2%65.%%32%66" state="4">stateset 0;drop</rule>
+<rule pat="%2%65./" state="4">stateset 0;drop</rule>
+<rule pat=".%%32e%%32%66" state="4">stateset 0;drop</rule>
+<rule pat=".%%32e/" state="4">stateset 0;drop</rule>
+<rule pat="%%32e.%%32%66" state="4">stateset 0;drop</rule>
+<rule pat="%%32e./" state="4">stateset 0;drop</rule>
+<rule pat="|2E 2E 2F|" state="4">stateset 0;drop</rule>
+<rule pat="|2E 2E 5C|" state="4">stateset 0;drop</rule>
+<rule pat="|2e 2e|%2f" state="4">stateset 0;drop</rule>
+<rule pat="|2e 2e|%252f" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%2e|2F|" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%2e%2f" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%2e%252f" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%252e|2F|" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%252e%2f" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%252e%252f" state="4">stateset 0;drop</rule>
+<rule pat="%2e|2E 2F|" state="4">stateset 0;drop</rule>
+<rule pat="%2e|2E|%2f" state="4">stateset 0;drop</rule>
+<rule pat="%2e|2E|%252f" state="4">stateset 0;drop</rule>
+<rule pat="%2e%2e|2F|" state="4">stateset 0;drop</rule>
+<rule pat="%2e%2e%2f" state="4">stateset 0;drop</rule>
+<rule pat="%2e%2e%252f" state="4">stateset 0;drop</rule>
+<rule pat="%2e%252e|2F|" state="4">stateset 0;drop</rule>
+<rule pat="%2e%252e%2f" state="4">stateset 0;drop</rule>
+<rule pat="%2e%252e%252f" state="4">stateset 0;drop</rule>
+<rule pat="%252e|2E 2F|" state="4">stateset 0;drop</rule>
+<rule pat="%252e|2E|%2f" state="4">stateset 0;drop</rule>
+<rule pat="%252e|2E|%252f" state="4">stateset 0;drop</rule>
+<rule pat="%252e%2e|2F|" state="4">stateset 0;drop</rule>
+<rule pat="%252e%2e%2f" state="4">stateset 0;drop</rule>
+<rule pat="%252e%2e%252f" state="4">stateset 0;drop</rule>
+<rule pat="%252e%252e|2F|" state="4">stateset 0;drop</rule>
+<rule pat="%252e%252e%2f" state="4">stateset 0;drop</rule>
+<rule pat="%252e%252e%252f" state="4">stateset 0;drop</rule>
+<rule pat="|2e 2e|%5c" state="4">stateset 0;drop</rule>
+<rule pat="|2e 2e|%255c" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%2e|5C|" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%2e%5c" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%2e%255c" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%252e|5C|" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%252e%5c" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%252e%255c" state="4">stateset 0;drop</rule>
+<rule pat="%2e|2E 5C|" state="4">stateset 0;drop</rule>
+<rule pat="%2e|2E|%5c" state="4">stateset 0;drop</rule>
+<rule pat="%2e|2E|%255c" state="4">stateset 0;drop</rule>
+<rule pat="%2e%2e|5C|" state="4">stateset 0;drop</rule>
+<rule pat="%2e%2e%5c" state="4">stateset 0;drop</rule>
+<rule pat="%2e%2e%255c" state="4">stateset 0;drop</rule>
+<rule pat="%2e%252e|5C|" state="4">stateset 0;drop</rule>
+<rule pat="%2e%252e%5c" state="4">stateset 0;drop</rule>
+<rule pat="%2e%252e%255c" state="4">stateset 0;drop</rule>
+<rule pat="%252e|2E 5C|" state="4">stateset 0;drop</rule>
+<rule pat="%252e|2E|%5c" state="4">stateset 0;drop</rule>
+<rule pat="%252e|2E|%255c" state="4">stateset 0;drop</rule>
+<rule pat="%252e%2e|5C|" state="4">stateset 0;drop</rule>
+<rule pat="%252e%2e%5c" state="4">stateset 0;drop</rule>
+<rule pat="%252e%2e%255c" state="4">stateset 0;drop</rule>
+<rule pat="%252e%252e|5C|" state="4">stateset 0;drop</rule>
+<rule pat="%252e%252e%5c" state="4">stateset 0;drop</rule>
+<rule pat="%252e%252e%255c" state="4">stateset 0;drop</rule>
+<rule pat="|2e 2e|%c0%af" state="4">stateset 0;drop</rule>
+<rule pat="|2e 2e|%c1%1c" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%2e%c0%af" state="4">stateset 0;drop</rule>
+<rule pat="|2E|%2e%c1%1c" state="4">stateset 0;drop</rule>
+<rule pat="%2e|2E|%c0%af" state="4">stateset 0;drop</rule>
+<rule pat="%2e|2E|%c1%1c" state="4">stateset 0;drop</rule>
+<rule pat="%2e%2e%c0%af" state="4">stateset 0;drop</rule>
+<rule pat="%2e%2e%c1%1c" state="4">stateset 0;drop</rule>
+
+<rule pat="ping" state="4">stateset 0;drop</rule>
+<rule pat="sh" state="4">stateset 0;drop</rule>
+<rule pat="ssh" state="4">stateset 0;drop</rule>
+<rule pat="ls" state="4">stateset 0;drop</rule>
+<rule pat="cat" state="4">stateset 0;drop</rule>
+<rule pat="bin" state="4">stateset 0;drop</rule>
+<rule pat="chmod" state="4">stateset 0;drop</rule>
+<rule pat="nc" state="4">stateset 0;drop</rule>
+<rule pat="base" state="4">stateset 0;drop</rule>
+<rule pat="tmp" state="4">stateset 0;drop</rule>
+<rule pat="dev" state="4">stateset 0;drop</rule>
+<rule pat="mkfifo" state="4">stateset 0;drop</rule>
+<rule pat="telnet" state="4">stateset 0;drop</rule>
+<rule pat="etc" state="4">stateset 0;drop</rule>
+<rule pat="dir" state="4">stateset 0;drop</rule>
+<rule pat="ifconfig" state="4">stateset 0;drop</rule>
+<rule pat="ipconfig" state="4">stateset 0;drop</rule>
+<rule pat="ps" state="4">stateset 0;drop</rule>
+<rule pat="sleep" state="4">stateset 0;drop</rule>
+<rule pat="exec" state="4">stateset 0;drop</rule>
+<rule pat="rm" state="4">stateset 0;drop</rule>
+<rule pat="bash" state="4">stateset 0;drop</rule>
+<rule pat="wget" state="4">stateset 0;drop</rule>
+<rule pat="net" state="4">stateset 0;drop</rule>
+<rule pat="cd" state="4">stateset 0;drop</rule>
+<rule pat="uname" state="4">stateset 0;drop</rule>
+<rule pat="ipconfig" state="4">stateset 0;drop</rule>
+<rule pat="shotdown" state="4">stateset 0;drop</rule>
+<rule pat="reboot" state="4">stateset 0;drop</rule>
+<rule pat="touch" state="4">stateset 0;drop</rule>
+<rule pat="mkdir" state="4">stateset 0;drop</rule>
+<rule pat="vim" state="4">stateset 0;drop</rule>
+<rule pat="cp" state="4">stateset 0;drop</rule>
+<rule pat="find" state="4">stateset 0;drop</rule>
+<rule pat="echo" state="4">stateset 0;drop</rule>
+<rule pat="whoami" state="4">stateset 0;drop</rule>
+<rule pat="id" state="4">stateset 0;drop</rule>
+<rule pat="printf" state="4">stateset 0;drop</rule>
+<rule pat="curl" state="4">stateset 0;drop</rule>
+<rule pat="mount" state="4">stateset 0;drop</rule>
+<rule pat="sysctl" state="4">stateset 0;drop</rule>
+
+<rule pat="/etc/passwd" state="4">stateset 0;drop</rule>
+<rule pat="/etc/shadow" state="4">stateset 0;drop</rule>
+<rule pat="/etc/group" state="4">stateset 0;drop</rule>
+<rule pat="/etc/master.passwd" state="4">stateset 0;drop</rule>
+<rule pat="/etc/sudoers" state="4">stateset 0;drop</rule>
+<rule pat="/etc/hosts" state="4">stateset 0;drop</rule>
+<rule pat="/etc/resolv.conf" state="4">stateset 0;drop</rule>
+<rule pat="/etc/crontab" state="4">stateset 0;drop</rule>
+<rule pat="/etc/cron.d/" state="4">stateset 0;drop</rule>
+<rule pat="/etc/cron.daily/" state="4">stateset 0;drop</rule>
+<rule pat="/etc/cron.hourly/" state="4">stateset 0;drop</rule>
+<rule pat="/etc/cron.weekly/" state="4">stateset 0;drop</rule>
+<rule pat="/etc/cron.monthly/" state="4">stateset 0;drop</rule>
+<rule pat="/etc/ssh/sshd_config" state="4">stateset 0;drop</rule>
+<rule pat="/etc/nginx/nginx.conf" state="4">stateset 0;drop</rule>
+<rule pat="/etc/apache2/apache2.conf" state="4">stateset 0;drop</rule>
+<rule pat="/etc/init.d/" state="4">stateset 0;drop</rule>
+<rule pat="/etc/rc.local" state="4">stateset 0;drop</rule>
+<rule pat="/etc/rc.d/" state="4">stateset 0;drop</rule>
+<rule pat="systemd/system/" state="4">stateset 0;drop</rule>
+<rule pat="/proc/self/environ" state="4">stateset 0;drop</rule>
+<rule pat="/proc/version" state="4">stateset 0;drop</rule>
+<rule pat="/proc/cmdline" state="4">stateset 0;drop</rule>
+<rule pat="/var/log/auth.log" state="4">stateset 0;drop</rule>
+<rule pat="/var/log/apache2/access.log" state="4">stateset 0;drop</rule>
+<rule pat="/var/spool/cron" state="4">stateset 0;drop</rule>
+<rule pat="/.bash_history" state="4">stateset 0;drop</rule>
+<rule pat="/root/.ssh/" state="4">stateset 0;drop</rule>
+<rule pat="/home/.ssh/" state="4">stateset 0;drop</rule>
+<rule pat="authorized_keys" state="4">stateset 0;drop</rule>
+<rule pat="id_rsa" state="4">stateset 0;drop</rule>
+<rule pat="C:\\Windows\\System32\\drivers\\etc\\hosts" state="4">stateset 0;drop</rule>
+<rule pat="C:\\Windows\\System32\\config\\SAM" state="4">stateset 0;drop</rule>
+<rule pat="C:\\Windows\\win.ini" state="4">stateset 0;drop</rule>
+<rule pat="C:\\boot.ini" state="4">stateset 0;drop</rule>
+<rule pat="C:\\Windows\\repair\\SAM" state="4">stateset 0;drop</rule>
+<rule pat="C:\\inetpub\\logs\\LogFiles\\" state="4">stateset 0;drop</rule>
+<rule pat="C:\\Windows\\System32" state="4">stateset 0;drop</rule>
+<rule pat="C:\\Windows\\Tasks" state="4">stateset 0;drop</rule>
+<rule pat="C:\\Windows\\Temp" state="4">stateset 0;drop</rule>
+<rule pat="\\Windows\\System32" state="4">stateset 0;drop</rule>
+<rule pat="\\Windows\\Tasks" state="4">stateset 0;drop</rule>
+<rule pat="boot.ini" state="4">stateset 0;drop</rule>
+<rule pat="win.ini" state="4">stateset 0;drop</rule>
+<rule pat="system.ini" state="4">stateset 0;drop</rule>
+<rule pat="httpd.conf" state="4">stateset 0;drop</rule>
+<rule pat="apache2.conf" state="4">stateset 0;drop</rule>
+<rule pat="nginx.conf" state="4">stateset 0;drop</rule>
+<rule pat=".htaccess" state="4">stateset 0;drop</rule>
+<rule pat="web.config" state="4">stateset 0;drop</rule>
+<rule pat="my.cnf" state="4">stateset 0;drop</rule>
+<rule pat="postgresql.conf" state="4">stateset 0;drop</rule>
+<rule pat="redis.conf" state="4">stateset 0;drop</rule>
+<rule pat="config.php" state="4">stateset 0;drop</rule>
+<rule pat="database.yml" state="4">stateset 0;drop</rule>
+<rule pat="settings.py" state="4">stateset 0;drop</rule>
+<rule pat="application.properties" state="4">stateset 0;drop</rule>
+<rule pat=".env" state="4">stateset 0;drop</rule>
+<rule pat="schtasks" state="4">stateset 0;drop</rule>

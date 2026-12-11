@@ -1,0 +1,24 @@
+<!--
+rule_name: "XStream < 1.4.18 SSRF漏洞(CVE-2021-39150)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-39150"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="&lt;java.util.PriorityQueue&gt;" state="1">stateset 2;</rule>
+<rule pat="java.lang.Comparable" state="2">stateset 3;</rule>
+<rule pat="java.lang.Object" state="3">stateset 4;</rule>
+<rule pat="&lt;com.sun.xml.internal.ws.client.sei.StubHandler&gt;" state="4">stateset 5;</rule>
+<rule pat="com.sun.xml.internal.ws.spi.db.JAXBWrapperAccessor" state="5">stateset 6;</rule>
+<rule pat="class='com.sun.xml.internal.ws.spi.db.MethodSetter'" state="6">stateset 7;</rule>
+<rule pat="|2e 2e 2f|" state="7">stateset 8;</rule>
+<rule pat="&lt;/dynamic-proxy&gt;" state="8">stateset 9;</rule>
+<rule pat="&lt;url&gt;" state="9">stateset 10;</rule>
+<rule pat="http://" dist="0,2" state="10">stateset 0;drop;</rule>
+<rule pat="https://" dist="0,2" state="10">stateset 0;drop;</rule>

@@ -1,0 +1,25 @@
+<!--
+rule_name: "小狐狸Chatgpt付费创作系统任意文件上传漏洞(SDVD-2024-0064)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0064"
+Remark: "无"
+-->
+
+
+<rule pat="/web.php/video/uploadMedia">stateset 1;</rule>
+<rule pat="form-data|3b|" state="1">stateset 2;</rule>
+<rule pat="name=|22|file|22 3b|" state="2">stateset 3;</rule>
+<rule pat="filename=|22|" state="3">stateset 4;</rule>
+<rule pat=".php" state="4">stateset 0;drop;</rule>
+<rule pat=".php2" state="4">stateset 0;drop;</rule>
+<rule pat=".php3" state="4">stateset 0;drop;</rule>
+<rule pat=".php4" state="4">stateset 0;drop;</rule>
+<rule pat=".php5" state="4">stateset 0;drop;</rule>
+<rule pat=".php6" state="4">stateset 0;drop;</rule>
+<rule pat=".php7" state="4">stateset 0;drop;</rule>
+<rule pat=".phtm" state="4">stateset 0;drop;</rule>
+<rule pat=".txt" state="4">stateset 0;drop;</rule>

@@ -1,0 +1,22 @@
+<!--
+rule_name: "Palo Alto Networks PAN-OS 安全漏洞(CVE-2024-0012)"
+author: "Cyx"
+date: "2026-04-08"
+confidence: "5/5"
+poc: "https://github.com/watchtowrlabs/palo-alto-panos-cve-2024-0012/blob/main/palo-alto-vpn-CVE-2024-0012-check-wt.yaml"
+requirements: "2026KEV常规增补"
+cvelist: "CVE-2024-0012"
+Remark: ""
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="GET|20|">stateset 1;</rule>
+
+<rule pat="/php/" state="1" distmax="1">stateset 2;</rule>
+<rule pat=".php/.js.map" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3" distmax="3">stateset 4;</rule>
+
+<rule pat="|0d 0a|X-PAN-AUTHCHECK:" state="4">stateset 5;</rule>
+<rule pat="off" state="5" distmax="3">stateset 6;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

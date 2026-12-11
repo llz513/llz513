@@ -1,0 +1,14 @@
+<!--
+rule_name: "FortiOS Ssl Vpn路径遍历尝试(CVE-2018-13379)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2018-13379"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1; </rule>
+<rule pat="/remote/fgt_lang?lang=/../" dist="0,5" state="1"> stateset 0;drop;</rule>

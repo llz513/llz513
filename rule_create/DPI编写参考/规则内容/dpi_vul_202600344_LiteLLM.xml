@@ -1,0 +1,26 @@
+<!--
+rule_name: "wr_LiteLLM 授权问题漏洞（CVE-2026-59822）"
+author: "wr"
+date: "2026-10-22"
+confidence: "5/5"
+poc: "https://github.com/HORKimhab/CVE-2026-59822"
+requirements: "2026-KEV漏洞常规增补"
+cvelist: "CVE-2026-59822"
+Remark: "无"
+-->
+
+<rule pat="POST|20|/mcp" offset="0">stateset 1;</rule>
+<rule pat="|20|HTTP/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/|20|HTTP/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="?" state="1" distmax="1">stateset 12;</rule>
+<rule pat="|20|HTTP/" state="12">stateset 2;</rule>
+<rule pat="|0d 0a|x-litellm-api-key:" state="2">stateset 0;</rule>
+<rule pat="|0d 0a|Authorization: Bearer" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Authorization:Bearer" state="2">stateset 3;</rule>
+<rule pat="sk-" state="3" distmax="8">stateset 0;</rule>
+<rule pat="|0d 0a|x-litellm-api-key:" state="3">stateset 0;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="&quot;method&quot;:" state="4">stateset 5;</rule>
+<rule pat="&quot;tools/call&quot;" state="5" distmax="8">drop; stateset 0;</rule>
+<rule pat="&quot;resources/read&quot;" state="5" distmax="8">drop; stateset 0;</rule>
+<rule pat="&quot;prompts/get&quot;" state="5" distmax="8">drop; stateset 0;</rule>

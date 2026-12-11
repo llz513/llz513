@@ -1,0 +1,28 @@
+<!--
+rule_name: "Citrix Systems StoreFront Server 代码问题漏洞（CVE-2019-13608）"
+author: "cyx"
+date: "2026-09-02"
+confidence: "5/5"
+poc: "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2019/CVE-2019-13608.yaml"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2019-13608"
+Remark: ""
+-->
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/Citrix/StoreAuth/ExplicitForms/Start" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="&lt;?xml" state="4">stateset 5;</rule>
+
+<rule pat="&lt;!ENTITY %" state="5">stateset 6;</rule>
+
+<rule pat=" SYSTEM " state="6" distmax="5">stateset 7;</rule>
+
+<rule pat="&quot;file://" state="7" distmax="10">drop; stateset 0;</rule>
+<rule pat="&quot;http://" state="7" distmax="10">drop; stateset 0;</rule>
+<rule pat="&quot;https://" state="7" distmax="10">drop; stateset 0;</rule>
+<rule pat="&apos;file://" state="7" distmax="10">drop; stateset 0;</rule>
+<rule pat="&apos;http://" state="7" distmax="10">drop; stateset 0;</rule>
+<rule pat="&apos;https://" state="7" distmax="10">drop; stateset 0;</rule>

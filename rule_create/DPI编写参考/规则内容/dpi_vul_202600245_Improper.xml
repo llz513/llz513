@@ -1,0 +1,55 @@
+<!--
+rule_name: "wr_SurrealDB 异常处理不当漏洞（CVE-2026-48020）"
+author: "wr"
+date: "2026-08-13"
+confidence: "5/5"
+poc: "https://github.com/Hunt-Benito/traefik-stripprefix-auth-bypass-cve-2026-48020-path-normalization"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-48020"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="PUT|20|">stateset 1;</rule>
+<rule pat="DELETE|20|">stateset 1;</rule>
+<rule pat="PATCH|20|">stateset 1;</rule>
+<rule pat="HEAD|20|">stateset 1;</rule>
+<rule pat="/api" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/v1" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/v2" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/v3" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/public" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/ext" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/app" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/web" state="1" distmax="1">stateset 2;</rule>
+<rule pat=".." state="2" distmax="15">stateset 3;</rule>
+<rule pat="%2e%2e" state="2" distmax="15">stateset 3;</rule>
+<rule pat=".%2e" state="2" distmax="15">stateset 3;</rule>
+<rule pat="%2e." state="2" distmax="15">stateset 3;</rule>
+<rule pat="%252e%252e" state="2" distmax="15">stateset 3;</rule>
+<rule pat="/" state="3" distmax="3">stateset 4;</rule>
+<rule pat="%2f" state="3" distmax="3">stateset 4;</rule>
+<rule pat="admin" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="internal" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="exec" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="config" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="dashboard" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="metrics" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="debug" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="actuator" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="manage" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="console" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="system" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="secret" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="private" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="settings" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="env" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="beans" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="shutdown" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="trace" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="dump" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="jolokia" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="swagger" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="api-docs" state="4" distmax="200">drop; stateset 0;</rule>
+<rule pat="graphql" state="4" distmax="200">drop; stateset 0;</rule>

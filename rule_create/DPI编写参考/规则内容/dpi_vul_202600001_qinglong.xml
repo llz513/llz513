@@ -1,0 +1,90 @@
+<!--
+rule_name: "青龙面板鉴权绕过导致RCE漏洞(AVE-2026-10180)"
+author: "Cyx"
+date: "2026-03-03"
+confidence: "5/5"
+poc: "https://github.com/whyour/qinglong/issues/2934;https://github.com/whyour/qinglong/pull/2932"
+requirements: "近期高危漏洞应急增补"
+cvelist: "AVE-2026-10180"
+Remark: "无"
+-->
+
+<rule pat="PUT|20|">stateset 1; </rule>
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="DELETE|20|">stateset 1;</rule>
+
+<rule pat="/Api/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/aPi/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/apI/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/APi/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/aPI/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/API/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/Open/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/oPen/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/opEn/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/opeN/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/OPen/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/oPEn/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/opEN/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/OPEn/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/oPEN/" state="1" case="1" dist="0">stateset 2;</rule>
+<rule pat="/OPEN/" state="1" case="1" dist="0">stateset 2;</rule>
+
+<rule pat="crons/detail" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/disable" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/enable" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/import" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/labels" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/pin" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/run" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/status" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/stop" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/unpin" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/views" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/views/disable" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/views/enable" state="2" dist="0">stateset 3;</rule>
+<rule pat="crons/views/move" state="2" dist="0">stateset 3;</rule>
+<rule pat="envs/disable" state="2" dist="0">stateset 3;</rule>
+<rule pat="envs/enable" state="2" dist="0">stateset 3;</rule>
+<rule pat="envs/name" state="2" dist="0">stateset 3;</rule>
+<rule pat="envs/pin" state="2" dist="0">stateset 3;</rule>
+<rule pat="envs/unpin" state="2" dist="0">stateset 3;</rule>
+<rule pat="envs/upload" state="2" dist="0">stateset 3;</rule>
+<rule pat="open/apps" state="2" dist="0">stateset 3;</rule>
+<rule pat="scripts/detail" state="2" dist="0">stateset 3;</rule>
+<rule pat="scripts/download" state="2" dist="0">stateset 3;</rule>
+<rule pat="scripts/rename" state="2" dist="0">stateset 3;</rule>
+<rule pat="scripts/run" state="2" dist="0">stateset 3;</rule>
+<rule pat="scripts/stop" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/auth/reset" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/command-run" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/command-stop" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/config" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/config/cron-concurrency" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/config/dependence-clean" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/config/dependence-proxy" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/config/global-ssh-key" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/config/linux-mirror" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/config/log-remove-frequency" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/config/node-mirror" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/config/python-mirror" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/config/timezone" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/data/export" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/data/import" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/log" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/notify" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/reload" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/update" state="2" dist="0">stateset 3;</rule>
+<rule pat="system/update-check" state="2" dist="0">stateset 3;</rule>
+<rule pat="user/avatar" state="2" dist="0">stateset 3;</rule>
+<rule pat="user/login-log" state="2" dist="0">stateset 3;</rule>
+<rule pat="user/logout" state="2" dist="0">stateset 3;</rule>
+<rule pat="user/notification" state="2" dist="0">stateset 3;</rule>
+<rule pat="user/two-factor/active" state="2" dist="0">stateset 3;</rule>
+<rule pat="user/two-factor/deactive" state="2" dist="0">stateset 3;</rule>
+<rule pat="user/two-factor/init" state="2" dist="0">stateset 3;</rule>
+<rule pat="user" state="2" dist="0">stateset 3;</rule>
+
+<rule pat="|20|HTTP/" state="3" distmax="2">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">drop; stateset 0;</rule>

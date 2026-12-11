@@ -1,0 +1,36 @@
+<!--
+rule_name: "milvus 访问控制错误漏洞-2（CVE-2026-26190）"
+author: "cyx"
+date: "2026-05-27"
+confidence: "5/5"
+poc: "https://github.com/milvus-io/milvus/security/advisories/GHSA-7ppg-37fh-vcr6"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-26190"
+Remark: "针对无授权检测的REST接口进行检测"
+-->
+
+<rule pat="GET|20|" offset="0">
+    connection_dest_port r4;
+    eq r4 9091
+        stateset 1;
+</rule>
+<rule pat="POST|20|" offset="0">
+    connection_dest_port r4;
+    eq r4 9091
+        stateset 1;
+</rule>
+
+<rule pat="/api/v1/" state="1" distmax="2">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">load r5 0x10;stateset 3; </rule>
+
+<rule pat="|0d 0a|Authorization:">
+    !lt r5 0x10
+        or r5 0x1;
+</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="3">
+    !eq r5 0x11
+        drop;
+    load r5 0;
+    stateset 0;
+</rule>

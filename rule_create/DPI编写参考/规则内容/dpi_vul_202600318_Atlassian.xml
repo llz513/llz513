@@ -1,0 +1,27 @@
+<!--
+rule_name: "Atlassian 多款产品未认证任意文件访问漏洞(CVE-2026-21589)"
+author: "cyx"
+date: "2026-10-08"
+confidence: "5/5"
+poc: "https://github.com/BimBoxH4/CVE-2026-21589"
+requirements: "2026-近期高危漏洞"
+cvelist: "CVE-2026-21589"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="/download/resources/" state="1" distmax="10">stateset 2;</rule>
+
+<rule pat="jira." state="2" distmax="20">stateset 3;</rule>
+<rule pat="com.atlassian." state="2" distmax="20">stateset 3;</rule>
+
+<rule pat="..::" state="3">stateset 4;</rule>
+<rule pat="..%3a%3a" state="3">stateset 4;</rule>
+<rule pat="%2e%2e::" state="3">stateset 4;</rule>
+<rule pat="%2e%2e%3a" state="3">stateset 4;</rule>
+<rule pat=".%2e::" state="3">stateset 4;</rule>
+<rule pat=".%2e%3a" state="3">stateset 4;</rule>
+<rule pat="%2e.%3a" state="3">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">drop; stateset 0;</rule>

@@ -1,0 +1,98 @@
+<!--
+rule_name: "Eclipse BaSyx Java Server SDK 路径遍历漏洞（CVE-2026-7411）"
+author: "yrj"
+date: "2026-08-24"
+confidence: "3/5"
+poc: "https://gitlab.eclipse.org/security/vulnerability-reports/-/work_items/423"
+requirements: "2026-满分漏洞"
+cvelist: "CVE-2026-7411"
+Remark: "Eclipse BaSyx Java Server SDK 2.0.0-milestone-10之前版本存在路径遍历漏洞，该漏洞源于Submodel HTTP API中路径规范化不足，可能导致未经身份验证的远程攻击者通过特制的fileName参数绕过存储边界，将任意文件写入Java进程可访问的主机文件系统，从而导致远程代码执行和系统完全受损。"
+-->
+
+<rule pat="PUT|20|" offset="0">stateset 1; </rule>
+<rule pat="/submodels" state="1">stateset 2;</rule>
+<rule pat="/submodel-elements/pwn_file/attachment?fileName=" state="2">stateset 3;</rule>
+
+<rule pat="%25%2532%2565%25%2532%2565/" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%25%2532%2565/" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%25%32%65%25%32%65%25%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%25%32%65%25%32%65%/" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32%65%%32%65%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32%65%%32%65/" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%%32%65%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%%32%65/" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32%65.%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32%65./" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%2%65%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%2%65/" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2%65.%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2%65./" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%%32e%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat=".%%32e/" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32e.%%32%66" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%%32e./" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E 2E 2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E 2E 5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E 2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E 2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E|%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E|%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e|2F|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e%2f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e%252f" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%252e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E 5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%252e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E 5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E|%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e|2E|%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%2e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e|5C|" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e%5c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%252e%252e%255c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%c0%af" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2e 2e|%c1%1c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%c0%af" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|2E|%2e%c1%1c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%c0%af" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e|2E|%c1%1c" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%c0%af" state="3" distmax="5">stateset 4;</rule>
+<rule pat="%2e%2e%c1%1c" state="3" distmax="5">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">drop; stateset 0;</rule>

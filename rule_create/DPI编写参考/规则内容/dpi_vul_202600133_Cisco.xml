@@ -1,0 +1,45 @@
+<!--
+rule_name: "多款Cisco产品信息泄露漏洞（CVE-2016-6415）"
+author: "cyx"
+date: "2026-06-08"
+confidence: "5/5"
+poc: "https://github.com/3ndG4me/CVE-2016-6415-BenignCertain-Monitor/blob/main"
+requirements: "2026-KEV需求增补"
+cvelist: "CVE-2016-6415"
+Remark: ""
+-->
+
+<rule pat="|00 00 00 00 00 00 00 00|" offset="8">
+    load r5 0x0;
+    load r6 0x0;
+    load r7 0x0;
+    connection_dest_port r4;
+    eq r4 500
+        stateset 1;
+    eq r4 4500
+        stateset 1;
+    eq r4 848
+        stateset 1;
+    eq r4 4848
+        stateset 1;      
+</rule>
+
+<rule pat="|01 10 02 00 00 00 00 00|" state="1" distmax="5">
+    loadbe r5 2 7;
+    stateset 2;
+</rule>
+
+<rule pat="|00 00 00 01 00 00 00 01|" state="2" distmax="10">
+    loadbe r6 2 3;
+    stateset 3;
+</rule>
+
+<rule pat="|01 01 04 01|" state="3">
+    loadbe r7 2 7
+    !lt r5 0x100
+        drop;
+    !lt r6 0x100
+        drop;
+    !lt r7 0x100
+        drop;
+</rule>

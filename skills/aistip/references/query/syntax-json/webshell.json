@@ -1,0 +1,64 @@
+{
+    "webshell_latest_index": {
+        "analysis.md_ml_confidence": {
+            "fields": {
+                "pop_threat_class.md_info.ml_confidence": "term"
+            },
+            "desc": "使用亚信扫描器机器学习分类置信度搜索",
+            "type": "精确搜索",
+            "example": "analysis.md_ml_confidence=\"A\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.md_ml_result": {
+            "fields": {
+                "pop_threat_class.md_info.ml_result": "match_phrase"
+            },
+            "desc": "使用亚信扫描器机器学习分类结果搜索",
+            "type": "模糊搜索",
+            "example": "analysis.md_ml_result=\"Malware\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.md_yara_confidence": {
+            "fields": {
+                "pop_threat_class.md_info.yara_confidence": "term"
+            },
+            "desc": "使用亚信扫描器YARA分类置信度搜索",
+            "type": "精确搜索",
+            "example": "analysis.md_yara_confidence=\"A\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.md_yara_result": {
+            "fields": {
+                "pop_threat_class.md_info.yara_result": "match_phrase"
+            },
+            "desc": "使用亚信扫描器YARA分类结果搜索",
+            "type": "模糊搜索",
+            "example": "analysis.md_yara_result=\"Greyware\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "filetype": {
+            "fields": {
+                "fileinfo.vt_filetype.type_desc": "match_phrase"
+            },
+            "desc": "使用文件类型搜索",
+            "type": "模糊搜索",
+            "example": "filetype=\"php\"",
+            "class": "file_meta",
+            "class_desc": "查询搜索的文件类型"
+        },
+        "size": {
+            "fields": {
+                "fileinfo.size": "range"
+            },
+            "desc": "使用文件大小搜索",
+            "type": "范围搜索",
+            "example": "size=\"100-5000\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        }
+    }
+}

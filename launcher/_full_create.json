@@ -1,0 +1,60 @@
+{
+ "create_records": [
+  {
+   "CVE ID": "CVE-2026-144884",
+   "影响软件": "D-Link / DIR-505 (firmware 1.10B02)",
+   "Description": "A vulnerability was determined in D-Link DIR-505 1.10B02. The affected element is the function get_input_entries of the file webfile_cgi.cgi of the component Web UI. Executing a manipulation can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized.",
+   "Vector String": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "POC": "",
+   "有无POC": [
+    "无"
+   ],
+   "覆盖来源": [
+    "未覆盖"
+   ],
+   "是否覆盖": [
+    "未覆盖"
+   ],
+   "DPI增补条件": [
+    "不满足"
+   ],
+   "DPI备注": "判否（§五 不可增补）。溢出点在 webfile_cgi.cgi 的 get_input_entries，触发依赖栈布局与具体偏移；当前无公开 POC、无崩溃样本，无法提取与根因直接相关的可分离明文特征。若后续公布 POC，可据 POST 体结构重评。",
+   "DPI增补情况": [],
+   "漏洞扫描增补条件": [
+    "满足"
+   ],
+   "漏洞扫描备注": "判可增补。DIR-505 固件版本可从 Web 管理页（/ 或 /index.htm 的版本字段）读取，受影响到 1.10B02，做版本比对即可判定；该型号为 EOL 设备，无补丁可升，检出后建议直接下线或隔离。",
+   "判断人": [
+    "AI"
+   ]
+  },
+  {
+   "CVE ID": "CVE-2026-130609",
+   "影响软件": "DİA Yazılım / DİA ERP（before e300928）",
+   "Description": "Deserialization of untrusted data vulnerability in DİA Yazılım Sanayi ve Ticaret A.Ş. DİA ERP allows Cross Frame Scripting (XFS).\n\nThis issue affects DİA ERP: before e300928f495bdcd09298d641f008d713584a024a.",
+   "Vector String": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "POC": "",
+   "有无POC": [
+    "无"
+   ],
+   "覆盖来源": [
+    "未覆盖"
+   ],
+   "是否覆盖": [
+    "未覆盖"
+   ],
+   "DPI增补条件": [
+    "不满足"
+   ],
+   "DPI备注": "判否（根因不可信）。NVD 描述同时声称「反序列化」与「XFS（跨框架脚本）」，二者机理不同；NVD vulnStatus=Deferred 表示尚未分析，无 CWE、无攻击向量细节、无 POC。在根因明确前无法给出可分离判据，避免按错误根因造规则必然误报。",
+   "DPI增补情况": [],
+   "漏洞扫描增补条件": [
+    "不满足"
+   ],
+   "漏洞扫描备注": "判否。DİA ERP 为土耳其商业 ERP，闭源交付，无公开版本端点；修复方式为升级到指定 git commit，无版本号可比对。",
+   "判断人": [
+    "AI"
+   ]
+  }
+ ]
+}

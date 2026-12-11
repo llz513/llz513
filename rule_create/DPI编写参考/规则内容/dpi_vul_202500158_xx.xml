@@ -1,0 +1,23 @@
+<!--
+rule_name: "Palo Alto Networks PAN-OS命令注入漏洞(CVE-2024-3400)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2024-3400"
+Remark: "无"
+-->
+
+
+<rule pat="POST"> stateset 1; </rule>
+<rule pat="GET"> stateset 1; </rule>
+<rule pat=".esp\W" state="1"> stateset 2;</rule>
+<rule pat="|0d 0a|" state="2" dist="0,20"> stateset 3;</rule>
+<rule pat="SESSID=" state="3"> stateset 4;</rule>
+<rule pat="|2e 2e 2f|" state="4" dist="0,30"> stateset 0;drop;</rule>
+<rule pat="|2e 2e 5c|" state="4" dist="0,30"> stateset 0;drop;</rule>
+<rule pat="|60|" state="4" dist="0,30"> stateset 0;drop;</rule>
+<rule pat="&amp;&amp;" state="4" dist="0,30"> stateset 0;drop;</rule>
+<rule pat="|7c|" state="4" dist="0,30"> stateset 0;drop;</rule>
+<rule pat="|24 28|" state="4" dist="0,30">stateset 0;drop;</rule>

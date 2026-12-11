@@ -1,0 +1,107 @@
+<!--
+rule_name: "Roundcube Webmail SQL注入漏洞（CVE-2021-44026）"
+author: "cyx"
+date: "2026-06-03"
+confidence: "5/5"
+poc: "https://pentest-tools.com/blog/roundcube-exfiltrating-emails-with-cve-2021-44026"
+requirements: "2026-KEV需求增补"
+cvelist: "CVE-2021-44026"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; load r5 0x0;</rule>
+<rule pat="/" state="1" distmax="2">or r5 0x100; stateset 2;</rule>
+
+<rule pat="\W_task=mail">
+    !lt r5 0x100
+        or r5 0x10;
+</rule>
+<rule pat="\W_action=list">
+    !lt r5 0x100
+        or r5 0x1;
+</rule>
+
+<rule pat="\W_sort=" state="2">stateset 3; load r6 0x11</rule>
+<rule pat="|22|" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="|27|" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="|28|" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="|29|" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="|3B|" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="|3C|" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="|3D|" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="|3E|" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="|2d 2d|" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="%22" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="%27" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="%28" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="%29" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="%3B" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="%3C" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="%3D" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="%3E" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+<rule pat="%2d%2d" state="3">
+    eq r6 0x11
+        stateset 4;
+</rule>
+
+<rule pat="|26|_">
+    eq r6 0x11
+        load r6 0x0;
+</rule>
+
+<rule pat="|20|HTTP/" state="4">
+    eq r5 0x111
+        stateset 5;
+</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">drop; stateset 0; </rule>

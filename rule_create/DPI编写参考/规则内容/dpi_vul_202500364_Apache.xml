@@ -1,0 +1,21 @@
+<!--
+rule_name: "Apache Tika 代码问题漏洞(CVE-2025-66516)"
+author: "Cyx"
+date: "Unkown"
+confidence: "3/5"
+poc: "无"
+requirements: "25年新型漏洞增补"
+cvelist: "CVE-2025-66516"
+Remark: "该漏洞是tika在解析pdf文件时解析恶意xfa数据，造成文件泄露或ssrf，本规则是检测流量中的pdf数据是否包含恶意xxe数据。"
+-->
+
+
+<rule pat="|25 50 44 46 2D|">stateset 1;</rule>
+<rule pat="&lt;?xml" state="1">stateset 2;</rule>
+<rule pat="|20|xfa|20|" state="2">stateset 3;</rule>
+<rule pat="|3C 21|ENTITY" state="3">stateset 4;</rule>
+<rule pat="|20|SYSTEM" state="4">stateset 5;</rule>
+<rule pat="file:/" state="5">stateset 6;</rule>
+<rule pat="https:/" state="5">stateset 6;</rule>
+<rule pat="http:/" state="5">stateset 6;</rule>
+<rule pat="&gt;" state="6">log; stateset 0;</rule>

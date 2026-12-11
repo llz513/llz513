@@ -1,0 +1,27 @@
+<!--
+rule_name: "帆软 FineReport 命令注入漏洞(CNVD-2025-30834)-2"
+author: "Cyx"
+date: "Unkown"
+confidence: "3/5"
+poc: "https://mp.weixin.qq.com/s/RqWLLFcCwxQ8j2dHV_U4kg"
+requirements: "25年高危漏洞增补计划"
+cvelist: "CNVD-2025-30834"
+Remark: "检测sessionID未授权获取"
+-->
+
+<rule pat="GET|20|">stateset 1; load r7 0;</rule>
+<rule pat="/ReportServer" state="1">or r7 0x100;</rule>
+
+<rule pat="viewlets=">stateset 3;</rule>
+<rule pat="|0d 0a|viewlets:">stateset 3;</rule>
+<rule pat="reportlet" state="3">or r7 0x01</rule>
+
+<rule pat="?op=">stateset 11;</rule>
+<rule pat="&amp;op=">stateset 11;</rule>
+<rule pat="|0d 0a|op:">stateset 11;</rule>
+<rule pat="getSessionID" state="11">or r7 0x10</rule>
+
+<rule pat="|0d 0a 0d 0a|">
+	eq r7 0x111
+		drop "Get sessionID for CNVD-2025-30834"
+</rule>

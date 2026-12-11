@@ -1,0 +1,261 @@
+<!--
+rule_name: "Artificial Intelligence for Medicine and Science @ Harvard Zitnik Lab ToolUniverse 代码注入漏洞（CVE-2026-81096）"
+author: "yrj"
+date: "2026-09-07"
+confidence: "3/5"
+poc: "https://github.com/mims-harvard/ToolUniverse/pull/251"
+requirements: "2026-满分漏洞"
+cvelist: "CVE-2026-81096"
+Remark: "Artificial Intelligence for Medicine and Science @ Harvard Zitnik Lab ToolUniverse 1.2.6及之前版本存在代码注入漏洞，该漏洞源于python代码执行器沙箱检查不严导致沙箱逃逸，且HTTP和MCP服务器未启用身份验证并监听所有接口，可能导致未经身份验证的攻击者以服务器进程执行任意代码。"
+-->
+
+<rule pat="POST|20|/api/call" offset="0">stateset 1;</rule>
+<rule pat="|20|HTTP/" state="1">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">
+    load c4 0x11;
+    load c5 0;
+    load c6 0;
+    load c7 0;
+    load r4 0;
+    load r5 0;
+    load r6 0;
+    load r7 0;
+</rule>
+
+<rule pat="|22|run_one_function|22|">
+    eq c4 0x11
+        load c5 0x11
+</rule>
+<rule pat="|22|function_call_json|22|">
+    eq c4 0x11
+        load c6 0x11
+</rule>
+<rule pat="|22|python_code_executor|22|">
+    eq c4 0x11
+        load c7 0x11
+</rule>
+
+<rule pat="|22|allowed_imports|22|">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+
+<rule pat="__subclasses__">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+<rule pat="__globals__">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+<rule pat="__import__">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+<rule pat="__getattribute__">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+<rule pat="numpy.ctypeslib">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+<rule pat="matplotlib.os">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+<rule pat="matplotlib.subprocess">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+<rule pat="random._os">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+<rule pat="collections._sys">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+<rule pat="ctypes.CDLL">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    drop; stateset 0;
+</rule>
+
+<rule pat="getattr">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    load r4 0x11
+</rule>
+<rule pat="__class__">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r4 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="__bases__">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r4 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="__mro__">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r4 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="__builtins__">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r4 0x11
+                        drop; stateset 0;
+</rule>
+
+
+
+<rule pat="subprocess">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    load r5 0x11
+</rule>
+<rule pat="|2e|Popen(">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r5 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="|2e|run(">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r5 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="|2e|call(">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r5 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="|2e|check_output(">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r5 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="|2e|check_call(">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r5 0x11
+                        drop; stateset 0;
+</rule>
+
+<rule pat="os|2e|">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    load r6 0x11
+</rule>
+<rule pat="|2e|system(">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r6 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="|2e|popen(">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r6 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="|2e|execv(">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r6 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="|2e|execve(">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r6 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="|2e|execl(">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r6 0x11
+                        drop; stateset 0;
+</rule>
+<rule pat="spawn">
+    eq c4 0x11
+        eq c5 0x11
+            eq c6 0x11
+                eq c7 0x11
+                    eq r6 0x11
+                        drop; stateset 0;
+</rule>

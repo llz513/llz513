@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-25T13:40:00+08:00",
+  "updated_by": "worker · 第12步 部署环境（Linux+Windows）",
+  "note": "首次建立环境池。同一漏洞的 reproduce 步通常已建好环境，后续步骤先读本文件，禁止重复部署。",
+  "envs": {
+    "CVE-2026-133968": {
+      "cve": "CVE-2026-133968",
+      "ave_id": "AVE-2026-115932",
+      "component": "MONAI Label (PyPI monailabel)",
+      "affected": "< 0.8.6",
+      "fixed": "0.8.6",
+      "reproduce_step": "02-reproduce",
+      "deploy_step": "12-scan_deploy",
+      "deploy_record": "E:\\AI-应急响应\\任务\\应急漏洞响应开发\\CVE-2026-133968_20261125-121050-lvxx\\artifacts\\12-scan_deploy\\部署记录.md",
+      "platforms": {
+        "linux": {
+          "status": "reused_ready",
+          "reused_from": "02-reproduce（未重复部署）",
+          "host": "10.22.16.81",
+          "hostname": "vuln-scan-env",
+          "os": "Ubuntu / kernel 6.11.0-17-generic",
+          "access": "root 免密 SSH（公钥已预装，ssh -o BatchMode=yes -o StrictHostKeyChecking=no）",
+          "instances": [
+            {
+              "role": "vulnerable",
+              "container": "v968-vuln",
+              "version": "0.8.5",
+              "network": "host",
+              "port": 19100,
+              "app_dir": "/lab/app",
+              "bind": "/root/vuln-env/v968/vuln/app",
+              "health": "GET /info/ -> 200"
+            },
+            {
+              "role": "fixed",
+              "container": "v968-fixed",
+              "version": "0.8.6",
+              "network": "host",
+              "port": 19101,
+              "app_dir": "/lab/app",
+              "bind": "/root/vuln-env/v968/fixed/app",
+              "health": "GET /info/ -> 200"
+            }
+          ],
+          "image": "monailabel:cve-133968-base",
+          "start": "docker start v968-vuln v968-fixed; docker exec -d <c> bash -lc 'cd /lab && nohup monailabel start_server --app /lab/app --studies /lab/studies --host 0.0.0.0 --port <19100|19101> > /lab/server.log 2>&1'",
+          "stop": "docker exec <c> bash -lc 'pkill -f \"monailabel start_server\" || true'; docker stop v968-vuln v968-fixed",
+          "rollback": "cp /root/vuln-env/v968/baseline-main.py /root/vuln-env/v968/vuln/app/main.py 后 POST /reload；容器异常则用镜像 monailabel:cve-133968-base 重建",
+          "version_anchor": "site-packages/monailabel-<ver>.dist-info/METADATA 的 'Version:' 行；monailabel.__file__ 定位包目录",
+          "process_marker": "monailabel start_server",
+          "executor": {
+            "sdpython": "/opt/cloudone_agent/sdcc/bin/sdpython",
+            "sdpython_sha256": "1788e7288750a8fe8689afc53ac00be14a6a0988a5b6cac8a5712b999acb2203",
+            "plugin_dir": "/opt/cloudone_agent/sdcc/plugin/command/CommTask/sdcommon",
+            "note": "与 tools/sdpy.tar.gz 同源，81 上不必解压（解压到 / 会覆盖 agent）；脚本内需 sys.path.append(os.environ['SD_PLUGIN_DIR'])"
+          },
+          "materials": [
+            "artifacts\\12-scan_deploy\\linux\\probe_env.sh",
+            "artifacts\\12-scan_deploy\\linux\\probe_anchor.sh"
+          ]
+        },
+        "windows": {
+          "status": "partial_ready_monailabel_not_installed",
+          "reused_from": null,
+          "built_in_step": "12-scan_deploy（reproduce 步只做了 Linux，本步补 Windows 侧）",
+          "host": "10.22.16.83",
+          "os": "Windows（开放 135/3389/5985，445 关闭）",
+          "access": {
+            "channel": "135 WMI/DCOM",
+            "exec": "Invoke-WmiMethod -ComputerName 10.22.16.83 -Credential $cred -Class Win32_Process -Name Create -ArgumentList 'powershell -NoProfile -WindowStyle Hidden -EncodedCommand <b64>'",
+            "readback": "Invoke-WmiMethod -Namespace root\\default -Class StdRegProv -Name GetStringValue -ArgumentList $HKLM,'SOFTWARE',<name>（base64）",
+            "credential": "administrator / 见 artifacts\\12-scan_deploy\\windows\\probe_win83.ps1（敏感，勿外发）",
+            "winrm": "不可用（0x8009030e，非域+IP）"
+          },
+          "instances": [
+            {
+              "role": "vulnerable",
+              "version": "0.8.5",
+              "port": 19100,
+              "installed": false,
+              "planned_path": "C:\\Python311 + C:\\v968\\app"
+            },
+            {
+              "role": "fixed",
+              "version": "0.8.6",
+              "port": 19101,
+              "installed": false
+            }
+          ],
+          "install": "C:\\Python311\\python.exe -m pip install -i https://mirrors.aliyun.com/pypi/simple monailabel==0.8.5；起服务 C:\\Python311\\Scripts\\monailabel.exe start_server --app C:\\v968\\app --studies C:\\v968\\studies --host 0.0.0.0 --port 19100",
+          "stop": "Get-Process python* | Where-Object { $_.Path -like '*Python311*' } | Stop-Process -Force",
+          "rollback": "pip uninstall -y monailabel；删 C:\\Python311 与 C:\\v968；Remove-ItemProperty 'HKLM:\\SOFTWARE' -Name 'ScanProbe968*'",
+          "version_anchor": "site-packages\\monailabel-<ver>.dist-info\\METADATA 的 'Version:' 行（待装后实测）",
+          "process_marker": "monailabel start_server（wmic process get commandline，待装后实测）",
+          "executor": {
+            "python": "C:\\Program Files (x86)\\AsiaInfo Security\\CloudOne Agent\\SafeDogUpdateCenter\\python.exe",
+            "python_version": "3.3.5",
+            "plugin_dir": "C:\\Program Files (x86)\\AsiaInfo Security\\CloudOne Agent\\SafeDogUpdateCenter\\plugin\\command\\CommTask\\sdcommon",
+            "note": "等价执行器，无需摆渡 sdpy_win.zip（445 关闭，15.9MB 注册表分块不可行）；插件 pyc 为 py3.3 magic，扫描脚本正文须 py3.3 兼容（禁 f-string/subprocess.run/pathlib）"
+          },
+          "materials": [
+            "artifacts\\12-scan_deploy\\windows\\probe_win83.ps1",
+            "artifacts\\12-scan_deploy\\windows\\probe_win83_venv.ps1",
+            "artifacts\\12-scan_deploy\\windows\\probe_win83_piplist.ps1",
+            "artifacts\\12-scan_deploy\\windows\\probe_win83_import.ps1",
+            "artifacts\\12-scan_deploy\\windows\\install_runtime_win83.ps1",
+            "artifacts\\12-scan_deploy\\windows\\install_runtime_win83_step2.ps1"
+          ]
+        },
+        "local_host": {
+          "status": "not_used",
+          "reason": "上本地宿主机需用户显式确认；本步无此需求，未启用"
+        }
+      },
+      "keep_alive": true,
+      "keep_alive_reason": "P4 脚本验证 + P4.5 人工复核需要环境保留，P6 用户确认后才释放"
+    }
+  }
+}

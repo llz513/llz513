@@ -1,0 +1,72 @@
+{
+  "cve": "CVE-2025-TEST1",
+  "name": "UI 联调用例编号（DS 库/公开源均无对应漏洞记录）",
+  "category": "未知（测试用例编号，无软件归属）",
+  "affected_versions": ["无（TIP 无 affected_versions 字段）"],
+  "fixed_version": ["无"],
+  "description": "CVE-2025-TEST1 为工作台「UI 测试 · UI 联调测试任务」注入的联调用例编号。TIP 单编号查询返回 code=1000、data 为空对象，无名称/版本/CVSS/EPSS/POC 任何字段；《亚信安全规则研发组-DS漏洞规则覆盖情况》三张表 live 查询全部 0 命中。本步按流程完整走一遍「覆盖核查 → 双源交叉 → 增补评估」，结论以"未覆盖（需人工复核）"落稿，同时按人工打回意见把 DPI 判据的匹配面从宽泛 PHP/安装类收紧到 uri 含 /install.php。",
+  "cvss_v31": null,
+  "cvss_severity": "未知（TIP 无记录）",
+  "epss": null,
+  "kev": {
+    "cisa_kev": false,
+    "in_the_wild": null,
+    "evidence": ["TIP data 为空，无 in_the_wild 字段"]
+  },
+  "poc": {
+    "poc_exists": null,
+    "links": [],
+    "evidence": ["TIP data 为空，无 reference / poc 字段"]
+  },
+  "protocol": "未知（联调用例按 HTTP 明文安装向导场景假设，仅用于判据形态验证）",
+  "coverage": {
+    "conclusion": "未覆盖（需人工复核）",
+    "source_a_sheets": {
+      "spreadsheet_token": "ZTEpsiz8AhPV41tdOglczmPOn8c",
+      "queried_at": "2026-12-02",
+      "revision": 3790,
+      "results": [
+        {"sheet_id": "32s1wX", "sheet": "dpi-自定义规则", "total_matches": 0, "rule_id": null, "rule_ver": null},
+        {"sheet_id": "kIqDC3", "sheet": "dpi-趋势规则", "total_matches": 0, "rule_id": null, "release_date": null},
+        {"sheet_id": "3qMXRb", "sheet": "漏洞扫描规则", "total_matches": 0, "latest_version": null, "rule_built_time": null}
+      ]
+    },
+    "source_b_tip": {
+      "api": "GET https://api.tip.asiainfo-sec.com/ti_platform/api/v1/vuln/query?id=CVE-2025-TEST1",
+      "code": 1000,
+      "data": {},
+      "rule_details_v1_static": []
+    },
+    "cross_validation": "源A 三表 0 命中 + 源B TIP data 空 ⇒ 两源一致，无冲突；判定 未覆盖。规则号一律不臆造（本步不写任何 DPI/扫描规则编号）。"
+  },
+  "reuse": {
+    "watch_results_jsonl": "E:\\AI-应急响应\\skills\\daily-vuln-brief\\watch\\state\\results.jsonl（40 行）中 CVE-2025-TEST1 命中 0 次",
+    "last_brief_json": "E:\\AI-应急响应\\skills\\daily-vuln-brief\\state\\last-brief.json（2026-12-02，seen_ids 71 条）无此编号",
+    "note": "无上游研判结论可复用，本步为首次研判"
+  },
+  "addability": {
+    "vp_dpi": {
+      "verdict": "条件增补",
+      "judgement_criterion": "HTTP/1.1 明文请求行 URI 的 path 段包含 /install.php（按 path 段边界匹配：段值等于 install.php，分隔符为 / 或路径结束，可带 ?query）",
+      "tightened_by_review": "人工打回意见：规则匹配面太宽，收紧到 uri 含 /install.php。因此判据不得放宽为 *.php、/install、install* 等宽匹配；字节特征只锚 uri，不做 body 通配。",
+      "blockers": ["无真实 CVE 情报（无受影响版本、无 POC、无流量特征样本），规则内容无法定稿为可发版状态"]
+    },
+    "scan": {
+      "verdict": "条件增补",
+      "judgement_criterion": "需先获得受影响软件与修复版本号，才可做「响应特征/版本可判定」的远程探测规则；当前无版本信息 ⇒ 无法编写探测逻辑",
+      "blockers": ["TIP 与三表均无受影响版本/补丁版本字段"]
+    },
+    "independence_note": "DPI 与扫描为两个独立维度分别判定，互不顶替：DPI 侧障碍是缺流量特征样本，扫描侧障碍是缺版本信息，两者不构成对方的否决理由。"
+  },
+  "priority": "P3",
+  "priority_reason": "测试编号无 CVSS/EPSS/KEV/POC 情报支撑，不进入真实增补排期；仅用于 UI 联调链路与判据形态验证",
+  "confidence": "B",
+  "sources": [
+    "https://api.tip.asiainfo-sec.com/ti_platform/api/v1/vuln/query?id=CVE-2025-TEST1",
+    "lark-cli sheets +cells-search spreadsheet_token=ZTEpsiz8AhPV41tdOglczmPOn8c sheet_id=32s1wX/kIqDC3/3qMXRb find=CVE-2025-TEST1",
+    "lark-cli sheets +csv-get spreadsheet_token=ZTEpsiz8AhPV41tdOglczmPOn8c sheet_id=6QNDLi range=A1:B40（增补范围口径 row11）",
+    "E:\\AI-应急响应\\skills\\daily-vuln-brief\\watch\\state\\results.jsonl",
+    "E:\\AI-应急响应\\skills\\daily-vuln-brief\\state\\last-brief.json"
+  ],
+  "generated_at": "2026-12-02"
+}

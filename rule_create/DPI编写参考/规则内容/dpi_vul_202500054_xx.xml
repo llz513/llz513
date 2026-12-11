@@ -1,0 +1,17 @@
+<!--
+rule_name: "VMware ESXi/ESX vSphere API 拒绝服务漏洞(CVE-2012-5703)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2012-5703"
+Remark: "无"
+-->
+
+
+<rule pat="|3c|ns1:RetrieveProperties xsi:type|3d 22|ns1:RetrievePropertiesRequestType|22 3e|">stateset 1;</rule>
+<rule pat="|3c|ns1|3a 5f|this type|3d 22|PropertyCollector|22 3e|ha-property-collector" state="1">stateset 2;</rule>
+<rule pat="|3c|ns1:type|3e|ResourcePool|3c 2f|ns1:type|3e|" state="2">stateset 3;</rule>
+<rule pat="|3c|ns1:pathSet|3e|name|3c 2f|ns1:pathSet|3e|" state="3">stateset 4;</rule>
+<rule pat="|3c|ns1:obj type|3d 22|ComputeResource|22 3e|ha-root-pool" state="4">stateset 5;drop;</rule>

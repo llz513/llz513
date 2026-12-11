@@ -1,0 +1,130 @@
+<!--
+rule_name: "Oracle WebLogic Server 存在反序列化漏洞(CVE-2024-21216)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2024-21216"
+Remark: "无"
+-->
+
+
+# Magic Bytes GIOP
+<rule pat="|47 49 4f 50|" offset="0,1" case="1">stateset 1;</rule>
+<rule pat="com.tangosol.util.aggregator.TopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.util.aggregator%2eTopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.util%2eaggregator.TopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.util%2eaggregator%2eTopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2eutil.aggregator.TopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2eutil.aggregator%2eTopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2eutil%2eaggregator.TopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2eutil%2eaggregator%2eTopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.util.aggregator.TopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.util.aggregator%2eTopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.util%2eaggregator.TopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.util%2eaggregator%2eTopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2eutil.aggregator.TopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2eutil.aggregator%2eTopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2eutil%2eaggregator.TopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2eutil%2eaggregator%2eTopNAggregator" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence.rest.util.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence.rest.util.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence.rest.util.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence.rest.util%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence.rest.util%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence.rest%2eutil.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence.rest%2eutil.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence.rest%2eutil%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence.rest%2eutil%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence%2erest.util.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence%2erest.util.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence%2erest.util%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence%2erest.util%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence%2erest%2eutil.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence%2erest%2eutil.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence%2erest%2eutil%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol.coherence%2erest%2eutil%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence.rest.util.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence.rest.util.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence.rest.util%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence.rest.util%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence.rest%2eutil.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence.rest%2eutil.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence.rest%2eutil%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence.rest%2eutil%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence%2erest.util.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence%2erest.util.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence%2erest.util%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence%2erest.util%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence%2erest%2eutil.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence%2erest%2eutil.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence%2erest%2eutil%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com.tangosol%2ecoherence%2erest%2eutil%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence.rest.util.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence.rest.util.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence.rest.util%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence.rest.util%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence.rest%2eutil.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence.rest%2eutil.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence.rest%2eutil%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence.rest%2eutil%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence%2erest.util.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence%2erest.util.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence%2erest.util%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence%2erest.util%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence%2erest%2eutil.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence%2erest%2eutil.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence%2erest%2eutil%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol.coherence%2erest%2eutil%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence.rest.util.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence.rest.util.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence.rest.util%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence.rest.util%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence.rest%2eutil.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence.rest%2eutil.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence.rest%2eutil%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence.rest%2eutil%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence%2erest.util.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence%2erest.util.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence%2erest.util%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence%2erest.util%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence%2erest%2eutil.extractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence%2erest%2eutil.extractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence%2erest%2eutil%2eextractor.MvelExtractor" state="1">stateset 2;</rule>
+<rule pat="com%2etangosol%2ecoherence%2erest%2eutil%2eextractor%2eMvelExtractor" state="1">stateset 2;</rule>
+<rule pat="IOR:" state="2">stateset 0;drop;</rule>
+<rule pat="IOR|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="corbaloc:" state="2">stateset 0;drop;</rule>
+<rule pat="corbaloc|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="corbaname:" state="2">stateset 0;drop;</rule>
+<rule pat="corbaname|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="dns:" state="2">stateset 0;drop;</rule>
+<rule pat="dns|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="http:" state="2">stateset 0;drop;</rule>
+<rule pat="http|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="https:" state="2">stateset 0;drop;</rule>
+<rule pat="https|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="iiop:" state="2">stateset 0;drop;</rule>
+<rule pat="iiop|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="iioploc:" state="2">stateset 0;drop;</rule>
+<rule pat="iioploc|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="iiopname:" state="2">stateset 0;drop;</rule>
+<rule pat="iiopname|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="iiops:" state="2">stateset 0;drop;</rule>
+<rule pat="iiops|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="ldap:" state="2">stateset 0;drop;</rule>
+<rule pat="ldap|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="ldaps:" state="2">stateset 0;drop;</rule>
+<rule pat="ldaps|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="rmi:" state="2">stateset 0;drop;</rule>
+<rule pat="rmi|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="t3:" state="2">stateset 0;drop;</rule>
+<rule pat="t3|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="t3s:" state="2">stateset 0;drop;</rule>
+<rule pat="t3s|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="tgiop:" state="2">stateset 0;drop;</rule>
+<rule pat="tgiop|3A|" state="2">stateset 0;drop;</rule>
+<rule pat="getRuntime().exec()" state="2">stateset 0;drop;</rule>
+<rule pat="java.lang.Runtime.getRuntime().exec()" state="2">stateset 0;drop;</rule>
+<rule pat="exec" state="2">stateset 0;drop;</rule>

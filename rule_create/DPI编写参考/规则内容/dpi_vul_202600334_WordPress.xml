@@ -1,0 +1,42 @@
+<!--
+rule_name: "WordPress 代码注入漏洞（CVE-2026-87902）"
+author: "AI开发，cyx评审"
+date: "2026-10-14"
+confidence: "5/5"
+poc: "https://www.exploit-db.com/exploits/52690"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2026-87902"
+Remark: ""
+-->
+
+<!-- 1. 利用阶段主方法：公开 PoC 的包含请求均为 POST；REST/GET 只用于前置 page_id 探测，不作为本组主检测路径 -->
+<rule pat="POST|20|">stateset 1; load r5 0x0;</rule>
+
+<!-- 2. 限定 WordPress 前端入口：根路径或 index.php；带 Query 进 URI 分支，无 Query 且请求行结束直接进 Header/Body 分支 -->
+<rule pat="/|3F|" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/index.php|3F|" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/|20|HTTP/" state="1" distmax="1">stateset 10;</rule>
+<rule pat="/index.php|20|HTTP/" state="1" distmax="1">stateset 10;</rule>
+
+<!-- 3. URI Query 分支：pagename= 在请求行内；若请求行先结束则转入 Body 检测，兼容 stage1 中 Query 是 PEAR argv 而 pagename 在 Body 的报文 -->
+<rule pat="|20|HTTP/" state="2">stateset 10;</rule>
+<rule pat="pagename=" state="2">stateset 3;</rule>
+
+<!-- 4. URI 内 pagename 值区域：到参数分隔符或请求行结束仍未命中穿越序列则退出，防止把后续参数/请求头误判进本值 -->
+<rule pat="&amp;" state="3">stateset 0;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 0;</rule>
+<rule pat="%252e%252e%252f" state="3">drop; stateset 0;</rule>
+<rule pat="%252e%252e%255c" state="3">drop; stateset 0;</rule>
+<rule pat="..%252f" state="3">drop; stateset 0;</rule>
+<rule pat="..%255c" state="3">drop; stateset 0;</rule>
+
+<!-- 5. Header/Body 边界：仅在请求行完整后进入正文区域，避免把 URI/Header 中偶然字符串当成 Body pagename -->
+<rule pat="|0d 0a 0d 0a|" state="10">stateset 11;</rule>
+<rule pat="pagename=" state="11">stateset 12;</rule>
+
+<!-- 6. Body 中 pagename 值区域：遇到下一个表单字段分隔符仍未命中穿越则退出；命中双重编码 ../ 或 ..\ 即阻断 -->
+<rule pat="&amp;" state="12">stateset 0;</rule>
+<rule pat="%252e%252e%252f" state="12">drop; stateset 0;</rule>
+<rule pat="%252e%252e%255c" state="12">drop; stateset 0;</rule>
+<rule pat="..%252f" state="12">drop; stateset 0;</rule>
+<rule pat="..%255c" state="12">drop; stateset 0;</rule>

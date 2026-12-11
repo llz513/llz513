@@ -1,0 +1,76 @@
+<!--
+rule_name: "Dgraph 安全漏洞（CVE-2026-34976）"
+author: "yrj"
+date: "2026-08-20"
+confidence: "3/5"
+poc: "https://github.com/advisories/GHSA-p5rh-vmhp-gvcw"
+requirements: "2026-满分漏洞"
+cvelist: "CVE-2026-34976"
+Remark: "Dgraph 25.3.1之前版本存在安全漏洞，该漏洞源于restoreTenant管理突变缺少授权中间件，可能导致未经身份验证的攻击者覆盖数据库、读取服务器端文件和执行SSRF。"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; load r5 0;</rule>
+
+<rule pat="/admin|20|" state="1">stateset 2;</rule>
+<rule pat="/admi%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/adm%69n|20|" state="1">stateset 2;</rule>
+<rule pat="/adm%69%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/ad%6din|20|" state="1">stateset 2;</rule>
+<rule pat="/ad%6di%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/ad%6d%69n|20|" state="1">stateset 2;</rule>
+<rule pat="/ad%6d%69%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/a%64min|20|" state="1">stateset 2;</rule>
+<rule pat="/a%64mi%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/a%64m%69n|20|" state="1">stateset 2;</rule>
+<rule pat="/a%64m%69%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/a%64%6din|20|" state="1">stateset 2;</rule>
+<rule pat="/a%64%6di%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/a%64%6d%69n|20|" state="1">stateset 2;</rule>
+<rule pat="/a%64%6d%69%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/%61dmin|20|" state="1">stateset 2;</rule>
+<rule pat="/%61dmi%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/%61dm%69n|20|" state="1">stateset 2;</rule>
+<rule pat="/%61dm%69%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/%61d%6din|20|" state="1">stateset 2;</rule>
+<rule pat="/%61d%6di%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/%61d%6d%69n|20|" state="1">stateset 2;</rule>
+<rule pat="/%61d%6d%69%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/%61%64min|20|" state="1">stateset 2;</rule>
+<rule pat="/%61%64mi%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/%61%64m%69n|20|" state="1">stateset 2;</rule>
+<rule pat="/%61%64m%69%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/%61%64%6din|20|" state="1">stateset 2;</rule>
+<rule pat="/%61%64%6di%6e|20|" state="1">stateset 2;</rule>
+<rule pat="/%61%64%6d%69n|20|" state="1">stateset 2;</rule>
+<rule pat="/%61%64%6d%69%6e|20|" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-CSRF-Token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-Auth-Token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-Dgraph-AuthToken:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-Dgraph-AccessToken:">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+    !eq r5 0x11
+        stateset 4;
+</rule>
+
+<rule pat="restoreTenant" state="4">stateset 5;</rule> 
+<rule pat="\\u0072estoreTenant" state="4">stateset 5;</rule>
+<rule pat="\\u0072\\u0065\\u0073\\u0074\\u006f\\u0072\\u0065Tenant" state="4">stateset 5;</rule>
+<rule pat="\\u0072\\u0065\\u0073\\u0074\\u006f\\u0072\\u0065\\u0054\\u0065\\u006e\\u0061\\u006e\\u0074" state="4">stateset 5;</rule>
+
+<rule pat="restoreInput" state="5">stateset 6;</rule>
+<rule pat="\\u0072estoreInput" state="5">stateset 6;</rule>
+<rule pat="\\u0072\\u0065\\u0073\\u0074\\u006f\\u0072\\u0065Input" state="5">stateset 6;</rule>
+<rule pat="\\u0072\\u0065\\u0073\\u0074\\u006f\\u0072\\u0065\\u0049\\u006e\\u0070\\u0075\\u0074" state="5">stateset 6;</rule>
+
+<rule pat="fromNamespace" state="6">drop; stateset 0;</rule>
+<rule pat="\\u0066romNamespace" state="6">drop; stateset 0;</rule>
+<rule pat="\\u0066\\u0072\\u006f\\u006dNamespace" state="6">drop; stateset 0;</rule>
+<rule pat="\\u0066\\u0072\\u006f\\u006d\\u004e\\u0061\\u006d\\u0065\\u0073\\u0070\\u0061\\u0063\\u0065" state="6">drop; stateset 0;</rule>

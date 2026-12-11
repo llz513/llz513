@@ -1,0 +1,21 @@
+<!--
+rule_name: "Apache Tomcat拒绝服务漏洞 (CVE-2022-29885)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-29885"
+Remark: "无"
+-->
+
+
+<!-- TEMPLATE_START_END_PATTERNS -->
+<rule pat="FLT2002" case="1">stateset 1</rule>
+<rule pat="|ac ed 00 05 73 72 00 11|" state="1" case="1">pg</rule>
+<rule pat="java.util.HashSet" state="1" case="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

@@ -1,0 +1,66 @@
+<!--
+rule_name: "SolarWinds Web Help Desk 代码问题漏洞（CVE-2025-40551）"
+author: "Wr"
+date: "2026-04-23"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-40551.yaml"
+requirements: "KEV常规增补"
+cvelist: "CVE-2025-40551"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/helpdesk/WebObjects/" state="1">stateset 2;</rule>
+<rule pat="Helpdesk.woa/" state="2">stateset 3;</rule>
+<rule pat="&quot;bypass&quot;" state="3">stateset 4;</rule>
+<rule pat="&quot;java.parentpopupwonoselectionstringdummymdssubmitlinkmdsform__enterkeypressedmdsform__shiftkeypressedmdsform__altkeypressed_csrf&quot;" state="4">stateset 5;</rule>
+<rule pat="&quot;method&quot;" state="5">stateset 6;</rule>
+<rule pat="&quot;wopage.setVariableValueForName&quot;" state="6">stateset 7;</rule>
+<rule pat="&quot;javaClass&quot;" state="7">stateset 8;</rule>
+<rule pat="&quot;org.apache.xalan.lib.sql.JNDIConnectionPool&quot;" state="8">stateset 9;</rule>
+<rule pat="&quot;jndiPath&quot;" state="9">stateset 10;</rule>
+
+<rule pat="://10." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://192.168." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.16." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.17." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.18." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.19." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.20." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.21." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.22." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.23." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.24." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.25." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.26." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.27." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.28." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.29." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.30." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://172.31." state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://127.0.0.1" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://localhost" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="://0.0.0.0" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="oast.pro" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="oast.live" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="oast.site" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="oast.online" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="oast.fun" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="oast.me" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="burpcollaborator.net" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="interact.sh" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="canarytokens.com" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="dnslog.cn" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="ceye.io" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="file://" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="gopher://" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="dict://" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="ftp://" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="tftp://" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="ldap://" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat=".internal" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat=".local" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat=".corp" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat=".intranet" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="%31%36%39%2e%32%35%34" state="10" distmax="100">stateset 0;drop;</rule>
+<rule pat="%31%32%37%2e%30%2e%30%2e%31" state="10" distmax="100">stateset 0;drop;</rule>

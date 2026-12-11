@@ -1,0 +1,11 @@
+{"ts":"2026-12-08T06:09:44.585Z","skill":"cloud-security-vuln-judge-skill","model":"asiainfo-team","mcp":["vulnquery"],"promptLen":618,"closeLen":96,"tools":8,"skills":0,"action":"save"}
+{"ts":"2026-12-08T06:09:51.103Z","skill":"aistip","model":"asiainfo-team","mcp":["vulnquery","netmcp"],"promptLen":284,"closeLen":42,"tools":8,"skills":0,"action":"save"}
+{"ts":"2026-12-08T06:09:55.311Z","skill":"ds-dpi-rule-create","model":"asiainfo-team","mcp":["wireshark"],"promptLen":503,"closeLen":103,"tools":9,"skills":1,"action":"save"}
+{"ts":"2026-12-08T06:10:02.888Z","skill":"dpi-dsm-cve-deploy","model":"asiainfo-team","mcp":["wireshark","playwright"],"promptLen":350,"closeLen":70,"tools":8,"skills":1,"action":"save"}
+{"ts":"2026-12-08T06:10:09.786Z","skill":"vulscan-script","model":"asiainfo-team","mcp":["netmcp"],"promptLen":441,"closeLen":50,"tools":9,"skills":0,"action":"save"}
+{"ts":"2026-12-08T06:10:13.626Z","skill":"vul-verify","model":"asiainfo-team","mcp":["wireshark","netmcp"],"promptLen":364,"closeLen":74,"tools":9,"skills":0,"action":"save"}
+{"ts":"2026-12-08T06:10:17.076Z","skill":"emergency-vulnerability-article","model":"asiainfo-team","mcp":["playwright"],"promptLen":283,"closeLen":55,"tools":8,"skills":1,"action":"save"}
+{"ts":"2026-12-09T04:10:58.821Z","skill":"vul-verify","model":"Kimi-lc","mcp":["wireshark","netmcp"],"promptLen":364,"closeLen":74,"tools":9,"skills":0,"action":"save"}
+{"ts":"2026-12-09T04:11:00.187Z","skill":"vul-verify","model":"Kimi-lc","mcp":["wireshark","netmcp"],"promptLen":364,"closeLen":74,"tools":9,"skills":0,"action":"save"}
+{"ts":"2026-12-09T04:11:00.478Z","skill":"vul-verify","model":"Kimi-lc","mcp":["wireshark","netmcp"],"promptLen":364,"closeLen":74,"tools":9,"skills":0,"action":"save"}
+{"ts":"2026-12-09T06:26:42.990Z","skill":"vul-verify","model":"","mcp":["wireshark","netmcp"],"promptLen":364,"closeLen":74,"tools":9,"skills":0,"action":"save"}

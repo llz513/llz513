@@ -1,0 +1,42 @@
+<!--
+rule_name: "PTC Windchill PDMLink 输入验证错误漏洞（CVE-2026-12569）"
+author: "cyx"
+date: "2026-07-23"
+confidence: "5/5"
+poc: "https://mp.weixin.qq.com/s/5GDxXbFBN1U8K3SMELoj_g"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-12569"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/Windchill/servlet/WindchillGW/com.ptc.wvs.server.publish.Publish/doPublishRep" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">load r5 0x1000;</rule>
+
+<rule pat="\WdataSourceType\W">
+    !lt r5 0x1000
+        stateset 11;
+</rule>
+<rule pat="1" state="11" distmax="6">
+    or r5 0x100;
+    eq r5 0x1111
+        drop;
+</rule>
+
+<rule pat="\WobjRef\W">
+    !lt r5 0x1000
+        or r5 0x10;
+    eq r5 0x1111
+        drop;
+</rule>
+
+<rule pat="\Wconfig_spec\W">
+    !lt r5 0x1000
+        stateset 31;
+</rule>
+<rule pat="|0d 0a|rO0ABXNy" state="31">
+    or r5 0x1;
+    eq r5 0x1111
+        drop;
+</rule>

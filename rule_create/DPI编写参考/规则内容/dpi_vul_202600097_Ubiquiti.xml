@@ -1,0 +1,107 @@
+<!--
+rule_name: "Ubiquiti UniFi Network Application 安全漏洞（CVE-2026-22557）"
+author: "wr"
+date: "2026-05-13"
+confidence: "5/5"
+poc: "https://github.com/ThePotatoOfDoom/CVE-2026-22557-PoC/tree/main"
+requirements: "2026-KEV常规增补"
+cvelist: "CVE-2026-22557"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1; load r5 0;</rule>
+<rule pat="/guest/s/default" state="1">stateset 2;</rule>
+<rule pat="/api/system/backup" state="1">stateset 2;</rule>
+<rule pat="/api/s/default/self" state="1">stateset 2;</rule>
+<rule pat="/v2/api/system" state="1">stateset 2;</rule>
+<rule pat="/api/file" state="1">stateset 2;</rule>
+<rule pat="/api/download" state="1">stateset 2;</rule>
+<rule pat="/api/diagnostics" state="1">stateset 2;</rule>
+<rule pat="%25%2532%2565%25%2532%2565/" state="2" >stateset 3;</rule>
+<rule pat=".%25%2532%2565/" state="2" >stateset 3;</rule>
+<rule pat="%25%32%65%25%32%65%25%32%66" state="2" >stateset 3;</rule>
+<rule pat="%25%32%65%25%32%65%/" state="2" >stateset 3;</rule>
+<rule pat="%%32%65%%32%65%%32%66" state="2" >stateset 3;</rule>
+<rule pat="%%32%65%%32%65/" state="2" >stateset 3;</rule>
+<rule pat=".%%32%65%%32%66" state="2" >stateset 3;</rule>
+<rule pat=".%%32%65/" state="2" >stateset 3;</rule>
+<rule pat="%%32%65.%%32%66" state="2" >stateset 3;</rule>
+<rule pat="%%32%65./" state="2" >stateset 3;</rule>
+<rule pat=".%2%65%%32%66" state="2" >stateset 3;</rule>
+<rule pat=".%2%65/" state="2" >stateset 3;</rule>
+<rule pat="%2%65.%%32%66" state="2" >stateset 3;</rule>
+<rule pat="%2%65./" state="2" >stateset 3;</rule>
+<rule pat=".%%32e%%32%66" state="2" >stateset 3;</rule>
+<rule pat=".%%32e/" state="2" >stateset 3;</rule>
+<rule pat="%%32e.%%32%66" state="2" >stateset 3;</rule>
+<rule pat="%%32e./" state="2" >stateset 3;</rule>
+<rule pat="|2E 2E 2F|" state="2" >stateset 3;</rule>
+<rule pat="|2E 2E 5C|" state="2" >stateset 3;</rule>
+<rule pat="|2e 2e|%2f" state="2" >stateset 3;</rule>
+<rule pat="|2e 2e|%252f" state="2" >stateset 3;</rule>
+<rule pat="|2E|%2e|2F|" state="2" >stateset 3;</rule>
+<rule pat="|2E|%2e%2f" state="2" >stateset 3;</rule>
+<rule pat="|2E|%2e%252f" state="2" >stateset 3;</rule>
+<rule pat="|2E|%252e|2F|" state="2" >stateset 3;</rule>
+<rule pat="|2E|%252e%2f" state="2" >stateset 3;</rule>
+<rule pat="|2E|%252e%252f" state="2" >stateset 3;</rule>
+<rule pat="%2e|2E 2F|" state="2" >stateset 3;</rule>
+<rule pat="%2e|2E|%2f" state="2" >stateset 3;</rule>
+<rule pat="%2e|2E|%252f" state="2" >stateset 3;</rule>
+<rule pat="%2e%2e|2F|" state="2" >stateset 3;</rule>
+<rule pat="%2e%2e%2f" state="2" >stateset 3;</rule>
+<rule pat="%2e%2e%252f" state="2" >stateset 3;</rule>
+<rule pat="%2e%252e|2F|" state="2" >stateset 3;</rule>
+<rule pat="%2e%252e%2f" state="2" >stateset 3;</rule>
+<rule pat="%2e%252e%252f" state="2" >stateset 3;</rule>
+<rule pat="%252e|2E 2F|" state="2" >stateset 3;</rule>
+<rule pat="%252e|2E|%2f" state="2" >stateset 3;</rule>
+<rule pat="%252e|2E|%252f" state="2" >stateset 3;</rule>
+<rule pat="%252e%2e|2F|" state="2" >stateset 3;</rule>
+<rule pat="%252e%2e%2f" state="2" >stateset 3;</rule>
+<rule pat="%252e%2e%252f" state="2" >stateset 3;</rule>
+<rule pat="%252e%252e|2F|" state="2" >stateset 3;</rule>
+<rule pat="%252e%252e%2f" state="2" >stateset 3;</rule>
+<rule pat="%252e%252e%252f" state="2" >stateset 3;</rule>
+<rule pat="|2e 2e|%5c" state="2" >stateset 3;</rule>
+<rule pat="|2e 2e|%255c" state="2" >stateset 3;</rule>
+<rule pat="|2E|%2e|5C|" state="2" >stateset 3;</rule>
+<rule pat="|2E|%2e%5c" state="2" >stateset 3;</rule>
+<rule pat="|2E|%2e%255c" state="2" >stateset 3;</rule>
+<rule pat="|2E|%252e|5C|" state="2" >stateset 3;</rule>
+<rule pat="|2E|%252e%5c" state="2" >stateset 3;</rule>
+<rule pat="|2E|%252e%255c" state="2" >stateset 3;</rule>
+<rule pat="%2e|2E 5C|" state="2" >stateset 3;</rule>
+<rule pat="%2e|2E|%5c" state="2" >stateset 3;</rule>
+<rule pat="%2e|2E|%255c" state="2" >stateset 3;</rule>
+<rule pat="%2e%2e|5C|" state="2" >stateset 3;</rule>
+<rule pat="%2e%2e%5c" state="2" >stateset 3;</rule>
+<rule pat="%2e%2e%255c" state="2" >stateset 3;</rule>
+<rule pat="%2e%252e|5C|" state="2" >stateset 3;</rule>
+<rule pat="%2e%252e%5c" state="2" >stateset 3;</rule>
+<rule pat="%2e%252e%255c" state="2" >stateset 3;</rule>
+<rule pat="%252e|2E 5C|" state="2" >stateset 3;</rule>
+<rule pat="%252e|2E|%5c" state="2" >stateset 3;</rule>
+<rule pat="%252e|2E|%255c" state="2" >stateset 3;</rule>
+<rule pat="%252e%2e|5C|" state="2" >stateset 3;</rule>
+<rule pat="%252e%2e%5c" state="2" >stateset 3;</rule>
+<rule pat="%252e%2e%255c" state="2" >stateset 3;</rule>
+<rule pat="%252e%252e|5C|" state="2" >stateset 3;</rule>
+<rule pat="%252e%252e%5c" state="2" >stateset 3;</rule>
+<rule pat="%252e%252e%255c" state="2" >stateset 3;</rule>
+<rule pat="|2e 2e|%c0%af" state="2" >stateset 3;</rule>
+<rule pat="|2e 2e|%c1%1c" state="2" >stateset 3;</rule>
+<rule pat="|2E|%2e%c0%af" state="2" >stateset 3;</rule>
+<rule pat="|2E|%2e%c1%1c" state="2" >stateset 3;</rule>
+<rule pat="%2e|2E|%c0%af" state="2" >stateset 3;</rule>
+<rule pat="%2e|2E|%c1%1c" state="2" >stateset 3;</rule>
+<rule pat="%2e%2e%c0%af" state="2" >stateset 3;</rule>
+<rule pat="%2e%2e%c1%1c" state="2" >stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">drop; stateset 0;</rule>

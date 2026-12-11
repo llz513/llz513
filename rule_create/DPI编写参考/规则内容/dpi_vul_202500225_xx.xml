@@ -1,0 +1,27 @@
+<!--
+rule_name: "Apache Solr服务器端请求伪造漏洞(CVE-2021-27905)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-27905"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1</rule>
+<rule pat="/solr" state="1">stateset 2;</rule>
+<rule pat="/replication" state="2">stateset 21;</rule>
+<rule pat="?command=fetchindex" state="21">stateset 31;</rule>
+<rule pat="masterUrl=" state="31">stateset 4;</rule>
+<rule pat="?indexInfo=" state="2">stateset 32;</rule>
+<rule pat="wt=json" state="32">stateset 4;</rule>
+<rule pat="param=ContentStream" state="2">stateset 33;</rule>
+<rule pat="stream.url=" state="33">stateset 4;</rule>
+<rule pat="http://" state="4">stateset 5</rule>
+<rule pat="https://" state="4">stateset 5</rule>
+<rule pat="file://" state="4">stateset 5</rule>
+<rule pat="data://" state="4">stateset 5</rule>
+<rule pat="gopher://" state="4">stateset 5</rule>
+<rule pat="|0d 0a|Host" state="5">drop;</rule>

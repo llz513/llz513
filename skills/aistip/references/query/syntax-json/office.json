@@ -1,0 +1,435 @@
+{
+    "office_latest_index": {
+        "timestamp": {
+            "fields": {
+                "@timestamp": "range"
+            },
+            "desc": "使用文档采集时间搜索",
+            "type": "范围搜索",
+            "example": "timestamp=\"2026/03/01 00:00:00-2026/03/31 23:59:59\"",
+            "class": "file",
+            "class_desc": "查询基于样本文档采集时间的搜索结果"
+        },
+        "permhash": {
+            "fields": {
+                "hash.permhash": "term"
+            },
+            "desc": "使用Permhash搜索",
+            "type": "精确搜索",
+            "example": "permhash=\"f720508ae0ddf3df3efa76ba8ee24e6b0e2f41b09b2ffa3b7828654ee367c62f\"",
+            "class": "hash",
+            "class_desc": "查询使用不同的哈希算法来精确定位文件或其组成部分"
+        },
+        "ssdeep_ngram": {
+            "fields": {
+                "sim_hash.ssdeep.ssdeep_ngram": "fuzzy_ssdeep_ngram"
+            },
+            "desc": "使用ssdeep ngram相似度搜索",
+            "type": "模糊搜索",
+            "example": "ssdeep_ngram=\"dmZkJJCpdnd2c\"",
+            "class": "sim_hash",
+            "class_desc": "查询基于文件相似哈希的搜索结果"
+        },
+        "icon.dhash": {
+            "fields": {
+                "icon.dhash.dhash": "term"
+            },
+            "desc": "使用图标dhash感知哈希搜索",
+            "type": "精确搜索",
+            "example": "icon.dhash=\"0b03030303030303\"",
+            "class": "sim_hash",
+            "class_desc": "查询基于文件相似哈希的搜索结果"
+        },
+        "magic_desc": {
+            "fields": {
+                "fileinfo.magic_desc": "match_phrase"
+            },
+            "desc": "使用文件魔术描述搜索",
+            "type": "模糊搜索",
+            "example": "magic_desc=\"Microsoft Word 2007+\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "size": {
+            "fields": {
+                "fileinfo.size": "range"
+            },
+            "desc": "使用文件大小搜索",
+            "type": "范围搜索",
+            "example": "size=\"1000-50000000\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "compile_time": {
+            "fields": {
+                "fileinfo.compile_time": "range"
+            },
+            "desc": "使用编译时间搜索",
+            "type": "范围搜索",
+            "example": "compile_time=\"2024/03/01-2026/03/31\"",
+            "class": "compile",
+            "class_desc": "查询关注文件的构建过程信息"
+        },
+        "filetype": {
+            "fields": {
+                "fileinfo.vt_filetype.type_tags.keyword": "term",
+                "fileinfo.vt_filetype.type_desc": "match_phrase"
+            },
+            "desc": "使用文件类型搜索",
+            "type": "模糊搜索",
+            "example": "filetype=\"docx\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "filetype_desc": {
+            "fields": {
+                "fileinfo.vt_filetype.type_desc": "match_phrase"
+            },
+            "desc": "使用文件类型描述搜索",
+            "type": "模糊搜索",
+            "example": "filetype_desc=\"Office Open XML Document\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "filetype_ext": {
+            "fields": {
+                "fileinfo.vt_filetype.type_extension": "term"
+            },
+            "desc": "使用文件扩展名搜索",
+            "type": "精确搜索",
+            "example": "filetype_ext=\"docx\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "times_submit": {
+            "fields": {
+                "times_submitted": "range"
+            },
+            "desc": "使用文件提交次数搜索",
+            "type": "范围搜索",
+            "example": "times_submit=\"1-1000\"",
+            "class": "submission",
+            "class_desc": "查询用于获取文件的提交相关信息"
+        },
+        "last_submission_date": {
+            "fields": {
+                "last_submission_date": "range"
+            },
+            "desc": "使用最后提交日期搜索",
+            "type": "范围搜索",
+            "example": "last_submission_date=\"2024/01/01-2026/12/31\"",
+            "class": "submission",
+            "class_desc": "查询用于获取文件的提交相关信息"
+        },
+        "filename": {
+            "fields": {
+                "names": "match_phrase"
+            },
+            "desc": "使用文件名称搜索",
+            "type": "模糊搜索",
+            "example": "filename=\"invoice1-excel.xlsx\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "analysis.malicious": {
+            "fields": {
+                "last_analysis.stats.malicious": "range"
+            },
+            "desc": "使用恶意检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.malicious=\"0-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.suspicious": {
+            "fields": {
+                "last_analysis.stats.suspicious": "range"
+            },
+            "desc": "使用可疑检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.suspicious=\"0-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.harmless": {
+            "fields": {
+                "last_analysis.stats.harmless": "range"
+            },
+            "desc": "使用无害检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.harmless=\"0-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "analysis.undetected": {
+            "fields": {
+                "last_analysis.stats.undetected": "range"
+            },
+            "desc": "使用未检测数量搜索",
+            "type": "范围搜索",
+            "example": "analysis.undetected=\"1-100\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "sandbox.name": {
+            "fields": {
+                "sandbox_verdicts.sandbox_name": "term"
+            },
+            "desc": "使用沙箱名称搜索",
+            "type": "精确搜索",
+            "example": "sandbox.name=\"DOCGuard\"",
+            "class": "sandbox",
+            "class_desc": "查询基于文件在沙箱环境中执行后的行为分析结果"
+        },
+        "sandbox.cate": {
+            "fields": {
+                "sandbox_verdicts.category": "term"
+            },
+            "desc": "使用沙箱类别搜索",
+            "type": "精确搜索",
+            "example": "sandbox.cate=\"harmless\"",
+            "class": "sandbox",
+            "class_desc": "查询基于文件在沙箱环境中执行后的行为分析结果"
+        },
+        "sandbox.malware_classification": {
+            "fields": {
+                "sandbox_verdicts.malware_classification": "term"
+            },
+            "desc": "使用沙箱恶意软件分类搜索",
+            "type": "精确搜索",
+            "example": "sandbox.malware_classification=\"CLEAN\"",
+            "class": "sandbox",
+            "class_desc": "查询基于文件在沙箱环境中执行后的行为分析结果"
+        },
+        "threat.level": {
+            "fields": {
+                "threat_severity.level": "term"
+            },
+            "desc": "使用威胁等级搜索",
+            "type": "精确搜索",
+            "example": "threat.level=\"SEVERITY_NONE\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "threat.last_analysis_date": {
+            "fields": {
+                "threat_severity.last_analysis_date": "range"
+            },
+            "desc": "使用威胁等级分析时间搜索",
+            "type": "范围搜索",
+            "example": "threat.last_analysis_date=\"2024/03/01-2026/03/31\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "threat.level_description": {
+            "fields": {
+                "threat_severity.level_description": "match_phrase"
+            },
+            "desc": "使用威胁等级描述搜索",
+            "type": "模糊搜索",
+            "example": "threat.level_description=\"No severity score data\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "threat.version": {
+            "fields": {
+                "threat_severity.version": "range"
+            },
+            "desc": "使用威胁评分版本搜索",
+            "type": "范围搜索",
+            "example": "threat.version=\"1-10\"",
+            "class": "static_analysis",
+            "class_desc": "查询扫描引擎的分析结果"
+        },
+        "community.malicious": {
+            "fields": {
+                "community_total_votes.malicious": "range"
+            },
+            "desc": "使用社区恶意投票数搜索",
+            "type": "范围搜索",
+            "example": "community.malicious=\"0-10\"",
+            "class": "community",
+            "class_desc": "查询基于社区投票结果的搜索结果"
+        },
+        "community.harmless": {
+            "fields": {
+                "community_total_votes.harmless": "range"
+            },
+            "desc": "使用社区无害投票数搜索",
+            "type": "范围搜索",
+            "example": "community.harmless=\"0-10\"",
+            "class": "community",
+            "class_desc": "查询基于社区投票结果的搜索结果"
+        },
+        "openxml.creator": {
+            "fields": {
+                "fileinfo.openxml_info.docprops_core.dc_creator": "term"
+            },
+            "desc": "使用OpenXML文档创建者搜索",
+            "type": "精确搜索",
+            "example": "openxml.creator=\"Tony Matkey\"",
+            "class": "openxml",
+            "class_desc": "查询Office OpenXML文档元数据和结构特征"
+        },
+        "openxml.last_modified_by": {
+            "fields": {
+                "fileinfo.openxml_info.docprops_core.cp_lastModifiedBy": "term"
+            },
+            "desc": "使用OpenXML最后修改者搜索",
+            "type": "精确搜索",
+            "example": "openxml.last_modified_by=\"Renee E Strasburg\"",
+            "class": "openxml",
+            "class_desc": "查询Office OpenXML文档元数据和结构特征"
+        },
+        "openxml.revision": {
+            "fields": {
+                "fileinfo.openxml_info.docprops_core.cp_revision": "term"
+            },
+            "desc": "使用OpenXML修订版本搜索",
+            "type": "精确搜索",
+            "example": "openxml.revision=\"5\"",
+            "class": "openxml",
+            "class_desc": "查询Office OpenXML文档元数据和结构特征"
+        },
+        "openxml.created": {
+            "fields": {
+                "fileinfo.openxml_info.docprops_core.dcterms_created": "range"
+            },
+            "desc": "使用OpenXML创建时间搜索",
+            "type": "范围搜索",
+            "example": "openxml.created=\"2024/03/01-2026/03/31\"",
+            "class": "openxml",
+            "class_desc": "查询Office OpenXML文档元数据和结构特征"
+        },
+        "openxml.modified": {
+            "fields": {
+                "fileinfo.openxml_info.docprops_core.dcterms_modified": "range"
+            },
+            "desc": "使用OpenXML最后修改时间搜索",
+            "type": "范围搜索",
+            "example": "openxml.modified=\"2024/03/01-2026/03/31\"",
+            "class": "openxml",
+            "class_desc": "查询Office OpenXML文档元数据和结构特征"
+        },
+        "openxml.pages": {
+            "fields": {
+                "fileinfo.openxml_info.docprops_app.Pages": "range"
+            },
+            "desc": "使用OpenXML页数搜索",
+            "type": "范围搜索",
+            "example": "openxml.pages=\"1-1000\"",
+            "class": "openxml",
+            "class_desc": "查询Office OpenXML文档元数据和结构特征"
+        },
+        "openxml.words": {
+            "fields": {
+                "fileinfo.openxml_info.docprops_app.Words": "range"
+            },
+            "desc": "使用OpenXML词数搜索",
+            "type": "范围搜索",
+            "example": "openxml.words=\"1-100000\"",
+            "class": "openxml",
+            "class_desc": "查询Office OpenXML文档元数据和结构特征"
+        },
+        "openxml.total_time": {
+            "fields": {
+                "fileinfo.openxml_info.docprops_app.TotalTime": "range"
+            },
+            "desc": "使用OpenXML编辑时长搜索",
+            "type": "范围搜索",
+            "example": "openxml.total_time=\"1-10000\"",
+            "class": "openxml",
+            "class_desc": "查询Office OpenXML文档元数据和结构特征"
+        },
+        "openxml.template": {
+            "fields": {
+                "fileinfo.openxml_info.docprops_app.Template": "match_phrase"
+            },
+            "desc": "使用OpenXML模板名称搜索",
+            "type": "模糊搜索",
+            "example": "openxml.template=\"Normal\"",
+            "class": "openxml",
+            "class_desc": "查询Office OpenXML文档元数据和结构特征"
+        },
+        "openxml.has_external_rels": {
+            "fields": {
+                "fileinfo.openxml_info.has_external_rels": "term"
+            },
+            "desc": "使用OpenXML外部链接标记搜索",
+            "type": "精确搜索",
+            "example": "openxml.has_external_rels=\"true\"",
+            "class": "openxml",
+            "class_desc": "查询Office OpenXML文档元数据和结构特征"
+        },
+        "bundle.type": {
+            "fields": {
+                "fileinfo.bundle_info.type": "term"
+            },
+            "desc": "使用Office容器类型搜索",
+            "type": "精确搜索",
+            "example": "bundle.type=\"XLSX\"",
+            "class": "bundle",
+            "class_desc": "查询Office容器内文件结构和嵌套内容"
+        },
+        "bundle.highest_datetime": {
+            "fields": {
+                "fileinfo.bundle_info.highest_datetime": "range"
+            },
+            "desc": "使用容器内最新文件时间搜索",
+            "type": "范围搜索",
+            "example": "bundle.highest_datetime=\"1980/01/01-2026/12/31\"",
+            "class": "bundle",
+            "class_desc": "查询Office容器内文件结构和嵌套内容"
+        },
+        "bundle.lowest_datetime": {
+            "fields": {
+                "fileinfo.bundle_info.lowest_datetime": "range"
+            },
+            "desc": "使用容器内最早文件时间搜索",
+            "type": "范围搜索",
+            "example": "bundle.lowest_datetime=\"1980/01/01-2026/12/31\"",
+            "class": "bundle",
+            "class_desc": "查询Office容器内文件结构和嵌套内容"
+        },
+        "bundle.num_children": {
+            "fields": {
+                "fileinfo.bundle_info.num_children": "range"
+            },
+            "desc": "使用容器内子文件数量搜索",
+            "type": "范围搜索",
+            "example": "bundle.num_children=\"1-10000\"",
+            "class": "bundle",
+            "class_desc": "查询Office容器内文件结构和嵌套内容"
+        },
+        "bundle.uncompressed_size": {
+            "fields": {
+                "fileinfo.bundle_info.uncompressed_size": "range"
+            },
+            "desc": "使用容器解压后大小搜索",
+            "type": "范围搜索",
+            "example": "bundle.uncompressed_size=\"1-100000000\"",
+            "class": "bundle",
+            "class_desc": "查询Office容器内文件结构和嵌套内容"
+        },
+        "bundle.risk_extensions.exe": {
+            "fields": {
+                "fileinfo.bundle_info.risk_extensions.exe": "range"
+            },
+            "desc": "使用容器内可执行文件后缀数量搜索",
+            "type": "范围搜索",
+            "example": "bundle.risk_extensions.exe=\"1-100\"",
+            "class": "bundle",
+            "class_desc": "查询Office容器内文件结构和嵌套内容"
+        },
+        "bundle.risk_file_types.portable_executable": {
+            "fields": {
+                "fileinfo.bundle_info.risk_file_types.portable_executable": "range"
+            },
+            "desc": "使用容器内PE文件数量搜索",
+            "type": "范围搜索",
+            "example": "bundle.risk_file_types.portable_executable=\"1-100\"",
+            "class": "bundle",
+            "class_desc": "查询Office容器内文件结构和嵌套内容"
+        }
+    }
+}

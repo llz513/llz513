@@ -1,0 +1,26 @@
+<!--
+rule_name: "wr_MLflow 服务端请求伪造漏洞（CVE-2026-64849）"
+author: "wr"
+date: "2026-08-20"
+confidence: "5/5"
+poc: "https://github.com/mlflow/mlflow/security/advisories/GHSA-7gwp-5pfp-969j"
+requirements: "2026-应急漏洞增补"
+cvelist: "CVE-2026-64849"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1;load r5 0;</rule>
+<rule pat="/api/2.0/mlflow/webhooks/" state="1">stateset 2;</rule>
+<rule pat="/test" state="2" distmax="128">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3" distmax="64">stateset 4;</rule>
+<rule pat="|0d 0a|Authorization:" state="4">or r5 0x11;</rule>
+<rule pat="Bearer " state="4">or r5 0x11;</rule>
+<rule pat="|0d 0a|Cookie:" state="4">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:" state="4">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:" state="4">or r5 0x11;</rule>
+<rule pat="|0d 0a|auth:" state="4">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">
+!eq r5 0x11
+drop;
+stateset 0;
+</rule>

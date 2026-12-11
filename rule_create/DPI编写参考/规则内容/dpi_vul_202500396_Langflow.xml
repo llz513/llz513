@@ -1,0 +1,88 @@
+<!--
+rule_name: "Langflow 安全漏洞(CVE-2025-3248)"
+author: "Cyx"
+date: "Unkown"
+confidence: "3/5"
+poc: "https://github.com/ynsmroztas/CVE-2025-3248-Langflow-RCE/blob/main/langflow_rce_unauth.py"
+requirements: "应急漏洞补齐dpi"
+cvelist: "CVE-2025-3248"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/validate/code" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="application/json" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="{" state="5">stateset 6;</rule>
+<rule pat="&quot;code&quot;" state="6">stateset 7;</rule>
+
+<rule pat="whoami" state="7">stateset 8;</rule>
+<rule pat="touch" state="7">stateset 8;</rule>
+<rule pat="ls" state="7">stateset 8;</rule>
+<rule pat="ipconfig" state="7">stateset 8;</rule>
+<rule pat="ifconfig" state="7">stateset 8;</rule>
+<rule pat="dir" state="7">stateset 8;</rule>
+<rule pat="rm" state="7">stateset 8;</rule>
+<rule pat="ps" state="7">stateset 8;</rule>
+<rule pat="uname" state="7">stateset 8;</rule>
+<rule pat="mkdir" state="7">stateset 8;</rule>
+<rule pat="chmod" state="7">stateset 8;</rule>
+<rule pat="chown" state="7">stateset 8;</rule>
+<rule pat="cal" state="7">stateset 8;</rule>
+<rule pat="cat" state="7">stateset 8;</rule>
+<rule pat="pwd" state="7">stateset 8;</rule>
+<rule pat="mv" state="7">stateset 8;</rule>
+<rule pat="uptime" state="7">stateset 8;</rule>
+<rule pat="users" state="7">stateset 8;</rule>
+<rule pat="who" state="7">stateset 8;</rule>
+<rule pat="crontab" state="7">stateset 8;</rule>
+<rule pat="cp" state="7">stateset 8;</rule>
+<rule pat="sort" state="7">stateset 8;</rule>
+<rule pat="ftp" state="7">stateset 8;</rule>
+<rule pat="curl" state="7">stateset 8;</rule>
+<rule pat="shutdown" state="7">stateset 8;</rule>
+<rule pat="service" state="7">stateset 8;</rule>
+<rule pat="top" state="7">stateset 8;</rule>
+<rule pat="passwd" state="7">stateset 8;</rule>
+<rule pat="whereis" state="7">stateset 8;</rule>
+<rule pat="whatis" state="7">stateset 8;</rule>
+<rule pat="locate" state="7">stateset 8;</rule>
+<rule pat="ping" state="7">stateset 8;</rule>
+<rule pat="wget" state="7">stateset 8;</rule>
+<rule pat="df" state="7">stateset 8;</rule>
+<rule pat="du" state="7">stateset 8;</rule>
+<rule pat="tail" state="7">stateset 8;</rule>
+<rule pat="curl" state="7">stateset 8;</rule>
+<rule pat="tasklist" state="7">stateset 8;</rule>
+<rule pat="set" state="7">stateset 8;</rule>
+<rule pat="echo" state="7">stateset 8;</rule>
+<rule pat="cls" state="7">stateset 8;</rule>
+<rule pat="copy" state="7">stateset 8;</rule>
+<rule pat="del" state="7">stateset 8;</rule>
+<rule pat="exe" state="7">stateset 8;</rule>
+<rule pat="fdisk" state="7">stateset 8;</rule>
+<rule pat="format" state="7">stateset 8;</rule>
+<rule pat="md" state="7">stateset 8;</rule>
+<rule pat="mkdir" state="7">stateset 8;</rule>
+<rule pat="msd" state="7">stateset 8;</rule>
+<rule pat="pause" state="7">stateset 8;</rule>
+<rule pat="ren" state="7">stateset 8;</rule>
+<rule pat="net" state="7">stateset 8;</rule>
+<rule pat="sort" state="7">stateset 8;</rule>
+<rule pat="sys" state="7">stateset 8;</rule>
+<rule pat="time" state="7">stateset 8;</rule>
+<rule pat="type" state="7">stateset 8;</rule>
+<rule pat="xcopy" state="7">stateset 8;</rule>
+<rule pat="ver" state="7">stateset 8;</rule>
+<rule pat="verify" state="7">stateset 8;</rule>
+<rule pat="subst" state="7">stateset 8;</rule>
+<rule pat="rd" state="7">stateset 8;</rule>
+<rule pat="rmdir" state="7">stateset 8;</rule>
+<rule pat="print" state="7">stateset 8;</rule>
+<rule pat="mem" state="7">stateset 8;</rule>
+<rule pat="netstat" state="7">stateset 8;</rule>
+<rule pat="hostname" state="7">stateset 8;</rule>
+
+<rule pat="}" state="8">drop; stateset 0;</rule>

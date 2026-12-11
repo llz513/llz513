@@ -1,0 +1,46 @@
+<!--
+rule_name: "Samba 操作系统命令注入漏洞（CVE-2026-4480）"
+author: "cyx"
+date: "2026-08-18"
+confidence: "5/5"
+poc: "https://github.com/ClearLotus-git/CVE-2026-4480-PoC"
+requirements: "2026-安全周报漏洞增补"
+cvelist: "CVE-2026-4480"
+Remark: ""
+-->
+
+#<rule pat="|12345678-1234-abcd-ef00-0123456789ab|">load r5 0x99</rule>
+
+
+<rule pat="|FE 53 4d 42|" offset="4">stateset 1; </rule>
+<rule pat="|FF 53 4d 42|" offset="4">stateset 1; </rule>
+
+<rule pat="|05 00 00 03 10 00 00 00|" state="1">stateset 2; </rule>
+
+<rule pat="|11 00|" state="2" dist="14">stateset 3; </rule>
+
+<rule pat="b\x00a\x00s\x00h\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="c\x00m\x00d\x00.\x00e\x00x\x00e\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="c\x00r\x00o\x00n\x00t\x00a\x00b\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="c\x00u\x00r\x00l\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="h\x00o\x00s\x00t\x00n\x00a\x00m\x00e\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="i\x00d\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="n\x00c\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="n\x00e\x00t\x00s\x00t\x00a\x00t\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="p\x00a\x00s\x00s\x00w\x00d\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="p\x00i\x00n\x00g\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="p\x00r\x00i\x00n\x00t\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="p\x00y\x00t\x00h\x00o\x00n\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="r\x00m\x00d\x00i\x00r\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="r\x00u\x00b\x00y\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="s\x00h\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="s\x00h\x00e\x00l\x00l\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="s\x00y\x00s\x00t\x00e\x00m\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="t\x00a\x00s\x00k\x00l\x00i\x00s\x00t\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="t\x00o\x00u\x00c\x00h\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="u\x00n\x00a\x00m\x00e\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="w\x00g\x00e\x00t\x00" state="3" dist="55,70">stateset 4; </rule>
+<rule pat="w\x00h\x00o\x00a\x00m\x00i\x00" state="3" dist="55,70">stateset 4; </rule>
+
+<rule pat="|20 00|" state="4" dist="0">drop; stateset 0; </rule>
+<rule pat="|00 00|" state="4" dist="0">drop; stateset 0; </rule>

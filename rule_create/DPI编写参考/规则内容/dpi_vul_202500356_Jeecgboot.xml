@@ -1,0 +1,40 @@
+<!--
+rule_name: "Jeecgboot Sql注入漏洞(CVE-2023-40989)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/adysec/nuclei_poc/blob/657a15550446a6a661ea4a513ebf88b8e4910bfe/poc_all/cve/CVE-2023-40989.yaml#L7"
+requirements: "23-25年增补计划"
+cvelist: "CVE-2023-40989"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/jeecgboot/jmreport/queryFieldBySql" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="union" state="4">stateset 0;drop;</rule>
+<rule pat="substr" state="4">stateset 0;drop;</rule>
+<rule pat="ascii" state="4">stateset 0;drop;</rule>
+<rule pat="sleep" state="4">stateset 0;drop;</rule>
+<rule pat="outfile" state="4">stateset 0;drop;</rule>
+<rule pat="updatexml" state="4">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="4">stateset 0;drop;</rule>
+<rule pat="rand" state="4">stateset 0;drop;</rule>
+<rule pat="concat" state="4">stateset 0;drop;</rule>
+<rule pat="select" state="4">stateset 0;drop;</rule>
+<rule pat="create" state="4">stateset 0;drop;</rule>
+<rule pat="update" state="4">stateset 0;drop;</rule>
+<rule pat="delete" state="4">stateset 0;drop;</rule>
+<rule pat="insert" state="4">stateset 0;drop;</rule>
+<rule pat="into" state="4">stateset 0;drop;</rule>
+<rule pat="from" state="4">stateset 0;drop;</rule>
+<rule pat="and" state="4">stateset 0;drop;</rule>
+<rule pat="load" state="4">stateset 0;drop;</rule>
+<rule pat="char" state="4">stateset 0;drop;</rule>
+<rule pat="waitfor" state="4">stateset 0;drop;</rule>
+<rule pat="md5" state="4">stateset 0;drop;</rule>
+<rule pat="xp_" state="4">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="4">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="4">stateset 0;drop;</rule>

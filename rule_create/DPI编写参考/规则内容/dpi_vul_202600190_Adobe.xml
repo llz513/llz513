@@ -1,0 +1,261 @@
+<!--
+rule_name: "wr_Adobe ColdFusion 路径遍历漏洞（CVE-2026-48282）"
+author: "wr"
+date: "2026-07-23"
+confidence: "5/5"
+poc: "https://github.com/imbas007/CVE-2026-48282"
+requirements: "2026-安全周报漏洞增补"
+cvelist: "CVE-2026-48282"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; </rule>
+<rule pat="GET|20|">stateset 1; </rule>
+<rule pat="/CFIDE/main/ide.cfm" state="1">stateset 2;</rule>
+<rule pat="/CFIDE/main/websocket.cfm" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="%25%2532%2565%25%2532%2565/" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat=".%25%2532%2565/" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%25%32%65%25%32%65%25%32%66" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%25%32%65%25%32%65%/" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%%32%65%%32%65%%32%66" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%%32%65%%32%65/" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat=".%%32%65%%32%66" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat=".%%32%65/" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%%32%65.%%32%66" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%%32%65./" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat=".%2%65%%32%66" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat=".%2%65/" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2%65.%%32%66" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2%65./" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat=".%%32e%%32%66" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat=".%%32e/" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%%32e.%%32%66" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%%32e./" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E 2E 2F|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E 2E 5C|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%2f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%252f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%2e|2F|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%2f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%252f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%252e|2F|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%252e%2f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%252e%252f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e|2E 2F|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%2f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%252f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%2e|2F|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%2e%2f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%2e%252f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%252e|2F|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%252e%2f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%252e%252f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e|2E 2F|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e|2E|%2f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e|2E|%252f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%2e|2F|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%2e%2f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%2e%252f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%252e|2F|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%252e%2f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%252e%252f" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%5c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%255c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%2e|5C|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%5c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%255c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%252e|5C|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%252e%5c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%252e%255c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e|2E 5C|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%5c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%255c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%2e|5C|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%2e%5c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%2e%255c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%252e|5C|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%252e%5c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%252e%255c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e|2E 5C|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e|2E|%5c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e|2E|%255c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%2e|5C|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%2e%5c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%2e%255c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%252e|5C|" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%252e%5c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%252e%252e%255c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%c0%af" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%c1%1c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%c0%af" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%c1%1c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%c0%af" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%c1%1c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%2e%c0%af" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="%2e%2e%c1%1c" state="2" distmax="100">drop;stateset 0;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="%25%2532%2565%25%2532%2565/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".%25%2532%2565/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%25%32%65%25%32%65%25%32%66" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%25%32%65%25%32%65%/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%%32%65%%32%65%%32%66" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%%32%65%%32%65/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".%%32%65%%32%66" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".%%32%65/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%%32%65.%%32%66" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%%32%65./" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".%2%65%%32%66" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".%2%65/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2%65.%%32%66" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2%65./" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".%%32e%%32%66" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".%%32e/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%%32e.%%32%66" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%%32e./" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E 2E 2F|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E 2E 5C|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%2f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%252f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%2e|2F|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%2f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%252f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%252e|2F|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%252e%2f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%252e%252f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e|2E 2F|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%2f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%252f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%2e|2F|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%2e%2f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%2e%252f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%252e|2F|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%252e%2f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%252e%252f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e|2E 2F|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e|2E|%2f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e|2E|%252f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%2e|2F|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%2e%2f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%2e%252f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%252e|2F|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%252e%2f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%252e%252f" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%5c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%255c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%2e|5C|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%5c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%255c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%252e|5C|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%252e%5c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%252e%255c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e|2E 5C|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%5c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%255c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%2e|5C|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%2e%5c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%2e%255c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%252e|5C|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%252e%5c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%252e%255c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e|2E 5C|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e|2E|%5c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e|2E|%255c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%2e|5C|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%2e%5c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%2e%255c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%252e|5C|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%252e%5c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%252e%252e%255c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%c0%af" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2e 2e|%c1%1c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%c0%af" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|2E|%2e%c1%1c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%c0%af" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e|2E|%c1%1c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%2e%c0%af" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="%2e%2e%c1%1c" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/passwd" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/shadow" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/group" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/master.passwd" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/sudoers" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/hosts" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/resolv.conf" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/crontab" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/cron.d/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/cron.daily/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/cron.hourly/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/cron.weekly/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/cron.monthly/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/ssh/sshd_config" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/nginx/nginx.conf" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/apache2/apache2.conf" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/init.d/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/rc.local" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/etc/rc.d/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="systemd/system/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/proc/self/environ" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/proc/version" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/proc/cmdline" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/var/log/auth.log" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/var/log/apache2/access.log" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/var/spool/cron" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/.bash_history" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/root/.ssh/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="/home/.ssh/" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="authorized_keys" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="id_rsa" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="C:|5c 5c|Windows|5c 5c|System32|5c 5c|drivers|5c 5c|etc|5c 5c|hosts" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="C:|5c 5c|Windows|5c 5c|System32|5c 5c|config|5c 5c|SAM" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="C:|5c 5c|Windows|5c 5c|win.ini" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="C:|5c 5c|boot.ini" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="C:|5c 5c|Windows|5c 5c|repair|5c 5c|SAM" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="C:|5c 5c|inetpub|5c 5c|logs|5c 5c|LogFiles|5c 5c|" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="C:|5c|Windows|5c|System32" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="C:|5c|Windows|5c|Tasks" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="C:|5c|Windows|5c|Temp" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|5c|Windows|5c|System32" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="|5c|Windows|5c|Tasks" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="boot.ini" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="win.ini" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="system.ini" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="httpd.conf" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="apache2.conf" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="nginx.conf" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".htaccess" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="web.config" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="my.cnf" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="postgresql.conf" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="redis.conf" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="config.php" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="database.yml" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="settings.py" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="application.properties" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".env" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat="schtasks" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".asa&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".ascx&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".ashx&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".asmx&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".asp&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".aspx&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".axd&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".browser&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".cdx&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".cer&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".cshtml&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".hta&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".inc&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".js&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".jsp&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".jspf&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".jspx&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".jsv&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".jsw&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".master&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".phar&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".php&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".phtml&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".vbhtml&quot;" state="4" distmax="200">drop;stateset 0;</rule>
+<rule pat=".war&quot;" state="4" distmax="200">drop;stateset 0;</rule>

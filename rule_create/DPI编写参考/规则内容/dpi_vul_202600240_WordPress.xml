@@ -1,0 +1,24 @@
+<!--
+rule_name: "WordPress 任意文件上传漏洞（CVE-2026-65640）"
+author: "cyx"
+date: "2026-08-19"
+confidence: "5/5"
+poc: "https://thecybersecguru.com/news/wordpress-7-0-4-cve-2026-65640-imagick-rce/"
+requirements: "2026-HW漏洞增补"
+cvelist: "CVE-2026-65640"
+Remark: ""
+-->
+
+<rule pat="PUT|20|" offset="0">stateset 1; </rule>
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/wp-admin/async-upload.php" state="1">stateset 2;</rule>
+<rule pat="/wp-json/wp/v2/media" state="1">stateset 2;</rule>
+<rule pat="/xmlrpc.php" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="Content-Type:" state="4">stateset 5;</rule>
+<rule pat="image/jpeg" state="5">stateset 6;</rule>
+
+<rule pat="%!PS-" state="6">drop; stateset 0;</rule>

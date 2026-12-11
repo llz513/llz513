@@ -1,0 +1,17 @@
+<!--
+rule_name: "泛微e-cology OA系统WorkflowCenterTreeData接口SQL注入漏洞（CNVD-2019-34241）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CNVD-2019-34241"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/mobile/browser/WorkflowCenterTreeData.jsp" state="1">stateset 2</rule>
+<rule pat="?node=wftype_1" state="2">stateset 3</rule>
+<rule pat="|0d 0a|" state="3">stateset 4;</rule>
+<rule pat="select" state="4">log;</rule>

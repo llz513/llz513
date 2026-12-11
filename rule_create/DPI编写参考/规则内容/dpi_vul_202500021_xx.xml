@@ -1,0 +1,22 @@
+<!--
+rule_name: "FasterXML jackson-databind 反序列化远程代码执行漏洞(CVE-2020-36179)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-36179"
+Remark: "无"
+-->
+
+
+<!-- TEMPLATE_START_END_PATTERNS -->
+<rule pat="POST">stateset 1</rule>
+<rule pat="org|2e|apache|2e|commons|2e|dbcp2|2e|cpdsadapter|2e|DriverAdapterCPDS" state="1">pg</rule>
+<rule pat="jdbc|3a|h2|3a|mem" state="1">pg</rule>
+<rule pat="sql" state="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

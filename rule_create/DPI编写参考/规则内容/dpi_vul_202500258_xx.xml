@@ -1,0 +1,46 @@
+<!--
+rule_name: "畅捷通T+ SetupAccount/Upload.aspx 文件上传漏洞（CNVD-2022-60632）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CNVD-2022-60632"
+Remark: "无"
+-->
+
+
+<rule pat="POST">load r7 10; stateset 1;</rule>
+<rule pat="/tplus/SM/SetupAccount/Upload.aspx" state="1">stateset 2</rule>
+<rule pat="preload=1" state="2">stateset 3</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">add r7 1;stateset 55;</rule>
+<rule pat="image/jpeg">
+    add r7 1;
+    <if>eq r7 14<then/>
+        setdrop;
+	</if>
+</rule>
+<rule pat="name=">
+    add r7 1;
+    <if>eq r7 14<then/>
+        setdrop;
+	</if>
+</rule>
+<rule pat="filename=">
+    add r7 1;
+    <if>eq r7 14<then/>
+        setdrop;
+	</if>
+</rule>
+<rule pat=".jpg" state="55">clrdrop;</rule>
+<rule pat=".png" state="55">clrdrop;</rule>
+<rule pat=".jpeg" state="55">clrdrop;</rule>
+<rule pat=".gif" state="55">clrdrop;</rule>
+<rule pat=".svg" state="55">clrdrop;</rule>
+<rule pat=".webp" state="55">clrdrop;</rule>
+<rule pat=".bmp" state="55">clrdrop;</rule>
+<rule pat=".tiff" state="55">clrdrop;</rule>
+<rule pat=".tif" state="55">clrdrop;</rule>
+<rule pat=".psd" state="55">clrdrop;</rule>
+<rule pat=".ai" state="55">clrdrop;</rule>
+<rule pat=".eps" state="55">clrdrop;</rule>

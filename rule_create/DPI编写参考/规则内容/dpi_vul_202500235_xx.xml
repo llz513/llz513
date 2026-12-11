@@ -1,0 +1,25 @@
+<!--
+rule_name: "Oracle E-Business Suite软件任意文件上传漏洞(CVE-2022-21587)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-21587"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/OA_HTML/BneUploaderService" state="1">stateset 2;</rule>
+<rule pat="/OA_HTML/BneViewerXMLService" state="1">stateset 2;</rule>
+<rule pat="/OA_HTML/BneOfflineLOVService" state="1">stateset 2;</rule>
+<rule pat="/OA_HTML/BneDownloadService" state="1">stateset 2;</rule>
+<rule pat="bne:uueupload=TRUE" state="2">stateset 31;</rule>
+<rule pat="|0d 0a|Host" state="31">stateset 4;</rule>
+<rule pat="filename=" state="4">stateset 3;</rule>
+<rule pat=".zip" state="3">stateset 0;log;</rule>
+<rule pat=".uue" state="3">stateset 0;log;</rule>
+<rule pat=".gz" state="3">stateset 0;log;</rule>
+<rule pat=".rar" state="3">stateset 0;log;</rule>
+<rule pat=".tar" state="3">stateset 0;log;</rule>

@@ -1,0 +1,121 @@
+<!--
+rule_name: "wr_Yachtcontrol 操作系统命令注入漏洞（CVE-2019-17270）"
+author: "wr"
+date: "2026-07-30"
+confidence: "5/5"
+poc: ""
+requirements: "2026-勒索专项漏洞增补"
+cvelist: "CVE-2019-17270"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/pages/systemcall.php" state="1">stateset 2;</rule>
+<rule pat="command=" state="2">stateset 3;</rule>
+<rule pat="\Wls\W" state="3">stateset 4;</rule>
+<rule pat="\Wcd\W" state="3">stateset 4;</rule>
+<rule pat="\Wpwd\W" state="3">stateset 4;</rule>
+<rule pat="\Wcat\W" state="3">stateset 4;</rule>
+<rule pat="\Wecho\W" state="3">stateset 4;</rule>
+<rule pat="\Wuname\W" state="3">stateset 4;</rule>
+<rule pat="\Wid\W" state="3">stateset 4;</rule>
+<rule pat="\Wwhoami\W" state="3">stateset 4;</rule>
+<rule pat="\Whistory\W" state="3">stateset 4;</rule>
+<rule pat="\Wlast\W" state="3">stateset 4;</rule>
+<rule pat="\Wps\W" state="3">stateset 4;</rule>
+<rule pat="\Wnetstat\W" state="3">stateset 4;</rule>
+<rule pat="\Wifconfig\W" state="3">stateset 4;</rule>
+<rule pat="\Wsysctl\W" state="3">stateset 4;</rule>
+<rule pat="\Wlsof\W" state="3">stateset 4;</rule>
+<rule pat="\Wip\W" state="3">stateset 4;</rule>
+<rule pat="\Whostname\W" state="3">stateset 4;</rule>
+<rule pat="\Wprintf\W" state="3">stateset 4;</rule>
+<rule pat="\Wfind\W" state="3">stateset 4;</rule>
+<rule pat="\Wgrep\W" state="3">stateset 4;</rule>
+<rule pat="\Wawk\W" state="3">stateset 4;</rule>
+<rule pat="\Wtouch\W" state="3">stateset 4;</rule>
+<rule pat="\Wchmod\W" state="3">stateset 4;</rule>
+<rule pat="\Wchown\W" state="3">stateset 4;</rule>
+<rule pat="\Wless\W" state="3">stateset 4;</rule>
+<rule pat="\Wmore\W" state="3">stateset 4;</rule>
+<rule pat="\Whead\W" state="3">stateset 4;</rule>
+<rule pat="\Wtail\W" state="3">stateset 4;</rule>
+<rule pat="\Wdir\W" state="3">stateset 4;</rule>
+<rule pat="\Wwget\W" state="3">stateset 4;</rule>
+<rule pat="\Wcurl\W" state="3">stateset 4;</rule>
+<rule pat="\Wping\W" state="3">stateset 4;</rule>
+<rule pat="\Wnc\W" state="3">stateset 4;</rule>
+<rule pat="\Wnetcat\W" state="3">stateset 4;</rule>
+<rule pat="\Wtelnet\W" state="3">stateset 4;</rule>
+<rule pat="\Wnslookup\W" state="3">stateset 4;</rule>
+<rule pat="\Wadduser\W" state="3">stateset 4;</rule>
+<rule pat="\Wuseradd\W" state="3">stateset 4;</rule>
+<rule pat="\Wpasswd\W" state="3">stateset 4;</rule>
+<rule pat="\Wmysql\W" state="3">stateset 4;</rule>
+<rule pat="\Wiptables\W" state="3">stateset 4;</rule>
+<rule pat="\Wschtasks\W" state="3">stateset 4;</rule>
+<rule pat="\Wbash\W" state="3">stateset 4;</rule>
+<rule pat="\Wsh\W" state="3">stateset 4;</rule>
+<rule pat="\Wpython\W" state="3">stateset 4;</rule>
+<rule pat="\Wperl\W" state="3">stateset 4;</rule>
+<rule pat="\Wruby\W" state="3">stateset 4;</rule>
+<rule pat="\Wphp\W" state="3">stateset 4;</rule>
+<rule pat="\Wnode\W" state="3">stateset 4;</rule>
+<rule pat="\Wmkfifo\W" state="3">stateset 4;</rule>
+<rule pat="\Wsleep\W" state="3">stateset 4;</rule>
+<rule pat="\Wcalc\W" state="3">stateset 4;</rule>
+<rule pat="\Wipconfig\W" state="3">stateset 4;</rule>
+<!-- 4.6 危险函数与代码执行 (左括号 ( 转义为 |28|) -->
+<rule pat="\Wexec\W" state="3">stateset 4;</rule>
+<rule pat="\Weval\W" state="3">stateset 4;</rule>
+<rule pat="\Wsystem\W" state="3">stateset 4;</rule>
+<rule pat="\Wbase64\W" state="3">stateset 4;</rule>
+<rule pat="base64_decode|28|" state="3">stateset 4;</rule>
+<!-- 4.7 Linux 敏感绝对路径 (无需边界，直接精准拦截) -->
+<rule pat="/etc/passwd" state="3">stateset 4;</rule>
+<rule pat="/etc/shadow" state="3">stateset 4;</rule>
+<rule pat="/etc/group" state="3">stateset 4;</rule>
+<rule pat="/etc/sudoers" state="3">stateset 4;</rule>
+<rule pat="/etc/hosts" state="3">stateset 4;</rule>
+<rule pat="/etc/resolv.conf" state="3">stateset 4;</rule>
+<rule pat="/etc/crontab" state="3">stateset 4;</rule>
+<rule pat="/etc/cron." state="3">stateset 4;</rule>
+<rule pat="/etc/ssh/" state="3">stateset 4;</rule>
+<rule pat="/etc/nginx/" state="3">stateset 4;</rule>
+<rule pat="/etc/apache2/" state="3">stateset 4;</rule>
+<rule pat="/etc/init.d/" state="3">stateset 4;</rule>
+<rule pat="/etc/rc." state="3">stateset 4;</rule>
+<rule pat="/proc/self/" state="3">stateset 4;</rule>
+<rule pat="/proc/version" state="3">stateset 4;</rule>
+<rule pat="/proc/cmdline" state="3">stateset 4;</rule>
+<rule pat="/var/log/" state="3">stateset 4;</rule>
+<rule pat="/var/spool/cron" state="3">stateset 4;</rule>
+<rule pat="/bin/bash" state="3">stateset 4;</rule>
+<rule pat="/bin/sh" state="3">stateset 4;</rule>
+<rule pat="/usr/bin" state="3">stateset 4;</rule>
+<rule pat=".bash_history" state="3">stateset 4;</rule>
+<rule pat=".ssh/" state="3">stateset 4;</rule>
+<rule pat="authorized_keys" state="3">stateset 4;</rule>
+<rule pat="id_rsa" state="3">stateset 4;</rule>
+<rule pat="Windows|5c|System32" state="3">stateset 4;</rule>
+<rule pat="Windows|5c|Tasks" state="3">stateset 4;</rule>
+<rule pat="Windows|5c|Temp" state="3">stateset 4;</rule>
+<rule pat="boot.ini" state="3">stateset 4;</rule>
+<rule pat="win.ini" state="3">stateset 4;</rule>
+<rule pat="system.ini" state="3">stateset 4;</rule>
+<rule pat="httpd.conf" state="3">stateset 4;</rule>
+<rule pat="apache2.conf" state="3">stateset 4;</rule>
+<rule pat="nginx.conf" state="3">stateset 4;</rule>
+<rule pat=".htaccess" state="3">stateset 4;</rule>
+<rule pat="web.config" state="3">stateset 4;</rule>
+<rule pat="my.cnf" state="3">stateset 4;</rule>
+<rule pat="postgresql.conf" state="3">stateset 4;</rule>
+<rule pat="redis.conf" state="3">stateset 4;</rule>
+<rule pat="config.php" state="3">stateset 4;</rule>
+<rule pat="database.yml" state="3">stateset 4;</rule>
+<rule pat="settings.py" state="3">stateset 4;</rule>
+<rule pat="application.properties" state="3">stateset 4;</rule>
+<rule pat=".env\W" state="3">stateset 4;</rule>
+<rule pat="|20|HTTP/" state="4">drop; stateset 0;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">drop; stateset 0;</rule>

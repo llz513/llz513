@@ -1,0 +1,160 @@
+<!--
+rule_name: "FreePBX Endpoint Manager 操作系统命令注入漏洞(CVE-2025-64328)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://theyhack.me/CVE-2025-64328-FreePBX-Authenticated-Command-Injection/"
+requirements: "近期高危应急增补"
+cvelist: "CVE-2025-64328"
+Remark: "path参数注入需要远程ssh连接成功，本条规则不完全覆盖该场景。"
+-->
+
+<rule pat="GET|20|">stateset 1; load r4 0; load r5 0;</rule>
+<rule pat="/admin/ajax.php?" state="1">or r5 0x10000</rule>
+
+<rule pat="module=">stateset 11;</rule>
+<rule pat="filestore" state="11" distmax="1">
+    !lt r5 0x10000
+        or r5 0x1000
+    eq r5 0x11111
+        drop;
+</rule>
+
+<rule pat="command=">stateset 21;</rule>
+<rule pat="testconnection" state="21" distmax="1">
+    !lt r5 0x10000
+        or r5 0x100
+    eq r5 0x11111
+        drop;
+</rule>
+
+<rule pat="driver=">stateset 31;</rule>
+<rule pat="SSH" state="31" distmax="1">
+    !lt r5 0x10000
+        or r5 0x10
+    eq r5 0x11111
+        drop;
+</rule>
+
+<rule pat="\Wkey=">stateset 41; load r4 0x11;</rule>
+<rule pat="%60" state="41">stateset 42;</rule>
+<rule pat="%24" state="41">stateset 42;</rule>
+<rule pat="%28" state="41">stateset 42;</rule>
+<rule pat="%3B" state="41">stateset 42;</rule>
+<rule pat="%26" state="41">stateset 42;</rule>
+<rule pat="%3E" state="41">stateset 42;</rule>
+<rule pat="%7C" state="41">stateset 42;</rule>
+<rule pat="%3C" state="41">stateset 42;</rule>
+<rule pat="%7B" state="41">stateset 42;</rule>
+<rule pat="|7C|" state="41">stateset 42;</rule>
+<rule pat="|3C|" state="41">stateset 42;</rule>
+<rule pat="|60|" state="41">stateset 42;</rule>
+<rule pat="|24|" state="41">stateset 42;</rule>
+<rule pat="|28|" state="41">stateset 42;</rule>
+<rule pat="|3B|" state="41">stateset 42;</rule>
+<rule pat="|26|" state="41">stateset 42;</rule>
+<rule pat="|3E|" state="41">stateset 42;</rule>
+
+<rule pat="cal\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="cat\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="chmod\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="chown\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="cls\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="copy\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="cp\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="crontab\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="curl\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="del\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="df\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="dir\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="du\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="echo\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="erase\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="exe\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="exec\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="exit\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="fdisk\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="format\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="ftp\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="head\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="hostname\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="id\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="ifconfig\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="ipconfig\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="locate\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="ls\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="md\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="mem\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="mkdir\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="more\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="msd\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="mv\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="net\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="netstat\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="nslookup\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="passwd\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="pause\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="ping\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="print\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="ps\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="pwd\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="rd\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="ren\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="rm\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="rmdir\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="sleep\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="service\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="set\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="shutdown\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="sort\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="subst\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="sys\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="tail\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="tasklist\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="time\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="top\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="touch\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="type\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="uname\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="uptime\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="users\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="ver\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="verify\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="wget\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="whatis\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="whereis\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="who\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="whoami\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="xcopy\W" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="%2fbin%2fbash" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="%2fbin%2fksh" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="%2fbin%2fsh" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="/bin/bash" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="/bin/sh" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="eval%28" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="eval|28|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="exec%28" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="exec|28|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="java%20|2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="java|20 2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="java|2b 2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="perl|20 2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="perl|2b 2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="popen%28" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="popen|28|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="powershell|20 2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="powershell|2b 2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="python|20 2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="python|2b 2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="ruby|20 2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="ruby|2b 2D|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="shell%28" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="shell|28|" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="system%28" state="42">or r5 0x1; stateset 99;</rule>
+<rule pat="system|28|" state="42">or r5 0x1; stateset 99;</rule>
+
+
+<rule pat="|20|HTTP/" state="99">
+    eq r5 0x11111
+        drop;
+</rule>

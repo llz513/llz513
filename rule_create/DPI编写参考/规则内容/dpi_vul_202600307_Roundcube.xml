@@ -1,0 +1,48 @@
+<!--
+rule_name: "Roundcube Webmail 跨站脚本漏洞（CVE-2023-43770）"
+author: "cyx"
+date: "2026-09-22"
+confidence: "5/5"
+poc: "https://github.com/skyllpro/CVE-2021-44026-PoC"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2023-43770"
+Remark: ""
+-->
+
+
+<rule pat="|0d 0a|From:|20|">
+    connection_dest_port r5
+    eq r5 25
+        stateset 1; 
+</rule>
+<rule pat="|0d 0a|To:|20|" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Subject:|20|" state="2">stateset 3;</rule>
+
+
+<rule pat="|0d 0a|Content-Type:" state="3">stateset 4;</rule>
+<rule pat="text/plain" state="4">stateset 5;</rule>
+<rule pat="|0d 0a|" state="4">stateset 0;</rule>
+
+<rule pat="[&lt;script&gt;" state="5">stateset 6;</rule>
+
+<rule pat="alert(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="prompt(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="confirm(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="console.log(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="eval(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="setTimeout(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="setInterval(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="Function(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="new Function" state="6" distmax="20">stateset 7;</rule>
+<rule pat="constructor(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="atob(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="btoa(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="String.fromCharCode(" state="6" distmax="20">stateset 7;</rule>
+<rule pat="onload=" state="6" distmax="20">stateset 7;</rule>
+<rule pat="onfocus=" state="6" distmax="20">stateset 7;</rule>
+<rule pat="onerror=" state="6" distmax="20">stateset 7;</rule>
+<rule pat="|0d 0a|" state="6">stateset 0;</rule>
+
+<rule pat="&lt;/script&gt;]" state="7">drop; stateset 0;</rule>
+<rule pat="|0d 0a|" state="7">stateset 0;</rule>
+

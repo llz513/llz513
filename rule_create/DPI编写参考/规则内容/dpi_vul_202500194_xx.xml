@@ -1,0 +1,24 @@
+<!--
+rule_name: "Jackson-databind 远程代码执行漏洞攻击(CVE-2019-12384)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2019-12384"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="|0d 0a 0d 0a|" state="1">stateset 2; load r7 10;</rule>
+<rule pat="ch|2E|qos|2E|logback|2E|core|2E|db|2E|DriverManagerConnectionSource" state="2">
+    add r7 1;
+    eq r7 12
+        log;
+</rule>
+<rule pat="jdbc|3A|h2|3A|mem|3A|" state="2">
+    add r7 1;
+    eq r7 12
+        log;
+</rule>

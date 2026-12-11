@@ -1,0 +1,17 @@
+<!--
+rule_name: "SonicWALL SSLVPN 安全漏洞（CVE-2024-53704）"
+author: "wr"
+date: "2026-05-21"
+confidence: "5/5"
+poc: "https://github.com/eeeeeeeeee-code/POC/blob/main/wpoc/SonicWall/SonicOS-SSLVPN%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81%E7%BB%95%E8%BF%87%E6%BC%8F%E6%B4%9E(CVE-2024-53704).md"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2024-53704"
+Remark: "无"
+-->
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/cgi-bin/sslvpnclient" state="1">stateset 2;</rule>
+<rule pat="launchplatform=" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule >
+<rule pat="|0d 0a|Cookie:" state="4">stateset 5;</rule>
+<rule pat="AAAAAAAAA" state="5" distmax="10">stateset 0;drop</rule>

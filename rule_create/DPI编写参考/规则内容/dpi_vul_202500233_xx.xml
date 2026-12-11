@@ -1,0 +1,37 @@
+<!--
+rule_name: "Apache Spark UI命令注入漏洞(CVE-2023-32007)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-32007"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/jobs" state="1">stateset 2;</rule>
+<rule pat="doAs=" state="2">stateset 3;</rule>
+<rule pat="wget" state="3">stateset 4;</rule>
+<rule pat="curl" state="3">stateset 4;</rule>
+<rule pat="sh" state="3">stateset 4;</rule>
+<rule pat="bin" state="3">stateset 4;</rule>
+<rule pat="chmod" state="3">stateset 4;</rule>
+<rule pat="nc" state="3">stateset 4;</rule>
+<rule pat="base" state="3">stateset 4;</rule>
+<rule pat="tmp" state="3">stateset 4;</rule>
+<rule pat="dev" state="3">stateset 4;</rule>
+<rule pat="\x3e" state="3">stateset 4;</rule>
+<rule pat="\x3b" state="3">stateset 4;</rule>
+<rule pat="\x60" state="3">stateset 4;</rule>
+<rule pat="\x24" state="3">stateset 4;</rule>
+<rule pat="\x7b" state="3">stateset 4;</rule>
+<rule pat="mkfifo" state="3">stateset 4;</rule>
+<rule pat="\x0a" state="3">stateset 4;</rule>
+<rule pat="telnet" state="3">stateset 4;</rule>
+<rule pat="id" state="3">stateset 4;</rule>
+<rule pat="whoami" state="3">stateset 4;</rule>
+<rule pat="echo" state="3">stateset 4;</rule>
+<rule pat="python" state="3">stateset 4;</rule>
+<rule pat="|0d 0a|Host" state="4">drop</rule>

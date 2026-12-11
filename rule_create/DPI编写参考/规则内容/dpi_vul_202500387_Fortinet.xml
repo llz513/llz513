@@ -1,0 +1,41 @@
+<!--
+rule_name: "Fortinet Fortiswitch 安全漏洞(CVE-2024-48887)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/cybersecplayground/CVE-2024-48887-FortiSwitch-Exploit"
+requirements: "覆盖应急漏洞增补规则"
+cvelist: "CVE-2024-48887"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r7 0; load r6 0;</rule>
+<rule pat="/change_pass" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|Authorization:">or r7 0x1;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="3">
+    eq r7 0
+        stateset 4;
+</rule>
+
+<rule pat="{" state="4">or r6 0x1000; stateset 5;</rule>
+
+<rule pat="username">
+    gt r6 0x111
+        or r6 0x1
+</rule>
+<rule pat="newpass">
+    gt r6 0x111
+        or r6 0x10
+</rule>
+<rule pat="confirm">
+    gt r6 0x111
+        or r6 0x100
+</rule>
+
+<rule pat="}" state="5">
+    eq r6 0x1111
+        drop;
+</rule>

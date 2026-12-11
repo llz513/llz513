@@ -1,0 +1,32 @@
+<!--
+rule_name: "Seacms 安全漏洞(CVE-2024-54879)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/ailenye/CVE-2024-54879"
+requirements: "23-25年计划增补"
+cvelist: "CVE-2024-54879"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1; load r7 0;</rule>
+<rule pat="/member.php" state="1">or r7 0x1000;</rule>
+
+<rule pat="action=hyz">
+    gt r7 0x111
+        or r7 0x1
+</rule>
+<rule pat="gid=1">
+    gt r7 0x111
+        or r7 0x10
+</rule>
+
+<rule pat="mon=">
+    gt r7 0x111
+        or r7 0x100
+</rule>
+
+<rule pat="|20|HTTP/">
+    eq r7 0x1111
+        drop;
+</rule>

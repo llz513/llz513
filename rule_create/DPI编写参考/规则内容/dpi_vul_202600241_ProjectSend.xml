@@ -1,0 +1,29 @@
+<!--
+rule_name: "ProjectSend 安全漏洞（CVE-2024-11680）"
+author: "cyx"
+date: "2026-08-19"
+confidence: "5/5"
+poc: "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2024/CVE-2024-11680.yaml"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2024-11680"
+Remark: "该漏洞利用与正常业务在流量中特征一致，本条规则对高风险操作进行记录，不阻断"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/options.php" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|Cookie:" state="3">stateset 4;</rule>
+<rule pat="PHPSESSID=" state="4">stateset 5;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="5">stateset 6;</rule>
+
+<rule pat="|0d 0a|csrf_token=" state="6">stateset 7;</rule>
+
+<rule pat="\Wsection=clients" state="7">stateset 11;</rule>
+<rule pat="\Wsection=security" state="7">stateset 21;</rule>
+
+<rule pat="\Wclients_can_upload=1" state="11">log;stateset 0;</rule>
+<rule pat="\Wclients_can_register=1" state="11">log;stateset 0;</rule>
+<rule pat="\Wfile_types_limit_to=noone" state="21">log;stateset 0;</rule>

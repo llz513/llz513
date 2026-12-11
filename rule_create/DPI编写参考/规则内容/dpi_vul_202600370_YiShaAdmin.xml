@@ -1,0 +1,37 @@
+<!--
+rule_name: "YiShaAdmin 任意文件读取/删除漏洞（CVE-2022-51022）"
+author: "cyx"
+date: "2026-11-05"
+confidence: "5/5"
+poc: "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/vulnerabilities/other/yishaadmin-lfi.yaml"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2022-51022"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0,1">stateset 1; </rule>
+<rule pat="/admin/File/DownloadFile" state="1">stateset 2;</rule>
+
+<rule pat="?filePath=" state="2">stateset 3;</rule>
+<rule pat="&amp;filePath=" state="2">stateset 3;</rule>
+
+<rule pat="|2E 2E 2F|" state="3">drop; stateset 0;</rule>
+<rule pat="|2E 2E 5C|" state="3">drop; stateset 0;</rule>
+
+<rule pat="|2E 2E 2E 2F|" state="3">drop; stateset 0;</rule>
+<rule pat="|2E 2E 2E 5C|" state="3">drop; stateset 0;</rule>
+
+<rule pat="..%2f" state="3">drop; stateset 0;</rule>
+<rule pat="..%5c" state="3">drop; stateset 0;</rule>
+<rule pat="%2e%2e%2f" state="3">drop; stateset 0;</rule>
+<rule pat="%2e%2e%5c" state="3">drop; stateset 0;</rule>
+<rule pat="%2e%2e/" state="3">drop; stateset 0;</rule>
+<rule pat="%2e%2e|5C|" state="3">drop; stateset 0;</rule>
+<rule pat="..%252f" state="3">drop; stateset 0;</rule>
+<rule pat="%252e%252e%252f" state="3">drop; stateset 0;</rule>
+
+<rule pat="|26|" state="3">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 0;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 0;</rule>
+<rule pat="|0d 0a|" state="2">stateset 0;</rule>
+<rule pat="|0d 0a|" state="3">stateset 0;</rule>

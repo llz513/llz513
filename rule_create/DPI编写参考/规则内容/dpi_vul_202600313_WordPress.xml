@@ -1,0 +1,26 @@
+<!--
+rule_name: "wr_WordPress Click2Shell 核心预认证远程代码执行漏洞（AVE-2026-080658）"
+author: "wr"
+date: "2026-09-23"
+confidence: "5/5"	
+poc: "https://github.com/Usman0220/click2shell-poc/tree/main"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "AVE-2026-080658"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+<rule pat="GET|20|" offset="0">stateset 1;</rule>
+<rule pat="/wp-admin/admin-ajax.php" state="1">stateset 2;</rule>
+<rule pat="action=mobile_repair_zone_install_and_activate_plugin" state="2">stateset 3;</rule>
+<rule pat="plugin_url" state="3" distmax="256">stateset 4;</rule>
+<rule pat="plugin%5Furl" state="3" distmax="256">stateset 4;</rule>
+<rule pat="plugin%5furl" state="3" distmax="256">stateset 4;</rule>
+<rule pat="http" state="4" distmax="8">drop; stateset 0;</rule>
+<rule pat="HTTP" state="4" distmax="8">drop; stateset 0;</rule>
+<rule pat="plugin_url" state="2">stateset 5;</rule>
+<rule pat="plugin%5Furl" state="2">stateset 5;</rule>
+<rule pat="plugin%5furl" state="2">stateset 5;</rule>
+<rule pat="http" state="5" distmax="8">stateset 6;</rule>
+<rule pat="HTTP" state="5" distmax="8">stateset 6;</rule>
+<rule pat="action=mobile_repair_zone_install_and_activate_plugin" state="6" distmax="256">drop; stateset 0;</rule>

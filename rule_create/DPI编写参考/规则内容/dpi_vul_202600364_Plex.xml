@@ -1,0 +1,18 @@
+<!--
+rule_name: "wr_Plex Media Server 输入验证错误漏洞（CVE-2026-96656）"
+author: "wr"
+date: "2026-10-29"
+confidence: "5/5"
+poc: "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/IT/white/2026/va-26-266-01.json"
+requirements: "2026-安全周报应急增补"
+cvelist: "CVE-2026-96656"
+Remark: "无"
+-->
+
+<rule pat="PUT|20|" offset="0">stateset 1;</rule>
+<rule pat="/:/prefs" state="1" distmax="1">stateset 2;</rule>
+<rule pat="TranscoderH264Options=dump-yuv=" state="2">drop; stateset 0;</rule>
+<rule pat="TranscoderH264Options=dump-yuv%3d" state="2">drop; stateset 0;</rule>
+<rule pat="TranscoderH264Options=--dump-yuv=" state="2">drop; stateset 0;</rule>
+<rule pat="TranscoderH264Options=--dump-yuv%3d" state="2">drop; stateset 0;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 0;</rule>

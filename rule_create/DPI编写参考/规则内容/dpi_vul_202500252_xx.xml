@@ -1,0 +1,17 @@
+<!--
+rule_name: "Apache Shiro权限绕过(CVE-2020-17510)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-17510"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="|2f 2e|" state="1">stateset 0;log</rule>
+<rule pat="|2f 2e 2e|" state="1">stateset 0;log</rule>
+<rule pat="|2f 25 32 65|" state="1">stateset 0;log</rule>
+<rule pat="|2f 25 32 35 32 65|" state="1">stateset 0;log</rule>

@@ -1,0 +1,37 @@
+<!--
+rule_name: "wr_IBM ContextForge 处理逻辑错误漏洞（CVE-2026-53710）"
+author: "wr"
+date: "2026-10-22"
+confidence: "5/5"
+poc: "https://github.com/IBM/mcp-context-forge/security/advisories/GHSA-xm98-3vcf-fph7"
+requirements: "2026-满分漏洞常规增补"
+cvelist: "CVE-2026-53710"
+Remark: "无"
+-->
+
+<rule pat="POST|20|/mcp" offset="0">stateset 1;</rule>
+<rule pat="POST|20|/sse" offset="0">stateset 1;</rule>
+<rule pat="POST|20|/messages" offset="0">stateset 1;</rule>
+<rule pat="|20|HTTP/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/|20|HTTP/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="?" state="1" distmax="1">stateset 21;</rule>
+<rule pat="/?" state="1" distmax="1">stateset 21;</rule>
+<rule pat="|20|HTTP/" state="21">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3;</rule>
+<rule pat="&quot;name&quot;" state="3">stateset 4;</rule>
+<rule pat="&quot;name&quot;" state="4">stateset 4;</rule>
+<rule pat="&quot;execute_code&quot;" state="4" distmax="6">stateset 5;</rule>
+<rule pat="&quot;jsonrpc&quot;" state="5">stateset 3;</rule>
+<rule pat="__class__" state="5">drop; stateset 0;</rule>
+<rule pat="__base__" state="5">drop; stateset 0;</rule>
+<rule pat="__subclasses__" state="5">drop; stateset 0;</rule>
+<rule pat="__mro__" state="5">drop; stateset 0;</rule>
+<rule pat="__globals__" state="5">drop; stateset 0;</rule>
+<rule pat="__builtins__" state="5">drop; stateset 0;</rule>
+<rule pat="__import__" state="5">drop; stateset 0;</rule>
+<rule pat="getattr" state="5">drop; stateset 0;</rule>
+<rule pat="subprocess" state="5">drop; stateset 0;</rule>
+<rule pat="os.system" state="5">drop; stateset 0;</rule>
+<rule pat="os.popen" state="5">drop; stateset 0;</rule>
+<rule pat="import os" state="5">drop; stateset 0;</rule>
+<rule pat="import pty" state="5">drop; stateset 0;</rule>

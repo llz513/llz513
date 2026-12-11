@@ -1,0 +1,38 @@
+<!--
+rule_name: "Next.js 代码问题漏洞（CVE-2026-44578）"
+author: "cyx"
+date: "2026-05-21"
+confidence: "5/5"
+poc: "https://github.com/dwisiswant0/next-16.2.4-pocs/tree/base/poc/CVE-2026-44578_GHSA-c4j6-fc7j-m34r"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-44578"
+Remark: ""
+-->
+
+
+<rule pat="GET|20|" offset="0">stateset 1</rule>
+<rule pat="http://" state="1" distmax="2">stateset 2;</rule>
+<rule pat="https://" state="1" distmax="2">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">load r5 0x1000;</rule>
+
+<rule pat="|0d 0a|Upgrade:">
+    !lt r5 0x100
+        stateset 11;
+</rule>
+<rule pat="websocket" state="11">or r5 0x10;</rule>
+
+<rule pat="|0d 0a|Connection:">
+    !lt r5 0x100
+        stateset 21;
+</rule>
+<rule pat="Upgrade" state="21">or r5 0x1;</rule>
+
+<rule pat="|0d 0a|Sec-WebSocket-Key:">or r5 0x100;</rule>
+
+<rule pat="|0d 0a 0d 0a|">
+    eq r5 0x1111
+        drop;
+    load r5 0x0;
+    stateset 0;
+</rule>

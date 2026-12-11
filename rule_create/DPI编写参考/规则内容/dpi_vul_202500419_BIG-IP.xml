@@ -1,0 +1,20 @@
+<!--
+rule_name: "F5 BIG-IP Configuration utility 访问控制错误漏洞(CVE-2023-46747)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/W01fh4cker/CVE-2023-46747-RCE/blob/main/CVE-2023-46747-RCE.py"
+requirements: "近期高危漏洞应急增补"
+cvelist: "CVE-2023-46747"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/tmui/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="Transfer-Encoding:" state="3">stateset 4;</rule>
+<rule pat="chunked," state="4" distmax="4">stateset 5;</rule>
+<rule pat="chunked|0d 0a|" state="5" distmax="3">stateset 6;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

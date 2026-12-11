@@ -1,0 +1,33 @@
+<!--
+rule_name: "Dahua  IPC 授权问题漏洞（CVE-2021-33045）"
+author: "wr"
+date: "2026-05-13"
+confidence: "5/5"
+poc: "https://rss.biu.life/ti/CVE-2021-33045%3A%20Dahua%20IPC%2FVTH%2FVTO%20-%20Authentication%20Bypass"
+requirements: "2026-KEV常规增补"
+cvelist: "CVE-2021-33045"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r5 0;</rule>
+<rule pat="/RPC2_Login" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+!eq r5 0x11
+stateset 4;
+</rule>
+<rule pat="&quot;method&quot;" state="4">stateset 5;</rule>
+<rule pat="&quot;global.login&quot;" state="5">stateset 6;</rule>
+<rule pat="&quot;params&quot;" state="6">stateset 7;</rule>
+<rule pat="&quot;userName&quot;" state="7">stateset 8;</rule>
+<rule pat="&quot;admin&quot;" state="8">stateset 9;</rule>
+<rule pat="&quot;ipAddr&quot;" state="9">stateset 10;</rule>
+<rule pat="&quot;127.0.0.1&quot;" state="10">stateset 11;</rule>
+<rule pat="&quot;loginType&quot;" state="11">stateset 12;</rule>
+<rule pat="&quot;Loopback&quot;" state="12">stateset 0;drop</rule>

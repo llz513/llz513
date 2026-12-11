@@ -1,0 +1,26 @@
+<!--
+rule_name: "F5 NGINX Plus和F5 NGINX Open Source 安全漏洞(CVE-2026-9256)"
+author: "Cyx"
+date: "2026-05-28"
+confidence: "5/5"
+poc: "https://github.com/DepthFirstDisclosures/Nginx-Rift/tree/main"
+requirements: "2026高危漏洞应急增补"
+cvelist: "CVE-2026-9256"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="/" state="1" distmax="2">stateset 2;</rule>
+
+<rule pat="|252525252525252525252525252525252525252525252525252525252525252525252525|" state="2" distmin="100">stateset 3;</rule>
+
+<rule pat="|262626262626262626262626262626262626262626262626262626262626262626262626|" state="2" distmin="100">stateset 3;</rule>
+
+<rule pat="|2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b|" state="2" distmin="100">stateset 3;</rule>
+
+<rule pat="|3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d|" state="2" distmin="100">stateset 3;</rule>
+
+<rule pat="|3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f|" state="2" distmin="100">stateset 3;</rule>
+
+<rule pat="|20|HTTP/" state="3">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">drop; stateset 0;</rule>

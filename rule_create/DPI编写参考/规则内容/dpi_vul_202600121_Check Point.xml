@@ -1,0 +1,70 @@
+<!--
+rule_name: "Check Point Security Gateways 安全漏洞（CVE-2024-24919）"
+author: "wr"
+date: "2026-05-28"
+confidence: "5/5"
+poc: "https://github.com/c3rrberu5/CVE-2024-24919/tree/main"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2024-24919"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/clients/MyCRL" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule >
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule >
+<rule pat="aCSHELL" state="4">stateset 5;</rule>
+<rule pat=";/" state="5">stateset 0;drop</rule>
+<rule pat="%3b/" state="5">stateset 0;drop</rule>
+<rule pat="%253b/" state="5">stateset 0;drop</rule>
+<rule pat=";%2f" state="5">stateset 0;drop</rule>
+<rule pat="%3b%2f" state="5">stateset 0;drop</rule>
+<rule pat="%253b%252f" state="5">stateset 0;drop</rule>
+<rule pat=";/." state="5">stateset 0;drop</rule>
+<rule pat=";%2f." state="5">stateset 0;drop</rule>
+<rule pat="%3b%2f." state="5">stateset 0;drop</rule>
+<rule pat=";//" state="5">stateset 0;drop</rule>
+<rule pat=";%2f%2f" state="5">stateset 0;drop</rule>
+<rule pat="%3b%2f%2f" state="5">stateset 0;drop</rule>
+<rule pat="../" state="5">stateset 0;drop</rule>
+<rule pat="..\\" state="5">stateset 0;drop</rule>
+<rule pat=".%2e%2e%2f" state="5">stateset 0;drop</rule>
+<rule pat=".%2e%2e%5c" state="5">stateset 0;drop</rule>
+<rule pat="%2e%2e%2f" state="5">stateset 0;drop</rule>
+<rule pat="%2e%2e%5c" state="5">stateset 0;drop</rule>
+<rule pat="..%2f" state="5">stateset 0;drop</rule>
+<rule pat="..%5c" state="5">stateset 0;drop</rule>
+<rule pat="..%252f" state="5">stateset 0;drop</rule>
+<rule pat="..%255c" state="5">stateset 0;drop</rule>
+<rule pat="..%2f%2f" state="5">stateset 0;drop</rule>
+<rule pat="..%5c%5c" state="5">stateset 0;drop</rule>
+<rule pat="/." state="5">stateset 0;drop</rule>
+<rule pat="/./ " state="5">stateset 0;drop</rule>
+<rule pat="%2f%2e" state="5">stateset 0;drop</rule>
+<rule pat="%2f%2e%2f" state="5">stateset 0;drop</rule>
+<rule pat="%252f%252e%252f" state="5">stateset 0;drop</rule>
+<rule pat="/.%2f" state="5">stateset 0;drop</rule>
+<rule pat="/%2e/" state="5">stateset 0;drop</rule>
+<rule pat="/%2e%2f" state="5">stateset 0;drop</rule>
+<rule pat="/./." state="5">stateset 0;drop</rule>
+<rule pat="/././" state="5">stateset 0;drop</rule>
+<rule pat="/./" state="5">stateset 0;drop</rule>
+<rule pat="%2E%2E%2F" state="5">stateset 0;drop</rule>
+<rule pat="%252E%252E%252F" state="5">stateset 0;drop</rule>
+<rule pat="%252e%252e%252f" state="5">stateset 0;drop</rule>
+<rule pat="%c0%af%c0%af%2f" state="5">stateset 0;drop</rule>
+<rule pat="%c0%af%c0%af%2F" state="5">stateset 0;drop</rule>
+<rule pat="%ef%bc%8f%ef%bc%8f%2f" state="5">stateset 0;drop</rule>
+<rule pat="%ef%bc%8f%ef%bc%8f%2F" state="5">stateset 0;drop</rule>
+<rule pat="%2F%2E%2F" state="5">stateset 0;drop</rule>
+<rule pat="%252F%252E%252F" state="5">stateset 0;drop</rule>
+<rule pat="%c0%af%2e%c0%af" state="5">stateset 0;drop</rule>
+<rule pat="%c0%af%2E%c0%af" state="5">stateset 0;drop</rule>
+<rule pat="%ef%bc%8f%2e%ef%bc%8f" state="5">stateset 0;drop</rule>
+<rule pat="%ef%bc%8f%2E%ef%bc%8f" state="5">stateset 0;drop</rule>
+<rule pat="%3B%2F" state="5">stateset 0;drop</rule>
+<rule pat="%253B%252F" state="5">stateset 0;drop</rule>
+<rule pat="%25253B%25252F" state="5">stateset 0;drop</rule>
+<rule pat="%25253b%25252f" state="5">stateset 0;drop</rule>
+<rule pat="%ef%bc%8b%ef%bc%8f" state="5">stateset 0;drop</rule>
+<rule pat="%ef%bc%9b%ef%bc%8f" state="5">stateset 0;drop</rule>

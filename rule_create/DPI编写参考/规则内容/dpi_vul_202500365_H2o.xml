@@ -1,0 +1,85 @@
+<!--
+rule_name: "H2O 代码问题漏洞(CVE-2025-6507)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://xz.aliyun.com/news/19034"
+requirements: "近期高危漏洞关注"
+cvelist: "CVE-2025-6507"
+Remark: "该规则无法应对多次url编码情况，因为变种太多，规则无法全部覆盖，当前语法不支持复杂解码"
+-->
+
+<rule pat="POST">stateset 1; load r7 0</rule>
+<rule pat="/ImportSQLTable" state="1"> stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0D 0A 0D 0A|" state="3">stateset 4;</rule>
+
+<rule pat="connection_url=jdbc" state="4">stateset 5;</rule>
+<rule pat="|3A|" state="5" dist="0">stateset 6;</rule>
+<rule pat="%3A" state="5" dist="0">stateset 6;</rule>
+<rule pat="mysql" state="6" dist="0">stateset 7;</rule>
+<rule pat="://" state="7" dist="0">stateset 8;</rule>
+<rule pat="%3A%2F%2F" state="7" dist="0">stateset 8;</rule>
+
+<rule pat="?" state="8">stateset 9;</rule>
+<rule pat="%3F" state="8">stateset 9;</rule>
+
+<rule pat="|20|" state="9" dist="0">stateset 10;</rule>
+<rule pat="|0D|" state="9" dist="0">stateset 10;</rule>
+<rule pat="|0A|" state="9" dist="0">stateset 10;</rule>
+<rule pat="|09|" state="9" dist="0">stateset 10;</rule>
+<rule pat="+" state="9" dist="0">stateset 10;</rule>
+<rule pat="%20" state="9" dist="0">stateset 10;</rule>
+<rule pat="%0D" state="9" dist="0">stateset 10;</rule>
+<rule pat="%0A" state="9" dist="0">stateset 10;</rule>
+<rule pat="%09" state="9" dist="0">stateset 10;</rule>
+
+<rule pat="(" state="8" dist="0">stateset 10;</rule>
+
+<rule pat="autoDeserialize" state="10">stateset 11;</rule>
+<rule pat="%61%75%74%6f%44%65%73%65%72%69%61%6c%69%7a%65" state="10">stateset 11;</rule>
+<rule pat="%2561%2575%2574%256f%2544%2565%2573%2565%2572%2569%2561%256c%2569%257a%2565" state="10">stateset 11;</rule>
+<rule pat="%41%75%74%6f%44%65%73%65%72%69%61%6c%69%7a%65" state="10">stateset 11;</rule>
+<rule pat="%2541%2575%2574%256f%2544%2565%2573%2565%2572%2569%2561%256c%2569%257a%2565" state="10">stateset 11;</rule>
+<rule pat="queryInterceptors" state="10">stateset 11;</rule>
+<rule pat="%2571%2575%2565%2572%2579%2549%256e%2574%2565%2572%2563%2565%2570%2574%256f%2572%2573" state="10">stateset 11;</rule>
+<rule pat="allowLoadLocalInfile" state="10">stateset 11;</rule>
+<rule pat="%61%6c%6c%6f%77%4c%6f%61%64%4c%6f%63%61%6c%49%6e%66%69%6c%65%49%6e%50%61%74%68" state="10">stateset 11;</rule>
+<rule pat="allowMultiQueries" state="10">stateset 11;</rule>
+<rule pat="allowLoadLocalInfileInPath" state="10">stateset 11;</rule>
+<rule pat="allowUrlInLocalInfile" state="10">stateset 11;</rule>
+<rule pat="allowPublicKeyRetrieval" state="10">stateset 11;</rule>
+<rule pat="init" state="10">stateset 11;</rule>
+<rule pat="script" state="10">stateset 11;</rule>
+<rule pat="shutdown" state="10">stateset 11;</rule>
+
+<rule pat="=" state="11" dist="0">
+    or r7 0x1
+    eq r7 0x11111
+        drop;
+</rule>
+<rule pat="%3D" state="11" dist="0">
+    or r7 0x1
+    eq r7 0x11111
+        drop;
+</rule>
+<rule pat="table=">
+    xor r7 0x10
+    eq r7 0x11111
+        drop;
+</rule>
+<rule pat="username=">
+    xor r7 0x100
+    eq r7 0x11111
+        drop;
+</rule>
+<rule pat="password=">
+    xor r7 0x1000
+    eq r7 0x11111
+        drop;
+</rule>
+<rule pat="fetch_mode=">
+    xor r7 0x10000
+    eq r7 0x11111
+        drop;
+</rule>

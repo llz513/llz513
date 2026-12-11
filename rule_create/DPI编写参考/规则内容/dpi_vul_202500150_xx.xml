@@ -1,0 +1,16 @@
+<!--
+rule_name: "jenkins信息泄漏漏洞(CVE-2018-1000600)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2018-1000600"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1; </rule>
+<rule pat="/securityRealm/user/admin/descriptorByName/" dist="0,5" state="1"> stateset 2;</rule>
+<rule pat="org.jenkinsci.plugins.github.config.GitHubTokenCredentialsCreator/createTokenByPassword" dist="0,3" state="2"> stateset 3;</rule>
+<rule pat="\WapiUrl=" dist="0,5" state="3"> stateset 0;drop;</rule>

@@ -1,0 +1,19 @@
+<!--
+rule_name: "Vmware Spring Framework 安全漏洞（CVE-2022-22950）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-22950"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/actuator/gateway/routes/first_route" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|" state="2">stateset 3;</rule>
+<rule pat="application/json" state="3">stateset 4;</rule>
+<rule pat="{" state="4">stateset 5;</rule>
+<rule pat="predicates" state="5">stateset 6;</rule>
+<rule pat="#{new int[" state="6">stateset 0;log;</rule>

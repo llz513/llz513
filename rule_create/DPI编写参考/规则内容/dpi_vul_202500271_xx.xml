@@ -1,0 +1,25 @@
+<!--
+rule_name: "JBoss Application Server JBossMQ JMS 反序列化漏洞（CVE-2017-7504）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2017-7504"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="jbossmq-httpil/HTTPServerILServlet" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 3;</rule>
+<rule pat="|ac ed 00 05|" state="3">stateset 4;</rule>
+<rule pat="Transformer" state="4">stateset 5;</rule>
+<rule pat="PriorityQueue" state="4">stateset 5;</rule>
+<rule pat="collections" state="4">stateset 5;</rule>
+<rule pat="BadAttributeValueExpException" state="4">stateset 5;</rule>
+<rule pat="invocation" state="4">stateset 5;</rule>
+<rule pat="TemplatesImpl " state="4">stateset 5;</rule>
+<rule pat="getRuntime" state="5">drop;</rule>
+<rule pat="exec" state="5">drop;</rule>
+<rule pat="invoke" state="5">drop;</rule>

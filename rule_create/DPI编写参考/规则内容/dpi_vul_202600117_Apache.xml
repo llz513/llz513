@@ -1,0 +1,30 @@
+<!--
+rule_name: "Apache HTTP Server 数据伪造问题漏洞（CVE-2022-31813）"
+author: "cyx"
+date: "2026-05-28"
+confidence: "5/5"
+poc: "https://github.com/yiliufeng168/CVE-2022-31813"
+requirements: "2026-xdr需求增补"
+cvelist: "CVE-2022-31813"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+
+<rule pat="/" state="1" distmax="2">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3; </rule>
+
+<rule pat="|0d 0a|Connection:" state="3">load r5 0x10; stateset 4; </rule>
+
+<rule pat="X-forwarded-for">
+    !lt r5 0x10
+        or r5 0x1;
+</rule>
+
+<rule pat="|0d 0a|" state="4">
+    eq r5 0x11
+        drop;
+    stateset 0;
+    load r5 0;
+</rule>

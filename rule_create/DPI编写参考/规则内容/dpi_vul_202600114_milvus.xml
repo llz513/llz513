@@ -1,0 +1,31 @@
+<!--
+rule_name: "milvus 访问控制错误漏洞-1（CVE-2026-26190）"
+author: "cyx"
+date: "2026-05-27"
+confidence: "5/5"
+poc: "https://github.com/milvus-io/milvus/security/advisories/GHSA-7ppg-37fh-vcr6"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-26190"
+Remark: "针对/expr接口进行检测"
+-->
+
+<rule pat="GET|20|" offset="0">
+    connection_dest_port r4;
+    eq r4 9091
+        stateset 11;
+</rule>
+<rule pat="/expr?" state="11" distmax="2">load r5 0x10;stateset 12;</rule>
+
+<rule pat="\Wauth=by-dev">
+    !lt r5 0x10
+        or r5 0x1;
+</rule>
+<rule pat="\Wcode=" state="12">stateset 13;</rule>
+<rule pat="param." state="13" distmax="5">stateset 14;</rule>
+<rule pat="rootcoord." state="13" distmax="5">stateset 14;</rule>
+<rule pat="proxy." state="13" distmax="5">stateset 14;</rule>
+
+<rule pat="|20|HTTP/" state="14">
+    eq r5 0x11
+        drop;
+</rule>

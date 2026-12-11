@@ -1,0 +1,31 @@
+<!--
+rule_name: "wr_ONLYOFFICE Document Server 路径遍历漏洞（CVE-2021-3199）"
+author: "ai开发，wr评审"
+date: "2026-10-15"
+confidence: "5/5"
+poc: "https://github.com/moehw/poc_exploits/tree/master/CVE-2021-3199"
+requirements: "2026-KEV漏洞常规增补"
+cvelist: "CVE-2021-3199"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/upload/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="ENCRYPTED;" state="4">stateset 5;</rule>
+<rule pat="/../" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="|2e 2e 2f|" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="..|5C|" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e%2e%2f" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat=".%2e%2f" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e.%2f" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="..%2f" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="%2e%2e%5c" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="..%5c" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="%252e%252e%252f" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="..%252f" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="%252e%252e%255c" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="..%255c" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="|2E 2E|%c0%af" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="|2E 2E|%c1%1c" state="5" distmax="256">drop; stateset 0;</rule>

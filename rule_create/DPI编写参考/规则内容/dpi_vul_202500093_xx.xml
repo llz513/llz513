@@ -1,0 +1,21 @@
+<!--
+rule_name: "同享人力资源管理系统TXEHR V15 hdlUploadFile.ashx文件上传漏洞(SDVD-2024-0070)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0070"
+Remark: "无"
+-->
+
+
+<rule pat="/MobileService/Web/Handler/hdlUploadFile.ashx">stateset 1;</rule>
+<rule pat="puser=" state="1">stateset 2;</rule>
+<rule pat="../" state="2" dist="0,10">stateset 3;</rule>
+<rule pat="form-data|3b|" state="3">stateset 4;</rule>
+<rule pat="name=|22|Filedata|22 3b|" state="4">stateset 5;</rule>
+<rule pat="filename=" state="5">stateset 6;</rule>
+<rule pat=".aspx" state="6">stateset 0;drop;</rule>
+<rule pat=".asp" state="6">stateset 0;drop;</rule>
+<rule pat=".txt" state="6">stateset 0;drop;</rule>

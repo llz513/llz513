@@ -1,0 +1,28 @@
+<!--
+rule_name: "aiter 代码问题漏洞（CVE-2026-49121）"
+author: "cyx"
+date: "2026-06-16"
+confidence: "3/5"
+poc: "https://github.com/ROCm/aiter/issues/3076"
+requirements: "2026-应急团队高危漏洞增补"
+cvelist: "CVE-2026-49121"
+Remark: ""
+-->
+
+
+<rule pat="|80 03|">stateset 11;</rule>
+<rule pat="|80 04|">stateset 21;</rule>
+<rule pat="|80 05|">stateset 31;</rule>
+<rule pat="|8C|" dist="9" state="21">stateset 22;</rule>
+<rule pat="|94 8C|" state="22">stateset 2;</rule>
+<rule pat="|0A|" state="11">stateset 2;</rule>
+<rule pat="system" state="2">stateset 3;</rule>
+<rule pat="Popen" state="2">stateset 3;</rule>
+<rule pat="getoutput" state="2">stateset 3;</rule>
+<rule pat="call" state="2">stateset 3;</rule>
+<rule pat="eval" state="2">stateset 3;</rule>
+<rule pat="exec" state="2">stateset 3;</rule>
+<rule pat="file" state="2">stateset 3;</rule>
+<rule pat="open" state="2">stateset 3;</rule>
+<rule pat="|94 8C|" state="3">drop; stateset 0;</rule>
+<rule pat="|00 00 00|" state="3">drop; stateset 0;</rule>

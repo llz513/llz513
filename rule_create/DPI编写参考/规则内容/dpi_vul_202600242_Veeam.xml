@@ -1,0 +1,29 @@
+<!--
+rule_name: "Veeam Backup Enterprise Manager 安全漏洞（CVE-2024-29849）"
+author: "cyx"
+date: "2026-08-19"
+confidence: "5/5"
+poc: "https://github.com/sinsinology/CVE-2024-29849"
+requirements: "2026-勒索漏洞增补"
+cvelist: "CVE-2024-29849"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/api/sessionMngr/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|Content-Type:" state="3">stateset 4;</rule>
+<rule pat="application/json" state="4" distmax="5">stateset 5;</rule>
+
+<rule pat="|0d 0a|{" state="5">stateset 6; load r5 0x100;</rule>
+<rule pat="\WVMwareSSOToken\W" state="6" distmax="5">
+    eq r5 0x100
+        setdrop;
+</rule>
+
+<rule pat="TenantCredentials">
+    eq r5 0x100
+        clrdrop;
+	load r5 0;
+</rule>

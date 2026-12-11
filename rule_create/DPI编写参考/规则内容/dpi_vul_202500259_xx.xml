@@ -1,0 +1,27 @@
+<!--
+rule_name: "用友NC BeanShell存在命令执行漏洞（CNVD-2021-30167）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CNVD-2021-30167"
+Remark: "无"
+-->
+
+
+<rule pat="POST">load r7 10; stateset 1;</rule>
+<rule pat="/servlet/~ic/bsh.servlet.BshServlet" state="1">stateset 2</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3</rule>
+<rule pat="bsh.script=exec" state="3">
+    eq r7 10
+        setdrop;
+</rule>
+<rule pat="Cookie">
+    add r7 1;
+    clrdrop;
+</rule>
+<rule pat="Authorization">
+    add r7 1;
+    clrdrop;
+</rule>

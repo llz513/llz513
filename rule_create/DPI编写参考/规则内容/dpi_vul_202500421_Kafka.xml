@@ -1,0 +1,42 @@
+<!--
+rule_name: "Apache Kafka Connect任意文件读取漏洞(CVE-2025-27817)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/Threekiii/Awesome-POC/blob/master/%E4%B8%AD%E9%97%B4%E4%BB%B6%E6%BC%8F%E6%B4%9E/Apache%20Kafka%20Clients%20%E4%BB%BB%E6%84%8F%E6%96%87%E4%BB%B6%E8%AF%BB%E5%8F%96%E4%B8%8ESSRF%20%E6%BC%8F%E6%B4%9E%20CVE-2025-27817.md"
+requirements: "26年ns覆盖增补"
+cvelist: "CVE-2025-27817"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r4 0x0;</rule>
+<rule pat="/druid/indexer/v1/sampler" state="1">stateset 2;</rule>
+<rule pat="?for=connect" state="2">stateset 3;</rule>
+<rule pat="&amp;for=connect" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+
+<rule pat="application/json" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">or r4 0x1000</rule>
+
+<rule pat="&quot;ioConfig">
+    !lt r4 0x1000
+        xor r4 0x0001
+    eq r4 0x1111
+        drop;
+</rule>
+
+<rule pat="&quot;sasl.mechanism">stateset 11;</rule>
+<rule pat="&quot;OAUTHBEARER" state="11">
+    !lt r4 0x1000
+        xor r4 0x0010
+    eq r4 0x1111
+        drop;
+</rule>
+
+<rule pat="&quot;sasl.oauthbearer.token.endpoint.url">stateset 21;</rule>
+<rule pat="&quot;file://" state="21" distmax="5">
+    !lt r4 0x1000
+        xor r4 0x0100
+    eq r4 0x1111
+        drop;
+</rule>

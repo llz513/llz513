@@ -1,0 +1,19 @@
+<!--
+rule_name: "Gitlab CI Lint API未授权 SSRF漏洞(CVE-2021-22214)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-22214"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="|0d 0a 0d 0a|" state="1">stateset 2;</rule>
+<rule pat="include_merged_yaml" state="2">stateset 3;</rule>
+<rule pat="true" state="3" distmax="5">stateset 4;</rule>
+<rule pat="remote|3a|" state="4">stateset 5;</rule>
+<rule pat="https" state="5">stateset 0;log;</rule>
+<rule pat="http" state="5">stateset 0;log;</rule>

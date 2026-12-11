@@ -1,0 +1,29 @@
+<!--
+rule_name: "Zimbra Collaboration Suite Content-Location 持久型跨站脚本漏洞（CVE-2018-6882）"
+author: "cyx"
+date: "2026-09-16"
+confidence: "5/5"
+poc: "https://gist.github.com/ozzi-/7e4c2b20213f384e62b0caff8414bf5b"
+requirements: "2026-KEV勒索漏洞增补"
+cvelist: "CVE-2018-6882"
+Remark: ""
+-->
+
+<rule pat="|0d 0a|From|3a|">stateset 1; </rule>
+<rule pat="|0d 0a|To|3a|" state="1">stateset 2; </rule>
+<rule pat="|0d 0a|Subject|3a|" state="2">stateset 3; </rule>
+<rule pat="|0d 0a|Content-Location:" state="3">stateset 4; </rule>
+
+<rule pat="|27 3e|" state="4" distmax="512">stateset 5; </rule>
+
+<rule pat="|3c|img" state="5" distmax="256">stateset 11;</rule>
+<rule pat="onerror=" state="11" distmax="256">drop; stateset 0;</rule>
+<rule pat="|0d 0a|" state="11">stateset 0;</rule>
+
+<rule pat="|3c|svg" state="5" distmax="256">stateset 21;</rule>
+<rule pat="onload=" state="21" distmax="256">drop; stateset 0;</rule>
+<rule pat="|0d 0a|" state="21">stateset 0;</rule>
+
+<rule pat="|3c|script" state="5" distmax="256">drop; stateset 0;</rule>
+<rule pat="|0d 0a|" state="5">stateset 0;</rule>
+

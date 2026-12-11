@@ -1,0 +1,49 @@
+<!--
+rule_name: "wr_Bytedance TARS授权问题漏洞（CVE-2026-81735）"
+author: "wr"
+date: "2026-09-10"
+confidence: "5/5"
+poc: "https://github.com/bytedance/UI-TARS-desktop/commit/c2ad42e3eb9b27830db41a3e6f51ca7179d9b168"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-81735"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; load r5 0; </rule>
+<rule pat="/mcp|20|" state="1">stateset 2;</rule>
+<rule pat="/mcp?" state="1">stateset 2;</rule>
+<rule pat="/mcp/" state="1">stateset 2;</rule>
+<rule pat="/message?sessionId=" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+!eq r5 0x11
+stateset 4;
+</rule>
+<rule pat="tools/call" state="4">stateset 5;</rule>
+<rule pat="tools|5c|/call" state="4">stateset 5;</rule>
+<rule pat="tools\\/call" state="4">stateset 5;</rule>
+<rule pat="run_command" state="5">stateset 0; drop</rule>
+<rule pat="execute_command" state="5">stateset 0; drop</rule>
+<rule pat="run_script" state="5">stateset 0; drop</rule>
+<rule pat="run_command" state="4">stateset 6;</rule>
+<rule pat="execute_command" state="4">stateset 6;</rule>
+<rule pat="run_script" state="4">stateset 6;</rule>
+<rule pat="tools/call" state="6">stateset 0; drop</rule>
+<rule pat="write_file" state="5">stateset 7;</rule>
+<rule pat="read_file" state="5">stateset 7;</rule>
+<rule pat="write_file" state="5">stateset 7;</rule>
+<rule pat="read_file" state="5">stateset 7;</rule>
+<rule pat="authorized_keys" state="7">stateset 0; drop</rule>
+<rule pat=".ssh/" state="7">stateset 0; drop</rule>
+<rule pat="passwd" state="7">stateset 0; drop</rule>
+<rule pat="shadow" state="7">stateset 0; drop</rule>
+<rule pat="crontab" state="7">stateset 0; drop</rule>
+<rule pat="../" state="7">stateset 0; drop</rule>
+<rule pat="..%2f" state="7">stateset 0; drop</rule>
+<rule pat="..|5c|" state="7">stateset 0; drop</rule>

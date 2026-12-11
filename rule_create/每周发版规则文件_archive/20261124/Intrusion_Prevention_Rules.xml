@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Export type="PayloadFilter2" date="2026-11-24 13:26" version="20.0.1875" productType="DSM">
+  <PayloadFilter2s>
+    <PayloadFilter2 id="1">
+      <TBUID>f79d1ed2-b947-58f0-98fd-dc703f78db12</TBUID>
+      <Identifier>4000866</Identifier>
+      <Version>0</Version>
+      <Name>MONAI Label Path Traversal Remote Code Execution Vulnerability (CVE-2026-133968)</Name>
+      <Description>MONAI Label (Python package monailabel) before 0.8.6 allows relative path traversal (CWE-24) in the image parameter of the PUT /datastore/image endpoint. The unauthenticated client-supplied image id is used directly as the destination file name in LocalDatastore.add_image() without basename/realpath confinement, so the uploaded file can be written anywhere the service account can write, including the loaded application directory (e.g. app/main.py) and Python site-packages. A follow-up POST /reload plus a request that re-executes the application makes the server import the attacker controlled file, resulting in remote code execution with the privileges of the MONAI Label service. The same root cause also affects the tag parameter of PUT /datastore/label. Actively exploited in the wild (CISA KEV 2026-11-23). Fixed in monailabel 0.8.6.</Description>
+      <Priority>2</Priority>
+      <ConnectionTypeID>533</ConnectionTypeID>
+      <ScheduleID isNull="true"/>
+      <DisableLog>false</DisableLog>
+      <LogPacketDrop>true</LogPacketDrop>
+      <LogPacketModify>true</LogPacketModify>
+      <IncludePacketData>false</IncludePacketData>
+      <RuleXML/>
+      <Severity>1</Severity>
+      <Issued>1795498011381</Issued>
+      <Mode>1</Mode>
+      <MinimumAgentVersion/>
+      <UserEdited>true</UserEdited>
+      <LogFirstPduTimeout>300</LogFirstPduTimeout>
+      <RequiresConfiguration>false</RequiresConfiguration>
+      <RequiresTBUIDs/>
+      <CVECache>CVE-2026-133968</CVECache>
+      <Alert>false</Alert>
+      <DependedOn>false</DependedOn>
+      <RecommendationsMode>-1</RecommendationsMode>
+      <CvssScore>9.80</CvssScore>
+      <RuleXMLCLOB>PHJ1bGUgcGF0PSJQVVR8MjB8IiBvZmZzZXQ9IjAiPnN0YXRlc2V0IDE7PC9ydWxlPg0KPHJ1bGUgcGF0PSJ8MGQgMGF8UFVUfDIwfCI+c3RhdGVzZXQgMTs8L3J1bGU+DQo8cnVsZSBwYXQ9ImRhdGFzdG9yZSIgc3RhdGU9IjEiPnN0YXRlc2V0IDI7PC9ydWxlPg0KPHJ1bGUgcGF0PSJ8MjB8SFRUUC8iIHN0YXRlPSIxIj5zdGF0ZXNldCAwOzwvcnVsZT4NCjxydWxlIHBhdD0ifDIwfEhUVFAvIiBzdGF0ZT0iMiI+c3RhdGVzZXQgMDs8L3J1bGU+DQo8cnVsZSBwYXQ9InwyRiAyRSAyRSAyRnwiIHN0YXRlPSIyIj5kcm9wOyBzdGF0ZXNldCAwOzwvcnVsZT4NCjxydWxlIHBhdD0ifDI1IDMyIDQ2IDJFIDJFIDJGfCIgc3RhdGU9IjIiPmRyb3A7IHN0YXRlc2V0IDA7PC9ydWxlPg0KPHJ1bGUgcGF0PSJ8MkYgMkUgMkUgMjUgMzIgNDZ8IiBzdGF0ZT0iMiI+ZHJvcDsgc3RhdGVzZXQgMDs8L3J1bGU+DQo8cnVsZSBwYXQ9InwyNSAzMiA0NiAyRSAyRSAyNSAzMiA0NnwiIHN0YXRlPSIyIj5kcm9wOyBzdGF0ZXNldCAwOzwvcnVsZT4NCjxydWxlIHBhdD0iaW1hZ2V8M2QgMkUgMkUgMkZ8IiBzdGF0ZT0iMiI+ZHJvcDsgc3RhdGVzZXQgMDs8L3J1bGU+DQo8cnVsZSBwYXQ9ImltYWdlfDNkIDJFIDJFIDI1IDMyIDQ2fCIgc3RhdGU9IjIiPmRyb3A7IHN0YXRlc2V0IDA7PC9ydWxlPg0KPHJ1bGUgcGF0PSJpbWFnZXwzZCAyRSAyRSA1Q3wiIHN0YXRlPSIyIj5kcm9wOyBzdGF0ZXNldCAwOzwvcnVsZT4NCjxydWxlIHBhdD0iaW1hZ2V8M2QgMkUgMkUgMjUgMzUgNDN8IiBzdGF0ZT0iMiI+ZHJvcDsgc3RhdGVzZXQgMDs8L3J1bGU+DQo8cnVsZSBwYXQ9ImltYWdlfDNkIDI1IDMyIDQ1IDI1IDMyIDQ1IDI1IDMyIDQ2fCIgc3RhdGU9IjIiPmRyb3A7IHN0YXRlc2V0IDA7PC9ydWxlPg0KPHJ1bGUgcGF0PSJpbWFnZXwzZCAyRnwiIHN0YXRlPSIyIj5kcm9wOyBzdGF0ZXNldCAwOzwvcnVsZT4NCjxydWxlIHBhdD0iaW1hZ2V8M2QgMjUgMzIgNDZ8IiBzdGF0ZT0iMiI+ZHJvcDsgc3RhdGVzZXQgMDs8L3J1bGU+DQo8cnVsZSBwYXQ9ImltYWdlfDNkIDVDfCIgc3RhdGU9IjIiPmRyb3A7IHN0YXRlc2V0IDA7PC9ydWxlPg0KPHJ1bGUgcGF0PSJpbWFnZXwzZCAyNSAzNSA0M3wiIHN0YXRlPSIyIj5kcm9wOyBzdGF0ZXNldCAwOzwvcnVsZT4NCjxydWxlIHBhdD0idGFnfDNkIDJFIDJFIDJGfCIgc3RhdGU9IjIiPmRyb3A7IHN0YXRlc2V0IDA7PC9ydWxlPg0KPHJ1bGUgcGF0PSJ0YWd8M2QgMkUgMkUgMjUgMzIgNDZ8IiBzdGF0ZT0iMiI+ZHJvcDsgc3RhdGVzZXQgMDs8L3J1bGU+DQo8cnVsZSBwYXQ9InRhZ3wzZCAyRSAyRSA1Q3wiIHN0YXRlPSIyIj5kcm9wOyBzdGF0ZXNldCAwOzwvcnVsZT4NCjxydWxlIHBhdD0idGFnfDNkIDJFIDJFIDI1IDM1IDQzfCIgc3RhdGU9IjIiPmRyb3A7IHN0YXRlc2V0IDA7PC9ydWxlPg0KPHJ1bGUgcGF0PSJ0YWd8M2QgMjUgMzIgNDUgMjUgMzIgNDUgMjUgMzIgNDZ8IiBzdGF0ZT0iMiI+ZHJvcDsgc3RhdGVzZXQgMDs8L3J1bGU+DQo8cnVsZSBwYXQ9InRhZ3wzZCAyRnwiIHN0YXRlPSIyIj5kcm9wOyBzdGF0ZXNldCAwOzwvcnVsZT4NCjxydWxlIHBhdD0idGFnfDNkIDI1IDMyIDQ2fCIgc3RhdGU9IjIiPmRyb3A7IHN0YXRlc2V0IDA7PC9ydWxlPg0KPHJ1bGUgcGF0PSJ0YWd8M2QgNUN8IiBzdGF0ZT0iMiI+ZHJvcDsgc3RhdGVzZXQgMDs8L3J1bGU+DQo8cnVsZSBwYXQ9InRhZ3wzZCAyNSAzNSA0M3wiIHN0YXRlPSIyIj5kcm9wOyBzdGF0ZXNldCAwOzwvcnVsZT4=</RuleXMLCLOB>
+      <DebugMode>false</DebugMode>
+      <RuleContextID isNull="true"/>
+      <MSCache>https://nvd.nist.gov/vuln/detail/CVE-2026-133968</MSCache>
+      <CVECacheClob>CVE-2026-133968</CVECacheClob>
+      <ZhName>MONAI Label 路径穿越远程代码执行漏洞(CVE-2026-133968)</ZhName>
+      <ZhDescription>MONAI Label（PyPI 包 monailabel）0.8.6 之前版本在 PUT /datastore/image 端点的 image 参数存在相对路径穿越（CWE-24）。未认证客户端传入的 image 被直接当作落盘文件名，LocalDatastore.add_image() 未做 basename/realpath 边界校验，可把文件写到服务账号可写的任意位置（如应用目录 app/main.py、Python site-packages）；随后 POST /reload 与重新加载应用的请求会让服务端导入攻击者文件，实现以服务权限执行任意代码。同根因第二写点 PUT /datastore/label 的 tag 参数同样受影响。该漏洞已在野利用（CISA KEV 2026-11-23）。monailabel 0.8.6 已修复。</ZhDescription>
+      <RuleDate>2026-11-24</RuleDate>
+      <RuleRequirements>应急漏洞增补</RuleRequirements>
+    </PayloadFilter2>
+  </PayloadFilter2s>
+  <ConnectionTypes>
+    <ConnectionType id="533">
+      <TBUID>357a8086-c08d-474c-b4fc-e155ceff1385</TBUID>
+      <Name>Web Server All Port</Name>
+      <Description>所有 web 端口</Description>
+      <Direction>1</Direction>
+      <Protocol>6</Protocol>
+      <PortType>0</PortType>
+      <Ports/>
+      <PortListID isNull="true"/>
+      <IcmpType1>8</IcmpType1>
+      <IcmpType2>0</IcmpType2>
+      <Version/>
+      <Type>1</Type>
+      <UserEdited>false</UserEdited>
+      <RequiresTBUIDs/>
+      <Category/>
+      <MinimumAgentVersion/>
+      <RecommendationsMode>-1</RecommendationsMode>
+    </ConnectionType>
+  </ConnectionTypes>
+  <PortLists/>
+  <Schedules/>
+  <ConnectionTypeMetadatas/>
+  <RuleContexts/>
+</Export>

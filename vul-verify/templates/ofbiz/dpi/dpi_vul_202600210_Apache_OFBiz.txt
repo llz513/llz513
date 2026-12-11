@@ -1,0 +1,27 @@
+﻿<!--
+rule_name: "Apache OFBiz 未授权远程代码执行漏洞（CVE-2026-83542）- 载体拦截"
+author: "cyx"
+date: "2026-11-10"
+confidence: "5/5"
+poc: "本地靶机 192.168.70.132 复现"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-83542"
+Remark: "核心载体包拦截：POST 任意 /control/ 路由（editPortalPageColumnWidth 挂于 sfa/webtools/catalog/myportal/example/pricat 等多个 webapp，另有 login 路由变体），JSON body 中 mainDecoratorLocation 指向非 component:// 的外部 descriptor（file:/http:/https:）。合法业务从不以 JSON 传此键（web.xml context-param 提供，门户 GET 参数形态被 application/json 锚点排除），误报趋零。残留绕过面：JSON 键可用 \u 转义变形（如 mainDecorator\u004cocation），本条不覆盖，见备注规则文件。"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/control/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="application/json" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<!-- JSON 键（带引号精确匹配）；Java 侧属性名大小写敏感，攻击者无法变形，nocase 匹配白得健壮性 -->
+<rule pat="|22|mainDecoratorLocation|22|" state="5">stateset 6;</rule>
+
+<!-- 值必须为外部协议；合法值恒为 component://，10 字节窗口内出现 file:/http(s): 即注入 -->
+<rule pat="file|3a|" state="6" distmax="10">drop; stateset 0;</rule>
+<rule pat="file|5C|u003a" state="6" distmax="10">drop; stateset 0;</rule>
+<rule pat="http|3a|" state="6" distmax="10">drop; stateset 0;</rule>
+<rule pat="https|3a|" state="6" distmax="10">drop; stateset 0;</rule>
+<rule pat="http|5C|u003a" state="6" distmax="10">drop; stateset 0;</rule>

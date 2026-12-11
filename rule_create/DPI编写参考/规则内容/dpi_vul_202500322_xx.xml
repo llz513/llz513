@@ -1,0 +1,37 @@
+<!--
+rule_name: "427BB showthread SQL注入漏洞(sdvd-2025-11143)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: ""
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="showthread.php" state="1">stateset 2;</rule>
+<rule pat="ForumID=" state="2">stateset 3;</rule>
+<rule pat="union" state="3">stateset 4;</rule>
+<rule pat="substr" state="3">stateset 4;</rule>
+<rule pat="ascii" state="3">stateset 4;</rule>
+<rule pat="sleep" state="3">stateset 4;</rule>
+<rule pat="outfile" state="3">stateset 4;</rule>
+<rule pat="updatexml" state="3">stateset 4;</rule>
+<rule pat="extractvalue" state="3">stateset 4;</rule>
+<rule pat="concat" state="3">stateset 4;</rule>
+<rule pat="select" state="3">stateset 4;</rule>
+<rule pat="create" state="3">stateset 4;</rule>
+<rule pat="update" state="3">stateset 4;</rule>
+<rule pat="delete" state="3">stateset 4;</rule>
+<rule pat="insert" state="3">stateset 4;</rule>
+<rule pat="into" state="3">stateset 4;</rule>
+<rule pat="from" state="3">stateset 4;</rule>
+<rule pat="load" state="3">stateset 4;</rule>
+<rule pat="char" state="3">stateset 4;</rule>
+<rule pat="waitfor" state="3">stateset 4;</rule>
+<rule pat="\Wor\W" state="3">stateset 4;</rule>
+<rule pat="\Wdrop\W" state="3">stateset 4;</rule>
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">drop; stateset 0;</rule>

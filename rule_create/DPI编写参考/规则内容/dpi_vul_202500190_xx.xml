@@ -1,0 +1,19 @@
+<!--
+rule_name: "Apache Tomcat partial PUT文件上传反序列化漏洞(CVE-2025-24813)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2025-24813"
+Remark: "无"
+-->
+
+
+<rule pat="PUT">stateset 1;</rule>
+<rule pat="|0d 0a|" state="1">stateset 2;</rule>
+<rule pat="Content-Range:" state="2">stateset 3;</rule>
+<rule pat="bytes" dist="0,1" state="3">stateset 4;</rule>
+<rule pat="\d-\d" dist="0,10" state="4">stateset 5;</rule>
+<rule pat="|2f|\d" dist="0,10" state="5">stateset 6;</rule>
+<rule pat="|0d 0a 0d 0a|" state="6">stateset 0;drop;</rule>

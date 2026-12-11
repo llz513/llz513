@@ -1,0 +1,161 @@
+<!--
+rule_name: "Cisco ISE和Cisco ISE-PIC 安全漏洞（CVE-2025-20282）"
+author: "wr"
+date: "2026-06-11"
+confidence: "5/5"
+poc: "https://github.com/eggpratacurry/cve-2025-20282"
+requirements: "2026-满分漏洞 常规增补"
+cvelist: "CVE-2025-20282"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/admin/files-upload/z" state="1">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3;</rule>
+<rule pat="|50 4b|" state="3">stateset 4;</rule>
+<rule pat="apache-tomcat/webapps" state="4">stateset 5;</rule>
+<rule pat=";/" state="4">stateset 5;</rule>
+<rule pat="%3b/" state="4">stateset 5;</rule>
+<rule pat="%253b/" state="4">stateset 5;</rule>
+<rule pat=";%2f" state="4">stateset 5;</rule>
+<rule pat="%3b%2f" state="4">stateset 5;</rule>
+<rule pat="%253b%252f" state="4">stateset 5;</rule>
+<rule pat=";/." state="4">stateset 5;</rule>
+<rule pat=";%2f." state="4">stateset 5;</rule>
+<rule pat="%3b%2f." state="4">stateset 5;</rule>
+<rule pat=";//" state="4">stateset 5;</rule>
+<rule pat=";%2f%2f" state="4">stateset 5;</rule>
+<rule pat="%3b%2f%2f" state="4">stateset 5;</rule>
+<rule pat="../" state="4">stateset 5;</rule>
+<rule pat="..\\" state="4">stateset 5;</rule>
+<rule pat=".%2e%2e%2f" state="4">stateset 5;</rule>
+<rule pat=".%2e%2e%5c" state="4">stateset 5;</rule>
+<rule pat="%2e%2e%2f" state="4">stateset 5;</rule>
+<rule pat="%2e%2e%5c" state="4">stateset 5;</rule>
+<rule pat="..%2f" state="4">stateset 5;</rule>
+<rule pat="..%5c" state="4">stateset 5;</rule>
+<rule pat="..%252f" state="4">stateset 5;</rule>
+<rule pat="..%255c" state="4">stateset 5;</rule>
+<rule pat="..%2f%2f" state="4">stateset 5;</rule>
+<rule pat="..%5c%5c" state="4">stateset 5;</rule>
+<rule pat="/." state="4">stateset 5;</rule>
+<rule pat="/./ " state="4">stateset 5;</rule>
+<rule pat="%2f%2e" state="4">stateset 5;</rule>
+<rule pat="%2f%2e%2f" state="4">stateset 5;</rule>
+<rule pat="%252f%252e%252f" state="4">stateset 5;</rule>
+<rule pat="/.%2f" state="4">stateset 5;</rule>
+<rule pat="/%2e/" state="4">stateset 5;</rule>
+<rule pat="/%2e%2f" state="4">stateset 5;</rule>
+<rule pat="/./." state="4">stateset 5;</rule>
+<rule pat="/././" state="4">stateset 5;</rule>
+<rule pat="/./" state="4">stateset 5;</rule>
+<rule pat="%252E%252E%252F" state="4">stateset 5;</rule>
+<rule pat="%c0%af%c0%af%2f" state="4">stateset 5;</rule>
+<rule pat="%ef%bc%8f%ef%bc%8f%2f" state="4">stateset 5;</rule>
+<rule pat="%c0%af%2e%c0%af" state="4">stateset 5;</rule>
+<rule pat="%ef%bc%8f%2e%ef%bc%8f" state="4">stateset 5;</rule>
+<rule pat="%25253B%25252F" state="4">stateset 5;</rule>
+<rule pat="%ef%bc%8b%ef%bc%8f" state="4">stateset 5;</rule>
+<rule pat="%ef%bc%9b%ef%bc%8f" state="4">stateset 5;</rule>
+<rule pat="%25%2532%2565%25%2532%2565/" state="4">stateset 5;</rule>
+<rule pat=".%25%2532%2565/" state="4">stateset 5;</rule>
+<rule pat="%25%32%65%25%32%65%25%32%66" state="4">stateset 5;</rule>
+<rule pat="%25%32%65%25%32%65%/" state="4">stateset 5;</rule>
+<rule pat="%%32%65%%32%65%%32%66" state="4">stateset 5;</rule>
+<rule pat="%%32%65%%32%65/" state="4">stateset 5;</rule>
+<rule pat=".%%32%65%%32%66" state="4">stateset 5;</rule>
+<rule pat=".%%32%65/" state="4">stateset 5;</rule>
+<rule pat="%%32%65.%%32%66" state="4">stateset 5;</rule>
+<rule pat="%%32%65./" state="4">stateset 5;</rule>
+<rule pat=".%2%65%%32%66" state="4">stateset 5;</rule>
+<rule pat=".%2%65/" state="4">stateset 5;</rule>
+<rule pat="%2%65.%%32%66" state="4">stateset 5;</rule>
+<rule pat="%2%65./" state="4">stateset 5;</rule>
+<rule pat=".%%32e%%32%66" state="4">stateset 5;</rule>
+<rule pat=".%%32e/" state="4">stateset 5;</rule>
+<rule pat="%%32e.%%32%66" state="4">stateset 5;</rule>
+<rule pat="%%32e./" state="4">stateset 5;</rule>
+<rule pat="|2E 2E 2F|" state="4">stateset 5;</rule>
+<rule pat="|2E 2E 5C|" state="4">stateset 5;</rule>
+<rule pat="|2e 2e|%2f" state="4">stateset 5;</rule>
+<rule pat="|2e 2e|%252f" state="4">stateset 5;</rule>
+<rule pat="|2E|%2e|2F|" state="4">stateset 5;</rule>
+<rule pat="|2E|%2e%2f" state="4">stateset 5;</rule>
+<rule pat="|2E|%2e%252f" state="4">stateset 5;</rule>
+<rule pat="|2E|%252e|2F|" state="4">stateset 5;</rule>
+<rule pat="|2E|%252e%2f" state="4">stateset 5;</rule>
+<rule pat="|2E|%252e%252f" state="4">stateset 5;</rule>
+<rule pat="%2e|2E 2F|" state="4">stateset 5;</rule>
+<rule pat="%2e|2E|%2f" state="4">stateset 5;</rule>
+<rule pat="%2e|2E|%252f" state="4">stateset 5;</rule>
+<rule pat="%2e%2e|2F|" state="4">stateset 5;</rule>
+<rule pat="%2e%2e%252f" state="4">stateset 5;</rule>
+<rule pat="%2e%252e|2F|" state="4">stateset 5;</rule>
+<rule pat="%2e%252e%2f" state="4">stateset 5;</rule>
+<rule pat="%2e%252e%252f" state="4">stateset 5;</rule>
+<rule pat="%252e|2E 2F|" state="4">stateset 5;</rule>
+<rule pat="%252e|2E|%2f" state="4">stateset 5;</rule>
+<rule pat="%252e|2E|%252f" state="4">stateset 5;</rule>
+<rule pat="%252e%2e|2F|" state="4">stateset 5;</rule>
+<rule pat="%252e%2e%2f" state="4">stateset 5;</rule>
+<rule pat="%252e%2e%252f" state="4">stateset 5;</rule>
+<rule pat="%252e%252e|2F|" state="4">stateset 5;</rule>
+<rule pat="%252e%252e%2f" state="4">stateset 5;</rule>
+<rule pat="|2e 2e|%5c" state="4">stateset 5;</rule>
+<rule pat="|2e 2e|%255c" state="4">stateset 5;</rule>
+<rule pat="|2E|%2e|5C|" state="4">stateset 5;</rule>
+<rule pat="|2E|%2e%5c" state="4">stateset 5;</rule>
+<rule pat="|2E|%2e%255c" state="4">stateset 5;</rule>
+<rule pat="|2E|%252e|5C|" state="4">stateset 5;</rule>
+<rule pat="|2E|%252e%5c" state="4">stateset 5;</rule>
+<rule pat="|2E|%252e%255c" state="4">stateset 5;</rule>
+<rule pat="%2e|2E 5C|" state="4">stateset 5;</rule>
+<rule pat="%2e|2E|%5c" state="4">stateset 5;</rule>
+<rule pat="%2e|2E|%255c" state="4">stateset 5;</rule>
+<rule pat="%2e%2e|5C|" state="4">stateset 5;</rule>
+<rule pat="%2e%2e%255c" state="4">stateset 5;</rule>
+<rule pat="%2e%252e|5C|" state="4">stateset 5;</rule>
+<rule pat="%2e%252e%5c" state="4">stateset 5;</rule>
+<rule pat="%2e%252e%255c" state="4">stateset 5;</rule>
+<rule pat="%252e|2E 5C|" state="4">stateset 5;</rule>
+<rule pat="%252e|2E|%5c" state="4">stateset 5;</rule>
+<rule pat="%252e|2E|%255c" state="4">stateset 5;</rule>
+<rule pat="%252e%2e|5C|" state="4">stateset 5;</rule>
+<rule pat="%252e%2e%5c" state="4">stateset 5;</rule>
+<rule pat="%252e%2e%255c" state="4">stateset 5;</rule>
+<rule pat="%252e%252e|5C|" state="4">stateset 5;</rule>
+<rule pat="%252e%252e%5c" state="4">stateset 5;</rule>
+<rule pat="%252e%252e%255c" state="4">stateset 5;</rule>
+<rule pat="|2e 2e|%c0%af" state="4">stateset 5;</rule>
+<rule pat="|2e 2e|%c1%1c" state="4">stateset 5;</rule>
+<rule pat="|2E|%2e%c0%af" state="4">stateset 5;</rule>
+<rule pat="|2E|%2e%c1%1c" state="4">stateset 5;</rule>
+<rule pat="%2e|2E|%c0%af" state="4">stateset 5;</rule>
+<rule pat="%2e|2E|%c1%1c" state="4">stateset 5;</rule>
+<rule pat="%2e%2e%c0%af" state="4">stateset 5;</rule>
+<rule pat="%2e%2e%c1%1c" state="4">stateset 5;</rule>
+<rule pat=".jsp" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".jspx" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".war" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".asa" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".ascx" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".ashx" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".asmx" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".asp" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".aspx" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".axd" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".browser" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".cdx" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".cer" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".cshtml" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".hta" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".inc" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".js" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".jspf" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".jsv" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".jsw" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".master" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".phar" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".php" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".phtml" state="5" distmax="150">stateset 0;drop;</rule>
+<rule pat=".vbhtml" state="5" distmax="150">stateset 0;drop;</rule>

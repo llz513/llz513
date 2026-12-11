@@ -1,0 +1,19 @@
+<!--
+rule_name: "OpenMetadata代码执行漏洞(CVE-2024-28255)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2024-28255"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="users/login/events/subscriptions/validation/condition/" state="1">stateset 2;drop;</rule>
+<rule pat="getRuntime"  state="2">stateset 3</rule>
+<rule pat="ProcessBuilder" state="2">stateset 3</rule>
+<rule pat="ProcessImpl" state="2">stateset 3</rule>
+<rule pat="T\x28java" state="2">stateset 3</rule>
+<rule pat="|0d 0a|Host" state="3">log;</rule>

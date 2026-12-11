@@ -1,0 +1,65 @@
+<!--
+rule_name: "Gotenberg 参数注入漏洞（CVE-2026-40281）"
+author: "wr"
+date: "2026-06-17"
+confidence: "5/5"
+poc: "https://cveo.tech/en/blog/gotenberg-cve-2026-40281-pdf-rce-metadata-en"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-40281"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/forms/" state="1">stateset 2;</rule>
+<rule pat="name=&quot;metadata&quot;" state="2">stateset 3;</rule>
+<rule pat="|3b|" state="3">stateset 4;</rule>
+<rule pat="|7c|" state="3">stateset 4;</rule>
+<rule pat="|60|" state="3">stateset 4;</rule>
+<rule pat="|24 28|" state="3">stateset 4;</rule>
+<rule pat="|26 26|" state="3">stateset 4;</rule>
+<rule pat="touch" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="ping" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="wget" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="bash" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="sh\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="/usr/bin" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="/bin" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="chmod" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="nc\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="base64" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="mkfifo" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="telnet" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="\Aid\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="whoami" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="echo" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="dir" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="curl" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="uname" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="sleep" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="netcat" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="nslookup" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="chown" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="python" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="perl" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="ruby" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="php" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="node" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="ip\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="hostname" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="pwd" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="cat\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="less\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="more\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="head\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="tail\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="grep" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="find" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="ls\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="dir\W" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="printf" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="/etc/passwd" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="/etc/shadow" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="exec" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="eval" state="4" distmax="200">stateset 0;drop;</rule>
+<rule pat="system" state="4" distmax="200">stateset 0;drop;</rule>

@@ -1,0 +1,25 @@
+<!--
+rule_name: "通达OA任意文件上传和文件包含漏洞导致RCE(SDVD-2020-0317)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2020-0317"
+Remark: "无"
+-->
+
+
+<!-- TEMPLATE_START_END_PATTERNS -->
+<rule pat="hmrao|2e|php">stateset 1</rule>
+<rule pat="appsave|26|appid|3d|" state="1">pg</rule>
+<rule pat="|29 3b|" state="1">pg</rule>
+<rule pat="|25 32 39 25 33 62|" state="1">pg</rule>
+<rule pat="|29 25 33 62|" state="1">pg</rule>
+<rule pat="|25 32 39 3b|" state="1">pg</rule>
+<rule pat="HTTP" state="1">
+pgany;
+drop;
+stateset 0;
+pgreset;
+</rule>

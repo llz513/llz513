@@ -1,0 +1,19 @@
+<!--
+rule_name: "泛微e-cology OA系统远程代码执行漏洞(CNVD-2019-32204)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CNVD-2019-32204"
+Remark: "无"
+-->
+
+
+<uri pat="|2f|bsh|2e|servlet|2e|BshServlet"> stateset 1;</uri>
+<uriquery pat="bsh|2e|script|3d|" state="1"> stateset 2; </uriquery>
+<uriquery pat="exec" state="2">drop "CNVD-2019-32204_1"; </uriquery>
+<uriquery pat="|26|bsh|2e|servlet|2e|output|3d|raw" state="2">
+drop "CNVD-2019-32204_2";
+stateset 0;
+</uriquery>

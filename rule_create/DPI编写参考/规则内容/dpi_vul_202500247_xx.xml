@@ -1,0 +1,30 @@
+<!--
+rule_name: "Apache Solr敏感信息泄露漏洞(CVE-2021-44548)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-44548"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> load r7 10; stateset 1;</rule>
+<rule pat="/solr/" state="1">stateset 2;</rule>
+<rule pat="/dataimport" state="2">stateset 3;</rule>
+<rule pat="command=" state="3">pg;</rule>
+<rule pat="wt=json" state="3">pg;</rule>
+<rule pat="|0d 0a|" state="3">
+    pgall;
+    setdrop;
+</rule>
+<rule pat="Authorization">
+    clrdrop;
+</rule>
+<rule pat="Cookie">
+    clrdrop;
+</rule>
+<rule pat="token=">
+    clrdrop;
+</rule>

@@ -1,0 +1,45 @@
+<!--
+rule_name: "Masa CMS SQL注入漏洞(CVE-2024-32640)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://projectdiscovery.io/blog/hacking-apple-with-sql-injection"
+requirements: "对齐应急漏洞增补规则"
+cvelist: "CVE-2024-32640"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="?method=processAsyncObject" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="application/x-www-form-urlencoded" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="object=" state="5">stateset 6;</rule>
+<rule pat="contenthistid=" state="6">stateset 7;</rule>
+
+<rule pat="union" state="7">stateset 0;drop;</rule>
+<rule pat="substr" state="7">stateset 0;drop;</rule>
+<rule pat="ascii" state="7">stateset 0;drop;</rule>
+<rule pat="sleep" state="7">stateset 0;drop;</rule>
+<rule pat="outfile" state="7">stateset 0;drop;</rule>
+<rule pat="updatexml" state="7">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="7">stateset 0;drop;</rule>
+<rule pat="rand" state="7">stateset 0;drop;</rule>
+<rule pat="concat" state="7">stateset 0;drop;</rule>
+<rule pat="select" state="7">stateset 0;drop;</rule>
+<rule pat="create" state="7">stateset 0;drop;</rule>
+<rule pat="update" state="7">stateset 0;drop;</rule>
+<rule pat="delete" state="7">stateset 0;drop;</rule>
+<rule pat="insert" state="7">stateset 0;drop;</rule>
+<rule pat="into" state="7">stateset 0;drop;</rule>
+<rule pat="from" state="7">stateset 0;drop;</rule>
+<rule pat="and" state="7">stateset 0;drop;</rule>
+<rule pat="load" state="7">stateset 0;drop;</rule>
+<rule pat="char" state="7">stateset 0;drop;</rule>
+<rule pat="waitfor" state="7">stateset 0;drop;</rule>
+<rule pat="md5" state="7">stateset 0;drop;</rule>
+<rule pat="xp_" state="7">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="7">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="7">stateset 0;drop;</rule>

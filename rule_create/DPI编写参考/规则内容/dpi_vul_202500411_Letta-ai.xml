@@ -1,0 +1,69 @@
+<!--
+rule_name: "Letta-ai letta 代码注入漏洞(CVE-2025-51482)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/Kai-One001/Letta-CVE-2025-51482-RCE"
+requirements: "近期高危漏洞应急增补"
+cvelist: "CVE-2025-51482"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/v1/tools/run" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="application/json" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="{" state="5">stateset 6;</rule>
+<rule pat="&quot;source_code&quot;" state="6">stateset 7;</rule>
+<rule pat="&apos;source_code&apos;" state="6">stateset 7;</rule>
+
+<rule pat="__import__(" state="7">drop; stateset 0;</rule>
+<rule pat="_pickle.loads" state="7">drop; stateset 0;</rule>
+<rule pat="builtins.__dict__" state="7">drop; stateset 0;</rule>
+<rule pat="chmod(" state="7">drop; stateset 0;</rule>
+<rule pat="code(" state="7">drop; stateset 0;</rule>
+<rule pat="commands.getoutput" state="7">drop; stateset 0;</rule>
+<rule pat="commands.getstatusoutput" state="7">drop; stateset 0;</rule>
+<rule pat="compile(" state="7">drop; stateset 0;</rule>
+<rule pat="cPickle.loads" state="7">drop; stateset 0;</rule>
+<rule pat="eval(" state="7">drop; stateset 0;</rule>
+<rule pat="exec(" state="7">drop; stateset 0;</rule>
+<rule pat="file(" state="7">drop; stateset 0;</rule>
+<rule pat="ftplib" state="7">drop; stateset 0;</rule>
+<rule pat="func_globals" state="7">drop; stateset 0;</rule>
+<rule pat="getattr(" state="7">drop; stateset 0;</rule>
+<rule pat="http.client" state="7">drop; stateset 0;</rule>
+<rule pat="httplib" state="7">drop; stateset 0;</rule>
+<rule pat="importlib.__import__" state="7">drop; stateset 0;</rule>
+<rule pat="importlib.import_module('os')" state="7">drop; stateset 0;</rule>
+<rule pat="jsonpickle.decode" state="7">drop; stateset 0;</rule>
+<rule pat="marshal.loads" state="7">drop; stateset 0;</rule>
+<rule pat="open(" state="7">drop; stateset 0;</rule>
+<rule pat="os.chmod" state="7">drop; stateset 0;</rule>
+<rule pat="os.exec*" state="7">drop; stateset 0;</rule>
+<rule pat="os.fork" state="7">drop; stateset 0;</rule>
+<rule pat="os.popen" state="7">drop; stateset 0;</rule>
+<rule pat="os.rename" state="7">drop; stateset 0;</rule>
+<rule pat="os.spawn*" state="7">drop; stateset 0;</rule>
+<rule pat="os.system" state="7">drop; stateset 0;</rule>
+<rule pat="paramiko.SSHClient" state="7">drop; stateset 0;</rule>
+<rule pat="pathlib.Path.write_text" state="7">drop; stateset 0;</rule>
+<rule pat="pickle.load" state="7">drop; stateset 0;</rule>
+<rule pat="pty.spawn" state="7">drop; stateset 0;</rule>
+<rule pat="pycurl.Curl" state="7">drop; stateset 0;</rule>
+<rule pat="requests.get" state="7">drop; stateset 0;</rule>
+<rule pat="shelve.open" state="7">drop; stateset 0;</rule>
+<rule pat="shutil.copy" state="7">drop; stateset 0;</rule>
+<rule pat="shutil.move" state="7">drop; stateset 0;</rule>
+<rule pat="socket.socket" state="7">drop; stateset 0;</rule>
+<rule pat="subprocess.call" state="7">drop; stateset 0;</rule>
+<rule pat="subprocess.Popen" state="7">drop; stateset 0;</rule>
+<rule pat="subprocess.run" state="7">drop; stateset 0;</rule>
+<rule pat="types.ModuleType" state="7">drop; stateset 0;</rule>
+<rule pat="urllib.urlopen" state="7">drop; stateset 0;</rule>
+<rule pat="urllib2.urlopen" state="7">drop; stateset 0;</rule>
+<rule pat="writelines(" state="7">drop; stateset 0;</rule>
+<rule pat="yaml.load(" state="7">drop; stateset 0;</rule>
+<rule pat="yaml.load(" state="7">drop; stateset 0;</rule>

@@ -1,0 +1,17 @@
+<!--
+rule_name: "wr_DedeCMS 代码注入漏洞（CVE-2021-48016）"
+author: "ai开发，wr评审"
+date: "2026-11-05"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/vulnerabilities/dedecms/dedecms-rce.yaml"
+requirements: "2026-近期高危应急增补"
+cvelist: "CVE-2021-48016"
+Remark: "无"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1;</rule>
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+<rule pat="/plus/flink.php" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="&lt;?php" state="3">drop; stateset 0;</rule>
+<rule pat="&lt;?=" state="3">drop; stateset 0;</rule>

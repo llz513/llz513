@@ -1,0 +1,65 @@
+<!--
+rule_name: "WordPress wp2shell漏洞（CVE-2026-63030/CVE-2026-60137）"
+author: "cyx,wr"
+date: "2026-07-21"
+confidence: "5/5"
+poc: "https://github.com/Icex0/wp2shell-poc"
+requirements: "2026-近期高危漏洞增补""
+cvelist: "CVE-2026-20262,CVE-2026-63030"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/wp-json/batch/v1" state="1">stateset 2;</rule>
+<rule pat="?rest_route=/batch/v1" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="|0d 0a 7b|" state="4">stateset 5;</rule>
+
+<rule pat="\Wrequests\W" state="5">stateset 6;</rule>
+<rule pat="[" state="6" distmax="5">stateset 7;</rule>
+<rule pat="\Wmethod\W" state="7">stateset 8;</rule>
+<rule pat="\WPOST\W" state="8" distmax="5">stateset 9;</rule>
+
+<rule pat="\Wrequests\W" state="9">stateset 10;</rule>
+<rule pat="[" state="10" distmax="5">stateset 11;</rule>
+<rule pat="\Wmethod\W" state="11">stateset 12;</rule>
+<rule pat="\WGET\W" state="12" distmax="50">stateset 13;</rule>
+
+<rule pat="\Wpath\W" state="13">stateset 14;</rule>
+<rule pat="/wp/v2/users" state="14">stateset 15;</rule>
+<rule pat="/wp/v2/posts" state="14">stateset 15;</rule>
+<rule pat="/wp/v2/pages" state="14">stateset 15;</rule>
+<rule pat="/wp/v2/comments" state="14">stateset 15;</rule>
+<rule pat="/wp/v2/media" state="14">stateset 15;</rule>
+<rule pat="/wp/v2/categories" state="14">stateset 15;</rule>
+<rule pat="/wp/v2/tags" state="14">stateset 15;</rule>
+<rule pat="/wp/v2/types" state="14">stateset 15;</rule>
+<rule pat="author_exclude=" state="15" distmax="100">stateset 16;</rule>
+
+<rule pat="union" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="substr" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="ascii" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="outfile" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="updatexml" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="sleep" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="rand" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="concat" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="select" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="create" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="update" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="delete" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="insert" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="into" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="from" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="and" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="load" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="char" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="waitfor" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="md5" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="xp_" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="16" distmax="10">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="16" distmax="10">stateset 0;drop;</rule>

@@ -1,0 +1,47 @@
+<!--
+rule_name: "用友U8+ 安全漏洞（CNVD-2026-06351）"
+author: "yrj"
+date: "2026-07-16"
+confidence: "5/5"
+poc: "https://mrxn.net/jswz/yonyou-business-test-imgdo-sqli.html?__cf_chl_f_tk=VKwuU5ZN5bAAPu0YmC6K2OVboTW6qkfw0IoZiY8I95Q-1783327371-1.0.1.1-ft44sR27xRv5v0QMJkvBXocNv4La0fJCCBBgq79A3Do"
+requirements: "2026-信创漏洞"
+cvelist: "CNVD-2026-06351"
+Remark: "用友网络科技股份有限公司U8+渠道管理(高级版)存在SQL注入漏洞，攻击者可利用漏洞获取数据库敏感信息。"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/business/test/check.imgdo" state="1">stateset 2;</rule>
+<rule pat="/business/test/delete.imgdo" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="union" state="4" distmax="20">stateset 5;</rule>
+<rule pat="substr" state="4" distmax="20">stateset 5;</rule>
+<rule pat="ascii" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="sleep" state="4" distmax="20">stateset 5;</rule>
+<rule pat="outfile" state="4" distmax="20">stateset 5;</rule>
+<rule pat="updatexml" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="extractvalue" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="rand" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="concat" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="select" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="create" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="update" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="delete" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="insert" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="into" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="from" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="and" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="load" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="char" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="waitfor" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="md5" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="xp_" state="4" distmax="20">stateset 5;</rule> 
+<rule pat="\Wor\W" state="4" distmax="20">stateset 5;</rule>
+<rule pat="\Wdrop\W" state="4" distmax="20">stateset 5;</rule>
+
+<rule pat="--" state="5">drop; stateset 0;</rule>
+<rule pat="'" state="5">drop; stateset 0;</rule>
+<rule pat="%27" state="5">drop; stateset 0;</rule>
+<rule pat="#" state="5">drop; stateset 0;</rule>
+<rule pat="%23" state="5">drop; stateset 0;</rule>

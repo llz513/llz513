@@ -1,0 +1,35 @@
+<!--
+rule_name: "SimpleHelp 认证绕过漏洞（CVE-2026-48558）"
+author: "wr"
+date: "2026-07-09"
+confidence: "5/5"
+poc: "https://github.com/J4ck3LSyN-Gen2/CVE-2026-48558"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-48558"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;load r5 0x0;</rule>
+<rule pat="/oidc/callback" state="1">
+or r5 0x01;
+stateset 2;
+</rule>
+<rule pat="id_token=" state="2">
+or r5 0x02;
+stateset 3;
+</rule>
+<rule pat="eyJhbGciOiJub25l" state="3">
+or r5 0x04;
+eq r5 0x07
+drop;
+</rule>
+<rule pat="eyJ0eXAiOiJKV1QiLCJhbGciOiJub25l" state="3">
+or r5 0x04;
+eq r5 0x07
+drop;
+</rule>
+<rule pat="eyJhbGciOiAibm9uZS" state="3">
+or r5 0x04;
+eq r5 0x07
+drop;
+</rule>

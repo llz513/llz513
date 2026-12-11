@@ -1,0 +1,24 @@
+<!--
+rule_name: "Redis CMSketch 堆越界写漏洞（CVE-2026-62356）"
+author: "cyx"
+date: "2026-08-21"
+confidence: "5/5"
+poc: ""
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-62356"
+Remark: "研究院内部推送"
+-->
+
+<rule pat="$7|0d 0a|RESTORE|0d 0a|" offset="4">stateset 1; </rule>
+
+# 为提高精准度，不考虑RedisBloom模块ID未来会变化。
+<rule pat="|07 81 08 C4 A4 F9 36 0F 10 00|" state="1" distmax="1000">stateset 2;</rule>
+<rule pat="|07 81 08 C4 A4 FD 36 0F 10 00|" state="1" distmax="1000">stateset 2;</rule>
+
+#整数绕过有三种情况：width导致回绕、depth导致回绕、width*depth导致回绕
+<rule pat="|02 81|" state="2" dist="0,5">stateset 3;</rule>
+
+<rule pat="|02 80|" state="2" dist="0">stateset 11;</rule>
+<rule pat="|02 80|" state="11" distmax="10">stateset 3;</rule>
+
+<rule pat="|02|" state="3" distmax="10">drop; stateset 0;</rule>

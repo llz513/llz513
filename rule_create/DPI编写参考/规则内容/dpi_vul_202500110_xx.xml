@@ -1,0 +1,56 @@
+<!--
+rule_name: "H3C iMC智能管理中心autoDeploy.xhtml远程代码执行漏洞(SDVD-2024-0087)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0087"
+Remark: "无"
+-->
+
+
+<rule pat="/autoDeploy.xhtml">stateset 1;</rule>
+<rule pat="\WVia:\s" state="1">stateset 2;</rule>
+<rule pat="\Wcmd:\s" state="1">stateset 2;</rule>
+<rule pat="ping" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="sh" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="ssh" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="ls" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="cat" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="bin" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="chmod" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="nc" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="base" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="tmp" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="dev" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="mkfifo" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="telnet" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="etc" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="dir" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="ipconfig" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="ps" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="sleep" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="exec" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="rm" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="bash" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="wget" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="net" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="cd" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="uname" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="ipconfig" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="shotdown" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="reboot" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="touch" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="mkdir" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="vim" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="cp" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="find" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="echo" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="whoami" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="id" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="printf" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="curl" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="mount" state="2" dist="0,30">stateset 0;drop;</rule>
+<rule pat="sysctl" state="2" dist="0,30">stateset 0;drop;</rule>

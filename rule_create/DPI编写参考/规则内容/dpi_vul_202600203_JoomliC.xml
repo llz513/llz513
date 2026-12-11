@@ -1,0 +1,55 @@
+<!--
+rule_name: "JoomliC iCagenda 权限许可和访问控制问题漏洞（CVE-2026-48939）"
+author: "cyx"
+date: "2026-07-29"
+confidence: "5/5"
+poc: "https://github.com/shinthink/CVE-2026-48939/blob/main/cve_2026_48939.py"
+requirements: "2026-hw一线需求"
+cvelist: "CVE-2026-48939"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/index.php?" state="1">load r5 0x100;</rule>
+
+<rule pat="option\W">
+    !lt r5 0x100
+        stateset 11;
+</rule>
+<rule pat="com_icagenda\W" state="11" distmax="3">or r5 0x10;</rule>
+
+<rule pat="task\W">
+    !lt r5 0x100
+        stateset 22;
+</rule>
+<rule pat="registration.submit" state="22" distmax="3">or r5 0x1;</rule>
+<rule pat="submit" state="22" distmax="3">or r5 0x1;</rule>
+
+<rule pat="|20|HTTP/">
+    eq r5 0x111
+        stateset 3;
+    load r5 0;
+</rule>
+<rule pat="multipart/form-data" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="|0d 0a|Content-Disposition:" state="5">stateset 6;</rule>
+<rule pat="name=" state="6">stateset 7;</rule>
+
+<rule pat="jform[attachment]" state="7">stateset 8;</rule>
+<rule pat="jform[file]" state="7">stateset 8;</rule>
+<rule pat="attachment" state="7">stateset 8;</rule>
+<rule pat="file" state="7">stateset 8;</rule>
+<rule pat="jform[attach]" state="7">stateset 8;</rule>
+
+<rule pat="filename=" state="8" distmax="20">stateset 9;</rule>
+
+<rule pat=".php" state="9" distmax="20">drop; stateset 0;</rule>
+<rule pat=".htaccess" state="9" distmax="20">drop; stateset 0;</rule>
+<rule pat=".user.ini" state="9" distmax="20">drop; stateset 0;</rule>
+<rule pat=".asp" state="9" distmax="20">drop; stateset 0;</rule>
+<rule pat=".aspx" state="9" distmax="20">drop; stateset 0;</rule>
+<rule pat=".jsp" state="9" distmax="20">drop; stateset 0;</rule>
+<rule pat=".sh" state="9" distmax="20">drop; stateset 0;</rule>
+<rule pat=".bat" state="9" distmax="20">drop; stateset 0;</rule>
+<rule pat=".py" state="9" distmax="20">drop; stateset 0;</rule>

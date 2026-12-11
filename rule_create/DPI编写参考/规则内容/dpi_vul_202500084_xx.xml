@@ -1,0 +1,42 @@
+<!--
+rule_name: "D-LINK-DI-8100远程命令执行漏洞(SDVD-2024-0062)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0062"
+Remark: "无"
+-->
+
+
+<rule pat="/msp_info.htm">stateset 1;</rule>
+<rule pat="flag=cmd" state="1">stateset 2;</rule>
+<rule pat="cmd=" state="2">stateset 3;</rule>
+<rule pat="|60|" state="3">stateset 4;</rule>
+<rule pat="|24 28|" state="3">stateset 4;</rule>
+<rule pat="|3b|" state="3">stateset 4;</rule>
+<rule pat="|7c 7c|" state="3">stateset 4;</rule>
+<rule pat="|26 26|" state="3">stateset 4;</rule>
+<rule pat="|0a|" state="3">stateset 4;</rule>
+<rule pat="touch" state="4">stateset 0;drop;</rule>
+<rule pat="ping" state="4">stateset 0;drop;</rule>
+<rule pat="wget" state="4">stateset 0;drop;</rule>
+<rule pat="bash" state="4">stateset 0;drop;</rule>
+<rule pat="sh\W" state="4">stateset 0;drop;</rule>
+<rule pat="/usr/bin" state="4">stateset 0;drop;</rule>
+<rule pat="/bin" state="4">stateset 0;drop;</rule>
+<rule pat="chmod" state="4">stateset 0;drop;</rule>
+<rule pat="nc\W" state="4">stateset 0;drop;</rule>
+<rule pat="base64" state="4">stateset 0;drop;</rule>
+<rule pat="mkfifo" state="4">stateset 0;drop;</rule>
+<rule pat="telnet" state="4">stateset 0;drop;</rule>
+<rule pat="\Wid\W" state="4">stateset 0;drop;</rule>
+<rule pat="whoami" state="4">stateset 0;drop;</rule>
+<rule pat="echo" state="4">stateset 0;drop;</rule>
+<rule pat="dir" state="4">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="4">stateset 0;drop;</rule>
+<rule pat="curl" state="4">stateset 0;drop;</rule>
+<rule pat="wget" state="4">stateset 0;drop;</rule>
+<rule pat="uname" state="4">stateset 0;drop;</rule>
+<rule pat="sleep" state="4">stateset 0;drop;</rule>

@@ -1,0 +1,41 @@
+<!--
+rule_name: "JBoss jmx-console HtmlAdaptor 访问控制漏洞（CVE-2007-1036）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2007-1036"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="jmx-console/HtmlAdaptor" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="JSP" state="4">stateset 5;</rule>
+<rule pat="PHP" state="4">stateset 5;</rule>
+<rule pat="CFM" state="4">stateset 5;</rule>
+<rule pat="WAR" state="4">stateset 5;</rule>
+<rule pat="ASP" state="4">stateset 5;</rule>
+<rule pat="ashx" state="4">stateset 5;</rule>
+<rule pat="asmx" state="4">stateset 5;</rule>
+<rule pat="ascx" state="4">stateset 5;</rule>
+<rule pat="axd" state="4">stateset 5;</rule>
+<rule pat="phtml" state="4">stateset 5;</rule>
+<rule pat="py" state="4">stateset 5;</rule>
+<rule pat="cgi" state="4">stateset 5;</rule>
+<rule pat="pl" state="4">stateset 5;</rule>
+<rule pat="pm" state="4">stateset 5;</rule>
+<rule pat="rb" state="4">stateset 5;</rule>
+<rule pat="htm" state="4">stateset 5;</rule>
+<rule pat="system" state="5">drop;</rule>
+<rule pat="exec" state="5">drop;</rule>
+<rule pat="ProcessBuilder" state="5">drop;</rule>
+<rule pat="ScriptEngineManager " state="5">drop;</rule>
+<rule pat="ShellExecute" state="5">drop;</rule>
+<rule pat="passthru" state="5">drop;</rule>
+<rule pat="open" state="5">drop;</rule>
+<rule pat="call" state="5">drop;</rule>
+<rule pat="run" state="5">drop;</rule>

@@ -1,0 +1,19 @@
+<!--
+rule_name: "3C环境自动监测监控系统ReadLog文件读取漏洞(SDVD-2024-0042)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0042"
+Remark: "无"
+-->
+
+
+<rule pat="/sys/LogService.ashx">stateset 1;</rule>
+<rule pat="method|3d|ReadLog" state="1">stateset 2;</rule>
+<rule pat="FileName|3d|" state="2">stateset 3;</rule>
+<rule pat="|2f|etc|2f|"  dist="0,20" state="3">stateset 0;drop;</rule>
+<rule pat="|2e 2e 2f|"  dist="0,20" state="3">stateset 0;drop;</rule>
+<rule pat="|2f|proc|2f|"  dist="0,20" state="3">stateset 0;drop;</rule>
+<rule pat="web.config" dist="0,20" state="3" >stateset 0;drop;</rule>

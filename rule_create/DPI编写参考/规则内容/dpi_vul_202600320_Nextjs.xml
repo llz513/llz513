@@ -1,0 +1,45 @@
+<!--
+rule_name: "Next.js next/og 未授权代码执行漏洞"
+author: "yrj"
+date: "2026-09-30"
+confidence: "3/5"
+poc: "https://github.com/EQSTLab/CVE-2026-94545"
+requirements: "2026-应急漏洞"
+cvelist: "CVE-2026-94545"
+Remark: "Next.js 16.2.0 至 16.3.5 版本存在未授权代码执行漏洞，该漏洞影响运行于 Node.js runtime，并将攻击者可控数据传入 ImageResponse 所生成 SVG 的内容、属性或样式中的应用。在特定下游渲染组件及运行环境中，恶意 SVG 可进一步触发内存破坏并导致远程代码执行。"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1;</rule>
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+
+<rule pat="/api/og" state="1">stateset 2;</rule>
+<rule pat="/og?" state="1">stateset 2;</rule>
+<rule pat="/og|20|" state="1">stateset 2;</rule>
+<rule pat="/opengraph-image" state="1">stateset 2;</rule>
+<rule pat="/twitter-image" state="1">stateset 2;</rule>
+
+<rule pat="|3c 2f|" state="2">stateset 3;</rule>
+<rule pat="%3C%2F" state="2">stateset 3;</rule>
+<rule pat="%253C%252F" state="2">stateset 3;</rule>
+
+<rule pat="http://www.w3.org/2001/XInclude" state="3">stateset 4;</rule>
+<rule pat="http%3A%2F%2Fwww.w3.org%2F2001%2FXInclude" state="3">stateset 4;</rule>
+<rule pat="http%3a%2f%2fwww.w3.org%2f2001%2fXInclude" state="3">stateset 4;</rule>
+
+<rule pat="data:image/svg+xml" state="4">stateset 5;</rule>
+<rule pat="data%3Aimage%2Fsvg%2Bxml" state="4">stateset 5;</rule>
+<rule pat="data%3aimage%2fsvg%2bxml" state="4">stateset 5;</rule>
+
+<rule pat="|3c 21|DOCTYPE" state="5">stateset 6;</rule>
+<rule pat="%3C!DOCTYPE" state="5">stateset 6;</rule>
+<rule pat="%3C%21DOCTYPE" state="5">stateset 6;</rule>
+<rule pat="%253C!DOCTYPE" state="5">stateset 6;</rule>
+<rule pat="%253C%21DOCTYPE" state="5">stateset 6;</rule>
+<rule pat="%253C%2521DOCTYPE" state="5">stateset 6;</rule>
+
+<rule pat="|3c 21|ENTITY" state="6">stateset 0; drop;</rule>
+<rule pat="%3C!ENTITY" state="6">stateset 0; drop;</rule>
+<rule pat="%3C%21ENTITY" state="6">stateset 0; drop;</rule>
+<rule pat="%253C!ENTITY" state="6">stateset 0; drop;</rule>
+<rule pat="%253C%21ENTITY" state="6">stateset 0; drop;</rule>
+<rule pat="%253C%2521ENTITY" state="6">stateset 0; drop;</rule>

@@ -1,0 +1,18 @@
+<!--
+rule_name: "Apache Tomcat 安全漏洞（CVE-2025-31651）"
+author: "cyx"
+date: "2026-06-04"
+confidence: "5/5"
+poc: "https://github.com/gregk4sec/CVE-2025-31651-o/blob/main/CVE-2025-31651.md"
+requirements: "2026-xdr需求增补"
+cvelist: "CVE-2025-31651"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1;</rule>
+<rule pat="/sec/orders/" state="1" distmax="2">stateset 2;</rule>
+<rule pat="%3f|20|" state="2">stateset 3;</rule>
+<rule pat="%3b|20|" state="2">stateset 3;</rule>
+
+<rule pat="HTTP/1." state="3" distmax="1">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">drop; stateset 0;</rule>

@@ -1,0 +1,49 @@
+<!--
+rule_name: "Nacos 权限绕过漏洞（AVE-2026-069083）"
+author: "yrj"
+date: "2026-08-31"
+confidence: "3/5"
+poc: "https://asiainfo-sec.feishu.cn/docx/CpRgdWZVqo9OfQxpRoAcNLavnFe?pre_pathname=%2Fdrive%2Fhome%2F"
+requirements: "2026-应急漏洞"
+cvelist: "AVE-2026-069083"
+Remark: "Nacos 3.0.0-3.2.3 版本存在权限绕过漏洞，该问题源于程序鉴权作用域匹配异常，攻击者可在零权限、无需登录的前提下，远程恶意创建 Nacos 管理员账号，完全接管服务端控制权，进而窃取、篡改业务配置、控制微服务集群。"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; load r5 0; load r6 0;</rule>
+<rule pat="PUT|20|" offset="0">stateset 1; load r5 0; load r6 0;</rule>
+<rule pat="DELETE|20|" offset="0">stateset 1; load r5 0; load r6 0;</rule>
+
+<rule pat="/nacos/v3/auth/user|20|" state="1">stateset 2;</rule>
+<rule pat="/nacos/v3/auth/user|3f|" state="1">stateset 2;</rule>
+<rule pat="/nacos/v3/auth/user/" state="1">stateset 0;</rule>
+
+<rule pat="/nacos/v3/auth/role|20|" state="1">stateset 2;</rule>
+<rule pat="/nacos/v3/auth/role|3f|" state="1">stateset 2;</rule>
+<rule pat="/nacos/v3/auth/role/" state="1">stateset 0;</rule>
+
+<rule pat="/nacos/v3/auth/permission|20|" state="1">stateset 2;load r6 0x1;</rule>
+<rule pat="/nacos/v3/auth/permission|3f|" state="1">stateset 2;load r6 0x1;</rule>
+<rule pat="/nacos/v3/auth/permission/" state="1">stateset 0;</rule>
+
+<rule pat="accessToken|3d|" state="2">stateset 0;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|Authorization|3a 20|Bearer|20|" state="3">stateset 0;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="3">setdrop; stateset 4; load r5 0x11</rule>
+
+<rule pat="accessToken|3d|">
+    eq r5 0x11
+        clrdrop; stateset 0
+</rule>
+
+<rule pat="username=">
+    eq r5 0x11
+        stateset 10
+</rule>
+
+<rule pat="password=" state="10">
+    eq r6 0x1
+        clrdrop; stateset 0
+</rule>

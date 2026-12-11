@@ -1,0 +1,92 @@
+<!--
+rule_name: "Webkul Krayin CRM 安全漏洞（CVE-2026-38526）"
+author: "wr"
+date: "2026-06-30"
+confidence: "5/5"
+poc: "https://github.com/pawpic/CVE-2026-38526-POC"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2026-38526"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/admin/tinymce/upload" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="multipart/form-data" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="Content-Disposition:" state="5">stateset 6;</rule>
+<rule pat="\Wfilename=" state="6">stateset 7;</rule>
+<rule pat=".asa&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".ascx&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".ashx&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".asmx&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".asp&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".aspx&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".axd&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".browser&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".cdx&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".cer&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".cshtml&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".hta&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".inc&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".js&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".jsp&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".jspf&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".jspx&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".jsv&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".jsw&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".master&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".phar&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".php&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".phtml&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".vbhtml&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat=".war&quot;" state="7" distmax="100">stateset 8;</rule>
+<rule pat="/bin/bash)" state="8">drop;stateset 0;</rule>
+<rule pat="base64_decode(" state="8">drop;stateset 0;</rule>
+<rule pat="touch" state="8">drop;stateset 0;</rule>
+<rule pat="ping" state="8">drop;stateset 0;</rule>
+<rule pat="wget" state="8">drop;stateset 0;</rule>
+<rule pat="bash" state="8">drop;stateset 0;</rule>
+<rule pat="sh\W" state="8">drop;stateset 0;</rule>
+<rule pat="/usr/bin" state="8">drop;stateset 0;</rule>
+<rule pat="/bin" state="8">drop;stateset 0;</rule>
+<rule pat="chmod" state="8">drop;stateset 0;</rule>
+<rule pat="nc\W" state="8">drop;stateset 0;</rule>
+<rule pat="base64" state="8">drop;stateset 0;</rule>
+<rule pat="mkfifo" state="8">drop;stateset 0;</rule>
+<rule pat="telnet" state="8">drop;stateset 0;</rule>
+<rule pat="\Aid\W" state="8">drop;stateset 0;</rule>
+<rule pat="whoami" state="8">drop;stateset 0;</rule>
+<rule pat="echo" state="8">drop;stateset 0;</rule>
+<rule pat="dir" state="8">drop;stateset 0;</rule>
+<rule pat="ifconfig" state="8">drop;stateset 0;</rule>
+<rule pat="ipconfig" state="8">drop;stateset 0;</rule>
+<rule pat="curl" state="8">drop;stateset 0;</rule>
+<rule pat="uname" state="8">drop;stateset 0;</rule>
+<rule pat="sleep" state="8">drop;stateset 0;</rule>
+<rule pat="netcat" state="8">drop;stateset 0;</rule>
+<rule pat="nslookup" state="8">drop;stateset 0;</rule>
+<rule pat="chown" state="8">drop;stateset 0;</rule>
+<rule pat="python" state="8">drop;stateset 0;</rule>
+<rule pat="perl" state="8">drop;stateset 0;</rule>
+<rule pat="ruby" state="8">drop;stateset 0;</rule>
+<rule pat="php" state="8">drop;stateset 0;</rule>
+<rule pat="node" state="8">drop;stateset 0;</rule>
+<rule pat="ip\W" state="8">drop;stateset 0;</rule>
+<rule pat="hostname" state="8">drop;stateset 0;</rule>
+<rule pat="pwd" state="8">drop;stateset 0;</rule>
+<rule pat="cat\W" state="8">drop;stateset 0;</rule>
+<rule pat="less\W" state="8">drop;stateset 0;</rule>
+<rule pat="more\W" state="8">drop;stateset 0;</rule>
+<rule pat="head\W" state="8">drop;stateset 0;</rule>
+<rule pat="tail\W" state="8">drop;stateset 0;</rule>
+<rule pat="grep" state="8">drop;stateset 0;</rule>
+<rule pat="find" state="8">drop;stateset 0;</rule>
+<rule pat="ls\W" state="8">drop;stateset 0;</rule>
+<rule pat="dir\W" state="8">drop;stateset 0;</rule>
+<rule pat="printf" state="8">drop;stateset 0;</rule>
+<rule pat="/etc/passwd" state="8">drop;stateset 0;</rule>
+<rule pat="/etc/shadow" state="8">drop;stateset 0;</rule>
+<rule pat="exec" state="8">drop;stateset 0;</rule>
+<rule pat="eval" state="8">drop;stateset 0;</rule>
+<rule pat="system" state="8">drop;stateset 0;</rule>

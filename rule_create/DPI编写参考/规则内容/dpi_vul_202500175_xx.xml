@@ -1,0 +1,42 @@
+<!--
+rule_name: "Wavlink 远程命令执行漏洞 (CVE-2022-34592)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-34592"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/cgi-bin/wireless.cgi" state="1" dist="0,5">stateset 2;</rule>
+<rule pat="CCK_\dM=" state="2">stateset 3;</rule>
+<rule pat="OFDM_\dM=" state="2">stateset 3;</rule>
+<rule pat="OFDM_\d\dM=" state="2">stateset 3;</rule>
+<rule pat="HT\d\d_MCS_\d" state="2">stateset 3;</rule>
+<rule pat="HT\d\d_MCS_\d\d" state="2">stateset 3;</rule>
+<rule pat=";" state="3" dist="0,100">stateset 4;</rule>
+<rule pat="touch" state="4">stateset 0;drop;</rule>
+<rule pat="ping" state="4">stateset 0;drop;</rule>
+<rule pat="wget" state="4">stateset 0;drop;</rule>
+<rule pat="bash" state="4">stateset 0;drop;</rule>
+<rule pat="sh\W" state="4">stateset 0;drop;</rule>
+<rule pat="/usr/bin" state="4">stateset 0;drop;</rule>
+<rule pat="/bin" state="4">stateset 0;drop;</rule>
+<rule pat="chmod" state="4">stateset 0;drop;</rule>
+<rule pat="nc\W" state="4">stateset 0;drop;</rule>
+<rule pat="base64" state="4">stateset 0;drop;</rule>
+<rule pat="mkfifo" state="4">stateset 0;drop;</rule>
+<rule pat="telnet" state="4">stateset 0;drop;</rule>
+<rule pat="\Aid\W" state="4">stateset 0;drop;</rule>
+<rule pat="\Als\W" state="4">stateset 0;drop;</rule>
+<rule pat="whoami" state="4">stateset 0;drop;</rule>
+<rule pat="echo" state="4">stateset 0;drop;</rule>
+<rule pat="dir" state="4">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="4">stateset 0;drop;</rule>
+<rule pat="curl" state="4">stateset 0;drop;</rule>
+<rule pat="wget" state="4">stateset 0;drop;</rule>
+<rule pat="uname" state="4">stateset 0;drop;</rule>
+<rule pat="sleep" state="4">stateset 0;drop;</rule>

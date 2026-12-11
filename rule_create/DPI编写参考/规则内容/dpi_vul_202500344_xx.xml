@@ -1,0 +1,19 @@
+<!--
+rule_name: "Oracle Fusion Middleware 安全漏洞(CVE-2025-61757)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/Jinxia62/Oracle-Identity-Manager-CVE-2025-61757/blob/main/CVE-2025-61757.py"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2025-61757"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/applications/groovyscriptstatus" state="1">stateset 2;</rule>
+<rule pat=";.wadl" state="2" distmax="3">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="{" state="5">stateset 6;</rule>
+<rule pat="&quot;script&quot;:" state="6">drop; stateset 0;</rule>

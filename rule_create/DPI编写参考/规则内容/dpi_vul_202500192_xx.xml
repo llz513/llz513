@@ -1,0 +1,24 @@
+<!--
+rule_name: "Elasticsearch目录遍历尝试(CVE-2015-3337)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2015-3337"
+Remark: "无"
+-->
+
+
+<rule pat="_plugin">stateset 1;</rule>
+<rule pat="|2e 2e 2f|" state="1">stateset 2;</rule>
+<rule pat="|2e 2e 5c|" state="1">stateset 2;</rule>
+<rule pat="|2e 2e|%2f" state="1">stateset 2;</rule>
+<rule pat="|2e 2e|%5c" state="1">stateset 2;</rule>
+<rule pat="%2e%2e%2f" state="1">stateset 2;</rule>
+<rule pat="%2e%2e%5c" state="1">stateset 2;</rule>
+<rule pat="%2e%2e|2f|" state="1">stateset 2;</rule>
+<rule pat="%2e%2e|5c|" state="1">stateset 2;</rule>
+<rule pat="%C0%AE%C0%AE/" state="1">stateset 2;</rule>
+<rule pat="../" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|host" state="2">stateset 0;drop;</rule>

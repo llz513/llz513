@@ -1,0 +1,46 @@
+<!--
+rule_name: "D-Link DIR-825未认证远程代码执行漏洞(CVE-2021-46442)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-46442"
+Remark: "无"
+-->
+
+
+<rule pat="POST"> stateset 1; </rule>
+<rule pat="/cgi-bin/webupg" dist="0,10" state="1"> stateset 2;</rule>
+<rule pat="|0d 0a|" dist="0,30" state="2"> stateset 3;</rule>
+<rule pat="\Wname=shell" state="3">stateset 4;</rule>
+<rule pat="key=twmode" state="4" dist="0,5">stateset 5;</rule>
+<rule pat="ping\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wecho\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wcurl\W" state="5">stateset 0;drop;</rule>
+<rule pat="chmod" state="5">stateset 0;drop;</rule>
+<rule pat="sleep" state="5">stateset 0;drop;</rule>
+<rule pat="\Wexec\W" state="5">stateset 0;drop;</rule>
+<rule pat="telnet" state="5">stateset 0;drop;</rule>
+<rule pat="\Wnc\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wid\W" state="5">stateset 0;drop;</rule>
+<rule pat="whoami" state="5">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="5">stateset 0;drop;</rule>
+<rule pat="\Wrm\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wbin\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wbash\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wwget\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wnet\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wbin\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wcat\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wcd\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wls\W" state="5">stateset 0;drop;</rule>
+<rule pat="uname" state="5">stateset 0;drop;</rule>
+<rule pat="ipconfig" state="5">stateset 0;drop;</rule>
+<rule pat="shotdown" state="5">stateset 0;drop;</rule>
+<rule pat="reboot" state="5">stateset 0;drop;</rule>
+<rule pat="touch" state="5">stateset 0;drop;</rule>
+<rule pat="mkdir" state="5">stateset 0;drop;</rule>
+<rule pat="\Wvim\W" state="5">stateset 0;drop;</rule>
+<rule pat="\Wcp\W" state="5">stateset 0;drop;</rule>
+<rule pat="find\W" state="5">stateset 0;drop;</rule>

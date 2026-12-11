@@ -1,0 +1,139 @@
+<!--
+rule_name: "n8n 安全漏洞(CVE-2025-68613)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/Ashwesker/Blackash-CVE-2025-68613/blob/main/CVE-2025-68613-exploit.py"
+requirements: "25年近期高危漏洞关注"
+cvelist: "CVE-2025-68613"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r7 0;</rule>
+<rule pat="/rest/workflows" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">or r7 0x100</rule>
+
+<rule pat="|0d 0a|Authorization:">or r7 0x10;</rule>
+<rule pat="|0d 0a|X-N8N-API-KEY:">or r7 0x10;</rule>
+
+<rule pat="|0d 0a|Content-Type:">stateset 3;</rule>
+<rule pat="application/json" state="3">or r7 0x1</rule>
+
+<rule pat="|0d 0a 0d 0a|">
+	eq r7 0x111
+		stateset 4;
+</rule>
+
+<rule pat="{" state="4">stateset 5;</rule>
+<rule pat="parameters" state="5">stateset 6;</rule>
+<rule pat="values" state="6">stateset 7;</rule>
+
+<rule pat="&quot;value&quot;" state="7">stateset 8;</rule>
+<rule pat="%22value%22" state="7">stateset 8;</rule>
+<rule pat="%2522value%2522" state="7">stateset 8;</rule>
+
+<rule pat="touch" state="8">drop; stateset 0;</rule>
+<rule pat="whoami" state="8">drop; stateset 0;</rule>
+<rule pat="cls" state="8">drop; stateset 0;</rule>
+<rule pat="ipconfig" state="8">drop; stateset 0;</rule>
+<rule pat="ifconfig" state="8">drop; stateset 0;</rule>
+<rule pat="dir" state="8">drop; stateset 0;</rule>
+<rule pat="rm" state="8">drop; stateset 0;</rule>
+<rule pat="ps" state="8">drop; stateset 0;</rule>
+<rule pat="uname" state="8">drop; stateset 0;</rule>
+<rule pat="mkdir" state="8">drop; stateset 0;</rule>
+<rule pat="chmod" state="8">drop; stateset 0;</rule>
+<rule pat="chown" state="8">drop; stateset 0;</rule>
+<rule pat="pwd" state="8">drop; stateset 0;</rule>
+<rule pat="mv" state="8">drop; stateset 0;</rule>
+<rule pat="uptime" state="8">drop; stateset 0;</rule>
+<rule pat="users" state="8">drop; stateset 0;</rule>
+<rule pat="who" state="8">drop; stateset 0;</rule>
+<rule pat="crontab" state="8">drop; stateset 0;</rule>
+<rule pat="ftp" state="8">drop; stateset 0;</rule>
+<rule pat="shutdown" state="8">drop; stateset 0;</rule>
+<rule pat="passwd" state="8">drop; stateset 0;</rule>
+<rule pat="whereis" state="8">drop; stateset 0;</rule>
+<rule pat="whatis" state="8">drop; stateset 0;</rule>
+<rule pat="locate" state="8">drop; stateset 0;</rule>
+<rule pat="ping" state="8">drop; stateset 0;</rule>
+<rule pat="wget" state="8">drop; stateset 0;</rule>
+<rule pat="df" state="8">drop; stateset 0;</rule>
+<rule pat="du" state="8">drop; stateset 0;</rule>
+<rule pat="curl" state="8">drop; stateset 0;</rule>
+<rule pat="tasklist" state="8">drop; stateset 0;</rule>
+<rule pat="set" state="8">drop; stateset 0;</rule>
+<rule pat="echo" state="8">drop; stateset 0;</rule>
+<rule pat="ls" state="8">drop; stateset 0;</rule>
+<rule pat="del" state="8">drop; stateset 0;</rule>
+<rule pat="erase" state="8">drop; stateset 0;</rule>
+<rule pat="exe" state="8">drop; stateset 0;</rule>
+<rule pat="exit" state="8">drop; stateset 0;</rule>
+<rule pat="fdisk" state="8">drop; stateset 0;</rule>
+<rule pat="format" state="8">drop; stateset 0;</rule>
+<rule pat="msd" state="8">drop; stateset 0;</rule>
+<rule pat="sys" state="8">drop; stateset 0;</rule>
+<rule pat="type" state="8">drop; stateset 0;</rule>
+<rule pat="xcopy" state="8">drop; stateset 0;</rule>
+<rule pat="ver" state="8">drop; stateset 0;</rule>
+<rule pat="verify" state="8">drop; stateset 0;</rule>
+<rule pat="subst" state="8">drop; stateset 0;</rule>
+<rule pat="rmdir" state="8">drop; stateset 0;</rule>
+<rule pat="print" state="8">drop; stateset 0;</rule>
+<rule pat="mem" state="8">drop; stateset 0;</rule>
+<rule pat="netstat" state="8">drop; stateset 0;</rule>
+<rule pat="hostname" state="8">drop; stateset 0;</rule>
+<rule pat="ncat|2b|" state="8">drop; stateset 0;</rule>
+<rule pat="ncat%2b" state="8">drop; stateset 0;</rule>
+<rule pat="ncat|20|" state="8">drop; stateset 0;</rule>
+<rule pat="ncat%20" state="8">drop; stateset 0;</rule>
+<rule pat="nc%20-e" state="8">drop; stateset 0;</rule>
+<rule pat="nc|20|-e" state="8">drop; stateset 0;</rule>
+<rule pat="nc|2B|-e" state="8">drop; stateset 0;</rule>
+<rule pat="nc%20-v" state="8">drop; stateset 0;</rule>
+<rule pat="nc|2B|-v" state="8">drop; stateset 0;</rule>
+<rule pat="nc|20|-v" state="8">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh|20|" state="8">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh%20" state="8">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh|2B|" state="8">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fls" state="8">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fbash|20|" state="8">drop; stateset 0;</rule>
+<rule pat="/bin/bash%20" state="8">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fbash|2B|" state="8">drop; stateset 0;</rule>
+<rule pat="%20bash%20-" state="8">drop; stateset 0;</rule>
+<rule pat="|2b|bash|2b|-" state="8">drop; stateset 0;</rule>
+<rule pat="%2fetc%2fpasswd" state="8">drop; stateset 0;</rule>
+<rule pat="%2fetc%2fservices" state="8">drop; stateset 0;</rule>
+<rule pat="eval|28|" state="8">drop; stateset 0;</rule>
+<rule pat="eval%28" state="8">drop; stateset 0;</rule>
+<rule pat="system|28|" state="8">drop; stateset 0;</rule>
+<rule pat="system%28" state="8">drop; stateset 0;</rule>
+<rule pat="passthru|28 22|" state="8">drop; stateset 0;</rule>
+<rule pat="passthru%28%22" state="8">drop; stateset 0;</rule>
+<rule pat="exec%28" state="8">drop; stateset 0;</rule>
+<rule pat="exec|28|" state="8">drop; stateset 0;</rule>
+<rule pat="popen|28|" state="8">drop; stateset 0;</rule>
+<rule pat="popen%28" state="8">drop; stateset 0;</rule>
+<rule pat="kill%20|2D 39|" state="8">drop; stateset 0;</rule>
+<rule pat="kill|2B 2D 39|" state="8">drop; stateset 0;</rule>
+<rule pat="kill|20 2D 39|" state="8">drop; stateset 0;</rule>
+<rule pat="|7c|net%20user%20" state="8">drop; stateset 0;</rule>
+<rule pat="%2f|60|" state="8">drop; stateset 0;</rule>
+<rule pat="%20|60|" state="8">drop; stateset 0;</rule>
+<rule pat="phpinfo|28|" state="8">drop; stateset 0;</rule>
+<rule pat="phpinfo%28" state="8">drop; stateset 0;</rule>
+<rule pat="cmd%20%2f" state="8">drop; stateset 0;</rule>
+<rule pat="cmd|2B 2f|" state="8">drop; stateset 0;</rule>
+<rule pat="|24 7B|IFS|7D|" state="8">drop; stateset 0;</rule>
+<rule pat="|60|set" state="8">drop; stateset 0;</rule>
+<rule pat="|25|SYSTEMROOT|25|" state="8">drop; stateset 0;</rule>
+<rule pat="/bin/ls" state="8">drop; stateset 0;</rule>
+<rule pat="dir|20|c|3A|" state="8">drop; stateset 0;</rule>
+<rule pat="dir%20C|3A|" state="8">drop; stateset 0;</rule>
+<rule pat="dir|2B|C|3A|" state="8">drop; stateset 0;</rule>
+<rule pat="cmd.exe" state="8">drop; stateset 0;</rule>
+<rule pat="cmd|20|%2F|43|" state="8">drop; stateset 0;</rule>
+<rule pat="cmd|2b|%2F|43|" state="8">drop; stateset 0;</rule>
+<rule pat="powershell.exe" state="8">drop; stateset 0;</rule>
+<rule pat="powershell|20|%2F|43|" state="8">drop; stateset 0;</rule>
+<rule pat="cmd|2b|%2F|43|" state="8">drop; stateset 0;</rule>

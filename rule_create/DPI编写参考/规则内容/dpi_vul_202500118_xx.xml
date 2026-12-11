@@ -1,0 +1,15 @@
+<!--
+rule_name: "Apache Dubbo HTTP协议反序列化漏洞(CVE-2019-17563)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2019-17563"
+Remark: "无"
+-->
+
+
+<rule pat="/org.apache.dubbo.samples.http.api.DemoService">stateset 1;</rule>
+<rule pat="collections4" state="1">stateset 0;drop;</rule>
+<rule pat="java.util.PriorityQueue" state="1">stateset 0;drop;</rule>

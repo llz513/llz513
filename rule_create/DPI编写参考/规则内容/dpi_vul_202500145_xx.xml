@@ -1,0 +1,14 @@
+<!--
+rule_name: "D-Tale服务器端请求伪造漏洞(CVE-2024-21642)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2024-21642"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1; </rule>
+<rule pat="/dtale/web-upload?type=csv&amp;url=http" state="1"> stateset 0;drop;</rule>

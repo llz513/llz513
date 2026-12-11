@@ -1,0 +1,27 @@
+<!--
+rule_name: "Microsoft Office Sharepoint Server 授权问题漏洞（CVE-2026-55040）"
+author: "cyx"
+date: "2026-08-12"
+confidence: "5/5"
+poc: "https://github.com/sfewer-r7/CVE-2026-55040"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-55040"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+
+<rule pat="/_api/contextinfo" state="1">stateset 2;</rule>
+<rule pat="/_api/web/currentuser" state="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|Authorization:" state="3">stateset 4;</rule>
+<rule pat="Bearer" state="4" distmax="3">stateset 5;</rule>
+
+<rule pat="eyJhbGciOiAibm9uZSIsICJ0eXAiOiAiSldUIn0." state="5" distmax="3">stateset 6;</rule>
+<rule pat="eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0." state="5" distmax="3">stateset 6;</rule>
+
+
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

@@ -1,0 +1,29 @@
+<!--
+rule_name: "Paessler PRTG Network Monitor 权限许可和访问控制问题漏洞（CVE-2018-19410）"
+author: "wr"
+date: "2026-04-29"
+confidence: "5/5"
+poc: "https://github.com/himash/CVE-2018-19410-POC/tree/main"
+requirements: "2026-KEV常规增补"
+cvelist: "CVE-2018-19410"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/public/login.htm" state="1">stateset 2;</rule>
+<rule pat="|3f|" state="2">stateset 3;</rule>
+<rule pat="file=/api/addusers.htm" state="3">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|auth:">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">
+    !eq r5 0x11
+        stateset 6;
+</rule>
+
+<rule pat="id=" state="6">stateset 7;</rule>
+<rule pat="users=" state="7">stateset 0;drop</rule>

@@ -1,0 +1,19 @@
+<!--
+rule_name: "智慧校园(安校易)管理系统 FileUpAd.aspx 文件上漏洞(SDVD-2024-0080)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0080"
+Remark: "无"
+-->
+
+
+<rule pat="/Module/FileUpPage/FileUpAd.aspx">stateset 1;</rule>
+<rule pat="file_tmid=upload" state="1">stateset 2;</rule>
+<rule pat="form-data|3b|\sname=|22|File|22 3b|" state="2">stateset 3;</rule>
+<rule pat="form-data|3b|name=|22|File|22 3b|" state="2">stateset 3;</rule>
+<rule pat="filename=|22|" state="3">stateset 4;</rule>
+<rule pat=".asp|22|" state="4">stateset 0;drop;</rule>
+<rule pat=".aspx|22|" state="4">stateset 0;drop;</rule>

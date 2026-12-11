@@ -1,0 +1,19 @@
+<!--
+rule_name: "WordPress plugin Alone 安全漏洞(CVE-2025-5394)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/Nxploited/CVE-2025-5394"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2025-5394"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/wp-admin/admin-ajax.php" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="wordpress_logged_in">stateset 0;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="action=" state="4">stateset 5;</rule>
+<rule pat="beplus_import_pack_install_plugin" state="5" distmax="5">drop; stateset ;</rule>

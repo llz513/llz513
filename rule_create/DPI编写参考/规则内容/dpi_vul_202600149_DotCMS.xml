@@ -1,0 +1,53 @@
+<!--
+rule_name: "DotCMS 安全漏洞（CVE-2026-8054）"
+author: "wr"
+date: "2026-06-17"
+confidence: "5/5"
+poc: "https://github.com/Mr-xn/CVE-2026-8054"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-8054"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;load r5 0;</rule>
+<rule pat="/api/auditPublishing/getAll" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-Forwarded-User:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Remote-User:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-Remote-User:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-Webauth-User:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-Forwarded-Email:">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+!eq r5 0x11
+stateset 4;
+</rule>
+<rule pat="union" state="4">stateset 0;drop;</rule>
+<rule pat="substr" state="4">stateset 0;drop;</rule>
+<rule pat="ascii" state="4">stateset 0;drop;</rule>
+<rule pat="sleep" state="4">stateset 0;drop;</rule>
+<rule pat="outfile" state="4">stateset 0;drop;</rule>
+<rule pat="updatexml" state="4">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="4">stateset 0;drop;</rule>
+<rule pat="rand" state="4">stateset 0;drop;</rule>
+<rule pat="concat" state="4">stateset 0;drop;</rule>
+<rule pat="select" state="4">stateset 0;drop;</rule>
+<rule pat="create" state="4">stateset 0;drop;</rule>
+<rule pat="update" state="4">stateset 0;drop;</rule>
+<rule pat="delete" state="4">stateset 0;drop;</rule>
+<rule pat="insert" state="4">stateset 0;drop;</rule>
+<rule pat="into" state="4">stateset 0;drop;</rule>
+<rule pat="from" state="4">stateset 0;drop;</rule>
+<rule pat="and" state="4">stateset 0;drop;</rule>
+<rule pat="load" state="4">stateset 0;drop;</rule>
+<rule pat="char" state="4">stateset 0;drop;</rule>
+<rule pat="waitfor" state="4">stateset 0;drop;</rule>
+<rule pat="md5" state="4">stateset 0;drop;</rule>
+<rule pat="xp_" state="4">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="4">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="4">stateset 0;drop;</rule>

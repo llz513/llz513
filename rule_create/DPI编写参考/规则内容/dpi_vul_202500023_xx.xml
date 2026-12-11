@@ -1,0 +1,23 @@
+<!--
+rule_name: "jackson-databind 存在SSRF漏洞(CVE-2021-20190)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-20190"
+Remark: "无"
+-->
+
+
+<!-- TEMPLATE_START_END_PATTERNS -->
+<rule pat="application/json" case="1">stateset 1</rule>
+<rule pat="javax.swing.JTextPane" state="1" case="1">pg</rule>
+<rule pat="page" state="1" case="1">pg</rule>
+<rule pat="|3a 2f 2f|" state="1" case="1">pg</rule>
+<rule pat="|7d|" state="1" case="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

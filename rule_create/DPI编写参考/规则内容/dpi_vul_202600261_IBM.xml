@@ -1,0 +1,29 @@
+<!--
+rule_name: "IBM Data Risk Manager 授权问题漏洞（CVE-2020-4427）"
+author: "cyx"
+date: "2026-09-02"
+confidence: "5/5"
+poc: "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2020/CVE-2020-4427.yaml"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2020-4427"
+Remark: ""
+-->
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="/albatross/saml/idpSelection?" state="1">stateset 2; load r5 0x100;</rule>
+
+<rule pat="\Wid=">
+    !lt r5 0x100
+        or r5 0x10;
+</rule>
+
+<rule pat="\WuserName=admin">
+    !lt r5 0x100
+        or r5 0x1;
+</rule>
+
+<rule pat="|20|HTTP/" state="2">
+    eq r5 0x111
+        stateset 3;
+    load r5 0x0;
+</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">drop; stateset 0;</rule>

@@ -1,0 +1,49 @@
+<!--
+rule_name: "FanRuan FineReport 路径遍历漏洞（CVE-2021-48014）"
+author: "cyx"
+date: "2026-11-05"
+confidence: "5/5"
+poc: "https://github.com/NHPT/WebReportV9Exp/blob/main/WebReport_Exp.py"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2021-48014"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/WebReport/ReportServer" state="1">stateset 2; load r4 0x100;</rule>
+
+<!-- 必要条件1：design_save_svg 操作（参数顺序任意） -->
+<rule pat="?cmd=design_save_svg">
+    !lt r4 0x100
+        or r4 0x1;
+</rule>
+<rule pat="&amp;cmd=design_save_svg">
+    !lt r4 0x100
+        or r4 0x1;
+</rule>
+
+<!-- 必要条件2：filePath 参数值内出现目录穿越 -->
+<rule pat="?filePath=" state="2">stateset 3;</rule>
+<rule pat="&amp;filePath=" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|" state="2">stateset 0; load r4 0;</rule>
+
+<rule pat="|2E 2E 2F|" state="3" distmax="128">or r4 0x10; stateset 4;</rule>
+<rule pat="|2E 2E 5C|" state="3" distmax="128">or r4 0x10; stateset 4;</rule>
+<rule pat="..%2f" state="3" distmax="128">or r4 0x10; stateset 4;</rule>
+<rule pat="..%5c" state="3" distmax="128">or r4 0x10; stateset 4;</rule>
+<rule pat="%2e%2e%2f" state="3" distmax="128">or r4 0x10; stateset 4;</rule>
+<rule pat="%2e%2e%5c" state="3" distmax="128">or r4 0x10; stateset 4;</rule>
+<rule pat="%2e%2e/" state="3" distmax="128">or r4 0x10; stateset 4;</rule>
+<rule pat="..%252f" state="3" distmax="128">or r4 0x10; stateset 4;</rule>
+<rule pat="%252e%252e%252f" state="3" distmax="128">or r4 0x10; stateset 4;</rule>
+<rule pat="|26|" state="3">stateset 0; load r4 0x0;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 0; load r4 0;</rule>
+<rule pat="|0d 0a|" state="3">stateset 0; load r4 0;</rule>
+
+
+<rule pat="|20|HTTP/" state="4">
+    eq r4 0x111
+        drop;
+    load r4 0;
+    stateset 0;
+</rule>

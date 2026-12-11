@@ -1,0 +1,21 @@
+<!--
+rule_name: "Kubeflow pipelines 权限许可和访问控制问题漏洞（CVE-2026-54745）"
+author: "yrj"
+date: "2026-09-07"
+confidence: "3/5"
+poc: "https://github.com/kubeflow/pipelines/security/advisories/GHSA-gqww-5pj5-8fq7"
+requirements: "2026-满分漏洞"
+cvelist: "CVE-2026-54745"
+Remark: "Kubeflow pipelines 2.17.0之前版本存在安全漏洞，该漏洞源于frontend/server/proxy-middleware.ts中的/_proxy/路由存在服务端请求伪造漏洞，_routePathWithReferer()函数接受攻击者控制的HTTP或HTTPS目标，未进行主机白名单或对回环地址、链路本地地址、RFC1918地址或集群本地地址过滤，导致攻击者可通过/apis/v1beta1/_proxy/等路径利用该漏洞访问内部服务并暴露云元数据凭据等敏感信息。"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1;</rule>
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+<rule pat="HEAD|20|" offset="0">stateset 1;</rule>
+<rule pat="/apis/v1beta1/_proxy/" state="1">stateset 2; load r5 0x11</rule>
+<rule pat="/apis/v2beta1/_proxy/" state="1">stateset 2; load r5 0x11</rule>
+<rule pat="/apis/v1beta1/%5Fproxy/" state="1">stateset 2; load r5 0x11</rule>
+<rule pat="/apis/v2beta1/%5Fproxy/" state="1">stateset 2; load r5 0x11</rule>
+<rule pat="/tensorboard/" state='2'>stateset 0</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">drop; stateset 0;</rule>

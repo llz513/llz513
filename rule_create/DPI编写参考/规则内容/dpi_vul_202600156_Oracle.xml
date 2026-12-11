@@ -1,0 +1,37 @@
+<!--
+rule_name: "Oracle WebLogic Server 输入验证错误漏洞（CVE-2022-21306）"
+author: "cyx"
+date: "2026-06-25"
+confidence: "3/5"
+poc: " https://github.com/hktalent/CVE-2022-21306"
+requirements: "2026-xdr需求增补""
+cvelist: "CVE-2022-21306"
+Remark: "目前无poc流出，根据漏洞现有描述类型，结合以往漏洞，编写一个检测规则，此规则仅记录，无法拦截"
+-->
+
+<rule pat="|74 33 20|" offset="0">
+    connection_dest_port r4
+    eq r4 7001
+        stateset 1;
+</rule>
+<rule pat="|74 33 73 20|" offset="0">
+    connection_dest_port r4
+    eq r4 7001
+        stateset 1;
+</rule>
+
+<rule pat="|AC ED 00 05|" state="1">stateset 2;</rule>
+
+<rule pat="org.apache.commons.collections.functors.InvokerTransformer" state="2">log; stateset 0;</rule>
+<rule pat="org.apache.commons.collections.functors.ChainedTransformer" state="2">log; stateset 0;</rule>
+<rule pat="org.apache.commons.collections.functors.InstantiateTransformer" state="2">log; stateset 0;</rule>
+<rule pat="org.apache.commons.collections.map.LazyMap" state="2">log; stateset 0;</rule>
+<rule pat="com.sun.rowset.JdbcRowSetImpl" state="2">log; stateset 0;</rule>
+<rule pat="javax.naming.InitialContext" state="2">log; stateset 0;</rule>
+<rule pat="com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl" state="2">log; stateset 0;</rule>
+<rule pat="weblogic.jms.common.StreamMessageImpl" state="2">log; stateset 0;</rule>
+<rule pat="weblogic.corba.utils.MarshalledObject" state="2">log; stateset 0;</rule>
+<rule pat="org.springframework.beans.factory.config.PropertyPathFactoryBean" state="2">log; stateset 0;</rule>
+<rule pat="org.springframework.context.support.ClassPathXmlApplicationContext" state="2">log; stateset 0;</rule>
+<rule pat="org.apache.commons.beanutils.BeanComparator" state="2">log; stateset 0;</rule>
+<rule pat="org.jboss.interceptor.builder.InterceptionModelBuilder" state="2">log; stateset 0;</rule>

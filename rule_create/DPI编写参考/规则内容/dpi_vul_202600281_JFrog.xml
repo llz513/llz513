@@ -1,0 +1,22 @@
+<!--
+rule_name: "wr_JFrog Artifactory 授权问题漏洞（CVE-2026-82329）"
+author: "wr"
+date: "2026-09-10"
+confidence: "5/5"
+poc: "https://github.com/dinosn/cve-2026-82329-jfrog-artifactory/blob/master/poc/cve_2026_82329_poc.py"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-82329"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/access/api/v1/registry/join" state="1">stateset 2;</rule>
+<rule pat="/access/api/v1//registry/join" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="ZTNiMGM0NDI5OGZjMWMxND" state="4">stateset 0; drop</rule>
+<rule pat="M2IwYzQ0Mjk4ZmMxYzE0OW" state="4">stateset 0; drop</rule>
+<rule pat="YjBjNDQyOThmYzFjMTQ5YW" state="4">stateset 0; drop</rule>
+<rule pat="RVRCMEM0NDI5OEZDMUMxNE" state="4">stateset 0; drop</rule>
+<rule pat="RTRCMEM0NDI5OEZDMUMxNE" state="4">stateset 0; drop</rule>
+<rule pat="RTNCMEM0NDI5OEZDMUMxNE" state="4">stateset 0; drop</rule>

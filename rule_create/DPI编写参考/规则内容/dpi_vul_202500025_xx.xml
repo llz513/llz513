@@ -1,0 +1,16 @@
+<!--
+rule_name: "Jackson-databind 反序列化漏洞 (CVE-2017-17485)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2017-17485"
+Remark: "无"
+-->
+
+
+<rule pat="application|2f|json">stateset 1;</rule>
+<rule pat="|7b|" state="1">stateset 2;</rule>
+<rule pat="com.caucho.config.types.ResourceRef" state="2">stateset 3;</rule>
+<rule pat="ldap://" state="3">stateset 0;drop "CVE-2017-17485";</rule>

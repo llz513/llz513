@@ -1,0 +1,26 @@
+<!--
+rule_name: "NGINX ngx_http_rewrite_module 堆缓冲区溢出漏洞(CVE-2026-42945)"
+author: "Cyx"
+date: "2026-05-14"
+confidence: "5/5"
+poc: "https://github.com/DepthFirstDisclosures/Nginx-Rift/tree/main"
+requirements: "2026高危漏洞应急增补"
+cvelist: "CVE-2026-42945"
+Remark: ""
+-->
+
+<rule pat="GET|20|">stateset 1; </rule>
+<rule pat="/api/" state="1" distmax="1">stateset 2;</rule>
+
+<rule pat="|252525252525252525252525252525252525252525252525252525252525252525252525|" state="2" distmin="100">stateset 3;</rule>
+<rule pat="|252525252525252525252525252525252525252525252525252525252525252525252525|" state="3" distmin="400">stateset 4;</rule>
+
+<rule pat="|262626262626262626262626262626262626262626262626262626262626262626262626|" state="2" distmin="100">stateset 3;</rule>
+<rule pat="|262626262626262626262626262626262626262626262626262626262626262626262626|" state="3" distmin="400">stateset 4;</rule>
+
+<rule pat="|2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b|" state="2" distmin="100">stateset 3;</rule>
+<rule pat="|2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b|" state="3" distmin="400">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0d 0a|X-Delay:" state="5">stateset 6;</rule>
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

@@ -1,0 +1,57 @@
+<!--
+rule_name: "KubeAI 操作系统命令注入漏洞（CVE-2026-34940）"
+author: "cyx"
+date: "2026-10-21"
+confidence: "5/5"
+poc: "https://github.com/romain-deperne/CVE-2026-34940"
+requirements: "2026-AI专项漏洞增补"
+cvelist: "CVE-2026-34940"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0,1">stateset 1; </rule>
+<rule pat="PUT|20|" offset="0,1">stateset 1; </rule>
+<rule pat="PATCH|20|" offset="0,1">stateset 1; </rule>
+<rule pat="/apis/kubeai.org/v1/namespaces/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="\Wurl\W" state="4">stateset 5;</rule>
+
+<rule pat="ollama://" state="5" distmax="10">stateset 6;</rule>
+<rule pat="pvc://" state="5" distmax="10">stateset 6;</rule>
+
+<rule pat=";" state="6" distmax="30">stateset 7;</rule>
+<rule pat="%3b" state="6" distmax="30">stateset 7;</rule>
+<rule pat="|60|" state="6" distmax="30">stateset 7;</rule>
+<rule pat="%60" state="6" distmax="30">stateset 7;</rule>
+<rule pat="|24 28|" state="6" distmax="30">stateset 7;</rule>
+<rule pat="%24%28" state="6" distmax="30">stateset 7;</rule>
+<rule pat="|7C|" state="6" distmax="30">stateset 7;</rule>
+<rule pat="%7c" state="6" distmax="30">stateset 7;</rule>
+<rule pat="&amp;&amp;" state="6" distmax="30">stateset 7;</rule>
+<rule pat="%26%26" state="6" distmax="30">stateset 7;</rule>
+
+<rule pat="\Wid\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wwhoami\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wuname\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wcurl\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wwget\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wnc\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wncat\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wping\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wsleep\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wcat\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wls\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wenv\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wprintenv\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wchmod\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wchown\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wbash\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="\Wsh\W" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="/bin/" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="%2fbin%2f" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="/etc/passwd" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="/etc/shadow" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="|24|{IFS" state="7" distmax="20">drop; stateset 0;</rule>
+<rule pat="%24%7bIFS" state="7" distmax="20">drop; stateset 0;</rule>

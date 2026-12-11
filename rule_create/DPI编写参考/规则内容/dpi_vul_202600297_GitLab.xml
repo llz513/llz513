@@ -1,0 +1,21 @@
+<!--
+rule_name: "wr_GitLab 路径遍历漏洞（CVE-2026-85706）"
+author: "wr"
+date: "2026-09-17"
+confidence: "5/5"
+poc: "https://github.com/guneykabel/cve-2026-85706"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-85706"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/api/v4/projects/" state="1">stateset 2;</rule>
+<rule pat="/repository/commits" state="2" distmax="512">stateset 3;</rule>
+<rule pat="/repository/files" state="2" distmax="512">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="file.path=" state="5">drop; stateset 0;</rule>
+<rule pat="file%2epath=" state="5">drop; stateset 0;</rule>
+<rule pat="|22|file.path|22|" state="5">drop; stateset 0;</rule>
+<rule pat="|22|file%2epath|22|" state="5">drop; stateset 0;</rule>

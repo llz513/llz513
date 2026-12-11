@@ -1,0 +1,38 @@
+<!--
+rule_name: "marimo 访问控制错误漏洞（CVE-2026-39987）"
+author: "cyx"
+date: "2026-06-03"
+confidence: "5/5"
+poc: "https://github.com/advisories/GHSA-2679-6mx9-h9xc"
+requirements: "2026-KEV需求增补"
+cvelist: "CVE-2026-39987"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0">
+    connection_dest_port r4;
+    eq r4 2718
+        stateset 1;
+</rule>
+<rule pat="/terminal/ws" state="1" distmax="2">stateset 2; load r5 0x10; load r6 0x1;</rule>
+
+<rule pat="\Waccess_token=">
+    eq r5 0x10
+        add r6 0x1;
+</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|Authorization:">
+    eq r5 0x10
+        add r6 0x1;
+</rule>
+
+<rule pat="|0d 0a|Upgrade:" state="3">stateset 4;</rule>
+<rule pat="websocket" state="4" distmax="2">stateset 5;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="5">
+    load r5 0x0;
+    eq r6 0x1
+        drop;
+</rule>

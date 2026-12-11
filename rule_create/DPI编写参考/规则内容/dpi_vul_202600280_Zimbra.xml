@@ -1,0 +1,139 @@
+<!--
+rule_name: "Zimbra Collaboration 命令注入漏洞-2（CVE-2026-73570）"
+author: "cyx"
+date: "2026-09-09"
+confidence: "5/5"
+poc: "https://github.com/juanpoch/CVE-2026-73570"
+requirements: "2026-安全周报漏洞增补"
+cvelist: "CVE-2026-73570-smtp"
+Remark: "SMTP方式利用"
+-->
+<rule pat="RCPT TO:" offset="0">stateset 11; </rule>
+<rule pat="Service status change:" state="11">stateset 5; </rule>
+
+<rule pat="|7C|" state="5" distmax="15" >stateset 6;</rule>
+<rule pat="|3C|" state="5" distmax="15" >stateset 6;</rule>
+<rule pat="|26|" state="5" distmax="15" >stateset 6;</rule>
+<rule pat="|24 28|" state="5" distmax="15" >stateset 6;</rule>
+<rule pat="|23|" state="5" distmax="15" >stateset 6;</rule>
+<rule pat="%7C" state="5" distmax="15" >stateset 6;</rule>
+<rule pat="%3B" state="5" distmax="15" >stateset 6;</rule>
+<rule pat="%26" state="5" distmax="15" >stateset 6;</rule>
+<rule pat="%24%28" state="5" distmax="15" >stateset 6;</rule>
+<rule pat="%23" state="5" distmax="15" >stateset 6;</rule>
+
+<rule pat="id" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ip" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="touch" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="whoami" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="cls" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ifconfig" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="dir" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="rm" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ps" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="uname" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="mkdir" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="chmod" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="chown" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="pwd" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="mv" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="uptime" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="users" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="who" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="crontab" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ftp" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="shutdown" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="passwd" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="whereis" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="whatis" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="locate" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ping" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="wget" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="df" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="du" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="curl" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="tasklist" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="set" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="echo" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ls" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="del" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="erase" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="exe" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="exit" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="fdisk" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="format" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="msd" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="sys" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="type" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="xcopy" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ver" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="verify" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="subst" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="rmdir" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="print" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="mem" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="netstat" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="hostname" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ncat|2b|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ncat%2b" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ncat|20|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="ncat%20" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="nc%20-e" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="nc|20|-e" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="nc|2B|-e" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="nc%20-v" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="nc|2B|-v" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="nc|20|-v" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh|20|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh%20" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh|2B|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fls" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fbash|20|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="/bin/bash%20" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fbash|2B|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%20bash%20-" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="|2b|bash|2b|-" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fetc%2fpasswd" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fetc%2fservices" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="eval|28|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="eval%28" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="system|28|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="system%28" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="passthru|28 22|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="passthru%28%22" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="exec%28" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="exec|28|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="popen|28|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="popen%28" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="kill%20|2D 39|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="kill|2B 2D 39|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="kill|20 2D 39|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="|7c|net%20user%20" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2f|60|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="%20|60|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="phpinfo|28|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="phpinfo%28" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="cmd%20%2f" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="cmd|2B 2f|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="|24 7B|IFS|7D|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="|60|set" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="|25|SYSTEMROOT|25|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="/bin/ls" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="dir|20|c|3A|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="dir%20C|3A|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="dir|2B|C|3A|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="cmd.exe" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="cmd|20|%2F|43|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="cmd|2b|%2F|43|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="powershell.exe" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="powershell|20|%2F|43|" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="bash" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="sh\W" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="/usr/bin" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="/bin" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="nc\W" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="base64" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="mkfifo" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="telnet" state="6" distmax="5">drop; stateset 0;</rule>
+<rule pat="\Aid\W" state="6" distmax="5">drop; stateset 0;</rule>
+

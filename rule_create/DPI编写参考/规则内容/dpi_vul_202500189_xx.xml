@@ -1,0 +1,19 @@
+<!--
+rule_name: "XStream < 1.4.18 任意代码执行(CVE-2021-39144)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-39144"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="&lt;unserializable-parents/&gt;" state="1">stateset 2;</rule>
+<rule pat="&lt;java.util.PriorityQueue&gt;" state="2">stateset 3;</rule>
+<rule pat="&lt;interface&gt;java.lang.Comparable&lt;/interface&gt;" state="3">stateset 4;</rule>
+<rule pat="&lt;class&gt;java.lang.Runtime&lt;/class&gt;" state="4">stateset 5;</rule>
+<rule pat="&lt;name&gt;exec&lt;/name&gt;" state="5">stateset 6;</rule>
+<rule pat="&lt;class&gt;java.lang.String&lt;/class&gt;" state="6">stateset 0;drop;</rule>

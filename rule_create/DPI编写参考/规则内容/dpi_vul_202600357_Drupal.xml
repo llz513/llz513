@@ -1,0 +1,32 @@
+<!--
+rule_name: "Drupal Field UI 远程代码执行漏洞(CVE-2026-108097)"
+author: "cyx"
+date: "2026-10-27"
+confidence: "5/5"
+poc: "https://github.com/ExDev994/CVE-2026-108097"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-108097"
+Remark: ""
+-->
+<rule pat="POST|20|" offset="0,1">stateset 1; </rule>
+<rule pat="/ajax" state="1" distmax="2">stateset 2;</rule>
+<rule pat="/admin/structure/" state="1" distmax="2">stateset 2;</rule>
+<rule pat="/admin/reports/fields" state="1" distmax="2">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="%23region_callback" state="4">stateset 5;</rule>
+<rule pat="%2523region_callback" state="4">stateset 5;</rule>
+<rule pat="#region_callback" state="4">stateset 5;</rule>
+
+<rule pat="System::cat" state="5">drop; stateset 0;</rule>
+<rule pat="System%3a%3acat" state="5">drop; stateset 0;</rule>
+<rule pat="System::rm" state="5">drop; stateset 0;</rule>
+<rule pat="System%3a%3arm" state="5">drop; stateset 0;</rule>
+<rule pat="\Wprint_r\W" state="5">drop; stateset 0;</rule>
+<rule pat="\Wsystem\W" state="5">drop; stateset 0;</rule>
+<rule pat="\Wexec\W" state="5">drop; stateset 0;</rule>
+<rule pat="\Wpassthru\W" state="5">drop; stateset 0;</rule>
+<rule pat="shell_exec" state="5">drop; stateset 0;</rule>
+<rule pat="\Wphpinfo\W" state="5">drop; stateset 0;</rule>
+<rule pat="call_user_func" state="5">drop; stateset 0;</rule>

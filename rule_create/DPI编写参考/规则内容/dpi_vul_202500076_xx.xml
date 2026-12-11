@@ -1,0 +1,16 @@
+<!--
+rule_name: "TVT DVR接口queryDevInfo存在信息泄漏(CVE-2024-7339)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2024-7339"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/queryDevInfo" state="1">stateset 2;</rule>
+<rule pat="&lt;?xml" state="2">stateset 3;</rule>
+<rule pat="&lt;request" state="3">stateset 0;drop;</rule>

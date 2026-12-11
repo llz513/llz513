@@ -1,0 +1,31 @@
+<!--
+rule_name: "Microsoft Windows EFSRPC 强制 NTLM 认证尝试（CVE-2021-36942）"
+author: "cyx"
+date: "2026-09-16"
+confidence: "5/5"
+poc: "https://github.com/topotam/PetitPotam"
+requirements: "2026-KEV勒索漏洞增补"
+cvelist: "CVE-2021-36942"
+Remark: "规则仅记录，正常业务也可能使用UNC路径"
+-->
+
+<rule pat="|FE 53 4d 42|" offset="4">
+    connection_dest_port r4
+    eq r4 445
+        stateset 1;
+</rule>
+<rule pat="|FF 53 4d 42|" offset="4">
+    connection_dest_port r4
+    eq r4 445
+        stateset 1;
+</rule>
+
+<rule pat="|05 00 0B 03|" state="1">stateset 2; </rule>
+
+<rule pat="|88 D4 81 C6 50 D8 D0 11 8C 52 00 C0 4F D9 0F 7E|" state="2">stateset 3; </rule>
+<rule pat="|C5 41 19 DF 89 FE 79 4E BF 10 46 36 57 AC F4 4D|" state="2">stateset 3; </rule>
+
+<rule pat="|05 00 00 03|" state="3">stateset 4; </rule>
+<rule pat="|00 00|" state="4" dist="18">stateset 5; </rule>
+
+<rule pat="|5C 00 5C 00|" state="5" dist="10,20">log; stateset 0;</rule>

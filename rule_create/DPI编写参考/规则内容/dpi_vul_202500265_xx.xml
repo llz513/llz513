@@ -1,0 +1,24 @@
+<!--
+rule_name: "Apache Solr远程代码执行漏洞(CVE-2023-50292)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-50292"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/solr/admin/configs" state="1">stateset 2;</rule>
+<rule pat="action=UPLOAD" state="2">pg</rule>
+<rule pat="name=lib" state="2">pg</rule>
+<rule pat="overwrite=true" state="2">pg</rule>
+<rule pat="filePath=solrconfig.xml" state="2">pg</rule>
+<rule pat="|0d 0a|Host" state="2">
+    pgall;
+    drop;
+    stateset 0;
+    pgreset;
+</rule>

@@ -1,0 +1,40 @@
+<!--
+rule_name: "WordPress plugin Themes Coder 安全漏洞(CVE-2024-13726)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://wpscan.com/vulnerability/ec226d22-0c09-4e7c-86ec-b64819089b60/"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2024-13726"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/mobile-checkout" state="1">stateset 99;</rule>
+<rule pat="order_id=" state="99">stateset 2;</rule>
+<rule pat="union" state="2">stateset 3;</rule>
+<rule pat="substr" state="2">stateset 3;</rule>
+<rule pat="ascii" state="2">stateset 3;</rule>
+<rule pat="sleep" state="2">stateset 3;</rule>
+<rule pat="outfile" state="2">stateset 3;</rule>
+<rule pat="updatexml" state="2">stateset 3;</rule>
+<rule pat="extractvalue" state="2">stateset 3;</rule>
+<rule pat="rand" state="2">stateset 3;</rule>
+<rule pat="concat" state="2">stateset 3;</rule>
+<rule pat="select" state="2">stateset 3;</rule>
+<rule pat="create" state="2">stateset 3;</rule>
+<rule pat="update" state="2">stateset 3;</rule>
+<rule pat="delete" state="2">stateset 3;</rule>
+<rule pat="insert" state="2">stateset 3;</rule>
+<rule pat="into" state="2">stateset 3;</rule>
+<rule pat="from" state="2">stateset 3;</rule>
+<rule pat="and" state="2">stateset 3;</rule>
+<rule pat="load" state="2">stateset 3;</rule>
+<rule pat="char" state="2">stateset 3;</rule>
+<rule pat="waitfor" state="2">stateset 3;</rule>
+<rule pat="md5" state="2">stateset 3;</rule>
+<rule pat="xp_" state="2">stateset 3;</rule>
+<rule pat="\Wor\W" state="2">stateset 3;</rule>
+<rule pat="\Wdrop\W" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Host" state="3">drop; stateset 0;</rule>

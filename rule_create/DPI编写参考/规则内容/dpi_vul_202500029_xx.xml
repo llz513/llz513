@@ -1,0 +1,22 @@
+<!--
+rule_name: "全行业小程序运营系统接口 Wxapps.php 任意文件上传漏洞(SDVD-2024-0015)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0015"
+Remark: "无"
+-->
+
+
+<!-- TEMPLATE_START_END_PATTERNS -->
+<rule pat="POST">stateset 1</rule>
+<rule pat="|2f|api|2f|wxapps|2f|wxupimg" state="1">pg</rule>
+<rule pat="|2e|php" state="1">pg</rule>
+<rule pat="|3c 3f|" state="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

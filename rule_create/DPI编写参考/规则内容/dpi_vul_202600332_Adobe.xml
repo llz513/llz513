@@ -1,0 +1,29 @@
+<!--
+rule_name: "Adobe Commerce 授权问题漏洞（CVE-2026-71362）"
+author: "cyx"
+date: "2026-10-14"
+confidence: "5/5"
+poc: "https://github.com/dinosn/cve-2026-71362-magento-lab"
+requirements: "2026-KEV漏洞增补"
+cvelist: "CVE-2026-71362"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0,1">stateset 1;</rule>
+<rule pat="/customer/account/editPost" state="1">stateset 2;</rule>
+<rule pat="/customer/account/createpost" state="1">stateset 2;</rule>
+<rule pat="/customer/account/createPost" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<!-- 顺序1: id= 在前（首参或 &id=） -->
+<rule pat="id|3D|" state="4">stateset 5;</rule>
+<rule pat="|26|id|3D|" state="4">stateset 5;</rule>
+<rule pat="&amp;customer_group_id=" state="4">stateset 5;</rule>
+<rule pat="change_email|3D|" state="5" distmax="1024">stateset 0; drop;</rule>
+
+<!-- 顺序2: change_email= 在前 -->
+<rule pat="change_email|3D|" state="4">stateset 6;</rule>
+<rule pat="|26|id|3D|" state="6" distmax="1024">stateset 0; drop;</rule>
+<rule pat="id|3D|" state="6" distmax="1024">stateset 0; drop;</rule>
+<rule pat="&amp;customer_group_id=" state="6">stateset 0; drop;</rule>

@@ -1,0 +1,20 @@
+<!--
+rule_name: "泛微云桥E-Bridge addResume任意文件上传漏洞(SDVD-2024-0059)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0059"
+Remark: "无"
+-->
+
+
+<rule pat="/recruit/resume/addResume">stateset 1;</rule>
+<rule pat="fileElementId=" state="1">stateset 2;</rule>
+<rule pat="form-data|3b|" state="2">stateset 3;</rule>
+<rule pat="name=|22|file|22 3b|" state="3">stateset 4;</rule>
+<rule pat="filename=|22|" state="4">stateset 5;</rule>
+<rule pat=".jsp" state="5">stateset 0;drop;</rule>
+<rule pat=".jspx" state="5">stateset 0;drop;</rule>
+<rule pat=".txt" state="5">stateset 0;drop;</rule>

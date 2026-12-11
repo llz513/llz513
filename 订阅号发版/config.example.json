@@ -1,0 +1,69 @@
+{
+  "feishuSubscriptionUrl": "https://oa.feishu.cn/subscriptions/admin/account-admin/7589088719878654916/article-card",
+  "coverMode": "ai",
+  "coverModeNote": "ai=AI 生图（豆包画字）；local=本地叠字（AI 只出无字背景，标题用 compose-cover.py 叠加）",
+  "coverEngine": "ark",
+  "coverEngineNote": "web=豆包网页版（要登录态，已弃用默认）；ark=火山方舟 Seedream API（无需登录/无水印，默认）。--engine web 可临时切回",
+  "ark": {
+    "apiKey": "",
+    "model": "doubao-seedream-5-0-flash-260915",
+    "baseUrl": "https://ark.cn-beijing.volces.com/api/v3/images/generations",
+    "size": "1280x720",
+    "minArea": 921600,
+    "note": "size 面积必须 >= 921600px（1280x720 是下限），公众号 2.35:1 首图用 1472x627；watermark 固定 false。模型可换 doubao-seedream-4-0-250828"
+  },
+  "backgroundPool": {
+    "dir": "pool/backgrounds",
+    "enabled": true,
+    "tracks": {
+      "release": true,
+      "weekly": true,
+      "detect": true
+    },
+    "note": "local 模式从这里随机取无字背景（背景可无限复用，取走不删除）；跑 node scripts/gen-backgrounds.mjs 囤货"
+  },
+  "compose": {
+    "eyebrow": "亚信安全规则研发组",
+    "badge": "auto",
+    "note": "本地叠字版式：eyebrow=眉题小字；badge=期数徽标，auto 表示从标题里抽「Y2026 第43期」"
+  },
+  "coverPool": {
+    "dir": "pool",
+    "enabled": true,
+    "tracks": {
+      "release": true,
+      "weekly": true,
+      "detect": false
+    },
+    "note": "release/weekly 优先取本地存货（按标题精确命中，取完即删）；detect 专项漏洞每次现生成"
+  },
+  "dedupPolicy": {
+    "recentOneMin": 8,
+    "recentThreeMin": 4,
+    "note": "最近 1 期仍要明显不同(>=8)；近 3 期只防『同一张』(>=4)，不再要求每期全新构图"
+  },
+  "textVerify": {
+    "enabled": true,
+    "note": "封面标题必须与文档标题逐字一致（错字/多字/少字/标题外多余可读文字都算不通过），脚本 scripts/verify-cover-text.py"
+  },
+  "tracks": {
+    "release": {
+      "name": "规则库发版",
+      "promptTemplate": "帮我生成一张网络安全的图片，画面中的文字严格按下面原文书写，一个字都不能改、不能漏、不能多：{title}。注意：原标题最后一个字是「{lastChar}」，写完这个字画面文字就立即结束，后面不要补句号、不要补逗号、不要补任何标点符号。标题放画面左侧约三分之一区域，字号大、清晰，文字占图片三分之一大小。画面要传达『规则库版本发布、特征库升级、威胁防护』的意味，但只能用图形、光效和构图表达，绝对不要把这些词或任何近义词写进画面。背景每次换一个新的科技感设计（在数据流、电路、服务器、代码、星球网络等风格中轮换），避免与往期重复，不要使用深蓝环形圆环加盾牌的固定版式。画面里只允许出现上面这段标题本身：不要自行添加中文小标签、不要英文标语（例如 CYBER SECURITY WEEKLY REPORT）、不要水印和说明文字，背景只用抽象的代码纹理和光效。",
+      "templateImage": null,
+      "dedup": true
+    },
+    "weekly": {
+      "name": "漏洞专项周报",
+      "promptTemplate": "保持上传图片的背景、版式、配色完全不变，删除图中所有旧文字，只写上新文字：{title}（严格按原文书写，一个字都不能改、不能漏、不能多；原标题最后一个字是「{lastChar}」，写完这个字就立即结束，后面不要补句号或任何标点符号），标题放画面左侧约三分之一区域，文字占图片三分之一大小。画面里只允许出现这行标题本身：不要自行添加中文小标签、不要英文标语、不要角标水印，除此之外不要出现任何其他文字。",
+      "templateImage": "assets/weekly-template.png",
+      "dedup": false
+    },
+    "detect": {
+      "name": "专项漏洞检测",
+      "promptTemplate": "帮我生成一张网络安全的图片，画面中的文字严格按下面原文书写，一个字都不能改、不能漏、不能多：{title}。注意：原标题最后一个字是「{lastChar}」，写完这个字画面文字就立即结束，后面不要补句号、不要补逗号、不要补任何标点符号。标题放画面左侧约三分之一区域，文字占图片三分之一大小。画面要传达『漏洞检测、扫描验证、应急排查』的意味，用雷达扫描、靶心定位、告警灯、放大镜检视代码这类图形表达，橙色或蓝紫警示色调，与规则库发版的深蓝风格区分开，但绝对不要把主题词或任何近义词写进画面。背景每次换新设计。画面里只允许出现上面这段标题本身：不要自行添加中文小标签、不要英文标语、不要水印和说明文字。",
+      "templateImage": null,
+      "dedup": true
+    }
+  }
+}

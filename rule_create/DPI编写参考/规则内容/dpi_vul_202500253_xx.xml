@@ -1,0 +1,23 @@
+<!--
+rule_name: "XStream SSRF服务端请求伪造漏洞(CVE-2020-26258)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-26258"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="|0d 0a 0d 0a|" state="1">stateset 2;</rule>
+<rule pat="jdk.nashorn.internal.objects.NativeString" state="2">stateset 3;</rule>
+<rule pat="dataSource" state="3">stateset 4;</rule>
+<rule pat="javax.activation.URLDataSource" state="4">stateset 5;</rule>
+<rule pat="url|3e|" state="5">stateset 6;</rule>
+<rule pat="https://" state="6" distmax="5">drop;</rule>
+<rule pat="http://" state="6" distmax="5">drop;</rule>
+<rule pat="file://" state="6" distmax="5">drop;</rule>
+<rule pat="dict://" state="6" distmax="5">drop;</rule>
+<rule pat="gopher://" state="6" distmax="5">drop;</rule>

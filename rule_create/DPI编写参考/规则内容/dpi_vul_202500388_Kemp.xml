@@ -1,0 +1,157 @@
+<!--
+rule_name: "Kemp LoadMaster 安全漏洞(CVE-2024-7591)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-7591.yaml"
+requirements: "覆盖应急漏洞增补规则"
+cvelist: "CVE-2024-7591"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r7 0;</rule>
+<rule pat="/progs/status/login" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">or r7 0x1000</rule>
+
+<rule pat="token=">
+    gt r7 0x111
+        or r7 0x1
+</rule>
+<rule pat="user=">
+    gt r7 0x111
+        or r7 0x10
+</rule>
+<rule pat="pass=">
+    or r7 0x100
+    eq r7 0x1111
+        stateset 5;
+</rule>
+
+<rule pat="%27" state="5">stateset 6</rule>
+<rule pat="%22" state="5">stateset 6</rule>
+<rule pat="%60" state="5">stateset 6</rule>
+
+<rule pat="ping" state="6">stateset 0; drop;</rule>
+<rule pat="%70%69%6e%67" state="6">stateset 0; drop;</rule>
+<rule pat="bash" state="6">stateset 0; drop;</rule>
+<rule pat="%62%61%73%68" state="6">stateset 0; drop;</rule>
+<rule pat="sh" state="6">stateset 0; drop;</rule>
+<rule pat="%73%68" state="6">stateset 0; drop;</rule>
+<rule pat="nc" state="6">stateset 0; drop;</rule>
+<rule pat="%6E%63" state="6">stateset 0; drop;</rule>
+<rule pat="id" state="6">stateset 0; drop;</rule>
+<rule pat="%69%64" state="6">stateset 0; drop;</rule>
+<rule pat="ip" state="6">stateset 0; drop;</rule>
+<rule pat="%69%70" state="6">stateset 0; drop;</rule>
+<rule pat="curl" state="6">stateset 0; drop;</rule>
+<rule pat="%63%75%72%6C" state="6">stateset 0; drop;</rule>
+<rule pat="wget" state="6">stateset 0; drop;</rule>
+<rule pat="%77%67%65%74" state="6">stateset 0; drop;</rule>
+<rule pat="whoami" state="6">stateset 0; drop;</rule>
+<rule pat="%77%68%6F%61%6D%69" state="6">stateset 0; drop;</rule>
+<rule pat="python" state="6">stateset 0; drop;</rule>
+<rule pat="%70%79%74%68%6F%6E" state="6">stateset 0; drop;</rule>
+<rule pat="perl" state="6">stateset 0; drop;</rule>
+<rule pat="%70%65%72%6C" state="6">stateset 0; drop;</rule>
+<rule pat="ruby" state="6">stateset 0; drop;</rule>
+<rule pat="%72%75%62%79" state="6">stateset 0; drop;</rule>
+<rule pat="php" state="6">stateset 0; drop;</rule>
+<rule pat="%70%68%70" state="6">stateset 0; drop;</rule>
+<rule pat="awk" state="6">stateset 0; drop;</rule>
+<rule pat="%61%77%6B" state="6">stateset 0; drop;</rule>
+<rule pat="cat" state="6">stateset 0; drop;</rule>
+<rule pat="%63%61%74" state="6">stateset 0; drop;</rule>
+<rule pat="grep" state="6">stateset 0; drop;</rule>
+<rule pat="%67%72%65%70" state="6">stateset 0; drop;</rule>
+<rule pat="sed" state="6">stateset 0; drop;</rule>
+<rule pat="%73%65%64" state="6">stateset 0; drop;</rule>
+<rule pat="cut" state="6">stateset 0; drop;</rule>
+<rule pat="%63%75%74" state="6">stateset 0; drop;</rule>
+<rule pat="tail" state="6">stateset 0; drop;</rule>
+<rule pat="%74%61%69%6C" state="6">stateset 0; drop;</rule>
+<rule pat="head" state="6">stateset 0; drop;</rule>
+<rule pat="%68%65%61%64" state="6">stateset 0; drop;</rule>
+<rule pat="chmod" state="6">stateset 0; drop;</rule>
+<rule pat="%63%68%6D%6F%64" state="6">stateset 0; drop;</rule>
+<rule pat="chown" state="6">stateset 0; drop;</rule>
+<rule pat="%63%68%6F%77%6E" state="6">stateset 0; drop;</rule>
+<rule pat="ls" state="6">stateset 0; drop;</rule>
+<rule pat="%6C%73" state="6">stateset 0; drop;</rule>
+<rule pat="pwd" state="6">stateset 0; drop;</rule>
+<rule pat="%70%77%64" state="6">stateset 0; drop;</rule>
+<rule pat="env" state="6">stateset 0; drop;</rule>
+<rule pat="%65%6E%76" state="6">stateset 0; drop;</rule>
+<rule pat="sleep" state="6">stateset 0; drop;</rule>
+<rule pat="%73%6C%65%65%70" state="6">stateset 0; drop;</rule>
+<rule pat="kill" state="6">stateset 0; drop;</rule>
+<rule pat="%6B%69%6C%6C" state="6">stateset 0; drop;</rule>
+<rule pat="ps" state="6">stateset 0; drop;</rule>
+<rule pat="%70%73" state="6">stateset 0; drop;</rule>
+<rule pat="netstat" state="6">stateset 0; drop;</rule>
+<rule pat="%6E%65%74%73%74%61%74" state="6">stateset 0; drop;</rule>
+<rule pat="ss" state="6">stateset 0; drop;</rule>
+<rule pat="%73%73" state="6">stateset 0; drop;</rule>
+<rule pat="ifconfig" state="6">stateset 0; drop;</rule>
+<rule pat="%69%66%63%6F%6E%66%69%67" state="6">stateset 0; drop;</rule>
+<rule pat="route" state="6">stateset 0; drop;</rule>
+<rule pat="%72%6F%75%74%65" state="6">stateset 0; drop;</rule>
+<rule pat="mount" state="6">stateset 0; drop;</rule>
+<rule pat="%6D%6F%75%6E%74" state="6">stateset 0; drop;</rule>
+<rule pat="umount" state="6">stateset 0; drop;</rule>
+<rule pat="%75%6D%6F%75%6E%74" state="6">stateset 0; drop;</rule>
+<rule pat="echo" state="6">stateset 0; drop;</rule>
+<rule pat="%65%63%68%6F" state="6">stateset 0; drop;</rule>
+<rule pat="printf" state="6">stateset 0; drop;</rule>
+<rule pat="%70%72%69%6E%74%66" state="6">stateset 0; drop;</rule>
+<rule pat="read" state="6">stateset 0; drop;</rule>
+<rule pat="%72%65%61%64" state="6">stateset 0; drop;</rule>
+<rule pat="exec" state="6">stateset 0; drop;</rule>
+<rule pat="%65%78%65%63" state="6">stateset 0; drop;</rule>
+<rule pat="eval" state="6">stateset 0; drop;</rule>
+<rule pat="%65%76%61%6C" state="6">stateset 0; drop;</rule>
+<rule pat="source" state="6">stateset 0; drop;</rule>
+<rule pat="%73%6F%75%72%63%65" state="6">stateset 0; drop;</rule>
+<rule pat="unset" state="6">stateset 0; drop;</rule>
+<rule pat="%75%6E%73%65%74" state="6">stateset 0; drop;</rule>
+<rule pat="export" state="6">stateset 0; drop;</rule>
+<rule pat="%65%78%70%6F%72%74" state="6">stateset 0; drop;</rule>
+<rule pat="set" state="6">stateset 0; drop;</rule>
+<rule pat="%73%65%74" state="6">stateset 0; drop;</rule>
+<rule pat="true" state="6">stateset 0; drop;</rule>
+<rule pat="%74%72%75%65" state="6">stateset 0; drop;</rule>
+<rule pat="false" state="6">stateset 0; drop;</rule>
+<rule pat="%66%61%6C%73%65" state="6">stateset 0; drop;</rule>
+<rule pat="test" state="6">stateset 0; drop;</rule>
+<rule pat="%74%65%73%74" state="6">stateset 0; drop;</rule>
+<rule pat="touch" state="6">stateset 0; drop;</rule>
+<rule pat="%74%6F%75%63%68" state="6">stateset 0; drop;</rule>
+<rule pat="rm" state="6">stateset 0; drop;</rule>
+<rule pat="%72%6D" state="6">stateset 0; drop;</rule>
+<rule pat="cp" state="6">stateset 0; drop;</rule>
+<rule pat="%63%70" state="6">stateset 0; drop;</rule>
+<rule pat="mv" state="6">stateset 0; drop;</rule>
+<rule pat="%6D%76" state="6">stateset 0; drop;</rule>
+<rule pat="mkdir" state="6">stateset 0; drop;</rule>
+<rule pat="%6D%6B%64%69%72" state="6">stateset 0; drop;</rule>
+<rule pat="rmdir" state="6">stateset 0; drop;</rule>
+<rule pat="%72%6D%64%69%72" state="6">stateset 0; drop;</rule>
+<rule pat="find" state="6">stateset 0; drop;</rule>
+<rule pat="%66%69%6E%64" state="6">stateset 0; drop;</rule>
+<rule pat="xargs" state="6">stateset 0; drop;</rule>
+<rule pat="%78%61%72%67%73" state="6">stateset 0; drop;</rule>
+<rule pat="sort" state="6">stateset 0; drop;</rule>
+<rule pat="%73%6F%72%74" state="6">stateset 0; drop;</rule>
+<rule pat="uniq" state="6">stateset 0; drop;</rule>
+<rule pat="%75%6E%69%71" state="6">stateset 0; drop;</rule>
+<rule pat="tee" state="6">stateset 0; drop;</rule>
+<rule pat="%74%65%65" state="6">stateset 0; drop;</rule>
+<rule pat="nohup" state="6">stateset 0; drop;</rule>
+<rule pat="%6E%6F%68%75%70" state="6">stateset 0; drop;</rule>
+<rule pat="jobs" state="6">stateset 0; drop;</rule>
+<rule pat="%6A%6F%62%73" state="6">stateset 0; drop;</rule>
+<rule pat="disown" state="6">stateset 0; drop;</rule>
+<rule pat="%64%69%73%6F%77%6E" state="6">stateset 0; drop;</rule>
+<rule pat="history" state="6">stateset 0; drop;</rule>
+<rule pat="%68%69%73%74%6F%72%79" state="6">stateset 0; drop;</rule>
+

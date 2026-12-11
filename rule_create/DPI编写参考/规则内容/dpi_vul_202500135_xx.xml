@@ -1,0 +1,27 @@
+<!--
+rule_name: "Cisco ASA/FTD设备任意文件读取漏(CVE-2020-3452)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-3452"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1</rule>
+<rule pat="|2F 2B|CSCOT" state="1"> stateset 2;</rule>
+<rule pat="|2F 20|CSCOT" state="1"> stateset 2;</rule>
+<rule pat="|2b 2f|Ftranslation-table" state="2" dist="0,1"> stateset 3;</rule>
+<rule pat="|20 2f|Ftranslation-table" state="2" dist="0,1"> stateset 3;</rule>
+<rule pat="|20 2f|oem-customization" state="2" dist="0,1"> stateset 3;</rule>
+<rule pat="|2b 2f|oem-customization" state="2" dist="0,1"> stateset 3;</rule>
+<rule pat="app=AnyConnect" state="3"> stateset 4;</rule>
+<rule pat="type=oem" state="4"> stateset 5;</rule>
+<rule pat="platform=.." state="5"> stateset 6;</rule>
+<rule pat="resource-type=.." state="6"> stateset 7;</rule>
+<rule pat="name=" state="7"> stateset 8;</rule>
+<rule pat="textdomain=" state="3"> stateset 8;</rule>
+<rule pat="%2b" state="8" dist="0,10"> stateset 0;drop;</rule>
+<rule pat="|2b|" state="8" dist="0,10"> stateset 0;drop;</rule>

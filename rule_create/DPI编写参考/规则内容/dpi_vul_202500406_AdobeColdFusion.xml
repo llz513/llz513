@@ -1,0 +1,26 @@
+<!--
+rule_name: "Adobe ColdFusion 访问控制错误漏洞(CVE-2023-26360)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/yosef0x01/CVE-2023-26360/blob/main/CVE-2023-26360.py"
+requirements: "应急漏洞对齐增补"
+cvelist: "CVE-2023-26360"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/CFIDE/wizards/common/utils.cfc" state="1">stateset 2;</rule>
+<rule pat="&amp;_cfclient=true" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="_variables=" state="5">stateset 6;</rule>
+<rule pat="classname" state="6">stateset 7;</rule>
+
+<rule pat="/etc/" state="7">drop; stateset 0;</rule>
+<rule pat="/root/" state="7">drop; stateset 0;</rule>
+<rule pat="/proc/" state="7">drop; stateset 0;</rule>
+<rule pat="%2fproc%2f" state="7">drop; stateset 0;</rule>
+<rule pat="%2fetc%2f" state="7">drop; stateset 0;</rule>
+<rule pat="%2froot%2f" state="7">drop; stateset 0;</rule>

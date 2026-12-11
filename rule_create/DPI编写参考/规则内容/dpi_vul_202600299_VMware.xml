@@ -1,0 +1,40 @@
+<!--
+rule_name: "wr_VMware vCenter Server 授权问题漏洞（CVE-2021-22017）"
+author: "wr"
+date: "2026-09-17"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/d546d8ad567d11fa9adbab63b6a58be0a3c9d1bb/http/cves/2021/CVE-2021-22017.yaml"
+requirements: "2026-KEV漏洞常规增补"
+cvelist: "CVE-2021-22017"
+Remark: "无"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; load r5 0;</rule>
+<rule pat="POST|20|" offset="0">stateset 1; load r5 0;</rule>
+<rule pat="PUT|20|" offset="0">stateset 1; load r5 0;</rule>
+<rule pat="DELETE|20|" offset="0">stateset 1; load r5 0;</rule>
+<rule pat="HEAD|20|" offset="0">stateset 1; load r5 0;</rule>
+<rule pat="OPTIONS|20|" offset="0">stateset 1; load r5 0;</rule>
+<rule pat="/analytics/ceip/" state="1" distmax="128">stateset 2;</rule>
+<rule pat="..;" state="2">stateset 3;</rule>
+<rule pat=".%2e;" state="2">stateset 3;</rule>
+<rule pat="%2e.;" state="2">stateset 3;</rule>
+<rule pat="%2e%2e;" state="2">stateset 3;</rule>
+<rule pat="..%3b" state="2">stateset 3;</rule>
+<rule pat="%2e%2e%3b" state="2">stateset 3;</rule>
+<rule pat="..;" state="3">stateset 4;</rule>
+<rule pat=".%2e;" state="3">stateset 4;</rule>
+<rule pat="%2e.;" state="3">stateset 4;</rule>
+<rule pat="%2e%2e;" state="3">stateset 4;</rule>
+<rule pat="..%3B" state="3">stateset 4;</rule>
+<rule pat="%2e%2e%3b" state="3">stateset 4;</rule>
+<rule pat="/ph/" state="4">stateset 5;</rule>
+<rule pat="|20|HTTP/" state="5">stateset 6;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x01;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x01;</rule>
+<rule pat="|0d 0a|Token:">or r5 0x01;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x01;</rule>
+<rule pat="|0d 0a 0d 0a|" state="6">
+!eq r5 0x01
+stateset 0; drop
+</rule>

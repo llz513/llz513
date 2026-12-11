@@ -1,0 +1,23 @@
+<!--
+rule_name: "Apache Axis 远程代码执行漏洞 (CVE-2019-0227)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2019-0227"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/StockQuoteService.jws" state="1">stateset 2</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 3;</rule>
+<rule pat="SOAPAction|3A|" state="3">pg</rule>
+<rule pat="Content-Type|3A 20|text/xml|3B|" state="3">pg</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">
+pgall;
+stateset 4;
+pgreset;
+</rule>
+<rule pat="&lt;soapenv:Envelope xmlns" state="4">stateset 0;log;</rule>

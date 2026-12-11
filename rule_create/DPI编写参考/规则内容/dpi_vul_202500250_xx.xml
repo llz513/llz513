@@ -1,0 +1,26 @@
+<!--
+rule_name: "JXPath远程代码执行漏洞(CVE-2022-41852)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-41852"
+Remark: "无"
+-->
+
+
+<rule pat="POST">
+    stateset 1;
+</rule>
+<rule pat="|0d 0a 0d 0a|" state="1">
+    stateset 2
+</rule>
+<rule pat="|5c|u0065|5c|u0078|5c|u0065|5c|u0063|5c|u0028|5c|u006a|5c|u0061|5c|u0076|5c|u0061|5c|u002e|5c|u006c|5c|u0061|5c|u006e|5c|u0067|5c|u002e|5c|u0052|5c|u0075|5c|u006e|5c|u0074|5c|u0069|5c|u006d|5c|u0065|5c|u002e|5c|u0067|5c|u0065|5c|u0074|5c|u0052|5c|u0075|5c|u006e|5c|u0074|5c|u0069|5c|u006d|5c|u0065" state="2">
+    log;
+    stateset 0;
+</rule>
+<rule pat="exec(java.lang.Runtime.getRuntime" state="2">
+    log;
+    stateset 0;
+</rule>

@@ -1,0 +1,31 @@
+<!--
+rule_name: "Apache HTTP Server内存分配过大值漏洞（CVE-2026-49975）"
+author: "cyx"
+date: "2026-07-07"
+confidence: "5/5"
+poc: "https://github.com/0xc03307b/CVE-2026-49975"
+requirements: "2026-安全周报27期增补""
+cvelist: "CVE-2026-49975"
+Remark: "只能检测非tls加密传输的http2流量，tls加密传输的http2流量无法检测"
+-->
+
+
+
+<rule pat="|01 04|" offset="3" >stateset 1;</rule> 
+<rule pat="|00 00 00 01|" state="1" dist="0">stateset 2;</rule> 
+<rule pat="|82 84 87|" state="2" dist="0">stateset 3;</rule> 
+
+<rule pat="|01 04 00 00 00 01 82 84 87|" state="3">stateset 4;</rule>
+
+
+<rule pat="|be bf c0 c1|" state="4" distmax="40">stateset 11;</rule>
+<rule pat="|be bf c0 c1|" state="11" distmax="40">stateset 12;</rule>
+<rule pat="|be bf c0 c1|" state="12" distmax="40">stateset 13;</rule>
+<rule pat="|be bf c0 c1|" state="13" distmax="40">stateset 14;</rule>
+<rule pat="|be bf c0 c1|" state="14" distmax="40">drop; stateset 0;</rule>
+
+<rule pat="|be be be be be|" state="4" distmax="5">stateset 21;</rule>
+<rule pat="|be be be be be|" state="21" distmax="5">stateset 22;</rule>
+<rule pat="|be be be be be|" state="22" distmax="5">stateset 23;</rule>
+<rule pat="|be be be be be|" state="23" distmax="5">stateset 24;</rule>
+<rule pat="|be be be be be|" state="24" distmax="5">drop; stateset 0;</rule>

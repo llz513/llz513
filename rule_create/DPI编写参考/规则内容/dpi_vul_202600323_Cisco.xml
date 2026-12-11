@@ -1,0 +1,20 @@
+<!--
+rule_name: "Cisco多款产品 安全漏洞（CVE-2026-20045）"
+author: "Wr"
+date: "2026-03-18"
+confidence: "5/5"
+poc: "https://github.com/dkstar11q/Ashwesker-CVE-2026-20045"
+requirements: "高危漏洞应急增补"
+cvelist: "CVE-2026-20045"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/cucm-uds" state="1" case="1">stateset 2;</rule>
+<rule pat="/cmplatform" state="1" case="1">stateset 2;</rule>
+<rule pat="/ucmuser" state="1" case="1">stateset 2;</rule>
+<rule pat="/unity" state="1" case="1">stateset 2;</rule>
+<rule pat="/webexcalling" state="1" case="1">stateset 2;</rule>
+<rule pat="escalate=" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="cmd=" state="4">stateset 0;drop</rule>

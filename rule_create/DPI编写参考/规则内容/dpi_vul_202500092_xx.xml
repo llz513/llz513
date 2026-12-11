@@ -1,0 +1,18 @@
+<!--
+rule_name: "甄云SRM云平台SpEL表达式注入漏洞(SDVD-2024-0069)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0069"
+Remark: "无"
+-->
+
+
+<rule pat="/oauth/public/">stateset 1;</rule>
+<rule pat="T|28|java." state="1">stateset 2;</rule>
+<rule pat="T|28|class." state="1">stateset 2;</rule>
+<rule pat="T|28|groovy." state="1">stateset 2;</rule>
+<rule pat="/ab?username=" state="2">stateset 3;</rule>
+<rule pat="HTTP" state="3">stateset 0;drop;</rule>

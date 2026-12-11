@@ -1,0 +1,34 @@
+<!--
+rule_name: "wr_DbGate 配置错误漏洞（CVE-2026-47668）"
+author: "wr"
+date: "2026-08-13"
+confidence: "5/5"
+poc: "https://github.com/Nxploited/CVE-2026-47668/tree/main"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-47668"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/runners/start" state="1">stateset 2;</rule>
+<rule pat="/runners/load-reader" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="application/json" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="process.mainModule" state="5">drop; stateset 0;</rule>
+<rule pat="process|2e|mainModule" state="5">drop; stateset 0;</rule>
+<rule pat="child_process" state="5">drop; stateset 0;</rule>
+<rule pat="module.constructor" state="5">drop; stateset 0;</rule>
+<rule pat="module|2e|constructor" state="5">drop; stateset 0;</rule>
+<rule pat="constructor|2e|constructor" state="5">drop; stateset 0;</rule>
+<rule pat="global.process" state="5">drop; stateset 0;</rule>
+<rule pat="global|2e|process" state="5">drop; stateset 0;</rule>
+<rule pat="__proto__" state="5">drop; stateset 0;</rule>
+<rule pat="execSync" state="5">drop; stateset 0;</rule>
+<rule pat="spawnSync" state="5">drop; stateset 0;</rule>
+<rule pat="|2e|exec(" state="5">drop; stateset 0;</rule>
+<rule pat="|2e|spawn(" state="5">drop; stateset 0;</rule>
+<rule pat="|2e|fork(" state="5">drop; stateset 0;</rule>
+<rule pat="mainModule|2e|require" state="5">drop; stateset 0;</rule>
+<rule pat="constructor|2e|_load" state="5">drop; stateset 0;</rule>
+<rule pat="Function|28|return" state="5">drop; stateset 0;</rule>

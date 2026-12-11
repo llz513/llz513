@@ -1,0 +1,24 @@
+<!--
+rule_name: "HashiCorp Consul API 远程命令执行漏洞(SDVD-402-0008)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-402-0008"
+Remark: "无"
+-->
+
+
+<rule pat="|2f|v1|2f|agent|2f|service|2f|register"> stateset 1;</rule>
+<rule pat="application|2f|json" state="1">pg</rule>
+<rule pat="|7b|" state="1">pg </rule>
+<rule pat="Address" state="1">pg</rule>
+<rule pat="Port" state="1">pg</rule>
+<rule pat="check" state="1">pg</rule>
+<rule pat="Args" state="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

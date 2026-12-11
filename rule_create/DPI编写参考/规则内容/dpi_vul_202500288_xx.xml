@@ -1,0 +1,38 @@
+<!--
+rule_name: "CM Soluces Informatica Auto Atendimento 安全漏洞（CVE-2025-26163）"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/Fr1t0viski/PoCs/blob/main/SQL_Injection_AutoAtendimento"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2025-26163"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/AutoAtendimento.exe" state="1">stateset 2;</rule>
+<rule pat="/NovoUsuario" state="2">stateset 3;</rule>
+<rule pat="/EnvioSenha" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Host" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="CPF=" state="5">stateset 6;</rule>
+<rule pat="DATANASC=" state="5">stateset 6;</rule>
+<rule pat="union" state="6">drop; stateset 0;</rule>
+<rule pat="substr" state="6">drop; stateset 0;</rule>
+<rule pat="ascii" state="6">drop; stateset 0;</rule>
+<rule pat="sleep" state="6">drop; stateset 0;</rule>
+<rule pat="updatexml" state="6">drop; stateset 0;</rule>
+<rule pat="extractvalue" state="6">drop; stateset 0;</rule>
+<rule pat="rand" state="6">drop; stateset 0;</rule>
+<rule pat="concat" state="6">drop; stateset 0;</rule>
+<rule pat="select" state="6">drop; stateset 0;</rule>
+<rule pat="create" state="6">drop; stateset 0;</rule>
+<rule pat="update" state="6">drop; stateset 0;</rule>
+<rule pat="delete" state="6">drop; stateset 0;</rule>
+<rule pat="insert" state="6">drop; stateset 0;</rule>
+<rule pat="into" state="6">drop; stateset 0;</rule>
+<rule pat="from" state="6">drop; stateset 0;</rule>
+<rule pat="waitfor" state="6">drop; stateset 0;</rule>
+<rule pat="\Wor\W" state="6">drop; stateset 0;</rule>
+<rule pat="\Wdrop\W" state="6">drop; stateset 0;</rule>

@@ -1,0 +1,44 @@
+<!--
+rule_name: "上海泛微网络科技股份有限公司e-cology 9存在SQL注入漏洞（CNVD-2024-32680）"
+author: "cyx"
+date: "2026-07-09"
+confidence: "5/5"
+poc: "https://mp.weixin.qq.com/s/EX0hQVSaeriKtYiAcQrkKw"
+requirements: "2026-信创漏洞增补""
+cvelist: "CNVD-2024-32680"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/services/WorkPlanService" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="text/xml" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="&lt;soapenv:Body&gt;" state="5">stateset 6;</rule>
+<rule pat="&lt;web:in0&gt;" state="6">stateset 7;</rule>
+
+<rule pat="union" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="substr" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="ascii" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="sleep" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="outfile" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="updatexml" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="rand" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="concat" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="select" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="create" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="update" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="delete" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="insert" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="into" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="from" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="and" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="load" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="char" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="waitfor" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="md5" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="xp_" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="7" distmax="3">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="7" distmax="3">stateset 0;drop;</rule>

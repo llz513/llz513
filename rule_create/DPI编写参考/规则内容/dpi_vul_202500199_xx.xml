@@ -1,0 +1,16 @@
+<!--
+rule_name: "Pivotal Software Spring Cloud Config 路径遍历漏洞(CVE-2020-5405)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-5405"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="..(_)" state="1">stateset 2;</rule>
+<rule pat="..(_)..(_)" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 0;log;</rule>

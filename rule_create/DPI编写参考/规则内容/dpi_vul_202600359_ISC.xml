@@ -1,0 +1,26 @@
+<!--
+rule_name: "ISC BIND 注入漏洞(CVE-2022-3080)"
+author: "AI生成，cyx审核"
+date: "2026-10-27"
+confidence: "5/5"
+poc: "https://kb.isc.org/docs/cve-2022-3080"
+requirements: "浙江万马股份-DPI增补需求-20261014"
+cvelist: "CVE-2022-3080"
+Remark: ""
+-->
+<rule pat="|00 0f|" offset="2">stateset 1;</rule>
+
+<rule pat="|00 00|" state="1" dist="4">stateset 2;</rule>
+
+<!-- 2. 检测异常标志位组合（State 1） -->
+<!-- 正常 DNS 查询：QR=0, Opcode=0, Z=0；以下检测 Z 位置位或保留 Opcode -->
+<rule pat="|00 0f|" state="2" dist="2">stateset 3;</rule>
+<rule pat="|00 7f|" state="2" dist="2">stateset 3;</rule>
+<rule pat="|00 ff|" state="2" dist="2">stateset 3;</rule>
+
+<!-- 4. Payload 特征检测（State 3+）：检测域名标签异常 -->
+<!-- 4.1 检测超长域名标签（长度字节 >= 0x40，即十进制 64，超过 DNS 标准 63 字节限制） -->
+<rule pat="|40|" state="3" dist="4">drop; stateset 0;</rule>
+<rule pat="|41|" state="3" dist="4">drop; stateset 0;</rule>
+<rule pat="|7f|" state="3" dist="4">drop; stateset 0;</rule>
+<rule pat="|ff|" state="3" dist="4">drop; stateset 0;</rule>

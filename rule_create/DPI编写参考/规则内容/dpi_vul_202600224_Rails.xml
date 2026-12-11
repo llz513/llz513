@@ -1,0 +1,21 @@
+<!--
+rule_name: "Rails 配置错误漏洞（CVE-2026-66066）"
+author: "cyx"
+date: "2026-08-12"
+confidence: "5/5"
+poc: "https://github.com/shinthink/CVE-2026-66066/blob/main/cve_2026_66066.py"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-66066"
+Remark: ""
+-->
+
+<rule pat="PUT|20|" offset="0">stateset 1; </rule>
+<rule pat="/rails/active_storage/" state="1" distmax="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="MATLAB 5.0" state="4" distmax="20">stateset 5;</rule>
+
+<rule pat="|00 02 49 4D|" state="5" dist="114,120">stateset 6;</rule>
+<rule pat="|89 48 44 46 0D 0A 1A 0A|" state="6" dist="380,450">drop; stateset 0;</rule>

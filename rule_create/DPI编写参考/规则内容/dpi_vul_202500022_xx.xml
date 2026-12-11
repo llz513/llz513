@@ -1,0 +1,23 @@
+<!--
+rule_name: "Fastjson 1.2.24远程命令执行漏洞(CVE-2017-18349)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2017-18349"
+Remark: "无"
+-->
+
+
+<!-- TEMPLATE_START_END_PATTERNS -->
+<rule pat="application/json" case="1">stateset 1</rule>
+<rule pat="@type" state="1" case="1">pg</rule>
+<rule pat="TemplatesImpl" state="1" case="1">pg</rule>
+<rule pat="dataSourceName" state="1" case="1">pg</rule>
+<rule pat="rmi|3a 2f 2f|" state="1" case="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

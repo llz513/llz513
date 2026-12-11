@@ -1,0 +1,21 @@
+<!--
+rule_name: "Dokans 安全漏洞（CVE-2025-70841）"
+author: "wr"
+date: "2026-05-13"
+confidence: "5/5"
+poc: "https://github.com/cod3rLucas/security-advisories/blob/main/CVE-2025-70841.md"
+requirements: "2026-KEV常规增补"
+cvelist: "CVE-2025-70841"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1; load r5 0;</rule>
+<rule pat="/script/.env" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">drop; stateset 0;</rule>

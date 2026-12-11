@@ -1,0 +1,22 @@
+<!--
+rule_name: "SAP多个产品环境问题漏洞（CVE-2022-22536）"
+author: "yrj"
+date: "2026-09-02"
+confidence: "3/5"
+poc: "https://github.com/ZZ-SOCMAP/CVE-2022-22536/blob/main/CVE-2022-22536.py"
+requirements: "2026-KEV漏洞"
+cvelist: "CVE-2022-22536"
+Remark: "SAP多个产品存在环境问题漏洞，攻击者可利用该漏洞威胁易受攻击的系统，其中包括Business Objects、SAP CRM Web Channel、SAP CRM、SAP ERP、NetWeaver、ASE。"
+-->
+
+<rule pat="GET|20|/sap/admin/public/default.html" offset="0">stateset 1;</rule>
+<rule pat="GET|20|/sap/public/bc/ur/Login/assets/corbu/sap_logo.png" offset="0">stateset 1;</rule>
+<rule pat="POST|20|/sap/admin/public/default.html" offset="0">stateset 1;</rule>
+<rule pat="POST|20|/sap/public/bc/ur/Login/assets/corbu/sap_logo.png" offset="0">stateset 1;</rule>
+<rule pat="|20|HTTP/" state="1">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|GET|20|" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|POST|20|" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|PUT|20|" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|DELETE|20|" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">drop;stateset 0;</rule>

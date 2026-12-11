@@ -1,0 +1,30 @@
+<!--
+rule_name: "wr_RedisBloom 安全漏洞（CVE-2026-25589）"
+author: "wr"
+date: "2026-08-06"
+confidence: "5/5"
+poc: "https://www.ipbuf.com/static/cve/2026/CVE-2026-25589_zh.html"
+requirements: "2026-HW漏洞增补"
+cvelist: "CVE-2026-25589"
+Remark: "无"
+-->
+
+<!-- 状态 200: 锚定 RESP 数组起始 -->
+<rule pat="*4|0d 0a|" offset="0">stateset 1;</rule>
+<!-- 状态 201: 匹配 RESTORE 命令。 -->
+<!-- 因为 "*4\r\n" 占 4 字节，所以 "$7\r\nRESTORE" 必然从偏移量 4 开始 -->
+<rule pat="$7|0d 0a|RESTORE|0d 0a|" state="1" offset="4">stateset 2;</rule>
+<!-- 状态 202: 匹配 Key 名。 -->
+<!-- Key 名紧跟在 RESTORE 命令之后。"$15\r\n" 占 5 字节，所以此处使用 offset -->
+<rule pat="streamkey" state="2" distmax="10">stateset 3;</rule>
+<!-- 状态 203: 识别 RDB 头部和 Stream 类型标识 (0x0F) -->
+<!-- 穿过 Key 名和 TTL 字段，寻找 RDB 数据的起始标志 -->
+<!-- RDB 标志位通常在 Key 结束后较短距离内出现 -->
+<rule pat="|0f|" state="3" distmax="60">stateset 4;</rule>
+<!-- 状态 204: 消费者组结构匹配 (核心攻击特征) -->
+<!-- 漏洞触发依赖于特定结构的 Consumer Group，这些字符串在 RDB 中有固定层级 -->
+<rule pat="group1" state="4" distmax="100">stateset 5;</rule>
+<!-- 状态 205: 匹配第一个消费者 alice -->
+<rule pat="alice" state="5" distmax="40">stateset 6;</rule>
+<!-- 最终触发: 匹配共享 NACK 的第二个消费者 bobxx -->
+<rule pat="bobxx" state="6" distmax="40">drop; stateset 0;</rule>

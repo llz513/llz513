@@ -1,0 +1,21 @@
+<!--
+rule_name: "Apache APISIX Dashboard未授权访问漏洞(CVE-2021-45232)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-45232"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="POST">stateset 1;</rule>
+<rule pat="apisix|2f|admin" state="1">stateset 2;</rule>
+<rule pat="|2f|migrate|2f|" state="2">stateset 3;</rule>
+<rule pat="import" state="3" distmax="10">stateset 4;</rule>
+<rule pat="export" state="3" distmax="10">stateset 4;</rule>
+<rule pat="|0d 0a|Host" state="4">setdrop; stateset 5;</rule>
+<rule pat="Authorization" state="5">clrdrop;</rule>
+<rule pat="Cookie" state="5">clrdrop;</rule>

@@ -1,0 +1,42 @@
+<!--
+rule_name: "Zabbix SQL注入漏洞(CVE-2024-42327)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2024-42327"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/api_jsonrpc.php" state="1">stateset 2;</rule>
+<rule pat="application/json" state="2">stateset 3;</rule>
+<rule pat="method" state="3">stateset 4;</rule>
+<rule pat="user.get" state="4" distmax="5">stateset 5;</rule>
+<rule pat="\.selectRole\.|3a|" state="5">stateset 6;</rule>
+<rule pat="union" state="6">stateset 0;drop;</rule>
+<rule pat="substr" state="6">stateset 0;drop;</rule>
+<rule pat="ascii" state="6">stateset 0;drop;</rule>
+<rule pat="sleep" state="6">stateset 0;drop;</rule>
+<rule pat="outfile" state="6">stateset 0;drop;</rule>
+<rule pat="updatexml" state="6">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="6">stateset 0;drop;</rule>
+<rule pat="rand" state="6">stateset 0;drop;</rule>
+<rule pat="concat" state="6">stateset 0;drop;</rule>
+<rule pat="select" state="6">stateset 0;drop;</rule>
+<rule pat="create" state="6">stateset 0;drop;</rule>
+<rule pat="update" state="6">stateset 0;drop;</rule>
+<rule pat="delete" state="6">stateset 0;drop;</rule>
+<rule pat="insert" state="6">stateset 0;drop;</rule>
+<rule pat="into" state="6">stateset 0;drop;</rule>
+<rule pat="from" state="6">stateset 0;drop;</rule>
+<rule pat="and" state="6">stateset 0;drop;</rule>
+<rule pat="load" state="6">stateset 0;drop;</rule>
+<rule pat="char" state="6">stateset 0;drop;</rule>
+<rule pat="waitfor" state="6">stateset 0;drop;</rule>
+<rule pat="md5" state="6">stateset 0;drop;</rule>
+<rule pat="xp_" state="6">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="6">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="6">stateset 0;drop;</rule>

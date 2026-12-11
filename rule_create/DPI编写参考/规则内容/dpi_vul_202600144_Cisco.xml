@@ -1,0 +1,16 @@
+<!--
+rule_name: "Cisco Catalyst SD-WAN Manager和Cisco Catalyst SD-WAN Controller 授权问题漏洞（CVE-2026-20182）"
+author: "cyx"
+date: "2026-06-16"
+confidence: "3/5"
+poc: "https://github.com/portbuster1337/CVE-2026-20182/blob/master/cve-2026-20182.py"
+requirements: "2026-应急团队高危漏洞增补""
+cvelist: "CVE-2026-20182"
+Remark: "易误报，规则仅支持记录"
+-->
+
+
+
+
+<rule pat="|30 3a|" offset="2">stateset 1;</rule>
+<rule pat="|03 c8|" dist="0">log; stateset 0;</rule>

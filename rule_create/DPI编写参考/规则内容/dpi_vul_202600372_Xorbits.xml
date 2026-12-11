@@ -1,0 +1,40 @@
+<!--
+fwd_name: "Xorbits Xoscar actor-pool 反序列化远程代码执行漏洞（CVE-2026-49950）"
+author: "AI生成，cyx审核"
+date: "2026-11-05"
+confidence: "3/5"
+poc: "https://www.vulncheck.com/blog/xorbits-xoscar-unauth-cloudpickle-rce"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-49950"
+Remark: ""
+-->
+
+<!-- 第 1 层：xoscar 帧起点（客户端首个数据字节即版本号 0x01） -->
+<fwd pat="|01|" offset="0,1">stateset 1;</fwd>
+
+<!-- 第 2 层：头长度高字节 + 压缩标志构成的连续 0 区（长度 < 2^16、压缩标志=0 时必然出现） -->
+<fwd pat="|00 00 00 00 00 00 00 00|" state="1" distmax="3">stateset 2;</fwd>
+
+<!-- 第 3 层：cloudpickle 头（协议 4/5 魔数，或 xoscar 头字典固定键名） -->
+<fwd pat="|80 05|" state="2" distmax="2">stateset 3;</fwd>
+<fwd pat="|80 04|" state="2" distmax="2">stateset 3;</fwd>
+<fwd pat="buf_sizes" state="2" distmax="4096">stateset 3;</fwd>
+
+<!-- 第 4 层：反序列化 gadget 的模块名（cloudpickle 协议 4/5 SHORT_BINUNICODE 形态） -->
+<fwd pat="|8C 05|posix" state="3" distmax="4096" >stateset 4;</fwd>
+<fwd pat="|8C 02|nt" state="3" distmax="4096" >stateset 4;</fwd>
+<fwd pat="|8C 0A|subprocess" state="3" distmax="4096" >stateset 5;</fwd>
+<fwd pat="|8C 08|builtins" state="3" distmax="4096" >stateset 6;</fwd>
+<!-- 协议 0/1/2 GLOBAL 形态：c<module>\n -->
+<fwd pat="|63|posix|0A|" state="3" distmax="4096" >stateset 7;</fwd>
+<fwd pat="|63|nt|0A|" state="3" distmax="4096" >stateset 7;</fwd>
+
+<!-- 第 5 层：限定名与模块名相邻（reducer 直接引用危险可调用对象） -->
+<fwd pat="|8C 06|system" state="4" distmax="4" >drop; stateset 0;</fwd>
+<fwd pat="|8C 05|popen" state="4" distmax="4" >drop; stateset 0;</fwd>
+<fwd pat="|8C 05|Popen" state="5" distmax="4" >drop; stateset 0;</fwd>
+<fwd pat="|8C 04|eval" state="6" distmax="4" >drop; stateset 0;</fwd>
+<fwd pat="|8C 04|exec" state="6" distmax="4" >drop; stateset 0;</fwd>
+<fwd pat="|8C 0A|__import__" state="6" distmax="4" >drop; stateset 0;</fwd>
+<fwd pat="system|0A|" state="7" distmax="4" >drop; stateset 0;</fwd>
+<fwd pat="popen|0A|" state="7" distmax="4" >drop; stateset 0;</fwd>

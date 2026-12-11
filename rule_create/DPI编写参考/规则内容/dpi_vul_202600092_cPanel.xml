@@ -1,0 +1,39 @@
+<!--
+rule_name: "cPanel 访问控制错误漏洞（CVE-2026-41940）"
+author: "cyx"
+date: "2026-05-13"
+confidence: "5/5"
+poc: "https://labs.watchtowr.com/the-internet-is-falling-down-falling-down-falling-down-cpanel-whm-authentication-bypass-cve-2026-41940/"
+requirements: "2026-KEV常规增补"
+cvelist: "CVE-2026-41940"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1; load r6 0;</rule>
+<rule pat="/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">load r5 0x100;</rule>
+
+<rule pat="|0d 0a|Cookie:">
+    eq r5 0x100
+        stateset 11;
+</rule>
+<rule pat="whostmgrsession=" state="11" distmax="3">stateset 12;</rule>
+<rule pat="%3a" state="12" distmax="2">
+    or r6 0x110;
+    stateset 13;
+</rule>
+<rule pat="%2c" state="13" dist="0x10">and r6 0x101; stateset 14;</rule>
+<rule pat="|0d 0a|" state="14" distmax="15">or r6 0x10;</rule>
+
+<rule pat="|0d 0a|Authorization:">
+    eq r5 0x100
+        stateset 21;
+</rule>
+<rule pat="Basic" state="21" distmax="3">or r6 0x1;</rule>
+
+
+<rule pat="|0d 0a 0d 0a|">
+    eq r6 0x111
+        drop;
+</rule>

@@ -1,0 +1,28 @@
+<!--
+rule_name: "wr_致远A8+协同管理软件存在远程命令执行漏洞（CNVD-2019-19299）"
+author: "wr"
+date: "2026-07-30"
+confidence: "5/5"
+poc: ""
+requirements: "2026-勒索专项漏洞增补"
+cvelist: "CNVD-2019-19299"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/htmlofficeservlet" state="1">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3;</rule>
+<rule pat="DBSTEP" state="3">stateset 4;</rule>
+<rule pat="|3c 25 40|" state="4">drop; stateset 0;</rule>
+<rule pat="|3c 25 21|" state="4">drop; stateset 0;</rule>
+<rule pat="|3c 25 3d|" state="4">drop; stateset 0;</rule>
+<rule pat="|3c 25|" state="4">drop; stateset 0;</rule>
+<rule pat="Runtime|2e|getRuntime" state="4">drop; stateset 0;</rule>
+<rule pat="ProcessBuilder" state="4">drop; stateset 0;</rule>
+<rule pat="Class|2e|forName" state="4">drop; stateset 0;</rule>
+<rule pat="java|2e|io|2e|File" state="4">drop; stateset 0;</rule>
+<rule pat="java|2e|io|2e|FileOutputStream" state="4">drop; stateset 0;</rule>
+<rule pat="java|2e|io|2e|FileWriter" state="4">drop; stateset 0;</rule>
+<rule pat="java|2e|io" state="4">drop; stateset 0;</rule>
+<rule pat="java|2e|util" state="4">drop; stateset 0;</rule>
+<rule pat="javax|2e|servlet" state="4">drop; stateset 0;</rule>

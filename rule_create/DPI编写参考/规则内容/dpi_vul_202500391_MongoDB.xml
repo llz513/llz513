@@ -1,0 +1,26 @@
+<!--
+rule_name: "MongoDB Server 安全漏洞(CVE-2025-14847)"
+author: "Cyx"
+date: "Unkown"
+confidence: "3/5"
+poc: "https://www.2tuan.work/archives/MongoDB-%22Memory-Bleed%22-CVE-2025-14847-Vulnerability-Investigation"
+requirements: "25年热门漏洞增补"
+cvelist: "CVE-2025-14847"
+Remark: "结合正常业务的压缩数据与实际数据的长度差，当前规则对声明长度与实际长度的差值设置为0x400（1KB），若是低于0x400的泄露数据量无法被检测。"
+-->
+
+
+<rule pat="|00 00 00 00|" offset="8">stateset 1;</rule>
+<rule pat="|dc 07 00 00|" state="1" dist="0">
+    loadle r4 4 -15
+    stateset 2;
+</rule>
+<rule pat="|dd 07 00 00|" state="2" dist="0">
+    loadle r5 4 1
+    stateset 3;
+</rule>
+<rule pat="|02|" state="3" dist="4">
+    sub r5 r4
+    gt r5 0x400
+        drop;
+</rule>

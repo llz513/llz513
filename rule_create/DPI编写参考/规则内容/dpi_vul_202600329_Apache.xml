@@ -1,0 +1,21 @@
+<!--
+rule_name: "Apache HTTP Server 缓冲区错误漏洞（CVE-2021-26691）"
+author: "cyx"
+date: "2026-10-14"
+confidence: "5/5"
+poc: "https://mp.weixin.qq.com/s/sdfDPVvM97LSAuB394RhZQ"
+requirements: "亿帆医药-DPI增补-20260920"
+cvelist: "CVE-2021-26691"
+Remark: ""
+-->
+
+<fwd pat="POST|20|" offset="0">stateset 1; </fwd>
+<fwd pat="GET|20|" offset="0">stateset 1; </fwd>
+<fwd pat="PUT|20|" offset="0">stateset 1; </fwd>
+<fwd pat="|20|HTTP/" state="1">stateset 2;</fwd>
+<fwd pat="|0d 0a 0d 0a|" state="2">stateset 3;</fwd>
+
+<bwd pat="HTTP/1" state="3" offset="0">stateset 4;</bwd>
+<bwd pat="|0d 0a|SessionHeader:" state="4">stateset 5;</bwd>
+<bwd pat="AAAAAAAAAAAAAAAAAAAAAAAAAAA" state="5" distmin="900">drop; stateset 0;</bwd>
+<bwd pat="|0d 0a|" state="5">stateset 0;</bwd>

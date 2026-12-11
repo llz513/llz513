@@ -1,0 +1,16 @@
+<!--
+rule_name: "Fortinet FortiOS 缓冲区错误漏洞(CVE-2023-27997)"
+author: "Cyx"
+date: "Unkown"
+confidence: "3/5"
+poc: "https://github.com/onurkerembozkurt/fgt-cve-2023-27997-exploit/blob/main/fgt-cve-2023-27997-exploit.py"
+requirements: "23-25年高危漏洞计划增补"
+cvelist: "CVE-2023-27997"
+Remark: "记录该漏洞利用时需先获取salt内容"
+-->
+
+
+<fwd pat="GET|20|">stateset 1;</fwd>
+<fwd pat="/remote/info" state="1">stateset 2;</fwd>
+<fwd pat="|20|HTTP/" state="2">stateset 3;</fwd>
+<bwd pat="salt=" state="3">drop; stateset 0;</bwd>

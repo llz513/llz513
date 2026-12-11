@@ -1,0 +1,22 @@
+<!--
+rule_name: "MLflow get-artifact任意文件读取漏洞(CVE-2023-1177)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-1177"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/ajax-api" state="1">stateset 12;</rule>
+<rule pat="/model-versions/get-artifact?" state="1">stateset 22;</rule>
+<rule pat="mlflow/registered-models/create" state="12"> stateset 99;</rule>
+<rule pat="mlflow/model-versions/create" state="12"> stateset 13;</rule>
+<rule pat="|0d 0a|" state="13"> stateset 14;</rule>
+<rule pat="path=" state="22">stateset 99;</rule>
+<rule pat="|0d 0a|Host" state="99">stateset 0;log;</rule>
+<rule pat="&quot;source&quot;" state="14">stateset 0;log;</rule>

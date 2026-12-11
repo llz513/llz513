@@ -1,0 +1,19 @@
+<!--
+rule_name: "VMware ESXi 缓冲区溢出漏洞(CVE-2020-3992)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-3992"
+Remark: "无"
+-->
+
+
+<rule pat="|02 08|" offset="0">stateset 1;</rule>
+<rule pat="http://" state="1" >stateset 2;</rule>
+<rule pat="https://" state="1" >stateset 2;</rule>
+<rule pat="|00 0a|" state="2" >stateset 3;</rule>
+<rule pat="|00 0a|" state="3" dist="5,12">stateset 4;</rule>
+<rule pat="|00 02|" state="4" dist="5,12">stateset 5;</rule>
+<rule pat="|00|" state="5" dist="0,2">stateset 0;drop;</rule>

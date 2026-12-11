@@ -1,0 +1,19 @@
+<!--
+rule_name: "Redis 资源管理错误漏洞（CVE-2026-23631）"
+author: "wr"
+date: "2026-06-04"
+confidence: "5/5"
+poc: "https://github.com/yoyosh/DarkReplica"
+requirements: "2026一线需求增补"
+cvelist: "CVE-2026-23631"
+Remark: "无"
+-->
+
+<rule pat="luaM_realloc_">stateset 1;</rule>
+<rule pat="collectgarbage" state="1">drop; stateset 0;</rule>
+<rule pat="coroutine.create" state="1">drop; stateset 0;</rule>
+<rule pat="coroutine.wrap" state="1">drop; stateset 0;</rule>
+<rule pat="loadstring" state="1">drop; stateset 0;</rule>
+<rule pat="|5c 32 35 35 5c 32 35 35 5c 32 35 35 5c 32 35 35 5c 32 35 35 5c 32 35 35|" state="1">drop;</rule>
+<rule pat="|5c 78 66 66 5c 78 66 66 5c 78 66 66 5c 78 66 66 5c 78 66 66 5c 78 66 66|" state="1">drop;</rule>
+<rule pat="|ff ff ff ff ff ff|" state="1">drop;</rule>

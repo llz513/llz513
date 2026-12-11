@@ -1,0 +1,16 @@
+<!--
+rule_name: "Rejetto HTTP File Server代码注入漏洞（CVE-2014-6287）"
+author: "wr"
+date: "2026-06-04"
+confidence: "5/5"
+poc: "https://github.com/roughiz/cve-2014-6287.py"
+requirements: "2026-KEV 常规增补"
+cvelist: "CVE-2014-6287"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="search=" state="1" distmax="100">stateset 2;</rule>
+<rule pat="|25 30 30|" state="2" distmax="10">stateset 3;</rule>
+<rule pat="|25 37 42 2e|" state="3" distmax="10">stateset 4;</rule>
+<rule pat="exec" state="4" distmax="10">stateset 0;drop;</rule>

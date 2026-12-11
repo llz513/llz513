@@ -1,0 +1,513 @@
+<!--
+rule_name: "CtrlPanel.gg 操作系统命令注入漏洞（CVE-2026-34234）"
+author: "wr"
+date: "2026-06-11"
+confidence: "5/5"
+poc: "https://github.com/rootdirective-sec/CVE-2026-34234-Lab/blob/main/poc/poc_http_only.py"
+requirements: "2026-满分漏洞 常规增补"
+cvelist: "CVE-2026-34234"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r4 0x0;</rule>
+<rule pat="/installer/index.php" state="1">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3;</rule>
+
+<rule pat="checkPtero=" state="3">
+    or r4 0x1;
+    eq r4 0xF
+        drop;
+</rule>
+
+<rule pat="%60" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%24" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%27" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%28" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%3B" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%26" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%3E" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%7C" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%3C" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%7B" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="|7C|" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="|3C|" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="|60|" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="|24|" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="|27|" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="|28|" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="|3B|" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="|26|" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="|3E|" state="3">
+    or r4 0x2;
+    eq r4 0xF
+        drop;
+</rule>
+
+<rule pat="cal" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="cat" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="chmod" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="chown" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="cls" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="copy" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="cp" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="crontab" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="curl" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="del" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="df" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="dir" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="du" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="echo" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="erase" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="exec" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="exit" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="fdisk" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="format" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="ftp" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="head" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="hostname" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="id" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="ifconfig" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="ipconfig" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="locate" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="ls" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="mkdir" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="more" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="mv" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="netstat" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="nslookup" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="passwd" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="pause" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="ping" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="print" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="ps" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="pwd" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="rm" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="rmdir" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="sleep" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="service" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="shutdown" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="sort" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="tail" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="tasklist" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="time" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="top" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="touch" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="type" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="uname" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="uptime" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="users" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="wget" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="whoami" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%2fbin%2fbash" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="%2fbin%2fsh" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="/bin/bash" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="/bin/sh" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="eval%28" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="eval|28|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="java%20|2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="java|20 2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="java|2b 2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="perl|20 2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="perl|2b 2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="popen%28" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="popen|28|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="powershell|20 2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="powershell|2b 2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="python|20 2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="python|2b 2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="ruby|20 2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="ruby|2b 2D|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="shell%28" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="shell|28|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="system%28" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+<rule pat="system|28|" state="3">
+    or r4 0x4;
+    eq r4 0xF
+        drop;
+</rule>
+
+<rule pat="clientkey" state="3">
+    or r4 0x8;
+    eq r4 0xF
+        drop;
+</rule>

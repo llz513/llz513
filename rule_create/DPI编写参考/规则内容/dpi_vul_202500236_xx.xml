@@ -1,0 +1,21 @@
+<!--
+rule_name: "检测到ImageMagick 拒绝服务漏洞 (CVE-2022-44267/44268)(CVE-2022-44267))(CVE-2022-44268)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-44268"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="|0d 0a|Host" state="1">stateset 2;</rule>
+<rule pat="Content-Type:" state="2">stateset 3;</rule>
+<rule pat="multipart/form-data" state="3" distmax="5">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="|89 50 4e 47 0d 0a 1a 0a 00 00 00 0d 49 48 44 52|" state="5">stateset 6;</rule>
+<rule pat="|74 45 58 74 70 72 6F 66 69 6C 65 00|" state="6">stateset 7;</rule>
+<rule pat="|2D|" state="7" distmax="1">stateset 0;log;</rule>
+<rule pat="|2F|" state="7" distmax="1">stateset 0;log;</rule>

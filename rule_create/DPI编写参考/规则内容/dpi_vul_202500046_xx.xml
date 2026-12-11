@@ -1,0 +1,16 @@
+<!--
+rule_name: "浪潮云财务系统bizintegrationwebservice.asmx存在命令执行漏洞(SDVD-2024-0030)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0030"
+Remark: "无"
+-->
+
+
+<rule pat="webservice/bizintegrationwebservice/bizintegrationwebservice.asmx">stateset 1;</rule>
+<rule pat="service/rps/xtdysrv.asmx">stateset 1;</rule>
+<rule pat="cmd|3a|" state="1">stateset 2;</rule>
+<rule pat="|3c|soap|3a|body|3e|" state="2">stateset 0;drop;</rule>

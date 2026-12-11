@@ -1,0 +1,21 @@
+<!--
+rule_name: "wr_Craft CMS 安全漏洞（CVE-2025-35939）"
+author: "wr"
+date: "2026-09-17"
+confidence: "5/5"
+poc: "https://exploitsynth.com/cve/CVE-2025-35939"
+requirements: "2026-KEV漏洞常规增补"
+cvelist: "CVE-2025-35939"
+Remark: "无"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="PUT|20|" offset="0">stateset 1; </rule>
+<rule pat="DELETE|20|" offset="0">stateset 1; </rule>
+<rule pat="PATCH|20|" offset="0">stateset 1; </rule>
+<rule pat="OPTIONS|20|" offset="0">stateset 1; </rule>
+<rule pat="HEAD|20|" offset="0">stateset 1; </rule>
+<rule pat="|3C 3F|php" state="1">stateset 2;</rule>
+<rule pat="|3C 3F 3D|" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">drop; stateset 0;</rule>

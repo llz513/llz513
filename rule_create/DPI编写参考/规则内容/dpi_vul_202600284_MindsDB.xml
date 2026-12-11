@@ -1,0 +1,38 @@
+<!--
+rule_name: "wr_MindsDB 代码注入漏洞（CVE-2026-73678）"
+author: "wr"
+date: "2026-09-10"
+confidence: "5/5"
+poc: "https://github.com/Boreas37/CVE-2026-73678-PoC/blob/main/README.md"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-73678"
+Remark: "无"
+-->
+
+<rule pat="PUT|20|" offset="0">stateset 1; load r5 0; </rule>
+<rule pat="/api/v1/settings/" state="1">stateset 2;</rule>
+<rule pat="/api%2fv1/settings/" state="1">stateset 2;</rule>
+<rule pat="//api/v1/settings/" state="1">stateset 2;</rule>
+<rule pat="openai_base_url" state="2">stateset 3;</rule>
+<rule pat="openai_api_key" state="2">stateset 3;</rule>
+<rule pat="planning_model" state="2">stateset 3;</rule>
+<rule pat="coding_model" state="2">stateset 3;</rule>
+<rule pat="planning_provider" state="2">stateset 3;</rule>
+<rule pat="coding_provider" state="2">stateset 3;</rule>
+<rule pat="openai%5fbase%5furl" state="2">stateset 3;</rule>
+<rule pat="openai%5fapi%5fkey" state="2">stateset 3;</rule>
+<rule pat="planning%5fmodel" state="2">stateset 3;</rule>
+<rule pat="coding%5fmodel" state="2">stateset 3;</rule>
+<rule pat="planning%5fprovider" state="2">stateset 3;</rule>
+<rule pat="coding%5fprovider" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">stateset 4;</rule>
+<rule pat="|0d 0a|Cookie:">or r5 0x11;</rule>
+<rule pat="|0d 0a|Authorization:">or r5 0x11;</rule>
+<rule pat="|0d 0a|token:">or r5 0x11;</rule>
+<rule pat="|0d 0a|session:">or r5 0x11;</rule>
+<rule pat="|0d 0a|X-API-Key:">or r5 0x11;</rule>
+<rule pat="|0d 0a|ApiSession:">or r5 0x11;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">
+!eq r5 0x11
+stateset 0; drop
+</rule>

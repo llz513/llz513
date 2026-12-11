@@ -1,0 +1,84 @@
+<!--
+rule_name: "UncleCode Crawl4AI 处理逻辑错误漏洞（CVE-2026-53753）"
+author: "wr"
+date: "2026-07-09"
+confidence: "5/5"
+poc: "https://github.com/BiiTts/CVE-2026-53753-Crawl4AI-RCE/tree/main"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-53753"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;load r5 0;</rule>
+<rule pat="/crawl" state="1">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3;</rule>
+<rule pat="computed" state="3">
+or r5 0x01;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="expression" state="3">
+or r5 0x01;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="gi_frame" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="f_builtins" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="f_back" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="__class__" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="__subclasses__" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="__base__" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="__import__" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="__builtins__" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="os.popen" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="subprocess.Popen" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="import" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>
+<rule pat="builtins" state="3">
+or r5 0x02;
+eq r5 0x03
+drop;
+</rule>

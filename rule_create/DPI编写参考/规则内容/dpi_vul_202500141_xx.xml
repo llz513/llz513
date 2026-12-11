@@ -1,0 +1,18 @@
+<!--
+rule_name: "Citrix Endpoint Management任意文件读取(CVE-2020-8209)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-8209"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1; </rule>
+<rule pat="/jsp/help-sb-download.jsp?" dist="0,10" state="1"> stateset 2;</rule>
+<rule pat="sbFileName=" dist="0,3" state="2"> stateset 3;</rule>
+<rule pat="|2e 2e 2f|" state="3"  dist="0,30">stateset 4;</rule>
+<rule pat="%2e%2e%2f" state="3" dist="0,30">stateset 4;</rule>
+<rule pat="|0d 0a|" dist="0,50" state="4"> stateset 0;drop;</rule>

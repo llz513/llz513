@@ -1,0 +1,28 @@
+<!--
+rule_name: "Apache Fory 安全漏洞(CVE-2025-61622)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/fa1consec/cve_2025_61622_poc/tree/main"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2025-61622"
+Remark: "无"
+-->
+
+
+<rule pat="|80 03|">stateset 11;</rule>
+<rule pat="|80 04|">stateset 21;</rule>
+<rule pat="|80 05|">stateset 31;</rule>
+<rule pat="|8C|" dist="9" state="21">stateset 22;</rule>
+<rule pat="|94 8C|" state="22">stateset 2;</rule>
+<rule pat="|0A|" state="11">stateset 2;</rule>
+<rule pat="system" state="2">stateset 3;</rule>
+<rule pat="Popen" state="2">stateset 3;</rule>
+<rule pat="getoutput" state="2">stateset 3;</rule>
+<rule pat="call" state="2">stateset 3;</rule>
+<rule pat="eval" state="2">stateset 3;</rule>
+<rule pat="exec" state="2">stateset 3;</rule>
+<rule pat="file" state="2">stateset 3;</rule>
+<rule pat="open" state="2">stateset 3;</rule>
+<rule pat="|94 8C|" state="3">drop; stateset 0;</rule>
+<rule pat="|00 00 00|" state="3">drop; stateset 0;</rule>

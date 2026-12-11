@@ -1,0 +1,40 @@
+<!--
+rule_name: "GLPI 注入漏洞（CVE-2022-35914）"
+author: "Cyx"
+date: "2026-04-15"
+confidence: "5/5"
+poc: ""
+requirements: "2026-KEV漏洞常规增补"
+cvelist: "CVE-2022-35914"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r5 0x0;</rule>
+<rule pat="/vendor/htmlawed/htmlawed/htmLawedTest.php" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule >
+<rule pat="|0d 0a 0d 0a|" state="3">or r5 0x1000;</rule>
+
+<rule pat="\Wtoken=">
+    !lt r5 0x1000
+        or r5 0x100;
+    eq r5 0x1111
+        drop;
+</rule>
+<rule pat="\Wtext=">
+    !lt r5 0x1000
+        or r5 0x10;
+    eq r5 0x1111
+        drop;
+</rule>
+
+<rule pat="\Whhook=">
+    !lt r5 0x1000
+        or r5 0x1;
+    stateset 21;
+</rule>
+<rule pat="exec" state="21">drop; stateset 0;</rule>
+<rule pat="system" state="21">drop; stateset 0;</rule>
+<rule pat="passthru" state="21">drop; stateset 0;</rule>
+<rule pat="popen" state="21">drop; stateset 0;</rule>
+<rule pat="proc_open" state="21">drop; stateset 0;</rule>
+<rule pat="eval" state="21">drop; stateset 0;</rule>

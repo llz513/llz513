@@ -1,0 +1,26 @@
+<!--
+rule_name: "Salt API远程命令注入尝试(CVE-2020-25592)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-25592"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/run" state="1">stateset 2</rule>
+<rule pat="token=" state="2">pg</rule>
+<rule pat="client=ssh" state="2">pg</rule>
+<rule pat="tgt=" state="2">pg</rule>
+<rule pat="fun=" state="2">pg</rule>
+<rule pat="roster=" state="2">pg</rule>
+<rule pat="ssh_priv=" state="2">pg</rule>
+<rule pat="|7c|" state="2">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

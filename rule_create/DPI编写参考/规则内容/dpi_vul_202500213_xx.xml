@@ -1,0 +1,19 @@
+<!--
+rule_name: "Zabbix Server setup.php身份验证绕过漏洞(CVE-2022-23134)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-23134"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/setup.php" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 3;</rule>
+<rule pat="Cookie" state="3">stateset 4;</rule>
+<rule pat="zbx_session=eyJzZXNzaW9uaWQiOiJJTlZBTE" state="4" distmax="5">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">log;</rule>

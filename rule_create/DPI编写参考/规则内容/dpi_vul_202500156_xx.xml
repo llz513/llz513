@@ -1,0 +1,38 @@
+<!--
+rule_name: "Node.js命令注入漏洞(CVE-2021-21315)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-21315"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1; </rule>
+<rule pat="/api/getServices?" state="1" dist="0,10"> stateset 2;</rule>
+<rule pat="name[]=$(" state="2" dist="0,10">stateset 3;</rule>
+<rule pat="name=$(" state="2" dist="0,10">stateset 3;</rule>
+<rule pat="touch" state="3">stateset 4;</rule>
+<rule pat="ping" state="3">stateset 4;</rule>
+<rule pat="wget" state="3">stateset 4;</rule>
+<rule pat="bash" state="3">stateset 4;</rule>
+<rule pat="sh\W" state="3">stateset 4;</rule>
+<rule pat="/usr/bin" state="3">stateset 4;</rule>
+<rule pat="/bin" state="3">stateset 4;</rule>
+<rule pat="chmod" state="3">stateset 4;</rule>
+<rule pat="nc\W" state="3">stateset 4;</rule>
+<rule pat="base64" state="3">stateset 4;</rule>
+<rule pat="mkfifo" state="3">stateset 4;</rule>
+<rule pat="telnet" state="3">stateset 4;</rule>
+<rule pat="\Wid\W" state="3">stateset 4;</rule>
+<rule pat="whoami" state="3">stateset 4;</rule>
+<rule pat="echo" state="3">stateset 4;</rule>
+<rule pat="dir" state="3">stateset 4;</rule>
+<rule pat="ifconfig" state="3">stateset 4;</rule>
+<rule pat="curl" state="3">stateset 4;</rule>
+<rule pat="wget" state="3">stateset 4;</rule>
+<rule pat="uname" state="3">stateset 4;</rule>
+<rule pat="sleep" state="3">stateset 4;</rule>
+<rule pat="|0d 0a|" state="4"> stateset 0;drop;</rule>

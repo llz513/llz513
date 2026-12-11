@@ -1,0 +1,32 @@
+<!--
+rule_name: "Gorse 授权问题漏洞（CVE-2026-56782）"
+author: "cyx"
+date: "2026-07-22"
+confidence: "5/5"
+poc: "https://github.com/BiiTts/CVE-2026-56782-Gorse-Auth-Bypass/blob/main/exploit.py"
+requirements: "2026-hw高危漏洞增补"
+cvelist: "CVE-2026-56782"
+Remark: "无法匹配存在X-API-Key标头，但内容无效的利用流量，因为这样的流量与正常流量无差异"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 11; </rule>
+<rule pat="POST|20|" offset="0">stateset 21; </rule>
+
+<rule pat="/api/dump" state="11" distmax="1">stateset 12;</rule>
+<rule pat="/api/restore" state="21" distmax="1">stateset 12;</rule>
+
+
+<rule pat="|20|HTTP/" state="12">stateset 13; load r5 0x10;</rule>
+
+<rule pat="|0d 0a|X-API-Key:">
+    eq r5 0x10
+        or r5 0x1;
+</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="13">
+    !eq r5 0x11
+        drop;
+</rule>
+
+
+

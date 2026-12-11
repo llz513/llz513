@@ -1,0 +1,17 @@
+<!--
+rule_name: "Torsi 任意文件读取 (CNVD-2020-27769)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CNVD-2020-27769"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/was5/web/tree?" state="1" dist="0,5">stateset 2;</rule>
+<rule pat="/was5/web/tree%3f" state="1" dist="0,5">stateset 2;</rule>
+<rule pat="treefile=" state="2" dist="0,20">stateset 3;</rule>
+<rule pat="|2f|" state="3">stateset 0;drop;</rule>

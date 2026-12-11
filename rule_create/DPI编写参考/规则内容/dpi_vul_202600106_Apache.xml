@@ -1,0 +1,49 @@
+<!--
+rule_name: "Apache Log4j SQL注入漏洞（CVE-2022-23305）"
+author: "cyx"
+date: "2026-05-21"
+confidence: "5/5"
+poc: "https://github.com/tkomlodi/CVE-2022-23305_POC"
+requirements: "2026-XDR需求增补"
+cvelist: "CVE-2022-23305"
+Remark: "https://asiainfo-sec.feishu.cn/wiki/EKzOwdSTYiDKugklcqMcSgobnVc?sheet=RKSsmN"
+-->
+
+
+<rule pat="GET|20|" offset="0">stateset 1</rule>
+<rule pat="/" state="1">stateset 2;</rule>
+<rule pat="?" state="2">stateset 4;</rule>
+
+<rule pat="|22|" state="4">stateset 5;</rule >
+<rule pat="|27|" state="4">stateset 5;</rule >
+<rule pat="|3B|" state="4">stateset 5;</rule >
+<rule pat="%22" state="4">stateset 5;</rule >
+<rule pat="%3b" state="4">stateset 5;</rule >
+<rule pat="%27" state="4">stateset 5;</rule >
+
+<rule pat="union" state="5" distmax="8">stateset 6;</rule>
+<rule pat="substr" state="5" distmax="8">stateset 6;</rule>
+<rule pat="ascii" state="5" distmax="8">stateset 6;</rule>
+<rule pat="sleep" state="5" distmax="8">stateset 6;</rule>
+<rule pat="outfile" state="5" distmax="8">stateset 6;</rule>
+<rule pat="updatexml" state="5" distmax="8">stateset 6;</rule>
+<rule pat="extractvalue" state="5" distmax="8">stateset 6;</rule>
+<rule pat="rand" state="5" distmax="8">stateset 6;</rule>
+<rule pat="concat" state="5" distmax="8">stateset 6;</rule>
+<rule pat="select" state="5" distmax="8">stateset 6;</rule>
+<rule pat="create" state="5" distmax="8">stateset 6;</rule>
+<rule pat="update" state="5" distmax="8">stateset 6;</rule>
+<rule pat="delete" state="5" distmax="8">stateset 6;</rule>
+<rule pat="insert" state="5" distmax="8">stateset 6;</rule>
+<rule pat="into" state="5" distmax="8">stateset 6;</rule>
+<rule pat="from" state="5" distmax="8">stateset 6;</rule>
+<rule pat="and" state="5" distmax="8">stateset 6;</rule>
+<rule pat="load" state="5" distmax="8">stateset 6;</rule>
+<rule pat="char" state="5" distmax="8">stateset 6;</rule>
+<rule pat="waitfor" state="5" distmax="8">stateset 6;</rule>
+<rule pat="md5" state="5" distmax="8">stateset 6;</rule>
+<rule pat="xp_" state="5" distmax="8">stateset 6;</rule>
+<rule pat="\Wor\W" state="5" distmax="8">stateset 6;</rule>
+<rule pat="\Wdrop\W" state="5" distmax="8">stateset 6;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

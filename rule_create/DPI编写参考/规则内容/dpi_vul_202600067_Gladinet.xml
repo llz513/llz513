@@ -1,0 +1,20 @@
+<!--
+rule_name: "Gladinet CentreStack 安全漏洞（CVE-2025-14611）"
+author: "Cyx"
+date: "2026-04-22"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-14611.yaml"
+requirements: "高危漏洞增补"
+cvelist: "CVE-2025-14611"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1; load r5 0x0;</rule>
+<rule pat="/storage/filesvr.dn?" state="1">stateset 2;</rule>
+<rule pat="\Wt=" state="2">stateset 3;</rule>
+
+<rule pat="vghpI7EToZUDIZDdprSubEhRtHNTizyG2QqrcdDETcITXhiueSqu1pPPD0BQ03d6BDri8Usk8QTlEK1U8I2khiLTdy5632hOGCvV6bq1ZSQKpxPmISgLb" state="3">stateset 4;</rule>
+<rule pat="RIwrK0WT6jLb:ulpCaAEZ7n1cnc6XQR3EtoADI" state="3">stateset 4;</rule>
+
+<rule pat="|20|HTTP/" state="4">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">drop; stateset 0;</rule>

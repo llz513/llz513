@@ -1,0 +1,10 @@
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+<rule pat="/de2api/plugin/install" state="1">stateset 2;</rule>
+<rule pat="/de2api/plugin/update" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="multipart/form-data" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="Content-Disposition:" state="5">stateset 6;</rule>
+<rule pat="filename=" state="6">stateset 7;</rule>
+<rule pat=".jar" state="7">stateset 0;drop;</rule>
+<rule pat="|50 4B 03 04|" state="7">stateset 0;drop;</rule>

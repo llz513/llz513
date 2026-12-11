@@ -1,0 +1,17 @@
+<!--
+rule_name: "Jackson-databind 远程代码执行漏洞攻击(CVE-2019-14361)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2019-14361"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="|0d 0a 0d 0a|" state="1">stateset 2</rule>
+<rule pat="ch.qos.logback.core.db.JNDIConnectionSource\\" state="2">stateset 3</rule>
+<rule pat="jndiLocation" state="3">stateset 4</rule>
+<rule pat="|3A|" state="4" distmax="5">log</rule>

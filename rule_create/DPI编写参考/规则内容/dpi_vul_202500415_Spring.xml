@@ -1,0 +1,34 @@
+<!--
+rule_name: "Spring Cloud Gateway 安全漏洞(CVE-2025-41243)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-41243.yaml"
+requirements: "ns覆盖常规增补"
+cvelist: "CVE-2025-41243"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/actuator/gateway/routes/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="application/json" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="{" state="5">stateset 6;</rule>
+<rule pat="name" state="6">stateset 7;</rule>
+<rule pat="args" state="7">stateset 8;</rule>
+<rule pat="#{" state="8">stateset 9;</rule>
+
+<rule pat="@systemProperties" state="9">drop; stateset 0;</rule>
+<rule pat="@environment." state="9">drop; stateset 0;</rule>
+<rule pat="@system" state="9">drop; stateset 0;</rule>
+<rule pat="@runtime" state="9">drop; stateset 0;</rule>
+<rule pat="@beanFactory" state="9">drop; stateset 0;</rule>
+<rule pat="@applicationContext" state="9">drop; stateset 0;</rule>
+<rule pat="T(java.lang.Runtime)." state="9">drop; stateset 0;</rule>
+<rule pat="T(Thread)." state="9">drop; stateset 0;</rule>
+<rule pat="T(Class)." state="9">drop; stateset 0;</rule>
+<rule pat="T(ProcessBuilder)." state="9">drop; stateset 0;</rule>
+<rule pat="T(Runtime)." state="9">drop; stateset 0;</rule>

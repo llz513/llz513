@@ -1,0 +1,16 @@
+<!--
+rule_name: "PEPM Cookie远程代码执行漏洞(SDVD-2024-0044)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0044"
+Remark: "无"
+-->
+
+
+<rule pat="Cookie|3a|">stateset 1;</rule>
+<rule pat="auth|3d|" dist="1,100" state="1">stateset 2;</rule>
+<rule pat="phpseclib" dist="1,100" state="2">stateset 3;</rule>
+<rule pat="inLine_crypt" state="3">stateset 0;drop;</rule>

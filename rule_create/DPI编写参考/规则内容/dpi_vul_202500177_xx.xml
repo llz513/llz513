@@ -1,0 +1,19 @@
+<!--
+rule_name: "Phpmyadmin反序列化漏洞(WooYun-2016-199433)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "WooYun-2016-199433"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/scripts/setup.php" state="1" dist="0,5">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3;</rule>
+<rule pat="configuration=O:10:" state="3">stateset 4;</rule>
+<rule pat="|22|PMA_Config|22|" state="4">stateset 5;</rule>
+<rule pat="1:{s:6:" state="5">stateset 6;</rule>
+<rule pat="s:11:" state="6">stateset 0;drop;</rule>

@@ -1,0 +1,21 @@
+<!--
+rule_name: "wr_IBM Langflow OSS 代码注入漏洞（CVE-2026-17633）"
+author: "wr"
+date: "2026-09-23"
+confidence: "5/5"
+poc: "https://github.com/Oscar-Collado/langflow-CVE-2026-17633-PoC"
+requirements: "2026-高危漏洞应急增补"
+cvelist: "CVE-2026-17633"
+Remark: "无"
+-->
+
+<!-- 正向：锚定攻击请求，在同一连接上建立状态（请求-响应关联，大幅降低误报） -->
+<fwd pat="POST|20|" offset="0">stateset 1;</fwd>
+<fwd pat="/api/v1/agentic/assist" state="1">stateset 2;</fwd>
+<!-- 反向：SSE 响应中出现组件代码回显字段 -->
+<bwd pat="component_code" state="2" case="1">stateset 3;</bwd>
+<!-- 反向：AST 绕过链特征（覆盖 JSON 转义与非转义两种形态） -->
+<bwd pat="__builtins__|5b 22|" state="3" case="1">drop; stateset 0;</bwd>
+<bwd pat="__builtins__|5b 5c 22|" state="3" case="1">drop; stateset 0;</bwd>
+<bwd pat="vars|28 29 5b 22|__builtins__" state="3" case="1">drop; stateset 0;</bwd>
+<bwd pat="__import__" state="3" case="1">drop; stateset 0;</bwd>

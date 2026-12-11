@@ -1,0 +1,275 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YG 工作流作战指挥台</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0d1117; color:#c9d1d9; font-family:"Microsoft YaHei","Segoe UI",sans-serif; padding:24px 32px 60px; }
+  header { display:flex; align-items:baseline; gap:16px; border-bottom:1px solid #21262d; padding-bottom:14px; margin-bottom:24px; flex-wrap:wrap; }
+  h1 { font-size:22px; color:#f0f6fc; letter-spacing:1px; }
+  h1 .accent { color:#58a6ff; }
+  .meta { font-size:12px; color:#8b949e; }
+  .refresh-hint { font-size:12px; color:#8b949e; margin-left:auto; background:#161b22; border:1px solid #30363d; border-radius:6px; padding:6px 12px; }
+  .refresh-hint code { color:#79c0ff; }
+  section { margin-bottom:36px; }
+  h2 { font-size:16px; color:#f0f6fc; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  h2::before { content:""; display:inline-block; width:4px; height:16px; background:#58a6ff; border-radius:2px; }
+  .panel { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:18px; }
+  /* SVG 流水线 */
+  .svg-wrap { overflow-x:auto; }
+  .legend { display:flex; gap:18px; margin-top:12px; font-size:12px; color:#8b949e; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+  /* 路由矩阵 */
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; color:#8b949e; font-weight:normal; padding:8px 10px; border-bottom:1px solid #30363d; font-size:12px; }
+  td { padding:9px 10px; border-bottom:1px solid #21262d; vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1c2129; }
+  .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+  .tag.reg { background:rgba(63,185,80,.15); color:#3fb950; border:1px solid rgba(63,185,80,.4); }
+  .tag.dir { background:rgba(240,136,62,.12); color:#f0883e; border:1px solid rgba(240,136,62,.4); }
+  .tag.node { background:rgba(88,166,255,.12); color:#79c0ff; border:1px solid rgba(88,166,255,.35); margin-right:4px; }
+  code { font-family:Consolas,monospace; font-size:12px; color:#a5d6ff; }
+  /* 任务看板 */
+  #task-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:14px; }
+  .card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:14px 16px; }
+  .card-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .card-title { font-size:14px; color:#f0f6fc; font-weight:bold; font-family:Consolas,monospace; }
+  .card-phase { font-size:11px; color:#8b949e; margin-left:auto; }
+  .progress { display:flex; gap:4px; margin:10px 0; }
+  .progress .seg { flex:1; height:6px; border-radius:3px; background:#21262d; position:relative; }
+  .progress .seg.done { background:#3fb950; }
+  .progress .seg.cur { background:#f0883e; animation:pulse 1.2s infinite alternate; }
+  @keyframes pulse { from{opacity:.55} to{opacity:1} }
+  .seg-labels { display:flex; gap:4px; font-size:10px; color:#6e7681; margin-bottom:10px; }
+  .seg-labels span { flex:1; text-align:center; }
+  .gates { display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+  .gate { font-size:11px; padding:3px 10px; border-radius:10px; }
+  .gate.passed { background:rgba(63,185,80,.15); color:#3fb950; border:1px solid rgba(63,185,80,.4); }
+  .gate.pending { background:rgba(210,153,34,.15); color:#d29922; border:1px solid rgba(210,153,34,.45); }
+  .gate.na { background:#21262d; color:#6e7681; border:1px solid #30363d; }
+  .card-foot { font-size:11px; color:#6e7681; display:flex; justify-content:space-between; }
+  .routes-list { font-size:12px; color:#8b949e; margin-top:6px; }
+  .routes-list b { color:#79c0ff; font-weight:normal; }
+  .empty { text-align:center; color:#6e7681; padding:34px 0; font-size:13px; }
+  .empty code { color:#79c0ff; }
+  /* 体系全景 */
+  .groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .group { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:14px 16px; }
+  .group h3 { font-size:13px; color:#f0f6fc; margin-bottom:10px; }
+  .group .items { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { font-size:11px; padding:3px 9px; border-radius:6px; background:#21262d; color:#c9d1d9; border:1px solid #30363d; }
+  .chip.orch { background:rgba(188,140,255,.14); color:#d2a8ff; border-color:rgba(188,140,255,.4); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>YG 工作流<span class="accent">作战指挥台</span></h1>
+  <span class="meta">生成时间：2026-11-18 16:23:37</span>
+  <span class="refresh-hint">数据刷新：运行 <code>build.ps1</code> 重新生成</span>
+</header>
+
+<!-- ========== 1. 应急流水线全景 ========== -->
+<section>
+  <h2>应急漏洞响应流水线（emergency-vuln-response）</h2>
+  <div class="panel svg-wrap">
+    <svg viewBox="0 0 1380 420" width="100%" style="min-width:1100px" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#484f58"/>
+        </marker>
+        <linearGradient id="gExec" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1c2b3a"/><stop offset="1" stop-color="#161b22"/>
+        </linearGradient>
+        <linearGradient id="gGate" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a2a1c"/><stop offset="1" stop-color="#1c1712"/>
+        </linearGradient>
+        <linearGradient id="gBranch" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#12333a"/><stop offset="1" stop-color="#161b22"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 连线 -->
+      <g stroke="#484f58" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+        <path d="M140,210 L172,210"/>
+        <path d="M290,210 L322,210"/>
+        <!-- G0 -> E2 三分支 -->
+        <path d="M430,210 L455,210 L455,100 L472,100"/>
+        <path d="M430,210 L472,210"/>
+        <path d="M430,210 L455,210 L455,320 L472,320"/>
+        <!-- 分支 -> E3 -->
+        <path d="M592,100 L625,100 L625,210 L652,210"/>
+        <path d="M592,210 L652,210"/>
+        <path d="M592,320 L625,320 L625,210 L652,210"/>
+        <path d="M772,210 L804,210"/>
+        <!-- G1 -> E4 两分支 -->
+        <path d="M912,210 L937,210 L937,155 L964,155"/>
+        <path d="M912,210 L937,210 L937,265 L964,265"/>
+        <!-- E4 -> G2 -->
+        <path d="M1084,155 L1110,155 L1110,210 L1124,210"/>
+        <path d="M1084,265 L1110,265 L1110,210 L1124,210"/>
+        <path d="M1224,210 L1256,210"/>
+      </g>
+
+      <!-- 主链节点 -->
+      <g font-family="Microsoft YaHei,sans-serif" text-anchor="middle">
+        <!-- E0 -->
+        <g><rect x="30" y="186" width="110" height="48" rx="8" fill="url(#gExec)" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="85" y="207" fill="#79c0ff" font-size="12" font-weight="bold">E0 情报采集</text>
+        <text x="85" y="224" fill="#6e7681" font-size="10">aistip / MCP / EPSS</text></g>
+        <!-- E1 -->
+        <g><rect x="180" y="186" width="110" height="48" rx="8" fill="url(#gExec)" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="235" y="207" fill="#79c0ff" font-size="12" font-weight="bold">E1 准入研判</text>
+        <text x="235" y="224" fill="#6e7681" font-size="10">vuln-judge</text></g>
+        <!-- G0 -->
+        <g><rect x="330" y="182" width="100" height="56" rx="8" fill="url(#gGate)" stroke="#f0883e" stroke-width="2"/>
+        <text x="380" y="206" fill="#f0883e" font-size="12" font-weight="bold">G0 路线确认</text>
+        <text x="380" y="223" fill="#8b949e" font-size="10">⛔ 勾选路线</text></g>
+        <!-- E2 分支 -->
+        <g><rect x="472" y="76" width="120" height="48" rx="8" fill="url(#gBranch)" stroke="#39c5cf" stroke-width="1.5"/>
+        <text x="532" y="97" fill="#39c5cf" font-size="12" font-weight="bold">E2a DPI规则</text>
+        <text x="532" y="114" fill="#6e7681" font-size="10">ds-dpi-rule-create</text></g>
+        <g><rect x="472" y="186" width="120" height="48" rx="8" fill="url(#gBranch)" stroke="#39c5cf" stroke-width="1.5"/>
+        <text x="532" y="207" fill="#39c5cf" font-size="12" font-weight="bold">E2b 扫描脚本</text>
+        <text x="532" y="224" fill="#6e7681" font-size="10">vulscan-script</text></g>
+        <g><rect x="472" y="296" width="120" height="48" rx="8" fill="url(#gBranch)" stroke="#39c5cf" stroke-width="1.5"/>
+        <text x="532" y="317" fill="#39c5cf" font-size="12" font-weight="bold">E2c 复现验证</text>
+        <text x="532" y="334" fill="#6e7681" font-size="10">vul-verify</text></g>
+        <!-- E3 -->
+        <g><rect x="652" y="186" width="120" height="48" rx="8" fill="url(#gExec)" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="712" y="207" fill="#79c0ff" font-size="12" font-weight="bold">E3 检测验证</text>
+        <text x="712" y="224" fill="#6e7681" font-size="10">云眼 / DSM 截图留证</text></g>
+        <!-- G1 -->
+        <g><rect x="812" y="182" width="100" height="56" rx="8" fill="url(#gGate)" stroke="#f0883e" stroke-width="2"/>
+        <text x="862" y="206" fill="#f0883e" font-size="12" font-weight="bold">G1 验证确认</text>
+        <text x="862" y="223" fill="#8b949e" font-size="10">⛔ 核对证据</text></g>
+        <!-- E4 分支 -->
+        <g><rect x="964" y="131" width="120" height="48" rx="8" fill="url(#gBranch)" stroke="#39c5cf" stroke-width="1.5"/>
+        <text x="1024" y="152" fill="#39c5cf" font-size="12" font-weight="bold">E4a 应急文章</text>
+        <text x="1024" y="169" fill="#6e7681" font-size="10">飞书文档</text></g>
+        <g><rect x="964" y="241" width="120" height="48" rx="8" fill="url(#gBranch)" stroke="#39c5cf" stroke-width="1.5"/>
+        <text x="1024" y="262" fill="#39c5cf" font-size="12" font-weight="bold">E4b 订阅号</text>
+        <text x="1024" y="279" fill="#6e7681" font-size="10">pipeline.mjs</text></g>
+        <!-- G2 -->
+        <g><rect x="1124" y="182" width="100" height="56" rx="8" fill="url(#gGate)" stroke="#f0883e" stroke-width="2"/>
+        <text x="1174" y="206" fill="#f0883e" font-size="12" font-weight="bold">G2 对外确认</text>
+        <text x="1174" y="223" fill="#8b949e" font-size="10">⛔ 回「发」</text></g>
+        <!-- E5+E6 合并 -->
+        <g><rect x="1264" y="186" width="110" height="48" rx="8" fill="url(#gExec)" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="1319" y="207" fill="#3fb950" font-size="12" font-weight="bold">E5→E6 归档</text>
+        <text x="1319" y="224" fill="#6e7681" font-size="10">落表 / 沉淀 / 清理</text></g>
+      </g>
+    </svg>
+    <div class="legend">
+      <span><i style="background:#58a6ff"></i>执行节点</span>
+      <span><i style="background:#f0883e"></i>人工闸门（必停）</span>
+      <span><i style="background:#39c5cf"></i>按需分支（G0 勾选）</span>
+      <span><i style="background:#3fb950"></i>归档收尾</span>
+      <span>断点续跑：runs/&lt;日期&gt;-&lt;编号&gt;/state.json</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2. 子 Skill 路由矩阵 ========== -->
+<section>
+  <h2>子 Skill 路由矩阵</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>节点</th><th>子 Skill</th><th>级别</th><th>入口 / 工作目录</th><th>产物</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag node">E0</span></td><td>aistip</td><td><span class="tag dir">目录级</span></td><td><code>E:\AI-应急响应\aistip\SKILL.md</code></td><td>IOC / 家族 / 在野情报</td></tr>
+        <tr><td><span class="tag node">E1</span></td><td>cloud-security-vuln-judge-skill</td><td><span class="tag reg">注册级</span></td><td>关键词自动触发</td><td>漏洞研判报告-*.md</td></tr>
+        <tr><td><span class="tag node">E2a</span></td><td>ds-dpi-rule-create</td><td><span class="tag reg">注册级</span></td><td><code>E:\AI-应急响应\rule_create</code></td><td>规则 XML + 测试 pcap</td></tr>
+        <tr><td><span class="tag node">E2b</span></td><td>vulscan-script</td><td><span class="tag dir">目录级</span></td><td><code>E:\AI-应急响应\vulscan-script\SKILL.md</code></td><td>双平台 vuls.py + 复测指令</td></tr>
+        <tr><td><span class="tag node">E2c</span></td><td>vul-verify</td><td><span class="tag dir">目录级</span></td><td><code>E:\AI-应急响应\vul-verify\SKILL.md</code></td><td>cve-&lt;id&gt;/ 复现归档包</td></tr>
+        <tr><td><span class="tag node">E3</span></td><td>cloudeyes-detection</td><td><span class="tag reg">注册级</span></td><td>关键词自动触发</td><td>任务/检出截图 + report.md</td></tr>
+        <tr><td><span class="tag node">E3</span></td><td>dpi-dsm-cve-deploy</td><td><span class="tag dir">目录级</span></td><td><code>E:\AI-应急响应\dpi-dsm-cve-deploy\SKILL.md</code></td><td>DSM 下发截图 + poc_report.docx</td></tr>
+        <tr><td><span class="tag node">E4a</span></td><td>emergency-vulnerability-article</td><td><span class="tag dir">目录级</span></td><td><code>E:\AI-应急响应\应急漏洞文章编写skill\</code></td><td>本地 md + 飞书文档</td></tr>
+        <tr><td><span class="tag node">E4b</span></td><td>订阅号发版</td><td><span class="tag dir">目录级</span></td><td><code>E:\AI-应急响应\订阅号发版\SKILL.md</code></td><td>订阅号草稿 + 结果截图</td></tr>
+        <tr><td><span class="tag node">E5</span></td><td>漏洞研判同步表格</td><td><span class="tag reg">注册级</span></td><td>关键词自动触发</td><td>Base 写入 + 往期回填</td></tr>
+        <tr><td><span class="tag node">E5</span></td><td>vuln-kb</td><td><span class="tag dir">目录级</span></td><td><code>E:\AI-应急响应\vuln-kb\INDEX.md</code></td><td>pitfalls / playbooks 沉淀</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 3. 运行任务看板 ========== -->
+<section>
+  <h2>运行任务看板</h2>
+  <div id="task-cards"></div>
+</section>
+
+<!-- ========== 4. 工作体系全景 ========== -->
+<section>
+  <h2>工作体系全景</h2>
+  <div class="groups">
+    <div class="group"><h3>📦 例行发版（6 产品线）</h3><div class="items">
+      <span class="chip orch">ds-vulnscan-pipeline 总编排</span><span class="chip">ds-vpatch-release-notes</span>
+      <span class="chip">ds-vulnscan-release</span><span class="chip">ds-webshell-release</span>
+      <span class="chip">ds-ioa-release</span><span class="chip">ds-sysvul-release</span>
+      <span class="chip">ds-container-vuln-release</span><span class="chip">ds-release-shared 基线</span>
+    </div></div>
+    <div class="group"><h3>🚨 应急响应（本页主线）</h3><div class="items">
+      <span class="chip orch">emergency-vuln-response 总编排</span><span class="chip">cloud-security-vuln-judge</span>
+      <span class="chip">漏洞研判同步表格</span>
+    </div></div>
+    <div class="group"><h3>🛠 规则生产</h3><div class="items">
+      <span class="chip">ds-dpi-rule-create</span><span class="chip">vulscan-script</span>
+    </div></div>
+    <div class="group"><h3>🔍 验证与情报</h3><div class="items">
+      <span class="chip">cloudeyes-detection</span><span class="chip">dpi-dsm-cve-deploy</span>
+      <span class="chip">vul-verify</span><span class="chip">aistip</span><span class="chip">vuln-kb</span>
+    </div></div>
+    <div class="group"><h3>📣 对外输出</h3><div class="items">
+      <span class="chip">emergency-vulnerability-article</span><span class="chip">订阅号发版</span>
+      <span class="chip">ds-weekly-report</span><span class="chip">ds-weekly-work-report</span>
+    </div></div>
+    <div class="group"><h3>🧱 基础设施</h3><div class="items">
+      <span class="chip">lark-* 全家桶</span><span class="chip">office-* 全家桶</span><span class="chip">sync-gitlab.ps1</span>
+    </div></div>
+  </div>
+</section>
+
+<script>
+const RUNS = [{"ids":["CVE-2026-DEMO1"],"phase":"E2","gates":{"G0":"passed@2026-11-18T16:40","G1":"pending","G2":"na"},"routes":{"CVE-2026-DEMO1":["dpi","cloud-eyes","article"]},"artifacts":{"intel":"00-intel.md","judge":"漏洞研判报告-2026-11-18-16-30-00.md"},"subagent_jobs":[],"updated":"2026-11-18T16:55:00+08:00","dir":"2026-11-18-CVE-2026-DEMO1"}];
+const PHASES = ["E0","E1","E2","E3","E4","E5","E6"];
+function gateHtml(gates){
+  if(!gates) return "";
+  return Object.entries(gates).map(([k,v])=>{
+    const st = String(v).startsWith("passed") ? "passed" : (v==="pending" ? "pending" : "na");
+    const label = st==="passed" ? "✓ "+k : (st==="pending" ? "⛔ "+k+" 待确认" : k+" —");
+    return `<span class="gate ${st}">${label}</span>`;
+  }).join("");
+}
+function render(){
+  const box = document.getElementById("task-cards");
+  if(!RUNS.length){
+    box.innerHTML = `<div class="panel empty" style="grid-column:1/-1">暂无任务档案。对会话说 <code>应急 CVE-XXXX-XXXXX</code> 起跑第一条流水线，任务状态会显示在这里。</div>`;
+    return;
+  }
+  box.innerHTML = RUNS.map(r=>{
+    const cur = PHASES.indexOf(r.phase);
+    const segs = PHASES.map((p,i)=>{
+      const cls = i < cur ? "done" : (i === cur ? "cur" : "");
+      return `<div class="seg ${cls}"></div>`;
+    }).join("");
+    const labels = PHASES.map(p=>`<span>${p}</span>`).join("");
+    const routes = r.routes ? Object.entries(r.routes).map(([id,rs])=>`<div><b>${id}</b> → ${rs.join(" + ")}</div>`).join("") : "";
+    return `<div class="card">
+      <div class="card-head"><span class="card-title">${(r.ids||[]).join(", ")}</span><span class="card-phase">当前：${r.phase||"-"}</span></div>
+      <div class="progress">${segs}</div>
+      <div class="seg-labels">${labels}</div>
+      <div class="gates">${gateHtml(r.gates)}</div>
+      <div class="routes-list">${routes}</div>
+      <div class="card-foot"><span>${r.dir||""}</span><span>更新：${r.updated||"-"}</span></div>
+    </div>`;
+  }).join("");
+}
+render();
+</script>
+</body>
+</html>
+

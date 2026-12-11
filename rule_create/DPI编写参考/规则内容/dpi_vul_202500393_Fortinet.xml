@@ -1,0 +1,17 @@
+<!--
+rule_name: "Fortinet Fortios和Fortiproxy 安全漏洞(CVE-2024-55591)"
+author: "Cyx"
+date: "Unkown"
+confidence: "3/5"
+poc: "https://github.com/XiaomingX/cve-2024-47575-exp"
+requirements: "23-25年高危漏洞计划增补"
+cvelist: "CVE-2024-55591"
+Remark: "无"
+-->
+
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/ws/cli/open" state="1">stateset 2;</rule>
+<rule pat="?local_access_token=watchTowr" state="2">stateset 3;</rule>
+<rule pat="&amp;local_access_token=watchTowr" state="2">stateset 3;</rule>
+<rule pat="|20|HTTP/" state="3">drop; stateset 0;</rule>

@@ -1,0 +1,29 @@
+<!--
+rule_name: "ShowDoc registerByVerify 未授权远程代码执行漏洞（AVE-2026-072206）"
+author: "yrj"
+date: "2026-09-07"
+confidence: "3/5"
+poc: ""
+requirements: "2026-满分漏洞"
+cvelist: "AVE-2026-072206"
+Remark: "ShowDoc 注册接口 username 无白名单校验，恶意代码可写入 Web 根目录下的 SQLite；访问该 .php 文件时 PHP-FPM 解析执行，造成未授权 RCE。"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+<rule pat="/server/index.php?s=/Api/User/registerByVerify" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+<rule pat="username" state="4">stateset 5;</rule>
+<rule pat="|3c 3f|" state="5">stateset 6;</rule>
+<rule pat="|3c|%3F" state="5">stateset 6;</rule>
+<rule pat="%3C|3f|" state="5">stateset 6;</rule>
+<rule pat="%3C%3F" state="5">stateset 6;</rule>
+<rule pat="php" state="6">drop; stateset 0;</rule>
+<rule pat="p%68%70" state="6">drop; stateset 0;</rule>
+<rule pat="%70h%70" state="6">drop; stateset 0;</rule>
+<rule pat="%70%68p" state="6">drop; stateset 0;</rule>
+<rule pat="ph%70" state="6">drop; stateset 0;</rule>
+<rule pat="p%68p" state="6">drop; stateset 0;</rule>
+<rule pat="%70hp" state="6">drop; stateset 0;</rule>
+<rule pat="%70%68%70" state="6">drop; stateset 0;</rule>
+<rule pat="__halt_compiler" state="6">drop; stateset 0;</rule>

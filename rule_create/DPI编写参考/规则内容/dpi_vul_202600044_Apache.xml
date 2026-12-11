@@ -1,0 +1,44 @@
+<!--
+rule_name: "Apache ActiveMQ Jolokia接口代码注入漏洞(CVE-2026-34197)"
+author: "Cyx"
+date: "2026-04-08"
+confidence: "5/5"
+poc: "https://horizon3.ai/attack-research/disclosures/cve-2026-34197-activemq-rce-jolokia/"
+requirements: "2026高危漏洞应急增补"
+cvelist: "CVE-2026-34197,CVE-2026-42588,CVE-2026-45505"
+Remark: ""
+-->
+
+<rule pat="POST|20|">stateset 1; load r5 0;</rule>
+<rule pat="/api/jolokia" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2" distmax="3">stateset 3;</rule>
+
+<rule pat="application/json" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="{" state="5">or r5 0x100;</rule>
+
+<rule pat="\Woperation\W">stateset 11;</rule>
+<rule pat="\WaddNetworkConnector\W" state="11">
+    !lt r5 0x100
+        or r5 0x10;
+</rule>
+
+<rule pat="\Warguments\W">stateset 21;</rule>
+<rule pat="vm://" state="21">stateset 22;</rule>
+<rule pat="?brokerConfig=" state="22">stateset 23;</rule>
+
+<rule pat="http://" state="23">
+    !lt r5 0x100
+        or r5 0x1;
+</rule>
+<rule pat="https://" state="23">
+    !lt r5 0x100
+        or r5 0x1;
+</rule>
+
+<rule pat="}">
+    eq r5 0x111
+        drop;
+    stateset 0;
+</rule>

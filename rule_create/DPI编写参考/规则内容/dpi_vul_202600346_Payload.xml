@@ -1,0 +1,32 @@
+<!--
+rule_name: "wr_Payload 输入验证错误漏洞（CVE-2026-105857）"
+author: "wr"
+date: "2026-10-22"
+confidence: "5/5"
+poc: "https://github.com/payloadcms/payload/security/advisories/GHSA-r488-j9vj-wx3q"
+requirements: "2026-满分漏洞常规增补"
+cvelist: "CVE-2026-105857"
+Remark: "无"
+-->
+
+<rule pat="POST|20|/api/form-submissions" offset="0">stateset 1;</rule>
+<rule pat="POST|20|/form-submissions" offset="0">stateset 1;</rule>
+<rule pat="|20|HTTP/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="?" state="1" distmax="1">stateset 21;</rule>
+<rule pat="|20|HTTP/" state="21">stateset 2;</rule>
+<rule pat="|0d 0a 0d 0a|" state="2">stateset 3;</rule>
+<rule pat="&quot;__proto__&quot;" state="3">stateset 4;</rule>
+<rule pat=":" state="4" distmax="2">drop; stateset 0;</rule>
+<rule pat="&quot;constructor&quot;" state="3">stateset 5;</rule>
+<rule pat="&quot;prototype&quot;" state="5" distmax="64">drop; stateset 0;</rule>
+<rule pat="&quot;field&quot;" state="3">stateset 6;</rule>
+<rule pat="&quot;field&quot;" state="6">stateset 6;</rule>
+<rule pat="&quot;__proto__&quot;" state="6" distmax="8">drop; stateset 0;</rule>
+<rule pat="&quot;|5C|u005f|5C|u005fproto|5C|u005f|5C|u005f&quot;" state="3">stateset 7;</rule>
+<rule pat=":" state="7" distmax="2">drop; stateset 0;</rule>
+<rule pat="__proto__=" state="3">drop; stateset 0;</rule>
+<rule pat="%5f%5fproto%5f%5f=" state="3">drop; stateset 0;</rule>
+<rule pat="constructor|5B|prototype|5D|=" state="3">drop; stateset 0;</rule>
+<rule pat="constructor%5Bprototype%5D=" state="3">drop; stateset 0;</rule>
+<rule pat="constructor.prototype=" state="3">drop; stateset 0;</rule>
+<rule pat="%255f%255fproto%255f%255f=" state="3">drop; stateset 0;</rule>

@@ -1,0 +1,35 @@
+<!--
+rule_name: "Juniper Networks Junos OS SRX 访问控制错误漏洞(CVE-2023-36846)"
+author: "Cyx"
+date: "2026-03-18"
+confidence: "5/5"
+poc: "https://github.com/Chocapikk/CVE-2023-36846/blob/main/exploit.py"
+requirements: "KEV漏洞增补"
+cvelist: "CVE-2023-36846"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1; load r5 0; load r6 0;</rule>
+<rule pat="/webauth_operation.php" distmax="1" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2" distmax="1">stateset 3; or r5 0x1;</rule>
+
+<rule pat="Cookie">
+    eq r5 0x1
+        or r6 0x1;
+</rule>
+
+<rule pat="Authorization">
+    eq r5 0x1
+        or r6 0x1;
+</rule>
+
+
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4; load r5 0x0;</rule>
+
+<rule pat="rs=do_upload" state="4">
+    eq r6 0x0
+        stateset 5;
+</rule>
+
+<rule pat="fileData\W" state="5">stateset 6;</rule>
+<rule pat="fileName\W" state="6">drop; stateset 0;</rule>

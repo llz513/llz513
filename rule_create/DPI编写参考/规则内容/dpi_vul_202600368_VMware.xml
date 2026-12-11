@@ -1,0 +1,26 @@
+<!--
+rule_name: "VMware vCenter Server 反向代理绕过漏洞（CVE-2021-22006）"
+author: "AI生成，cyx审核"
+date: "2026-11-05"
+confidence: "3/5"
+poc: "https://www.extrahop.com/resources/detections/cve-2021-22006-vmware-vcenter-exploit"
+requirements: "浙江万马股份-DPI增补需求-20261014"
+cvelist: "CVE-2021-22006"
+Remark: ""
+-->
+
+<!-- L1: vCenter 反代入口，请求行内的外部可访问前缀 -->
+<rule pat="POST|20|/analytics/ceip/" offset="0" case="1">stateset 1;</rule>
+
+<!-- L2: 路径穿越片段（原始、单次编码、双重编码 OR 分支） -->
+<rule pat="|2E 2E 3B 2F|" state="1" distmax="128">stateset 2;</rule>
+<rule pat="%2e%2e%2f" state="1" distmax="128">stateset 2;</rule>
+<rule pat="%2e%2e;/" state="1" distmax="128">stateset 2;</rule>
+<rule pat="%252e%252e%252f" state="1" distmax="128">stateset 2;</rule>
+
+<!-- L3: 穿越后到达的受限端点 -->
+<rule pat="/analytics/ph/api/dataapp/agent" state="2" distmax="256">drop &quot;VCENTER-PROXY-BYPASS&quot;; stateset 0;</rule>
+
+<!-- 请求行边界回收：未进入受限端点则回 0 -->
+<rule pat="|20|HTTP/" state="1" distmax="1024">stateset 0;</rule>
+<rule pat="|20|HTTP/" state="2" distmax="1024">stateset 0;</rule>

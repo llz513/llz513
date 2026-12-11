@@ -1,0 +1,42 @@
+<!--
+rule_name: "wr_Budibase SQL注入漏洞（CVE-2026-54350）"
+author: "wr"
+date: "2026-08-13"
+confidence: "5/5"
+poc: "https://github.com/BiiTts/CVE-2026-54350-Budibase-NoSQL-Injection"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-54350"
+Remark: "无"
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/api/v2/queries/" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="x-budibase-app-id" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="|22|parameters|22|" state="5">stateset 6;</rule>
+<rule pat="|5c 22 2c 5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 7d|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 5d|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|exists" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|regex" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|where" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|elemMatch" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|comment" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|function" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|accumulator" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|jsonSchema" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|size" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|type" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|24|expr" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|gt|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|gte|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|lt|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|lte|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|ne|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|in|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|nin|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|all|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|mod|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|not|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>
+<rule pat="|5c 22 24|nor|5c 22|" state="6" distmax="500">drop; stateset 0;</rule>

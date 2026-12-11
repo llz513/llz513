@@ -1,0 +1,30 @@
+<!--
+rule_name: "wr_Nocobase SQL注入漏洞（CVE-2026-52887）"
+author: "wr"
+date: "2026-08-27"
+confidence: "5/5"
+poc: "https://github.com/BiiTts/CVE-2026-52887-NocoBase-SQLi-RCE"
+requirements: "2026-10分漏洞增补"
+cvelist: "CVE-2026-52887"
+Remark: "无"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1;</rule>
+<rule pat="/api/myInAppChannels:list" state="1">stateset 2;</rule>
+<rule pat="latestMsgReceiveTimestamp" state="2" distmax="1024">stateset 3;</rule>
+<rule pat="pg_sleep" case="1" state="3" distmax="512">drop; stateset 0;</rule>
+<rule pat="pg_stat_file" case="1" state="3" distmax="512">drop; stateset 0;</rule>
+<rule pat="lo_export" case="1" state="3" distmax="512">drop; stateset 0;</rule>
+<rule pat="COPY" case="1" state="3" distmax="512">stateset 4;</rule>
+<rule pat="PROGRAM" case="1" state="4" distmax="128">drop; stateset 0;</rule>
+<rule pat="UNION" case="1" state="3" distmax="512">stateset 5;</rule>
+<rule pat="SELECT" case="1" state="5" distmax="128">drop; stateset 0;</rule>
+<rule pat="|3b|" state="3" distmax="512">stateset 6;</rule>
+<rule pat="%3b" case="1" state="3" distmax="512">stateset 6;</rule>
+<rule pat="DROP|20|" case="1" state="6" distmax="128">drop; stateset 0;</rule>
+<rule pat="UPDATE|20|" case="1" state="6" distmax="128">drop; stateset 0;</rule>
+<rule pat="DELETE|20|" case="1" state="6" distmax="128">drop; stateset 0;</rule>
+<rule pat="--" state="3" distmax="512">drop; stateset 0;</rule>
+<rule pat="%2d%2d" case="1" state="3" distmax="512">drop; stateset 0;</rule>
+<rule pat="/*" state="3" distmax="512">drop; stateset 0;</rule>
+<rule pat="/%2a" case="1" state="3" distmax="512">drop; stateset 0;</rule>

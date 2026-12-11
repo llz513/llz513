@@ -1,0 +1,22 @@
+<!--
+rule_name: "kkFileView文件上传导致远程代码执行漏洞(SDVD-2024-0056)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0056"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/fileUpload" state="1">stateset 2;</rule>
+<rule pat="Content-Disposition|3a|" state="2">stateset 3;</rule>
+<rule pat="filename|3d|"  dist="1,100" state="3">stateset 4;</rule>
+<rule pat="|2e|zip"  dist="1,100" state="4">stateset 5;</rule>
+<rule pat="|2e 2e 2f 2e 2e 2f|"  state="5">stateset 0;drop;</rule>
+<rule pat="libreoffice"  state="5">stateset 0;drop;</rule>
+<rule pat="uno|2e|py"  state="5">stateset 0;drop;</rule>
+<rule pat="%2e%2e%2f%2e%2e%2f"  state="5" >stateset 0;drop;</rule>
+<rule pat="%2e%2e|2f|%2e%2e|2f|"  state="5" >stateset 0;drop;</rule>

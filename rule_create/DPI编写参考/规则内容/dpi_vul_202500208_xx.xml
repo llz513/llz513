@@ -1,0 +1,27 @@
+<!--
+rule_name: "Grafana JWT泄露漏洞(CVE-2023-1387)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-1387"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="|0d 0a|Host" state="1">stateset 2</rule>
+<rule pat="Content-Type" state="2">stateset 3</rule>
+<rule pat="application/json" state="3" distmax="10">stateset 4</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5</rule>
+<rule pat="|22|client_id" state="5">pg</rule>
+<rule pat="|22|client_secret" state="5">pg</rule>
+<rule pat="|22|grant_type" state="5">pg</rule>
+<rule pat="|22|realm" state="5">pg</rule>
+<rule pat="}" state="5">
+pgall;
+log;
+stateset 0;
+pgreset;
+</rule>

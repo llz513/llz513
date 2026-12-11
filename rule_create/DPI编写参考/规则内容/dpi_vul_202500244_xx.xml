@@ -1,0 +1,22 @@
+<!--
+rule_name: "Adobe ColdFusion代码执行漏洞(CVE-2021-21087)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-21087"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1;</rule>
+<rule pat="/cf_scripts/scripts/ajax/package/cfajax.js" state="1">stateset 2</rule>
+<rule pat="/cf-scripts/scripts/ajax/package/cfajax.js" state="1">stateset 2</rule>
+<rule pat="/CFIDE/scripts/ajax/package/cfajax.js" state="1">stateset 2</rule>
+<rule pat="/cfide/scripts/ajax/package/cfajax.js" state="1">stateset 2</rule>
+<rule pat="/CF_SFSD/scripts/ajax/package/cfajax.js" state="1">stateset 2</rule>
+<rule pat="/cfide-scripts/ajax/package/cfajax.js" state="1">stateset 2</rule>
+<rule pat="/cfmx/CFIDE/scripts/ajax/package/cfajax.js" state="1">stateset 2</rule>
+<rule pat="eval" state="2">stateset 3</rule>
+<rule pat="|0d 0a|Host" state="3">drop;</rule>

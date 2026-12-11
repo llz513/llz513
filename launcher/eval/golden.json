@@ -1,0 +1,747 @@
+{
+ "generatedAt": "2026-12-08T05:33:10.017Z",
+ "note": "静态回归基准：比对研判结论一致性 + 产物契约通过率。改 prompt/换模型/改契约后跑 eval.mjs 对比。",
+ "count": 40,
+ "coverage": {
+  "byPriority": {
+   "P0": 12,
+   "P1": 9,
+   "P2": 13,
+   "P3": 5,
+   "?": 1
+  },
+  "outOfScope": 3,
+  "reproAchieved": 8,
+  "reproEnvReady": 1
+ },
+ "items": [
+  {
+   "taskId": "单编号研判（自动）/CVE-2025-41450_20261126-160922-oawy",
+   "cve": "CVE-2025-41450",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-75650_20261207-114300-v78r",
+   "cve": "CVE-2026-75650",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-90436_20261207-140124-uwoe",
+   "cve": "CVE-2026-90436",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-104935_20261207-113806-5kk3",
+   "cve": "CVE-2026-104935",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-104935_20261207-114259-5em8",
+   "cve": "CVE-2026-104935",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_rulecreate",
+     "dpi_ruleverify",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-133968_20261124-104151-882g",
+   "cve": "CVE-2026-133968",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "reproduce",
+     "traffic",
+     "route",
+     "dpi_rootcause",
+     "dpi_adversarial",
+     "dpi_rulegen",
+     "dpi_ruleverify",
+     "dpi_dsmimport",
+     "dpi_dsmverify",
+     "dpi_pack",
+     "scan_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2025-41450_20261126-173007-6mrz",
+   "cve": "CVE-2025-41450",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-110264_20261207-113806-hlmc",
+   "cve": "CVE-2026-110264",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-123007_20261207-111315-uamn",
+   "cve": "CVE-2026-123007",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-129242_20261125-094637-9drf",
+   "cve": "CVE-2026-129242",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "reproduce",
+     "traffic",
+     "route",
+     "await_children",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-44182_20261202-225825-1dnf",
+   "cve": "CVE-2026-44182",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_adversarial",
+     "dpi_create",
+     "dpi_ruleverify",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2023-25914_20261126-162141-75ab",
+   "cve": "CVE-2023-25914",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-144914_20261207-142440-c2jj",
+   "cve": "CVE-2026-144914",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": true,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-104015_20261204-111303-kazc",
+   "cve": "CVE-2026-104015",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-106473_20261205-195345-v6s6",
+   "cve": "CVE-2026-106473",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-53988_20261202-135657-s83h",
+   "cve": "CVE-2026-53988",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_adversarial",
+     "dpi_create",
+     "dpi_ruleverify",
+     "scan_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-124827_20261203-090752-jz2q",
+   "cve": "CVE-2026-124827",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_adversarial",
+     "dpi_create",
+     "dpi_ruleverify",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-145672_20261207-144447-4kae",
+   "cve": "CVE-2026-145672",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "env-ready",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_rulecreate",
+     "dpi_ruleverify",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2023-7341_20261204-123807-uq07",
+   "cve": "CVE-2023-7341",
+   "expect": {
+    "priority": "P3",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-107469_20261207-225833-vkaa",
+   "cve": "CVE-2026-107469",
+   "expect": {
+    "priority": "P3",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": true,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-134135_20261203-164429-npni",
+   "cve": "CVE-2026-134135",
+   "expect": {
+    "priority": "P3",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-136364_20261206-083204-dqir",
+   "cve": "CVE-2026-136364",
+   "expect": {
+    "priority": "P3",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-120094_20261207-012311-h48g",
+   "cve": "CVE-2026-120094",
+   "expect": {
+    "priority": "P3",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-144031_20261207-224850-d8bv",
+   "cve": "CVE-2026-144031",
+   "expect": {
+    "priority": "",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2025-41450_20261126-170505-87vg",
+   "cve": "CVE-2025-41450",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-123158_20261204-115805-3q8f",
+   "cve": "CVE-2026-123158",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-87902_20261207-140126-pboz",
+   "cve": "CVE-2026-87902",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-133303_20261126-165003-vdcd",
+   "cve": "CVE-2026-133303",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-59310_20261208-112822-0nct",
+   "cve": "CVE-2026-59310",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_rulecreate",
+     "dpi_ruleverify",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-133968_20261125-121050-lvxx",
+   "cve": "CVE-2026-133968",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "reproduce",
+     "traffic",
+     "route",
+     "dpi_rootcause",
+     "dpi_adversarial",
+     "dpi_rulegen",
+     "dpi_ruleverify",
+     "dpi_dsmimport",
+     "dpi_dsmverify",
+     "dpi_pack",
+     "scan_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-103406_20261126-160032-c93o",
+   "cve": "CVE-2026-103406",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-133539_20261207-234309-inej",
+   "cve": "CVE-2026-133539",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-137330_20261205-061830-ijq2",
+   "cve": "CVE-2026-137330",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-76099_20261203-164059-0zb8",
+   "cve": "CVE-2026-76099",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_rulecreate",
+     "dpi_ruleverify",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2023-25914_20261126-183732-ieq2",
+   "cve": "CVE-2023-25914",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-144915_20261207-142440-vszj",
+   "cve": "CVE-2026-144915",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": true,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-106476_20261205-193224-1bnh",
+   "cve": "CVE-2026-106476",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-115524_20261206-232316-icjo",
+   "cve": "CVE-2026-115524",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-141353_20261208-124819-1662",
+   "cve": "CVE-2026-141353",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_rulecreate",
+     "dpi_ruleverify",
+     "article",
+     "subscribe"
+    ]
+   }
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-140097_20261202-171931-g1s0",
+   "cve": "CVE-2026-140097",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_adversarial",
+     "dpi_create",
+     "dpi_ruleverify",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+<!--
+rule_name: "Ivanti Connect Secure 命令注入漏洞(CVE-2024-21887)"
+author: "Cyx"
+date: "2026-03-31"
+confidence: "5/5"
+poc: "https://github.com/Chocapikk/CVE-2024-21893-to-CVE-2024-21887"
+requirements: "2026KEV常规增补"
+cvelist: "CVE-2024-21887"
+Remark: ""
+-->
+
+<rule pat="POST|20|">stateset 1; </rule>
+<rule pat="/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="text/xml" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+
+<rule pat="&lt;?xml" state="5">stateset 6;</rule>
+<rule pat="&lt;soap:Envelope" state="6">stateset 7;</rule>
+<rule pat="&lt;ds:RetrievalMethod" state="7">stateset 8;</rule>
+<rule pat="/api/v1/license/keys-status/" state="8">stateset 10;</rule>
+
+<rule pat="%60" state="10" distmax="5">stateset 11;</rule>
+<rule pat="%24" state="10" distmax="5">stateset 11;</rule>
+<rule pat="%28" state="10" distmax="5">stateset 11;</rule>
+<rule pat="%3B" state="10" distmax="5">stateset 11;</rule>
+<rule pat="%26" state="10" distmax="5">stateset 11;</rule>
+<rule pat="%3E" state="10" distmax="5">stateset 11;</rule>
+<rule pat="%7C" state="10" distmax="5">stateset 11;</rule>
+<rule pat="%3C" state="10" distmax="5">stateset 11;</rule>
+<rule pat="%7B" state="10" distmax="5">stateset 11;</rule>
+<rule pat="|7C|" state="10" distmax="5">stateset 11;</rule>
+<rule pat="|3C|" state="10" distmax="5">stateset 11;</rule>
+<rule pat="|60|" state="10" distmax="5">stateset 11;</rule>
+<rule pat="|24|" state="10" distmax="5">stateset 11;</rule>
+<rule pat="|28|" state="10" distmax="5">stateset 11;</rule>
+<rule pat="|3B|" state="10" distmax="5">stateset 11;</rule>
+<rule pat="|26|" state="10" distmax="5">stateset 11;</rule>
+<rule pat="|3E|" state="10" distmax="5">stateset 11;</rule>
+
+<rule pat="cal\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="cat\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="chmod\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="chown\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="cls\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="copy\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="cp\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="crontab\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="curl\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="del\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="df\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="dir\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="du\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="echo\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="erase\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="exe\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="exec\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="exit\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="fdisk\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="format\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="ftp\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="head\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="hostname\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="id\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="ifconfig\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="ipconfig\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="locate\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="ls\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="md\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="mem\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="mkdir\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="more\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="msd\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="mv\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="net\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="netstat\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="nslookup\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="passwd\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="pause\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="ping\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="print\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="ps\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="pwd\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="rd\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="ren\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="rm\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="rmdir\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="sleep\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="service\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="set\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="shutdown\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="sort\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="subst\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="sys\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="tail\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="tasklist\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="time\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="top\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="touch\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="type\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="uname\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="uptime\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="users\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="ver\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="verify\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="wget\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="whatis\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="whereis\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="who\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="whoami\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="xcopy\W" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fbash" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fksh" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="%2fbin%2fsh" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="/bin/bash" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="/bin/sh" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="eval%28" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="eval|28|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="exec%28" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="exec|28|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="java%20|2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="java|20 2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="java|2b 2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="perl|20 2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="perl|2b 2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="popen%28" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="popen|28|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="powershell|20 2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="powershell|2b 2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="python" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="python|20 2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="python|2b 2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="ruby|20 2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="ruby|2b 2D|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="shell%28" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="shell|28|" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="system%28" state="11" distmax="5">drop; stateset 0;</rule>
+<rule pat="system|28|" state="11" distmax="5">drop; stateset 0;</rule>

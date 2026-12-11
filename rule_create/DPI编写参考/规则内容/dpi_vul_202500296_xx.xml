@@ -1,0 +1,41 @@
+<!--
+rule_name: "Jeecg-Boot SQL注入漏洞(CVE-2023-34659)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/izj007/wechat/blob/main/articles/%5B%E5%BC%A5%E5%A4%A9%E5%AE%89%E5%85%A8%E5%AE%9E%E9%AA%8C%E5%AE%A4%5D-2023-7-15-Jeecg-Boot%20SQL%E6%B3%A8%E5%85%A5%E6%BC%8F%E6%B4%9E(CVE-2023-34659).md"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-34659"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/jeecg-boot/jmreport/show" state="1">stateset 2;</rule>
+<rule pat="params" state="2">stateset 3;</rule>
+<rule pat="{" state="3">stateset 4;</rule>
+<rule pat="union" state="4">stateset 5;</rule>
+<rule pat="substr" state="4">stateset 5;</rule>
+<rule pat="ascii" state="4">stateset 5;</rule>
+<rule pat="sleep" state="4">stateset 5;</rule>
+<rule pat="outfile" state="4">stateset 5;</rule>
+<rule pat="updatexml" state="4">stateset 5;</rule>
+<rule pat="extractvalue" state="4">stateset 5;</rule>
+<rule pat="rand" state="4">stateset 5;</rule>
+<rule pat="concat" state="4">stateset 5;</rule>
+<rule pat="select" state="4">stateset 5;</rule>
+<rule pat="create" state="4">stateset 5;</rule>
+<rule pat="update" state="4">stateset 5;</rule>
+<rule pat="delete" state="4">stateset 5;</rule>
+<rule pat="insert" state="4">stateset 5;</rule>
+<rule pat="into" state="4">stateset 5;</rule>
+<rule pat="from" state="4">stateset 5;</rule>
+<rule pat="and" state="4">stateset 5;</rule>
+<rule pat="load" state="4">stateset 5;</rule>
+<rule pat="char" state="4">stateset 5;</rule>
+<rule pat="waitfor" state="4">stateset 5;</rule>
+<rule pat="md5" state="4">stateset 5;</rule>
+<rule pat="xp_" state="4">stateset 5;</rule>
+<rule pat="\Wor\W" state="4">stateset 5;</rule>
+<rule pat="\Wdrop\W" state="4">stateset 5;</rule>
+<rule pat="}" state="5">drop; stateset 0;</rule>

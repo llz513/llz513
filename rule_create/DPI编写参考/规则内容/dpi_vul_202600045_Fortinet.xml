@@ -1,0 +1,52 @@
+<!--
+rule_name: "Fortinet FortiClientEms 安全漏洞(CVE-2026-35616)"
+author: "Cyx"
+date: "2026-04-08"
+confidence: "5/5"
+poc: "https://bishopfox.com/blog/api-authentication-bypass-in-forticlient-ems-7-4-5-7-4-6-cve-2026-35616"
+requirements: "2026高危漏洞应急增补"
+cvelist: "CVE-2026-35616"
+Remark: ""
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="PUT|20|">stateset 1;</rule>
+<rule pat="DELETE|20|">stateset 1;</rule>
+
+<rule pat="/api/v1/admin/roles" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/admin/users" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/deployments" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/fabric_device_auth/forticlient/init" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/fabric_device_auth/fortigate/authorize" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/fabric_device_auth/fortigate/init" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/fabric_devices" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/inventory/export" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/logs/audit" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/logs/events" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/system/config" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/system/status" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/tenants" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/ztna/applications" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/ztna/certificates" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/ztna/keys" state="1" distmax="1">stateset 2;</rule>
+<rule pat="/api/v1/ztna/rules" state="1" distmax="1">stateset 2;</rule>
+
+<rule pat="|20|HTTP/" state="2">load r5 0x100; stateset 3;</rule>
+
+
+<rule pat="X-SSL-CLIENT-VERIFY: SUCCESS">
+    !lt r5 0x100
+        or r5 0x10;
+</rule>
+
+<rule pat="X-SSL-CLIENT-CERT:">
+    !lt r5 0x100
+        or r5 0x1;
+</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="3">
+    eq r5 0x111
+        drop;
+    stateset 0;
+</rule>

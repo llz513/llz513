@@ -1,0 +1,43 @@
+<!--
+rule_name: "Balbooa Forms extension for Joomla 任意文件上传漏洞（CVE-2026-56291）"
+author: "cyx"
+date: "2026-08-04"
+confidence: "5/5"
+poc: "https://github.com/ChiefYoru/CVE-2026-56291_PoC"
+requirements: "2026-一线需求"
+cvelist: "CVE-2026-56291"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="/index.php?" state="1">stateset 2; load r5 0x1000</rule>
+
+<rule pat="\Woption=com_baforms">
+    !lt r5 0x1000
+        or r5 0x100
+</rule>
+<rule pat="\Wtask=form.uploadAttachmentFile">
+    !lt r5 0x1000
+        or r5 0x10
+</rule>
+<rule pat="\Wform_id">
+    !lt r5 0x1000
+        or r5 0x1
+</rule>
+<rule pat="|20|HTTP/" state="2">
+    eq r5 0x1111
+        stateset 3;
+    load r5 0x0;
+</rule>
+
+
+<rule pat="|0d 0a 0d 0a|" state="3">stateset 4;</rule>
+
+<rule pat="|0d 0a|Content-Disposition:" state="4">stateset 5;</rule>
+<rule pat="\Wfilename=\W" state="5">stateset 6;</rule>
+
+<rule pat=".php\W" state="6">stateset 7;</rule>
+<rule pat="&lt;?php" state="7">drop; stateset 0;</rule>
+
+<rule pat=".jsp\W" state="6">log; stateset 0;</rule>
+<rule pat=".asp\W" state="6">log; stateset 0;</rule>

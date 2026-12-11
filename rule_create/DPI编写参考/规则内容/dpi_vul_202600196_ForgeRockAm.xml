@@ -1,0 +1,27 @@
+<!--
+rule_name: "ForgeRock AM 代码问题漏洞（CVE-2021-35464）"
+author: "cyx"
+date: "2026-07-22"
+confidence: "5/5"
+poc: "https://www.exploit-db.com/exploits/50131"
+requirements: "2026-KEV高危漏洞增补"
+cvelist: "CVE-2021-35464"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 11; </rule>
+<rule pat="/ccversion/" state="11">stateset 12;</rule>
+<rule pat="|20|HTTP/" state="12">stateset 13;</rule>
+<rule pat="|0d 0a 0d 0a|" state="13">stateset 14;</rule>
+
+<rule pat="jato.pageSession=" state="14">stateset 15;</rule>
+<rule pat="rO0ABXNy" state="15" distmax="3">drop; stateset 0;</rule>
+
+
+<rule pat="GET|20|" offset="0">stateset 21; </rule>
+<rule pat="/ccversion/" state="21">stateset 22;</rule>
+<rule pat="?jato.pageSession=" state="22">stateset 23;</rule>
+<rule pat="rO0ABXNy" state="23" distmax="3">stateset 24;</rule>
+
+<rule pat="|20|HTTP/" state="24">stateset 25;</rule>
+<rule pat="|0d 0a 0d 0a|" state="25">drop; stateset 0;</rule>

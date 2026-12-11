@@ -1,0 +1,26 @@
+<!--
+rule_name: "ShardingSphere ElasticJob-UI 远程命令执行漏洞(CVE-2022-22733)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-22733"
+Remark: "无"
+-->
+
+
+<rule pat="post">stateset 1</rule>
+<rule pat="/api/data-source/connectTest" state="1">
+    load r7 0;
+    stateset 2;
+</rule>
+<rule pat="|0d 0a|" state="2"> stateset 3;</rule>
+<rule pat="url" state="3">
+    add r7 1;
+    eq r7 2; log;
+</rule>
+<rule pat="INIT=RUNSCRIPT" state="3" distmax="100">
+    add r7 1;
+    eq r7 2; log;
+</rule>

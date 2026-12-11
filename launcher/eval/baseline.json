@@ -1,0 +1,2538 @@
+{
+ "at": "2026-12-08T07:16:27.465Z",
+ "sum": {
+  "total": 40,
+  "missing": 0,
+  "verdictConsistent": 40,
+  "verdictDiffs": 0,
+  "contractOk": 101,
+  "contractChecked": 126,
+  "reproAchieved": 12,
+  "avgSteps": 4.2,
+  "avgTokens": 4106070,
+  "medianDurMs": 305870,
+  "contractRate": 80.2
+ },
+ "results": [
+  {
+   "taskId": "单编号研判（自动）/CVE-2025-41450_20261126-160922-oawy",
+   "cve": "CVE-2025-41450",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 244329,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-75650_20261207-114300-v78r",
+   "cve": "CVE-2026-75650",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 6,
+    "ok": 4,
+    "checked": 5,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "ok",
+      "errors": [],
+      "repro": "achieved"
+     },
+     {
+      "key": "scan_build",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "fail",
+      "errors": [
+       "含内部术语「L1」：对外文章不得出现复盘/引擎口径/开发过程内容",
+       "含内部术语「判据」：对外文章不得出现复盘/引擎口径/开发过程内容"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "subscribe",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 6,
+   "tokens": 10470782,
+   "durMs": 2946317,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-90436_20261207-140124-uwoe",
+   "cve": "CVE-2026-90436",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 6,
+    "ok": 3,
+    "checked": 3,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "ok",
+      "errors": [],
+      "repro": "achieved"
+     },
+     {
+      "key": "scan_build",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "no-dir"
+     },
+     {
+      "key": "subscribe",
+      "status": "no-dir"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 6,
+   "tokens": 7621551,
+   "durMs": 11567478,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-104935_20261207-113806-5kk3",
+   "cve": "CVE-2026-104935",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 246451,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-104935_20261207-114259-5em8",
+   "cve": "CVE-2026-104935",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_rulecreate",
+     "dpi_ruleverify",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 8,
+    "ok": 5,
+    "checked": 7,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "fail",
+      "errors": [
+       "截图内容不合格：term-poc-vuln.png（终端 PoC 取证截图）未识别到「终端提示符（root@host:~# / C:\\...>）」｜OCR 前 120 字：target http://127.0.0.1:19160 (Ivanti Connect Secure CVE-2026-104935 X-DSCGI-PATH bypass) [1] GET / -> HTTP 2oo Ics fing",
+       "截图内容不合格：term-poc-vuln.png（终端 PoC 取证截图）未识别到「完整命令行（脚本路径或 curl 参数）」｜OCR 前 120 字：target http://127.0.0.1:19160 (Ivanti Connect Secure CVE-2026-104935 X-DSCGI-PATH bypass) [1] GET / -> HTTP 2oo Ics fing"
+      ],
+      "repro": "achieved"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_rulecreate",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "fail",
+      "errors": [
+       "含内部术语「判据」：对外文章不得出现复盘/引擎口径/开发过程内容",
+       "缺「漏洞根因：」一句（≤50 中文字）"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "subscribe",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 8,
+   "tokens": 13465401,
+   "durMs": 2092657,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-133968_20261124-104151-882g",
+   "cve": "CVE-2026-133968",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "reproduce",
+     "traffic",
+     "route",
+     "dpi_rootcause",
+     "dpi_adversarial",
+     "dpi_rulegen",
+     "dpi_ruleverify",
+     "dpi_dsmimport",
+     "dpi_dsmverify",
+     "dpi_pack",
+     "scan_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 15,
+    "ok": 8,
+    "checked": 11,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "reproduce",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "traffic",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_rootcause",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_adversarial",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "fail",
+      "errors": [
+       "缺文档：需匹配 /根因分析/（现有文档 CVE-2026-133968_规则分析.md）"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "fail",
+      "errors": [
+       "图片不足：需 ≥4 张，实际 0 张（无）",
+       "缺指定截图：需匹配 /rule_open|规则.*开启|DSM.*规则/（现有 无）"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_dsmimport",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_dsmverify",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_pack",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_deploy",
+      "status": "fail",
+      "errors": [
+       "图片不足：需 ≥2 张，实际 0 张（无）"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_build",
+      "status": "no-dir"
+     },
+     {
+      "key": "article",
+      "status": "no-dir"
+     },
+     {
+      "key": "subscribe",
+      "status": "no-dir"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 15,
+   "tokens": 0,
+   "durMs": 15772585,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2025-41450_20261126-173007-6mrz",
+   "cve": "CVE-2025-41450",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 143414,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-110264_20261207-113806-hlmc",
+   "cve": "CVE-2026-110264",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 189417,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-123007_20261207-111315-uamn",
+   "cve": "CVE-2026-123007",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 252412,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-129242_20261125-094637-9drf",
+   "cve": "CVE-2026-129242",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "reproduce",
+     "traffic",
+     "route",
+     "await_children",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 7,
+    "ok": 3,
+    "checked": 4,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "reproduce",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "traffic",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "await_children",
+      "status": "no-dir"
+     },
+     {
+      "key": "article",
+      "status": "fail",
+      "errors": [
+       "缺发群文字文件",
+       "标题不符合模板（依据 articles/漏洞通告通用模板.md）：应为「# DS-漏洞扫描，虚拟补丁已支持 【组件名称】 【漏洞名称】（【编号】）发现与检测」（扫描不支持时用「DS-虚拟补丁已支持 …」），实际「无 h1」"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "subscribe",
+      "status": "no-dir"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 7,
+   "tokens": 0,
+   "durMs": 795342029,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-44182_20261202-225825-1dnf",
+   "cve": "CVE-2026-44182",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_adversarial",
+     "dpi_create",
+     "dpi_ruleverify",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 10,
+    "ok": 5,
+    "checked": 7,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "fail",
+      "errors": [
+       "缺文档：需匹配 /复现文档/（现有文档 02-环境部署及复现.md）",
+       "缺指定截图：需匹配 /term-poc|terminal|终端/i（现有 shot1_ssti_proof.png/shot2_fixed_log.png）"
+      ],
+      "repro": "achieved"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_adversarial",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_create",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_build",
+      "status": "fail",
+      "errors": [
+       "缺指定截图：需匹配 /^linux_scan\\.png$/i（现有 linux-selftest-44182.png/windows-selftest-44182.png）",
+       "缺可选截图：/^windows_scan\\.png$/i —— 若产品无该平台原生形态，请在本步 md（自测记录/提取逻辑）里写明「Windows N/A / 无原生形态」"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "no-dir"
+     },
+     {
+      "key": "subscribe",
+      "status": "no-dir"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 10,
+   "tokens": 19106935,
+   "durMs": 5010463,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2023-25914_20261126-162141-75ab",
+   "cve": "CVE-2023-25914",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 323587,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-144914_20261207-142440-c2jj",
+   "cve": "CVE-2026-144914",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": true,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": true,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 305870,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-104015_20261204-111303-kazc",
+   "cve": "CVE-2026-104015",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 170797,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-106473_20261205-195345-v6s6",
+   "cve": "CVE-2026-106473",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 390449,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-53988_20261202-135657-s83h",
+   "cve": "CVE-2026-53988",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_adversarial",
+     "dpi_create",
+     "dpi_ruleverify",
+     "scan_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 11,
+    "ok": 6,
+    "checked": 7,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "fail",
+      "errors": [
+       "缺流量包：需匹配 /^attack\\.pcap$/",
+       "缺流量包：需匹配 /^attack_root\\.pcap$/"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_adversarial",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_create",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_deploy",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_build",
+      "status": "no-dir"
+     },
+     {
+      "key": "article",
+      "status": "no-dir"
+     },
+     {
+      "key": "subscribe",
+      "status": "no-dir"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 11,
+   "tokens": 13590183,
+   "durMs": 8665927,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-124827_20261203-090752-jz2q",
+   "cve": "CVE-2026-124827",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_adversarial",
+     "dpi_create",
+     "dpi_ruleverify",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 10,
+    "ok": 5,
+    "checked": 9,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "fail",
+      "errors": [
+       "缺流量包：需匹配 /^attack_root\\.pcap$/",
+       "不许出现：匹配 /^fixed\\.pcap$/i 的文件（实际有 fixed.pcap）"
+      ],
+      "repro": "achieved"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_adversarial",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_create",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_build",
+      "status": "fail",
+      "errors": [
+       "缺指定截图：需匹配 /^linux_scan\\.png$/i（现有 linux_scan_selftest.png/windows_scan_selftest.png）",
+       "缺可选截图：/^windows_scan\\.png$/i —— 若产品无该平台原生形态，请在本步 md（自测记录/提取逻辑）里写明「Windows N/A / 无原生形态」"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "fail",
+      "errors": [
+       "含内部术语「判据」：对外文章不得出现复盘/引擎口径/开发过程内容",
+       "缺「漏洞根因：」一句（≤50 中文字）"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "subscribe",
+      "status": "fail",
+      "errors": [
+       "缺指定截图：需匹配 /^result\\.png$/i（现有 cover-CVE-2026-124827.jpeg/publish-result-2026-12-03T01-57-07.png/publish-result.png）",
+       "不许出现：匹配 /^publish-result.*\\.(png|jpe?g)$/i 的文件（实际有 publish-result-2026-12-03T01-57-07.png/publish-result.png）"
+      ],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 10,
+   "tokens": 22847292,
+   "durMs": 103011999,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-145672_20261207-144447-4kae",
+   "cve": "CVE-2026-145672",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "env-ready",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_rulecreate",
+     "dpi_ruleverify",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 9,
+    "ok": 8,
+    "checked": 8,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "ok",
+      "errors": [],
+      "repro": "not-reproduced"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_rulecreate",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_build",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "subscribe",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 9,
+   "tokens": 18923662,
+   "durMs": 14770499,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2023-7341_20261204-123807-uq07",
+   "cve": "CVE-2023-7341",
+   "expect": {
+    "priority": "P3",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P3",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 135027,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-107469_20261207-225833-vkaa",
+   "cve": "CVE-2026-107469",
+   "expect": {
+    "priority": "P3",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": true,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P3",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": true,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 1004619,
+   "durMs": 174284,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-134135_20261203-164429-npni",
+   "cve": "CVE-2026-134135",
+   "expect": {
+    "priority": "P3",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P3",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 6,
+    "ok": 4,
+    "checked": 5,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "ok",
+      "errors": [],
+      "repro": "achieved"
+     },
+     {
+      "key": "scan_build",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "fail",
+      "errors": [
+       "标题不符合模板（依据 articles/漏洞通告通用模板.md）：应为「# DS-漏洞扫描，虚拟补丁已支持 【组件名称】 【漏洞名称】（【编号】）发现与检测」（扫描不支持时用「DS-虚拟补丁已支持 …」），实际「# DS-漏洞扫描已支持 Apache TinkerPop gremlin-server GraphSON/GraphBinary 不安全反序列化漏洞（CVE-」",
+       "含内部术语「判据」：对外文章不得出现复盘/引擎口径/开发过程内容"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "subscribe",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 6,
+   "tokens": 6299044,
+   "durMs": 73469133,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-136364_20261206-083204-dqir",
+   "cve": "CVE-2026-136364",
+   "expect": {
+    "priority": "P3",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P3",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 225633,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-120094_20261207-012311-h48g",
+   "cve": "CVE-2026-120094",
+   "expect": {
+    "priority": "P3",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P3",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 211019,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-144031_20261207-224850-d8bv",
+   "cve": "CVE-2026-144031",
+   "expect": {
+    "priority": "",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 1098605,
+   "durMs": 147408,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2025-41450_20261126-170505-87vg",
+   "cve": "CVE-2025-41450",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 162933,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-123158_20261204-115805-3q8f",
+   "cve": "CVE-2026-123158",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 147102,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-87902_20261207-140126-pboz",
+   "cve": "CVE-2026-87902",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 6,
+    "ok": 2,
+    "checked": 3,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "ok",
+      "errors": [],
+      "repro": "achieved"
+     },
+     {
+      "key": "scan_build",
+      "status": "fail",
+      "errors": [
+       "截图内容不合格：windows_scan.png（windows_scan.png）未识别到「Windows 提示符（C:\\Windows\\system32>）」｜OCR 前 120 字：管理员：C:\\Windows)system32)cmd.exe 管理员: CVE-2026-87902 Windows vuls selftest C:1Windows/system32>pythonC:(vuln-scan/scripts"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "no-dir"
+     },
+     {
+      "key": "subscribe",
+      "status": "no-dir"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 6,
+   "tokens": 10777883,
+   "durMs": 11960664,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-133303_20261126-165003-vdcd",
+   "cve": "CVE-2026-133303",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 323673,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-59310_20261208-112822-0nct",
+   "cve": "CVE-2026-59310",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_rulecreate",
+     "dpi_ruleverify",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 8,
+    "ok": 5,
+    "checked": 5,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "ok",
+      "errors": [],
+      "repro": "achieved"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_rulecreate",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "no-dir"
+     },
+     {
+      "key": "subscribe",
+      "status": "no-dir"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 8,
+   "tokens": 11841115,
+   "durMs": 2220852,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-133968_20261125-121050-lvxx",
+   "cve": "CVE-2026-133968",
+   "expect": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "reproduce",
+     "traffic",
+     "route",
+     "dpi_rootcause",
+     "dpi_adversarial",
+     "dpi_rulegen",
+     "dpi_ruleverify",
+     "dpi_dsmimport",
+     "dpi_dsmverify",
+     "dpi_pack",
+     "scan_deploy",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P0",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 15,
+    "ok": 8,
+    "checked": 11,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "reproduce",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "traffic",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_rootcause",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_adversarial",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "fail",
+      "errors": [
+       "缺文档：需匹配 /根因分析/（现有文档 规则说明-CVE-2026-133968.md）"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "fail",
+      "errors": [
+       "图片不足：需 ≥4 张，实际 0 张（无）",
+       "缺指定截图：需匹配 /rule_open|规则.*开启|DSM.*规则/（现有 无）"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_dsmimport",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_dsmverify",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_pack",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_deploy",
+      "status": "fail",
+      "errors": [
+       "图片不足：需 ≥2 张，实际 0 张（无）"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_build",
+      "status": "no-dir"
+     },
+     {
+      "key": "article",
+      "status": "no-dir"
+     },
+     {
+      "key": "subscribe",
+      "status": "no-dir"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 15,
+   "tokens": 0,
+   "durMs": 9856761,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-103406_20261126-160032-c93o",
+   "cve": "CVE-2026-103406",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 274928,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-133539_20261207-234309-inej",
+   "cve": "CVE-2026-133539",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P1",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 1553837,
+   "durMs": 258371,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-137330_20261205-061830-ijq2",
+   "cve": "CVE-2026-137330",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 167185,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-76099_20261203-164059-0zb8",
+   "cve": "CVE-2026-76099",
+   "expect": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_rulecreate",
+     "dpi_ruleverify",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P1",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 9,
+    "ok": 5,
+    "checked": 8,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "fail",
+      "errors": [
+       "截图内容不合格：term-poc-0.42.3.png（终端 PoC 取证截图）未识别到「终端提示符（root@host:~# / C:\\...>）」｜OCR 前 120 字：://10.22.16.81:18100 [*] target http://10.22.16.81:18100/mcp [*] removed stale /root/mcpgw_rce_proof.txt [+] initialize ",
+       "截图内容不合格：term-poc-0.42.3.png（终端 PoC 取证截图）未识别到「完整命令行（脚本路径或 curl 参数）」｜OCR 前 120 字：://10.22.16.81:18100 [*] target http://10.22.16.81:18100/mcp [*] removed stale /root/mcpgw_rce_proof.txt [+] initialize "
+      ],
+      "repro": "achieved"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_rulecreate",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_build",
+      "status": "fail",
+      "errors": [
+       "截图内容不合格：linux_scan.png（linux_scan.png）未识别到「脚本结果行（app_path / version / CVE）」｜OCR 前 120 字：root@vuln-scan-env:/root# /opt/cloudone_agent/sdcc/bin/sdpython /root/cve2026-76099-scan/vuls.py [verify done]"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "fail",
+      "errors": [
+       "缺「漏洞根因：」一句（≤50 中文字）"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "subscribe",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 9,
+   "tokens": 11944651,
+   "durMs": 6337857,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2023-25914_20261126-183732-ieq2",
+   "cve": "CVE-2023-25914",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 143496,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-144915_20261207-142440-vszj",
+   "cve": "CVE-2026-144915",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": true,
+    "has_poc": true,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": false,
+    "out_of_scope": true,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 248612,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-106476_20261205-193224-1bnh",
+   "cve": "CVE-2026-106476",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": false,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 331370,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "单编号研判（自动）/CVE-2026-115524_20261206-232316-icjo",
+   "cve": "CVE-2026-115524",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge1"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": false,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 1,
+    "ok": 1,
+    "checked": 1,
+    "details": [
+     {
+      "key": "judge1",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     }
+    ]
+   },
+   "repro": "",
+   "steps": 1,
+   "tokens": 0,
+   "durMs": 216817,
+   "taskStatus": "done"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-141353_20261208-124819-1662",
+   "cve": "CVE-2026-141353",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false,
+    "repro_state": "",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_rulecreate",
+     "dpi_ruleverify",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": false
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 8,
+    "ok": 1,
+    "checked": 2,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "fail",
+      "errors": [
+       "缺流量包：需匹配 /^attack\\.pcap$/",
+       "缺流量包：需匹配 /^attack_root\\.pcap$/"
+      ],
+      "repro": "achieved"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_rulecreate",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "no-dir"
+     },
+     {
+      "key": "article",
+      "status": "no-dir"
+     },
+     {
+      "key": "subscribe",
+      "status": "no-dir"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 8,
+   "tokens": 0,
+   "durMs": 0,
+   "taskStatus": "failed"
+  },
+  {
+   "taskId": "应急漏洞响应开发/CVE-2026-140097_20261202-171931-g1s0",
+   "cve": "CVE-2026-140097",
+   "expect": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true,
+    "repro_state": "achieved",
+    "step_keys": [
+     "judge",
+     "route",
+     "dpi_deploy",
+     "dpi_rulegen",
+     "dpi_adversarial",
+     "dpi_create",
+     "dpi_ruleverify",
+     "scan_build",
+     "article",
+     "subscribe"
+    ]
+   },
+   "got": {
+    "priority": "P2",
+    "vp_addable": true,
+    "scan_addable": true,
+    "out_of_scope": false,
+    "has_poc": true
+   },
+   "diffs": [],
+   "contracts": {
+    "total": 10,
+    "ok": 5,
+    "checked": 7,
+    "details": [
+     {
+      "key": "judge",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "route",
+      "status": "no-dir"
+     },
+     {
+      "key": "dpi_deploy",
+      "status": "fail",
+      "errors": [
+       "缺流量包：需匹配 /^attack_root\\.pcap$/",
+       "不许出现：匹配 /^fixed\\.pcap$/i 的文件（实际有 fixed.pcap）"
+      ],
+      "repro": "achieved"
+     },
+     {
+      "key": "dpi_rulegen",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_adversarial",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_create",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "dpi_ruleverify",
+      "status": "ok",
+      "errors": [],
+      "repro": "unknown"
+     },
+     {
+      "key": "scan_build",
+      "status": "fail",
+      "errors": [
+       "缺指定截图：需匹配 /^linux_scan\\.png$/i（现有 cve-2026-140097-scan-linux-selftest.png/cve-2026-140097-scan-windows-selftest.png）",
+       "缺可选截图：/^windows_scan\\.png$/i —— 若产品无该平台原生形态，请在本步 md（自测记录/提取逻辑）里写明「Windows N/A / 无原生形态」"
+      ],
+      "repro": "unknown"
+     },
+     {
+      "key": "article",
+      "status": "no-dir"
+     },
+     {
+      "key": "subscribe",
+      "status": "no-dir"
+     }
+    ]
+   },
+   "repro": "achieved",
+   "steps": 10,
+   "tokens": 13697231,
+   "durMs": 8870236,
+   "taskStatus": "done"
+  }
+ ]
+}

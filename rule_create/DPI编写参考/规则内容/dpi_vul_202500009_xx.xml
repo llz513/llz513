@@ -1,0 +1,21 @@
+<!--
+rule_name: "Tencent 企业微信私有化版本 agentinfo 未授权访问漏洞(SDVD-2023-0918)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2023-0918"
+Remark: "无"
+-->
+
+
+<fwd pat="/cgi-bin/gateway/agentinfo">stateset 1</fwd>
+<bwd pat="Secret" state="1">pg</bwd>
+<bwd pat="strcorpid" state="1">pg</bwd>
+<bwd pat="corpid" state="1">
+pgall;
+stateset 0;
+drop "vul";
+pgreset;
+</bwd>

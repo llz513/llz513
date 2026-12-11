@@ -1,0 +1,15 @@
+<!--
+rule_name: "Citrix ADC和Citrix Gateway远程代码执行(CVE-2019-19781)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2019-19781"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1; </rule>
+<rule pat="/vpn/../vpns/" dist="0,10" state="1"> stateset 2;</rule>
+<rule pat="|0d 0a|" dist="1,30" state="2"> stateset 0;drop;</rule>

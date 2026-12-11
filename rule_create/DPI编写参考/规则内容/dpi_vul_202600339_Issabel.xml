@@ -1,0 +1,27 @@
+<!--
+rule_name: "wr_Issabel 加密问题漏洞（CVE-2026-89026）"
+author: "wr"
+date: "2026-10-15"
+confidence: "5/5"
+poc: "https://github.com/AranFarzami/CVE-2026-89026"
+requirements: "2026-安全周报漏洞增补"
+cvelist: "CVE-2026-89026"
+Remark: "无"
+-->
+
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="/pbxapi/" state="1" distmax="1">stateset 2;</rule>
+<rule pat="manager/originate" state="2" distmax="16">stateset 3;</rule>
+<rule pat="application=System" state="3">drop; stateset 0;</rule>
+<rule pat="application%3DSystem" state="3">drop; stateset 0;</rule>
+<rule pat="application=%53ystem" state="3">drop; stateset 0;</rule>
+<rule pat="%53%79%73%74%65%6d" state="3">drop; stateset 0;</rule>
+<rule pat="POST|20|" offset="0">stateset 11; </rule>
+<rule pat="/pbxapi/" state="11" distmax="1">stateset 12;</rule>
+<rule pat="manager/originate" state="12" distmax="16">stateset 13;</rule>
+<rule pat="|20|HTTP/" state="13">stateset 14;</rule>
+<rule pat="|0d 0a 0d 0a|" state="14">stateset 15;</rule>
+<rule pat="application=System" state="15">drop; stateset 0;</rule>
+<rule pat="application%3DSystem" state="15">drop; stateset 0;</rule>
+<rule pat="application=%53ystem" state="15">drop; stateset 0;</rule>
+<rule pat="%53%79%73%74%65%6d" state="15">drop; stateset 0;</rule>

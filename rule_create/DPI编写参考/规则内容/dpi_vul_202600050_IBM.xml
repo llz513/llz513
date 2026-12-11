@@ -1,0 +1,34 @@
+<!--
+rule_name: "IBM Aspera Faspex 代码问题漏洞(CVE-2022-47986)"
+author: "Cyx"
+date: "2026-04-08"
+confidence: "5/5"
+poc: "https://github.com/ohnonoyesyes/CVE-2022-47986/blob/main/poc.py"
+requirements: "2026KEV常规增补"
+cvelist: "CVE-2022-47986"
+Remark: ""
+-->
+
+<rule pat="POST|20|">stateset 1;</rule>
+<rule pat="/aspera/faspex/package_relay/relay_package" state="1" distmax="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="application/json" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="\Wexternal_emails\W" state="5">stateset 6;</rule>
+<rule pat="\Wpackage_note\W" state="5">stateset 6;</rule>
+<rule pat="\Wmetadata_json\W" state="5">stateset 6;</rule>
+
+
+<rule pat="!ruby/object:Gem::Installer" state="6">stateset 7;</rule>
+<rule pat="!ruby/object:Gem::SpecFetcher" state="7">stateset 8;</rule>
+<rule pat="!ruby/object:Gem::Requirement" state="8">stateset 9;</rule>
+<rule pat="!ruby/object:Gem::TarReader" state="9">stateset 10;</rule>
+<rule pat="Net::BufferedIO" state="10">stateset 11;</rule>
+
+<rule pat="\Weval\W" state="11">drop; stateset 0;</rule>
+<rule pat="\Wsystem\W" state="11">drop; stateset 0;</rule>
+<rule pat="\Wexec\W" state="11">drop; stateset 0;</rule>
+<rule pat="\Wfork\W" state="11">drop; stateset 0;</rule>
+<rule pat="\Wspawn\W" state="11">drop; stateset 0;</rule>

@@ -1,0 +1,54 @@
+{
+  "servers": [
+    {
+      "name": "wireshark",
+      "command": "C:\\Users\\xiaowang\\.local\\bin\\uvx.exe",
+      "args": [
+        "wireshark-mcp",
+        "serve"
+      ],
+      "env": {
+        "PATH": "D:\\Wireshark;C:\\Windows\\System32;C:\\Windows;C:\\Users\\xiaowang\\.local\\bin"
+      },
+      "include": [
+        "wireshark_open_file",
+        "wireshark_quick_analysis",
+        "wireshark_aggregate",
+        "wireshark_extract_fields",
+        "wireshark_follow_stream",
+        "wireshark_extract_http_requests",
+        "wireshark_get_file_info",
+        "wireshark_stats_expert_info",
+        "wireshark_stats_protocol_hierarchy",
+        "wireshark_stats_conversations",
+        "wireshark_export_objects",
+        "wireshark_detect_beaconing",
+        "wireshark_get_packet_list",
+        "wireshark_get_packet_details",
+        "wireshark_search_packets",
+        "wireshark_yara_scan"
+      ]
+    },
+    {
+      "name": "netmcp",
+      "command": "C:\\Users\\xiaowang\\.local\\bin\\uvx.exe",
+      "args": [
+        "--with",
+        "mcp<2",
+        "netmcp"
+      ],
+      "env": {
+        "PATH": "D:\\Wireshark;C:\\Program Files (x86)\\Nmap;C:\\Windows\\System32;C:\\Windows;C:\\Users\\xiaowang\\.local\\bin"
+      },
+      "include": [
+        "nmap_quick_scan",
+        "nmap_port_scan",
+        "nmap_service_detection",
+        "analyze_pcap_file",
+        "get_protocol_statistics",
+        "check_ip_threat_intel",
+        "get_capture_file_info"
+      ]
+    }
+  ]
+}

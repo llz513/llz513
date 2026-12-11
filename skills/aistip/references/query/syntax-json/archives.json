@@ -1,0 +1,34 @@
+{
+    "archives_latest_index": {
+        "timestamp": {
+            "fields": {
+                "@timestamp": "range"
+            },
+            "desc": "使用文档采集时间搜索",
+            "type": "范围搜索",
+            "example": "timestamp=\"2026/07/01 00:00:00-2026/07/01 23:59:59\"",
+            "class": "file",
+            "class_desc": "查询基于样本文档采集时间的搜索结果"
+        },
+        "filetype_desc": {
+            "fields": {
+                "fileinfo.vt_filetype.type_desc": "match_phrase"
+            },
+            "desc": "使用压缩包文件类型描述搜索",
+            "type": "模糊搜索",
+            "example": "filetype_desc=\"ZIP\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        },
+        "size": {
+            "fields": {
+                "fileinfo.size": "range"
+            },
+            "desc": "使用文件大小搜索",
+            "type": "范围搜索",
+            "example": "size=\"1000-20000\"",
+            "class": "file_meta",
+            "class_desc": "查询主要关注文件的通用元数据和可识别特征"
+        }
+    }
+}

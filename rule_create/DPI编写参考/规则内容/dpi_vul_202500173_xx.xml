@@ -1,0 +1,16 @@
+<!--
+rule_name: "showdoc 任意文件拉取漏洞 (CVE-2022-1034)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2022-1034"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/server/index.php?s=/api/adminUpdate/download" state="1" dist="0,5">stateset 2;</rule>
+<rule pat="file_url=http://" state="2">stateset 0;drop</rule>
+<rule pat="file_url=https://" state="2">stateset 0;drop</rule>

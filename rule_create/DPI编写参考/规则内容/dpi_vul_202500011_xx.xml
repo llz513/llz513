@@ -1,0 +1,18 @@
+<!--
+rule_name: "ThinkPHP 多语言功能开启下文件包含漏洞(SDVD-402-0014)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-402-0014"
+Remark: "无"
+-->
+
+
+<uriquery pat="lang|3d|"> stateset 1;</uriquery>
+<uriquery pat="|2e 2e 2f|" state="1"> stateset 2; </uriquery>
+<uriquery pat="php|2f|pearcmd" state="2">
+drop "SDVD-402-0014";
+stateset 0;
+</uriquery>

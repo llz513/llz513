@@ -1,0 +1,20 @@
+<!--
+rule_name: "Apache Solr 配置文件上传漏洞 (CVE-2020-13957)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-13957"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1;</rule>
+<rule pat="/solr/admin/configs" state="1">stateset 2;</rule>
+<rule pat="action=UPLOAD" state="2">stateset 3;</rule>
+<rule pat="|0d 0a|Host" state="3">stateset 4;</rule>
+<rule pat="application/octet-stream" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="|50 4b|" state="5" distmax="2">stateset 6</rule>
+<rule pat="solrconfig.xml" state="6">stateset 0;log;</rule>

@@ -1,0 +1,48 @@
+<!--
+rule_name: "Apache SkyWalking SQL注入漏洞(CVE-2020-9483)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2020-9483"
+Remark: "无"
+-->
+
+
+<rule pat="POST">stateset 1</rule>
+<rule pat="/graphql" state="1">stateset 2;</rule>
+<rule pat="|0d 0a|Host" state="2">stateset 3;</rule>
+<rule pat="application/json" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="query" state="5">stateset 6;</rule>
+<rule pat="metric" state="6">stateset 7;</rule>
+<rule pat="union" state="7">stateset 0;drop;</rule>
+<rule pat="substr" state="7">stateset 0;drop;</rule>
+<rule pat="ascii" state="7">stateset 0;drop;</rule>
+<rule pat="sleep" state="7">stateset 0;drop;</rule>
+<rule pat="outfile" state="7">stateset 0;drop;</rule>
+<rule pat="updatexml" state="7">stateset 0;drop;</rule>
+<rule pat="extractvalue" state="7">stateset 0;drop;</rule>
+<rule pat="rand" state="7">stateset 0;drop;</rule>
+<rule pat="concat" state="7">stateset 0;drop;</rule>
+<rule pat="select" state="7">stateset 0;drop;</rule>
+<rule pat="create" state="7">stateset 0;drop;</rule>
+<rule pat="update" state="7">stateset 0;drop;</rule>
+<rule pat="delete" state="7">stateset 0;drop;</rule>
+<rule pat="insert" state="7">stateset 0;drop;</rule>
+<rule pat="into" state="7">stateset 0;drop;</rule>
+<rule pat="from" state="7">stateset 0;drop;</rule>
+<rule pat="and" state="7">stateset 0;drop;</rule>
+<rule pat="load" state="7">stateset 0;drop;</rule>
+<rule pat="char" state="7">stateset 0;drop;</rule>
+<rule pat="waitfor" state="7">stateset 0;drop;</rule>
+<rule pat="md5" state="7">stateset 0;drop;</rule>
+<rule pat="xp_" state="7">stateset 0;drop;</rule>
+<rule pat="\Wor\W" state="7">stateset 0;drop;</rule>
+<rule pat="\Wlimit\W" state="7">stateset 0;drop;</rule>
+<rule pat="\Wdrop\W" state="7">stateset 0;drop;</rule>
+<rule pat="having" state="7">stateset 0;drop;</rule>
+<rule pat="base64_decode|28|" state="7">stateset 0;drop;</rule>
+<rule pat="group by" state="7">stateset 0;drop;</rule>
+<rule pat="benchmark" state="7">stateset 0;drop;</rule>

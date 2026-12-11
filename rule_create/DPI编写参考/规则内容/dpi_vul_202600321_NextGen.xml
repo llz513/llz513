@@ -1,0 +1,22 @@
+<!--
+rule_name: "wr_NextGen Mirth Connect 命令注入漏洞（CVE-2023-37679）"
+author: "wr"
+date: "2026-10-08"
+confidence: "5/5"
+poc: "https://github.com/jakabakos/CVE-2023-43208-mirth-connect-rce-poc"
+requirements: "2026-kev常规增补"
+cvelist: "CVE-2023-37679"
+Remark: "无"
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1;</rule>
+<rule pat="PUT|20|" offset="0">stateset 1;</rule>
+<rule pat="/api/" state="1" distmax="200">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2" distmax="100">stateset 3;</rule>
+<rule pat="xml" state="3" distmax="800">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+<rule pat="&lt;dynamic-proxy" state="5">stateset 6;</rule>
+<rule pat="EventBindingInvocationHandler" state="6" distmax="1000">stateset 7;</rule>
+<rule pat="java.beans.EventHandler" state="6" distmax="1000">stateset 7;</rule>
+<rule pat="java.lang.ProcessBuilder" state="7" distmax="800">drop; stateset 0;</rule>
+<rule pat="java.lang.Runtime" state="7" distmax="800">drop; stateset 0;</rule>

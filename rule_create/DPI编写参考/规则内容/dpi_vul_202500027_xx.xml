@@ -1,0 +1,23 @@
+<!--
+rule_name: "亿赛通电子文档安全管理系统 PolicyAjax SQL注入漏洞(SDVD-2024-0013)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "SDVD-2024-0013"
+Remark: "无"
+-->
+
+
+<!-- TEMPLATE_START_END_PATTERNS -->
+<rule pat="/CDGServer3/dojojs/../PolicyAjax">stateset 1</rule>
+<rule pat="command=" state="1">pg</rule>
+<rule pat="selectOption" state="1">pg</rule>
+<rule pat="id=" state="1">pg</rule>
+<rule pat="|27 3b|" state="1">
+pgall;
+drop;
+stateset 0;
+pgreset;
+</rule>

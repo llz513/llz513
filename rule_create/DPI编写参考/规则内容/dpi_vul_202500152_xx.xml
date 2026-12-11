@@ -1,0 +1,18 @@
+<!--
+rule_name: "Lightdash任意文件读取(CVE-2023-35844)"
+author: "Kd"
+date: "Unkown"
+confidence: "5/5"
+poc: "无"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-35844"
+Remark: "无"
+-->
+
+
+<rule pat="GET"> stateset 1; </rule>
+<rule pat="/api/v1/slack/image/slack-image" state="1" dist="0,5"> stateset 2;</rule>
+<rule pat="|2e 2e 2f|" state="2" dist="0,20"> stateset 0;drop;</rule>
+<rule pat="%2f%2e%2e%2f" state="2" dist="0,20"> stateset 0;drop;</rule>
+<rule pat="%2f|2e 2e|%2f" state="2" dist="0,20"> stateset 0;drop;</rule>
+<rule pat="|2f|%2e%2e|2f|" state="2" dist="0,20"> stateset 0;drop;</rule>

@@ -1,0 +1,32 @@
+<!--
+rule_name: " WordPress 竞争条件问题漏洞（CVE-2026-119977）"
+author: "cyx"
+date: "2026-11-05"
+confidence: "5/5"
+poc: "https://www.wordfence.com/blog/2026/10/wordpress-7-1-4-security-release-rce/"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-119977"
+Remark: ""
+-->
+
+<rule pat="GET|20|" offset="0,1">stateset 1;</rule>
+<rule pat="POST|20|" offset="0,1">stateset 1;</rule>
+<rule pat="HEAD|20|" offset="0,1">stateset 1;</rule>
+
+<rule pat="|3f|" state="1">stateset 0;</rule>
+<rule pat="|20|HTTP/" state="1">stateset 0;</rule>
+
+<rule pat="/wp-content/upgrade/" state="1">stateset 2;</rule>
+<rule pat="/wp-content//upgrade/" state="1">stateset 2;</rule>
+<rule pat="/wp-content%2fupgrade/" state="1">stateset 2;</rule>
+<rule pat="%2fwp-content%2fupgrade%2f" state="1">stateset 2;</rule>
+<rule pat="%252fwp-content%252fupgrade%252f" state="1">stateset 2;</rule>
+<rule pat="/upgrade/wordpress-" state="1">stateset 2;</rule>
+
+<rule pat=".php|20|HTTP/" state="2">drop; stateset 0;</rule>
+<rule pat=".php|3f|" state="2">drop; stateset 0;</rule>
+<rule pat=".php|2f|" state="2">drop; stateset 0;</rule>
+<rule pat="%2ephp|20|HTTP/" state="2">drop; stateset 0;</rule>
+<rule pat="%2ephp|3f|" state="2">drop; stateset 0;</rule>
+
+<rule pat="|20|HTTP/" state="2">stateset 0;</rule>

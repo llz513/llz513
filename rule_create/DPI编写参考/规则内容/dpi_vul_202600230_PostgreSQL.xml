@@ -1,0 +1,19 @@
+<!--
+rule_name: "wr_PostgreSQL 缓冲区错误漏洞（CVE-2026-14669）"
+author: "wr"
+date: "2026-08-19"
+confidence: "5/5"
+poc: "https://github.com/v12-security/pocs/tree/main/postgresql/server"
+requirements: "2026-近期高危漏洞增补"
+cvelist: "CVE-2026-14669"
+Remark: "无"
+-->
+
+<rule pat="set_config('timezone'" offset="0">stateset 1;</rule>
+<rule pat="SET TIME ZONE">stateset 1;</rule>
+<rule pat="SET timezone">stateset 1;</rule>
+<rule pat="to_char(now(),'TZ')" state="1" distmax="65536">drop;stateset 0;</rule>
+<rule pat="to_char(current_timestamp,'TZ')" state="1" distmax="65536">drop;stateset 0;</rule>
+<rule pat="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" state="1" distmax="65536">drop;stateset 0;</rule>
+<rule pat="BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB" state="1" distmax="65536">drop;stateset 0;</rule>
+<rule pat="|90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90|" state="1" distmax="65536">drop;stateset 0;</rule>

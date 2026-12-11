@@ -1,0 +1,42 @@
+<!--
+rule_name: "Apache Arrow 代码问题漏洞(CVE-2023-47248)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/smolse/poc-or-gtfo/tree/main/CVE-2023-47248"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2023-47248"
+Remark: "1. Flight利用方式使用tcp+tls方式传输数据，无法被DPI监测；2. 针对web常见直接上传Parquet触发可被检测；3. 带有pyarrow漏洞的服务端加载被控制的外部S3/MinIO/GCS可能会被检测。"
+-->
+
+<rule pat="PUT">stateset 11;</rule>
+<rule pat="POST">stateset 11;</rule>
+<rule pat="GET">stateset 21;</rule>
+
+# Detect Apache Arrow code issue pattern in HTTP PUT/POST request
+<rule pat="|20|HTTP/" state="11">stateset 12;</rule>
+<rule pat="|00 00 00 00|" state="12">stateset 13;</rule>
+
+<rule pat="|50 41 52 31|" state="13">stateset 14;</rule>
+<rule pat="ARROW:schema" state="14">stateset 15;</rule>
+<rule pat="/////xgC" state="15" distmax="10">stateset 16;</rule>
+
+<rule pat="YXJyb3c" state="13">stateset 16;</rule>
+<rule pat="cnJvdw" state="13">stateset 16;</rule>
+<rule pat="cm93" state="13">stateset 16;</rule>
+
+<rule pat="X2V4dGVuc2lvbl90eXBl" state="16">drop; stateset 0;</rule>
+<rule pat="eV9leHRlbnNpb25fdHlwZ" state="16">drop; stateset 0;</rule>
+<rule pat="cHlfZXh0ZW5zaW9uX3R5cG" state="16">drop; stateset 0;</rule>
+
+# Detect S3/MinIO/GCS external storage access pattern in HTTP GET request
+<bwd pat="HTTP/" state="21">stateset 22;</bwd>
+<bwd pat="|50 41 52 31|" state="22">stateset 23;</bwd>
+<bwd pat="ARROW:schema" state="23">stateset 24;</bwd>
+<bwd pat="/////xgC" state="24" distmax="10">stateset 25;</bwd>
+<bwd pat="X2V4dGVuc2lvbl90eXBl" state="25">drop; stateset 0;</bwd>
+<bwd pat="eV9leHRlbnNpb25fdHlwZ" state="25">drop; stateset 0;</bwd>
+<bwd pat="cHlfZXh0ZW5zaW9uX3R5cG" state="25">drop; stateset 0;</bwd>
+
+
+

@@ -1,0 +1,35 @@
+<!--
+rule_name: "Dassault Systèmes Delmia Apriso 安全漏洞(CVE-2025-5086)"
+author: "Cyx"
+date: "Unkown"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-5086.yaml"
+requirements: "25年高危漏洞增补计划"
+cvelist: "CVE-2025-5086"
+Remark: "无"
+-->
+
+<rule pat="POST">stateset 1; load r7 0;</rule>
+<rule pat="/FlexNetOperationsService.svc/Invoke" state="1">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+<rule pat="application/soap+xml" state="3">stateset 4;</rule>
+<rule pat="SOAPAction:" state="3">stateset 4;</rule>
+<rule pat="|0d 0a 0d 0a|" state="4">stateset 5;</rule>
+
+<rule pat="&lt;s:Envelope" state="5">stateset 6;</rule>
+<rule pat="&lt;Invoke" state="6">stateset 7;</rule>
+<rule pat="&lt;Comparer" state="7">stateset 8;</rule>
+<rule pat=".DelegateSerializationHolder" state="8">stateset 9;</rule>
+
+<rule pat=".SortedSet">
+	or r7 0x01
+</rule>
+<rule pat=".ComparisonComparer">
+	or r7 0x10
+</rule>
+
+<rule pat="&lt;/Comparer&gt;" state="9">
+    eq r7 0x11
+        drop;
+</rule>
+

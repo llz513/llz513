@@ -1,0 +1,18 @@
+<!--
+rule_name: "多款Cisco产品输入验证错误漏洞（CVE-2020-3161）"
+author: "wr"
+date: "2026-04-29"
+confidence: "5/5"
+poc: "https://github.com/abood05972/CVE-2020-3161/tree/main"
+requirements: "2026-KEV常规增补"
+cvelist: "CVE-2020-3161"
+Remark: "无"
+-->
+
+
+<rule pat="GET">stateset 1</rule>
+<rule pat="/deviceconfig/setActivationCode" state="1">stateset 2;</rule>
+<rule pat="|3f|" state="2">stateset 3;</rule>
+<rule pat="params=" state="3">stateset 4;</rule>
+<rule pat="|20|HTTP/" state="4" distmin="1000">stateset 5;</rule>
+<rule pat="|0d 0a 0d 0a|" state="5">stateset 0;drop</rule>

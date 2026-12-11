@@ -1,0 +1,16 @@
+<!--
+rule_name: "威睿 VMware ESXi 缓冲区错误漏洞(CVE-2021-21974)"
+author: "Cyx"
+date: "Unkown"
+confidence: "3/5"
+poc: "https://qkl.seebug.org/vuldb/ssvid-99259"
+requirements: "23-25年漏洞增补计划"
+cvelist: "CVE-2021-21974"
+Remark: "无"
+-->
+
+
+<rule pat="|02 08|">stateset 1;</rule>
+<rule pat="|00 00 00 00|" state="1">stateset 2;</rule>
+<rule pat="|65 6e|" state="2">stateset 3;</rule>
+<rule pat=":/" state="3" distmin="28">log; stateset 0;</rule>

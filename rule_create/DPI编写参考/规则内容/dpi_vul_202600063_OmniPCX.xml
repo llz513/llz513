@@ -1,0 +1,125 @@
+<!--
+rule_name: "Alcatel-Lucent OmniPCX Enterprise远程命令注入漏洞（CVE-2007-3010）"
+author: "Wr"
+date: "2026-04-16"
+confidence: "5/5"
+poc: "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2007/CVE-2007-3010.yaml"
+requirements: "KEV漏洞常规增补"
+cvelist: "CVE-2007-3010"
+Remark: "无"
+-->
+
+<rule pat="GET|20|">stateset 1;</rule>
+<rule pat="/cgi-bin/masterCGI" state="1">stateset 2; load r1 0x0;</rule>
+
+<!-- 检测 ping=nomip 参数 (任何位置) -->
+<rule pat="ping=nomip" state="2" distmax="200">or r1 0x1; stateset 3;</rule>
+<rule pat="ping=nomip" state="4" distmax="200">or r1 0x1; stateset 5;</rule>
+
+<!-- 检测 user= 参数 (任何位置) -->
+<rule pat="user=" state="2" distmax="200">or r1 0x2; stateset 4;</rule>
+<rule pat="user=" state="3" distmax="200">or r1 0x2; stateset 5;</rule>
+
+<!-- 两个参数匹配 -->
+<!-- 检测分号 -->
+<rule pat=";" state="5" distmax="50">stateset 6;</rule>
+
+<!-- 分号出现在找到第二个参数之前 -->
+<rule pat=";" state="3" distmax="50">stateset 7;</rule>
+<rule pat=";" state="4" distmax="50">stateset 7;</rule>
+
+<rule pat="ping=nomip" state="7" distmax="100">stateset 8;</rule>
+<rule pat="user=" state="7" distmax="100">stateset 8;</rule>
+
+<rule pat="touch" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="touch" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="ping" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="ping" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="wget" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="wget" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="bash" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="bash" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="sh\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="sh\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="/usr/bin" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="/usr/bin" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="/bin" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="/bin" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="chmod" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="chmod" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="nc\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="nc\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="base64" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="base64" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="mkfifo" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="mkfifo" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="telnet" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="telnet" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="\Aid\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="\Aid\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="whoami" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="whoami" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="echo" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="echo" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="dir" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="dir" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="ifconfig" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="curl" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="curl" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="uname" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="uname" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="sleep" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="sleep" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="netcat" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="netcat" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="nslookup" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="nslookup" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="chown" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="chown" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="python" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="python" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="perl" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="perl" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="ruby" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="ruby" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="php" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="php" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="node" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="node" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="ip\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="ip\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="hostname" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="hostname" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="pwd" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="pwd" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="cat\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="cat\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="less\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="less\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="more\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="more\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="head\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="head\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="tail\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="tail\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="grep" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="grep" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="find" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="find" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="ls\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="ls\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="dir\W" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="dir\W" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="printf" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="printf" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="/etc/passwd" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="/etc/passwd" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="/etc/shadow" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="/etc/shadow" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="exec" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="exec" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="eval" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="eval" state="8" distmax="100">stateset 0;drop;</rule>
+<rule pat="system" state="6" distmax="100">stateset 0;drop;</rule>
+<rule pat="system" state="8" distmax="100">stateset 0;drop;</rule>

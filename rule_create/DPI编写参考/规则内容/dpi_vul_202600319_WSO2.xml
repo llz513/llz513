@@ -1,0 +1,39 @@
+<!--
+rule_name: "WSO2 API Manager 加密问题漏洞(CVE-2026-5430)"
+author: "cyx"
+date: "2026-10-08"
+confidence: "5/5"
+poc: "https://github.com/BimBoxH4/CVE-2026-21589"
+requirements: "2026-近期高危漏洞"
+cvelist: "CVE-2026-5430"
+Remark: ""
+-->
+
+<rule pat="POST|20|" offset="0">stateset 1; </rule>
+<rule pat="GET|20|" offset="0">stateset 1; </rule>
+<rule pat="PUT|20|" offset="0">stateset 1; </rule>
+<rule pat="PATCH|20|" offset="0">stateset 1; </rule>
+<rule pat="DELETE|20|" offset="0">stateset 1; </rule>
+
+<rule pat="/api/am/admin/" state="1" distmax="10">stateset 2;</rule>
+<rule pat="/api/am/publisher/" state="1" distmax="10">stateset 2;</rule>
+<rule pat="/api/am/devportal/" state="1" distmax="10">stateset 2;</rule>
+<rule pat="|20|HTTP/" state="2">stateset 3;</rule>
+
+<rule pat="|0d 0a|Authorization: Bearer" state="3">stateset 4;</rule>
+<rule pat="Bearer|20|" state="4" distmax="8">stateset 5;</rule>
+<rule pat="|0d 0a|" state="4">stateset 0;</rule>
+
+<rule pat="eyJhbGciOiJIUzI1Ni" state="5" distmax="8">stateset 6;</rule>
+<rule pat="eyJhbGciOiJIUzM4NC" state="5" distmax="8">stateset 6;</rule>
+<rule pat="eyJhbGciOiJIUzUxMi" state="5" distmax="8">stateset 6;</rule>
+<rule pat="eyJhbGciOiJFUzI1Ni" state="5" distmax="8">stateset 6;</rule>
+<rule pat="eyJhbGciOiJFUzM4NC" state="5" distmax="8">stateset 6;</rule>
+<rule pat="eyJhbGciOiJFUzUxMi" state="5" distmax="8">stateset 6;</rule>
+<rule pat="eyJhbGciOiJub25l" state="5" distmax="8">stateset 6;</rule>
+<rule pat="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI" state="5" distmax="8">stateset 6;</rule>
+<rule pat="eyJ0eXAiOiJKV1QiLCJhbGciOiJFUw" state="5" distmax="8">stateset 6;</rule>
+<rule pat="eyJ0eXAiOiJKV1QiLCJhbGciOiJubw" state="5" distmax="8">stateset 6;</rule>
+<rule pat="|0d 0a|" state="5">stateset 0;</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="6">drop; stateset 0;</rule>

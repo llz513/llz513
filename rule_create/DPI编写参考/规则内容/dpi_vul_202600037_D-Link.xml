@@ -1,0 +1,41 @@
+<!--
+rule_name: "D-Link DNS-320 信任管理问题漏洞(CVE-2024-3272)"
+author: "Cyx"
+date: "2026-03-31"
+confidence: "5/5"
+poc: "https://github.com/wecool/POCEXp/blob/main/D-Link-NAS(CVE-2024-3272%26%26CVE-2024-3273).md"
+requirements: "2026KEV常规增补"
+cvelist: "CVE-2024-3272"
+Remark: ""
+-->
+
+<rule pat="GET|20|">stateset 1; load r5 0x0;</rule>
+<rule pat="/cgi-bin/nas_sharing.cgi" state="1" distmax="1">or r5 0x10000;</rule>
+
+
+<rule pat="user=messagebus">
+    !lt r5 0x10000
+        or r5 0x1000;
+</rule>
+
+<rule pat="passwd==">
+    !lt r5 0x10000
+        or r5 0x100;
+</rule>
+
+<rule pat="cmd=15">
+    !lt r5 0x10000
+        or r5 0x10;
+</rule>
+
+<rule pat="system=">
+    !lt r5 0x10000
+        or r5 0x1;
+</rule>
+
+<rule pat="|20|HTTP/">
+    eq r5 0x11111
+        stateset 4;
+</rule>
+
+<rule pat="|0d 0a 0d 0a|" state="4">drop; stateset 0;</rule>
