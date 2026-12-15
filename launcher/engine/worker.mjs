@@ -343,6 +343,9 @@ const STEP_GUIDES = {
      ④ **RCE 类漏洞必须有命令回显**（如 id 输出 uid=0(root)、whoami、写入文件的 cat 内容），只打「命中」不算。
    - **引擎会 OCR 校验这张图（不中即 failed）**：必须能识别到 ①root@ 提示符 + 当前路径 ②完整命令行（脚本路径/curl 参数）③判定结论（RESULT OK / [verify done] / HTTP 200 / uid=0 / 写入成功）。所以图要真终端、字迹清晰、别缩放。
    - **OCR 校验**：截图后必须能识别出判定字串（HTTP 200、VULNERABLE、administrator、uid=0 等）；空白/纯文本渲染/浏览器页面都不算。
+    - **命令行防折行（2026-12-15，86793 误杀复盘）**：取证前先 cd 到脚本目录、用**短相对路径**执行
+      （cd /root/sg_run && python3 attack_x.py --url …），别用超长绝对路径——xterm 只有 130 列，
+      长命令折行后脚本扩展名掉到下一行，OCR 可能认不出完整命令行导致整步被判不合格。
    - **服务端日志**：另拍一张 shots/term-<组件>-log.png（靶机服务端日志原文的真实终端），不是复制粘贴文本。
    - **命名与登记**：shots/term-poc-<版本>.png、shots/term-<组件>-log.png；展示名固定「终端PoC取证」「服务端日志取证」，都登记进 result.json（type=png）。
    - **复现文档证据表**：写成「终端实机抓屏 | term-poc-xxx.png（在靶机 xterm 真跑脚本，含 root@ 提示符 + 命令行 + uid=0 回显，OCR 通过）、term-xxx-log.png（服务端日志原文）」，逐图说明证明了哪一行输出。

@@ -73,7 +73,12 @@ export const CONTRACTS = {
         // 2026-12-09 再放宽（CVE-2026-141353 误杀）：原写法 `解释器\s*\S*扩展名` 要求解释器与脚本名之间
         // 只能有一个非空白串，遇到 `python3 -u attack_trick_vs.py` 这种带选项的写法就跨不过去——
         // 而 -u / -O / --flag 是极常见的调用形态。改成「同一行内 60 字符内出现脚本扩展名/URL」。
-        { re: /(?:python3?|sdpython|bash|sh|node|perl|ruby|php|curl|wget|powershell)\b[^\n]{0,60}?(?:\.py|\.sh|\.pl|\.rb|\.php|https?:\/\/)/i, why: '完整命令行（脚本路径或 curl 参数）' },
+        // 2026-12-15 三放宽（CVE-2026-86793 误杀）：终端宽度有限，长命令会被**折行**——
+        // 实测 `python3 /root/sg_run/attack_sglang_update_weights_pi` 在行尾断开，
+        // `ckle_rce.py` 掉到下一行，单行 60 字符内永远等不到 `.py`。
+        // 改成「跨行 160 字符内出现扩展名/URL」（[\s\S] 允许跨折行；该判据只用于已通过提示符与
+        // 判定结论两道闸的 PoC 取证图，放宽不会放进无关文本）。
+        { re: /(?:python3?|sdpython|bash|sh|node|perl|ruby|php|curl|wget|powershell)\b[\s\S]{0,160}?(?:\.py|\.sh|\.pl|\.rb|\.php|https?:\/\/)/i, why: '完整命令行（脚本路径或 curl 参数，允许终端折行）' },
       ],
     }],
     // 复现达成性判定（2026-12-03 用户定）：文件齐 ≠ 复现成功。
