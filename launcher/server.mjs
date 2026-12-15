@@ -3166,11 +3166,65 @@ ${traceTail ? `## 聚焦步骤的原始执行日志（机器格式，只用来�
     }
     retry.sort((x, y) => y.tries - x.tries);
     oldestPending.sort((x, y) => (Number(x.ts) || 0) - (Number(y.ts) || 0));
+    // 2026-12-15：推送记录不再只看 outbox——真实推送分散在三个渠道，单看 outbox
+    // （12-08 被清空过）页面就是空的。这里把「每日简报」和「KEV/满分日更」的推送
+    // 也并进 recent，并给各渠道汇总。死信（dead-letter）作为失败记录也进列表。
+    try {
+      // 死信台账（发送失败历史）
+      try {
+        const dl = join(WSTATE, 'dead-letter.jsonl');
+        if (existsSync(dl)) {
+          for (const l of readFileSync(dl, 'utf8').split('\n').filter(Boolean)) {
+            let o; try { o = JSON.parse(l); } catch { continue; }
+            const rawTs = o.ts || o.createdAt || o.created || '';
+            const ts = /^\d+$/.test(String(rawTs)) ? (Number(rawTs) < 1e12 ? Number(rawTs) * 1000 : Number(rawTs)) : (Date.parse(String(rawTs)) || '');
+            recent.push({ id: o.id || '', ts: ts || '', title: (o.cve ? '❌ ' + o.cve : String(o.title || '').slice(0, 120)), kind: o.kind || 'brief', state: 'dead', tries: Number(o.tries || 0), err: String(o.err || '').slice(0, 300) });
+          }
+        }
+      } catch {}
+      // 每日简报（每天 09:0x 推送飞书本人）
+      // ts 用文件名里的日期而非 mtime——git checkout 会把整批文件 mtime 刷成同一时刻
+      try {
+        const bd = join(WROOT_DIR, 'daily-brief');
+        if (existsSync(bd)) {
+          for (const f of readdirSync(bd)) {
+            const m = f.match(/^(\d{4}-\d{2}-\d{2})\.md$/);
+            if (!m) continue;
+            const ts = Date.parse(m[1] + 'T09:05:00+08:00');
+            recent.push({ id: 'brief-' + m[1], ts, title: '📨 每日简报 · ' + m[1], kind: 'brief', state: 'sent', tries: 0, err: '' });
+          }
+        }
+      } catch {}
+      // KEV/满分日更（每天上午采集+研判+推送，回执在 state/last-run.json）
+      try {
+        const kd = join(SKILLS_DIR, 'kev-fullscore-daily', 'daily');
+        if (existsSync(kd)) {
+          for (const f of readdirSync(kd)) {
+            const m = f.match(/^(\d{4}-\d{2}-\d{2})\.md$/);
+            if (!m) continue;
+            const ts = Date.parse(m[1] + 'T09:40:00+08:00');
+            recent.push({ id: 'kev-' + m[1], ts, title: '📊 KEV/满分日更 · ' + m[1], kind: 'kev', state: 'sent', tries: 0, err: '' });
+          }
+        }
+      } catch {}
+      recent.sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+    } catch {}
     return send(200, {
       ok: true, total: lines.length, sent, dead, pending, byDay, results, recent: recent.slice(0, 30),
       retry: retry.slice(0, 10),
       oldest: oldestPending.slice(0, 5).map(x => ({ ...x, ageMin: x.ts ? Math.round((Date.now() - Number(x.ts)) / 60000) : null })),
       ackCount: Object.keys(ack).length,
+      // 2026-12-15：分渠道汇总（outbox 只是卡片渠道，不是全部推送）
+      channels: [
+        { name: '情报预警卡片（watchd outbox）', total: lines.length, sent, dead, pending,
+          note: '12-08 台账被清空过；12-09 分诊第三版后多数消息进观察池，卡片量本就很少' },
+        { name: 'P0 预警登记（p0_notified）', total: (rd(join(WSTATE, 'p0_notified.json'), []) || []).length,
+          note: '判 P0 即登记的预警集合' },
+        { name: '每日简报（daily-vuln-brief）', total: recent.filter(x => x.kind === 'brief' && String(x.id).startsWith('brief-')).length,
+          note: '每天 09:0x 推送飞书本人' },
+        { name: 'KEV/满分日更（kev-fullscore-daily）', total: recent.filter(x => x.kind === 'kev').length,
+          note: '每天上午采集+研判+推送；回执在 state/last-run.json' },
+      ],
     });
   }
   // ---- 系统页：已安装 skill 清单（名称 + SKILL.md 描述首行） ----
