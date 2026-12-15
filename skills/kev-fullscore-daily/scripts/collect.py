@@ -223,6 +223,26 @@ def main():
     print(json.dumps({k: (v if k in ("base", "generated_at") else {"missing_count": v["missing_count"]})
                       for k, v in result.items()}, ensure_ascii=False, indent=2))
     print("out:", args.out)
+    # 2026-12-15：向工作台技能流水自报（cron 渠道）——本技能由定时任务驱动，
+    # 不经 launcher 派单，skill-calls.jsonl 里计数为 0，技能库总览误显示「从未调用」。
+    try:
+        import io as _io
+        scf = os.path.abspath(os.path.join(ROOT, "..", "..", "launcher", "state", "skill-calls.jsonl"))
+        os.makedirs(os.path.dirname(scf), exist_ok=True)
+        if os.path.exists(scf) and os.path.getsize(scf) > 1024 * 1024:
+            try:
+                os.replace(scf, scf.replace(".jsonl", ".1.jsonl"))
+            except Exception:
+                pass
+        with _io.open(scf, "a", encoding="utf-8", newline="") as _f:
+            _f.write(json.dumps({
+                "ts": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "job": "kev-fullscore-daily", "jobTitle": "KEV/满分日更采集",
+                "step": 0, "stepKey": "collect", "stepName": "KEV/NVD 满分增量采集",
+                "skill": "kev-fullscore-daily", "mode": "cron",
+            }, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
 
 
 if __name__ == "__main__":

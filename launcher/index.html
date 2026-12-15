@@ -6052,7 +6052,7 @@ function renderSkillOverview() {
   for (const s of SK_DATA) {
     const u = SK_USAGE[s.name] || { steps: 0, roles: [] };
     stepRefs += u.steps; roleRefs += u.roles.length;
-    if (u.steps > 0 || u.roles.length || (SK_CALLS[s.name] || 0) > 0) used++;
+    if (u.steps > 0 || u.roles.length || (SK_CALLS[s.name] || 0) > 0 || s.channel) used++;
     if (!s.hasSkill) noMd++;
   }
   const unused = total - used;
@@ -6062,7 +6062,8 @@ function renderSkillOverview() {
   const inLib = new Set(SK_DATA.map(s => s.name));
   // 最近调用（按 skill 取 lastCallAt）
   const recent = SK_DATA.filter(s => s.lastCallAt).sort((a, b) => String(b.lastCallAt).localeCompare(String(a.lastCallAt))).slice(0, 6);
-  const unusedList = SK_DATA.filter(s => !((SK_USAGE[s.name]?.steps || 0) > 0 || (SK_USAGE[s.name]?.roles || []).length || (SK_CALLS[s.name] || 0) > 0));
+  const unusedList = SK_DATA.filter(s => !((SK_USAGE[s.name]?.steps || 0) > 0 || (SK_USAGE[s.name]?.roles || []).length || (SK_CALLS[s.name] || 0) > 0 || s.channel));
+  const chanList = SK_DATA.filter(s => s.channel && !((SK_USAGE[s.name]?.steps || 0) > 0 || (SK_USAGE[s.name]?.roles || []).length || (SK_CALLS[s.name] || 0) > 0));
   const _ago = t => {
     if (!t) return '';
     const ms = Date.now() - (Date.parse(t) || 0);
@@ -6074,7 +6075,7 @@ function renderSkillOverview() {
   };
   $('skillOverview').innerHTML = `
     <div class="sk-ov-h">技能库总览</div>
-    <div class="sk-ov-sub">选择左侧的 Skill 查看详情与调用记录，或从这里快速了解整体使用情况。worker 每次派单执行都会上报所用 skill。</div>
+    <div class="sk-ov-sub">选择左侧的 Skill 查看详情与调用记录，或从这里快速了解整体使用情况。worker 每次派单执行都会上报所用 skill；守护进程/定时任务/DSH 侧技能不经派单统计，单独按渠道展示。</div>
     <div class="sk-kpis">
       <div class="sk-kpi"><div class="n">${total}</div><div class="l">Skill 总数（本目录）</div></div>
       <div class="sk-kpi"><div class="n">${totalCalls}</div><div class="l">累计调用（worker 上报）</div></div>
@@ -6086,7 +6087,8 @@ function renderSkillOverview() {
     <div class="sk-sec">最近调用</div>
     ${recent.length ? `<div class="sk-chips">${recent.map(r => `<span class="sk-chip" title="${esc(r.lastCallJob || '')}｜${esc(r.lastCallAt)}">${esc(r.name)} · ${esc(_ago(r.lastCallAt))}</span>`).join('')}</div>` : '<div class="sk-empty">暂无记录。</div>'}
     <div class="sk-sec">从未被调用的 Skill（${unused}）${noMd ? ` · 缺 SKILL.md ${noMd}` : ''}</div>
-    ${unused ? `<div class="sk-chips">${unusedList.map(s => `<span class="sk-chip" onclick="openSkillDetail('${s.name}')">${esc(s.name)}</span>`).join('')}</div>` : '<div class="sk-empty">全部 Skill 都在使用中。</div>'}`;
+    ${unused ? `<div class="sk-chips">${unusedList.map(s => `<span class="sk-chip" onclick="openSkillDetail('${s.name}')">${esc(s.name)}</span>`).join('')}</div>` : '<div class="sk-empty">全部 Skill 都在使用中。</div>'}
+    ${chanList.length ? `<div class="sk-sec">其他渠道在用（不计入派单统计）</div><div class="sk-chips">${chanList.map(s => `<span class="sk-chip" title="${esc(s.channel.channel)}${s.channel.detail ? '｜' + esc(s.channel.detail) : ''}" onclick="openSkillDetail('${s.name}')">${esc(s.name)} · ${esc(s.channel.live ? '运行中' : '可能停了')}</span>`).join('')}</div>` : ''}`;
 }
 // 2026-12-04：返回总览 —— 详情会覆盖 sk-main，返回时必须重建 #skillOverview 容器
 function skBackToOverview() {

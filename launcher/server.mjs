@@ -3212,6 +3212,32 @@ ${traceTail ? `## 聚焦步骤的原始执行日志（机器格式，只用来�
       }
     } catch {}
     out.sort((a, b) => a.name.localeCompare(b.name));
+    // 2026-12-15：不是所有 skill 都经工作台派单——守护进程/定时任务/DSH 侧技能在
+    // skill-calls.jsonl 里永远计数为 0，但不代表「从未使用」。按活证据标注真实渠道，
+    // 前端把带 channel 的从「从未被调用」里挪出来单独展示。
+    const CHANNEL_EVIDENCE = {
+      'daily-vuln-brief': () => {
+        try {
+          const hb = JSON.parse(readFileSync(join(WSTATE_DIR, 'watchd-heartbeat.json'), 'utf8'));
+          const ageMin = Math.round((Date.now() / 1000 - Number(hb.ts || 0)) / 60);
+          return { channel: '守护进程（watchd 每 30 分钟一轮：采集→分诊→研判→推送）', live: ageMin <= 45, liveAt: hb.ts_h || '', detail: '心跳 ' + (hb.ts_h || '?') + (ageMin > 45 ? '（超 45 分钟未更新，daemon 可能停了）' : '') };
+        } catch { return null; }
+      },
+      'kev-fullscore-daily': () => {
+        try {
+          const lr = JSON.parse(readFileSync(join(SKILLS_DIR, 'kev-fullscore-daily', 'state', 'last-run.json'), 'utf8'));
+          const at = lr.ran_at || lr.at || lr.ts || lr.time || '';
+          return { channel: '定时任务（每日 KEV/满分情报 → 研判 → 应急建单）', live: true, liveAt: at, detail: '最近运行 ' + (at || '?') };
+        } catch { return null; }
+      },
+      'cloudeyes-detection': () => ({ channel: 'DSH 技能渠道（云眼检测下发+截图，由 agent 会话直接调用，不经工作台派单统计）', live: true, liveAt: '', detail: '' }),
+      'emergency-vuln-response': () => ({ channel: 'DSH 技能渠道（应急编排入口：用户给编号 → 拆解 E0-E6 → 建工作台任务）', live: true, liveAt: '', detail: '' }),
+    };
+    for (const s of out) {
+      const f = CHANNEL_EVIDENCE[s.name];
+      if (!f) continue;
+      try { const ev = f(); if (ev) s.channel = ev; } catch {}
+    }
     // 2026-12-04：全量调用统计（含不在 skills 目录里的 skill，如 .agents\skills 下的 vulscan-script/vul-verify）
     const callsBySkill = {};
     const lastBySkill = {};
