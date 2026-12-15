@@ -500,6 +500,15 @@ export function createScheduler({ jobsDir, apiKey, model, llm, bypassFile, maxCo
     const s = t.steps[idx];
     if (!s) return { ok: false, reason: '步骤不存在' };
 
+    // 2026-12-15 根治「结果文件过期」反复误杀（28363/41948/7020 三连复盘）：
+    // 已终态的步骤（done/skipped/disabled）说明结果早已合并、下游已消费。
+    // 任何迟到的二次合并（adopt 残留监听、重启后 reap、dispatchedAt 被某路径刷新后
+    // 重读旧 result）都必须直接丢弃——没有这层拦截时，stale 闸门会把已 done 的步骤
+    // 用「索引错位」为由打回 failed，任务看板出现「下游全 done、上游挂着 failed」的假相。
+    if (['done', 'skipped', 'disabled'].includes(s.status)) {
+      return { ok: false, reason: 'already-merged' };
+    }
+
     // 2026-12-02：结果文件比本次派单还旧 → 步骤插入前的遗留文件，禁止合并（否则串到别的步）
     try {
       const mtime = fs.statSync(resultPath(jobDir, idx)).mtimeMs;
