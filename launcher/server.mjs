@@ -48,7 +48,16 @@ function findWireshark() {
 process.on('unhandledRejection', (e) => { try { console.warn('[unhandledRejection]', (e && e.message) || e) } catch {} })
 const __dir = dirname(fileURLToPath(import.meta.url))
 // ---- 项目内路径统一从 engine/paths.mjs 推导（2026-12-11：不再写死盘符，整套目录可搬移）----
-const WROOT_DIR = P('skills', 'daily-vuln-brief')
+// 2026-12-15 修（合并相对化后情报监听空了）：daily-vuln-brief 的 watchd 守护进程是历史部署，
+// 实际跑在 E:\AI\skills\daily-vuln-brief（心跳/pending 每分钟都在那边写），项目内同名目录
+// 只是仓库拷贝（数据停在 12-04）。情报监听必须读活数据源：环境变量 DAILY_BRIEF_ROOT 可覆盖，
+// 默认优先外部活目录，不存在才退回项目内。
+const WROOT_DIR = (() => {
+  if (process.env.DAILY_BRIEF_ROOT) return process.env.DAILY_BRIEF_ROOT
+  const ext = 'E:\\AI\\skills\\daily-vuln-brief'
+  try { if (existsSync(join(ext, 'watch', 'state', 'watchd-heartbeat.json'))) return ext } catch {}
+  return P('skills', 'daily-vuln-brief')
+})()
 const WSTATE_DIR = join(WROOT_DIR, 'watch', 'state')
 const PYTHON = process.env.LAUNCHER_PYTHON || which(['python', 'python3']) || 'python'
 function isInside(target, root) {
@@ -157,7 +166,7 @@ const CVE_META_FILE = join(CVE_META_DIR, 'cve-meta.json');
 
 // 2026-12-04：《DS规则重点漏洞响应》基线（161 条业务认定重大）—— 情报页打 ⭐ 用。
 // 只用于标注与筛选，不参与优先级计算。文件由 watch 侧维护，缺失时静默降级为空集。
-const MAJOR_BASELINE_FILE = P('skills', 'daily-vuln-brief', 'watch', 'state', 'major-vuln-baseline.json');
+const MAJOR_BASELINE_FILE = join(WROOT_DIR, 'watch', 'state', 'major-vuln-baseline.json');
 let MAJOR_SET = null, MAJOR_SET_MT = 0;
 function majorSet() {
   try {
