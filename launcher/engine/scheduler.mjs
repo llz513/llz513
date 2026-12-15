@@ -544,7 +544,20 @@ export function createScheduler({ jobsDir, apiKey, model, llm, bypassFile, maxCo
       s.status = 'failed';
       s.artifacts = kept;
       s.note = String(r.note || '执行失败').slice(0, 2000);
-      t.status = 'failed';
+      // 2026-12-15（CVE-2026-42138 复盘）：dpi_deploy 的环境类失败（靶机不可达 / 镜像拉取超时 /
+      // 同机并发拉取占满带宽）是**瞬时外部故障**，不是产物质量问题——worker 如实报 failed 时
+      // 走不到下面 done 路径的 env-ready 分支，任务被直接打死。与 141353 同一口径：
+      // 改判 paused 等人工/环境恢复，恢复后点「继续」重跑本步即可。
+      const _envFail = t.steps[idx].key === 'dpi_deploy'
+        && /靶机|不可达|Connection (?:timed out|refused|closed)|环境未就绪|未达成（环境|镜像拉取|拉取卡|docker pull|带宽|Pulling fs layer|no route|ssh: connect/i.test(s.note);
+      if (_envFail) {
+        t.status = 'paused';
+        t.pausedAt = new Date().toISOString();
+        t.pauseReason = '环境类失败：' + s.note.slice(0, 120) + ' —— 环境恢复后点「继续」重跑本步（不自动重试）';
+        emit(taskId, { type: 'env-unavailable', step: idx + 1, text: t.pauseReason });
+      } else {
+        t.status = 'failed';
+      }
       writeTask(t);
       clearDispatch(jobDir, idx);
       emit(taskId, { type: 'step-failed', step: idx + 1, note: s.note, source });
