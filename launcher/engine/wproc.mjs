@@ -54,6 +54,14 @@ export function readProc(jobDir, idx) {
   }
 }
 
+// 2026-12-15：合并完成后删掉 pid 文件（只删 proc.json，不动 events/exit）。
+// 背景（CVE-2026-86793 复盘）：旧 proc.json 不清理，Windows PID 复用后
+// pidAlive(旧pid)=true，自愈逻辑会把已 done 的步骤「复活」成 running 再二次合并，
+// stale 闸门随即把真结果误杀。mergeResult 收尾时调用本函数断掉这条链。
+export function dropProc(jobDir, idx) {
+  try { fs.rmSync(metaPath(jobDir, idx), { force: true }); } catch { /* ignore */ }
+}
+
 // 2026-12-15：步骤插入时的 per-step 文件/目录整体后移，根治「结果文件过期（索引错位）」。
 // 背景：原先只有 server.mjs 的 route 决策插入做后移；scheduler 的自检补跑插入（applyPendingInserts）
 // 只 splice steps 数组不动文件 —— steps/<i>.result.json 仍按旧索引躺着，新步骤派单刷新

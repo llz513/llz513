@@ -9,7 +9,7 @@ import path from 'node:path';
 import { EventEmitter } from 'node:events';
 import { createLLM } from './llm.mjs';
 // 2026-12-08：worker 改由独立子进程执行（父进程重启不影响在跑步骤）
-import { spawnWorker, reattach, pidAlive, readProc, readExit, readEventsFrom, clearProc, shiftStepFiles } from './wproc.mjs';
+import { spawnWorker, reattach, pidAlive, readProc, readExit, readEventsFrom, clearProc, shiftStepFiles, dropProc } from './wproc.mjs';
 import { bridgeConfig, writeDispatch, clearDispatch, readResult, resultPath, listPending } from './bridge.mjs';
 import { checkContract, displayKeepOf } from './contract.mjs';
 import { buildDevSteps } from '../modules.js';
@@ -528,6 +528,11 @@ export function createScheduler({ jobsDir, apiKey, model, llm, bypassFile, maxCo
         return { ok: false, reason: 'stale-result' };
       }
     } catch {}
+    // 通过 stale 闸门、确定要合并（或判死）了 → 本步旧 proc.json 使命结束，删掉。
+    // 不删的话，Windows PID 复用后 pidAlive(旧pid)=true，自愈会把已完成步骤「复活」
+    // 成 running 再触发二次合并（86793 实测：16:00 复活、16:02 被 stale 误杀）。
+    // 注意必须在 stale 闸门之后删——闸门里的「活 worker 豁免」要靠 proc 文件判活。
+    dropProc(jobDir, idx);
 
     const declared = Array.isArray(r.artifacts) ? r.artifacts : [];
     const kept = [];
@@ -1193,6 +1198,9 @@ export function createScheduler({ jobsDir, apiKey, model, llm, bypassFile, maxCo
           if (st.status !== 'running') continue;
           continue;
         }
+        // 2026-12-15（86793 实测）：终态步骤绝不复活——旧 proc.json 的 PID 被 Windows
+        // 复用后 pidAlive=true，没有这道闸就会把 done 步骤拉回 running 触发二次合并。
+        if (['done', 'skipped', 'failed', 'disabled'].includes(st.status)) continue;
         if (pidAlive(_pr0.pid) && st.status !== 'running') {
           st.status = 'running';
           st.dispatchedAt = st.dispatchedAt || new Date().toISOString();
