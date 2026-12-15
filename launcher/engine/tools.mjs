@@ -154,7 +154,7 @@ export const TOOL_DEFS = [
         type: 'object',
         properties: {
           pattern: { type: 'string', description: 'ripgrep 正则' },
-          path: { type: 'string', description: '搜索目录或文件，默认 E:\\AI' },
+          path: { type: 'string', description: '搜索目录或文件，默认项目根' },
           include: { type: 'string', description: '文件类型过滤，如 *.py / *.{js,mjs}' },
           max_results: { type: 'integer', description: '最多返回条数，默认 120' },
         },
@@ -171,7 +171,7 @@ export const TOOL_DEFS = [
         type: 'object',
         properties: {
           pattern: { type: 'string', description: 'glob 模式，支持 ** 与 *' },
-          path: { type: 'string', description: '起始目录，默认 E:\\AI' },
+          path: { type: 'string', description: '起始目录，默认项目根' },
         },
         required: ['pattern'],
       },
@@ -198,7 +198,7 @@ export const TOOL_DEFS = [
         type: 'object',
         properties: {
           command: { type: 'string', description: 'PowerShell 命令' },
-          workdir: { type: 'string', description: '工作目录（限 E:\\AI 下）' },
+          workdir: { type: 'string', description: '工作目录（限项目根目录下）' },
           timeout_ms: { type: 'integer', description: '超时毫秒，默认 300000' },
         },
         required: ['command'],

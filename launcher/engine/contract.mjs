@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { TMP as PROJ_TMP } from './paths.mjs';
 
 // 契约定义
 //   docs:       必须存在的文档（正则匹配文件名）
@@ -306,7 +307,7 @@ export function ocrImages(files, timeoutMs = 300000) {
   if (!py || !files.length) { globalThis.__ocrErr = 'no python' + (fs.existsSync(OCR_SCRIPT) ? '' : ' / script missing: ' + OCR_SCRIPT); return null; }
   const r = spawnSync(py, [OCR_SCRIPT, '--images', ...files, '--json'], {
     encoding: 'utf8', timeout: timeoutMs, windowsHide: true,
-    env: { ...process.env, TEMP: 'E:\\AI\\tmp', TMP: 'E:\\AI\\tmp', PYTHONIOENCODING: 'utf-8' },
+    env: { ...process.env, TEMP: PROJ_TMP, TMP: PROJ_TMP, PYTHONIOENCODING: 'utf-8' },
   });
   if (r.error) { globalThis.__ocrErr = 'spawn: ' + r.error.message; return null; }
   const line = String(r.stdout || '').split('\n').filter(l => l.trim().startsWith('{')).pop();
@@ -795,7 +796,7 @@ export function checkContract(stepKey, stepDir, step, ctx) {
     const r = checkOcr(stepDir, c.ocr);
     errors.push(...r.errors);
     ocrStat = { checked: r.checked, skipped: r.skipped };
-    if (r.skipped) errors.push('截图 OCR 未执行：OCR 引擎不可用（scripts/shot_ocr.py + E:\\AI\\ocr\\libs），无法证明截图内容 → 按不合格处理');
+    if (r.skipped) errors.push('截图 OCR 未执行：OCR 引擎不可用（scripts/shot_ocr.py + OCR_LIBS 指向的 RapidOCR 依赖目录），无法证明截图内容 → 按不合格处理');
   }
   return { ok: errors.length === 0, errors, stats: { files: files.length, images: images.length, ocr: ocrStat }, repro, reproReason, reproReasonRaw };
 }
