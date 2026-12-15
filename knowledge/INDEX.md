@@ -21,67 +21,67 @@
 - **发群文案提交前按字符数压到400内**｜inbox/2026-12.md#发群文案提交前按字符数压到400内｜命中 256｜2026-12-07
 - **环境预检必须前置到选方向之前**｜inbox/2026-12.md#环境预检必须前置到选方向之前｜命中 97｜2026-12-08
 - **仿真复现不得产出规则与DSM验证**｜inbox/2026-12.md#仿真复现不得产出规则与DSM验证｜命中 21｜2026-12-12
-- **封面生图一律火山方舟 Seedream（`ark`）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **订阅号只建草稿，不提交审批**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **封面标题逐字校验**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **文章与订阅号发版只登记飞书链接**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **应急文章步必须额外产出发群文字**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **实测 pcap 在「部署及复现」步抓完**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **规则号/规则名取真实值**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **DSM 导入与发包校验是开发流程的必经步骤，必须走完**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **误报漏报分析必须含量化节**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **pcap 一律用 scapy 生成**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **判据只能取"结构性不变量/绕过标记"**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **链式漏洞按"攻击者必须发的请求"拆环**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **Windows 靶机（10.22.16.83）一律用现成通道**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **扫描脚本用探测确认，禁止按名字猜**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **部署前先探测**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **真实截图三条纪律**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **复核文档首屏放一键复核命令**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **仿真靶场不算复现（2026-12-09 用户定，CVE-2026-141500 严重复盘）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **复现 POC 必须上展示层（2026-12-09 用户定）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **⛔ 三假禁令（2026-12-09 用户严令，不可协商、不接受任何理由）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **产物标签用短标签**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **文件预览不截断**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **过程文件归「过程」子目录**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **项目根目录禁止落散文件**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **工作文件夹不留在 skill 目录**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **本条最重要**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **研判先查本地情报库（2026-12-11 用户定）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **字段口径单一来源**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **禁止兜底文案**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **DSM 导入 XML 必带引用块**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **平台写操作基于当页字段**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **删除规则三步**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **DSM 脚本固定解释器**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **回放必须显式 --pcap**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **离线判定双口径**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **素材真实度三级**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **LLM 只编排不落码**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **发版类交付物一律是飞书文档链接**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **发版「全量产出」交付的是飞书链接**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **发版 skill 单一来源**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **AVE 编号申请必须人工确认（2026-12-01 用户定，硬闸门）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **靶机环境默认保留（2026-12-01 用户定）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **带选项的决策步禁止空确认**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **终端取证标准**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **截图采集统一走 `linux_term_shot.py`**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **截图类产物必须有独立展示名**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **改 worker.mjs 的 STEP_GUIDES 时正文禁止反引号**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **三个默认人工闸门（2026-12-02 用户定）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **侧聊两档语义（2026-12-02 用户定）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **扫描链路三步合一（2026-12-02 用户定）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **链路合并与复用（2026-12-02 用户定「全做」）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **完整流量包分析不可降级（2026-12-02 用户定）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **环境验证证据：验证脚本的终端实况（2026-12-02 用户定）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **引擎治理红线（2026-12-02 复盘沉淀）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **展示层只放交付物**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **中间件一律进 \`过程/\`**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **同名文档不出第二份**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **产物自检必须过**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **产物索引由引擎生成**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **推送回执铁律（2026-12-03）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
-- **研判第 0 步永远是「范围闸门」（2026-12-07 用户指出误判后定死）**｜E:\AI\merge-preview\技能全局约束.md｜命中 0｜2026-12-15
+- **封面生图一律火山方舟 Seedream（`ark`）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **订阅号只建草稿，不提交审批**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **封面标题逐字校验**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **文章与订阅号发版只登记飞书链接**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **应急文章步必须额外产出发群文字**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **实测 pcap 在「部署及复现」步抓完**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **规则号/规则名取真实值**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **DSM 导入与发包校验是开发流程的必经步骤，必须走完**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **误报漏报分析必须含量化节**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **pcap 一律用 scapy 生成**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **判据只能取"结构性不变量/绕过标记"**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **链式漏洞按"攻击者必须发的请求"拆环**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **Windows 靶机（10.22.16.83）一律用现成通道**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **扫描脚本用探测确认，禁止按名字猜**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **部署前先探测**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **真实截图三条纪律**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **复核文档首屏放一键复核命令**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **仿真靶场不算复现（2026-12-09 用户定，CVE-2026-141500 严重复盘）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **复现 POC 必须上展示层（2026-12-09 用户定）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **⛔ 三假禁令（2026-12-09 用户严令，不可协商、不接受任何理由）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **产物标签用短标签**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **文件预览不截断**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **过程文件归「过程」子目录**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **项目根目录禁止落散文件**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **工作文件夹不留在 skill 目录**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **本条最重要**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **研判先查本地情报库（2026-12-11 用户定）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **字段口径单一来源**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **禁止兜底文案**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **DSM 导入 XML 必带引用块**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **平台写操作基于当页字段**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **删除规则三步**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **DSM 脚本固定解释器**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **回放必须显式 --pcap**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **离线判定双口径**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **素材真实度三级**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **LLM 只编排不落码**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **发版类交付物一律是飞书文档链接**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **发版「全量产出」交付的是飞书链接**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **发版 skill 单一来源**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **AVE 编号申请必须人工确认（2026-12-01 用户定，硬闸门）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **靶机环境默认保留（2026-12-01 用户定）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **带选项的决策步禁止空确认**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **终端取证标准**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **截图采集统一走 `linux_term_shot.py`**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **截图类产物必须有独立展示名**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **改 worker.mjs 的 STEP_GUIDES 时正文禁止反引号**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **三个默认人工闸门（2026-12-02 用户定）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **侧聊两档语义（2026-12-02 用户定）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **扫描链路三步合一（2026-12-02 用户定）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **链路合并与复用（2026-12-02 用户定「全做」）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **完整流量包分析不可降级（2026-12-02 用户定）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **环境验证证据：验证脚本的终端实况（2026-12-02 用户定）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **引擎治理红线（2026-12-02 复盘沉淀）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **展示层只放交付物**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **中间件一律进 \`过程/\`**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **同名文档不出第二份**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **产物自检必须过**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **产物索引由引擎生成**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **推送回执铁律（2026-12-03）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
+- **研判第 0 步永远是「范围闸门」（2026-12-07 用户指出误判后定死）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
 
 ## pattern（195）
 
@@ -140,146 +140,146 @@
 - **CVE-2026-141353 Trick 变量服务器 RCE 判据：裸Python起始行+stdio回帧**｜inbox/2026-12.md#CVE-2026-141353 Trick 变量服务器 RCE 判据：裸Python起始行+stdio回帧｜命中 1｜2026-12-09
 - **CVE-2026-141500 AEM XXE 判据：DOCTYPE+ENTITY+SYSTEM，CT非必需**｜inbox/2026-12.md#CVE-2026-141500 AEM XXE 判据：DOCTYPE+ENTITY+SYSTEM，CT非必需｜命中 0｜2026-12-09
 - **自动决策前先校验真实环境前提**｜inbox/2026-12.md#自动决策前先校验真实环境前提｜命中 0｜2026-12-12
-- **一、覆盖情况必须引用实测，不引用厂商话术**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **二、链式漏洞（多 CVE 一条链）的研判口径**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **三、优先级模型（Threat + Ruleability）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **四、研判报告必须回答**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-131914（Idunno.AntiCsrf 反序列化 RCE，单编号自动研判）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-103406（Juniper Session Smart Conductor salt minion ID 命令注入）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133469（Vates Xen Orchestra 空对象 token 认证绕过，单编号自动研判）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-132224（Optimizely Web Experimentation 供应链 JS 投毒，CISA KEV）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2025-41450（Danfoss AK-SM 8xxA 制冷控制器不当认证，CISA KEV）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133469 工作台复跑（task ...170505-uked，单编号自动研判）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133469 工作台第四次自动复跑（task ...173007-je0h）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133275 工作台复跑（task ...173007-ao6j，单编号自动研判）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2025-41450（Danfoss AK-SM 800A 认证不当，CISA KEV）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133311 工作台复跑（task ...173007-6bs3，单编号自动研判）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **五、KEV 收录但可规则化价值低 → 停在 P1（CVE-2026-103406 案例，2026-11-26）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133275 工作台第三次复跑（task ...180007-kj79，单编号自动研判）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133311 第三次复跑（task ...180007-y8el）补充口径**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2025-41450 单编号自动研判（Danfoss AK-SM 8xxA，task ...180007-k5qo）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133469 第五次自动复跑（task ...180007-2gqt）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133303 单编号自动复跑（task ...183732-bycf）口径固化**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2023-25914 单编号自动研判（Danfoss AK-SM800A 路径遍历，task ...183732-ieq2）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133324 复核（单编号自动研判，183732 批次）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26 CVE-2026-133968 单编号自动研判（MONAI Label 路径穿越 RCE，task ...183732-0jsj）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-27 WTI 安全威胁情报周报第 47 期「往期漏洞加固建议」填表返工**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-28 CVE-2026-120705（GeoServer WFS GetFeatureById XML注入，单编号自动研判）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-28 CVE-2026-136716（Drupal core 安装器状态校验不当 → 匿名重跑安装接管站点，CISA KEV）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-28 CVE-2026-129243（GeoServer `service="x/WFS"` 授权绕过，GeoServer 未认证 RCE 链第**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 CVE-2026-133469（Xen Orchestra `authenticationToken=j:%7B%7D` 空对象认证绕过，**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 CVE-2026-133303 扫描不可增补（仿真≠真实环境）**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 CVE-2026-116779（FreeSWITCH SIP MESSAGE 命令注入，CISA KEV）——应急链路 1/5「增补研判评**｜E:\AI\merge-preview\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **1. 工具包真实路径不是 SKILL.md 里写的那个**｜E:\AI\merge-preview\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2. `smt_upgrade_upload.py` 点不开上传弹窗（必现，需修）**｜E:\AI\merge-preview\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **3. 上传成功的判据**｜E:\AI\merge-preview\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **4. 云眼会话过期 → `--refresh-emergency` 直接崩**｜E:\AI\merge-preview\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **5. 直接打 API 要带 `code` 头**｜E:\AI\merge-preview\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **6. 留证要「截图 + 页面正文」双份**｜E:\AI\merge-preview\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **7. 检出条数 ≠ 下发条数**｜E:\AI\merge-preview\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **DPI 规则生成 · 实战知识库**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **三、判据选择原则**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **1) 静态**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2) 攻击包命中**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **3) 良性包不命中**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **五、文档产出（固定两份）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **六、常见组件特征速查**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **七、DSM 导入与发包校验（流程必经，2026-11-25）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **8.1 组件特征速查（新增行，可复用）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **9.1 组件特征速查（新增行，可复用）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **10.2 字面量补充（GeoServer 链）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **CVE-2026-129448（Apache Roller XML-RPC 反序列化 RCE）— 2026-11-25**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **CVE-2026-126714（PHP 文件会话处理器更新未清空 → 会话反序列化 RCE）— 2026-11-25 规则步**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **10.5 造包步（hasPcap=false）可复用套路 — CVE-2026-126714 / 2026-11-25 素材步**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **CVE-2026-76850（NVIDIA Triton 路径穿越 · 参数覆盖）— 2026-11-25 规则步**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **平台与交付约定（2026-11-25 复盘）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **11.1 组件特征速查（可复用行）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **11.2 判据选择（新增实测教训）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **11.3 环覆盖率口径（链式拆环的又一例）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **12.1 组件特征速查（可复用行）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **12.3 验证段结论（2026-11-30 · dpi_ruleverify 三段一条命令）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 CVE-2026-133469（Xen Orchestra REST 认证绕过 / Empty-object login token）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 CVE-2026-133469 · 平台验证段实测（validator→DSM→发包三段全绿）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 · 规则文件生成步（CVE-2026-116779）落地口径**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 · 平台验证步（CVE-2026-116779）落地口径**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **应急漏洞响应 · 流程知识库**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **一、流程结构（13 步 / 双泳道）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **二、产物命名规范（展示层）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **三、发版脚本已知缺陷（2026-11-26 追加，规则库发版链路）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **三、阶段产物的判定口径**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **五、对外口径**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **六、环境通道与部署探测（2026-11-25 补）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **Linux：跑扫描脚本（标准落点）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **Windows：管理员 PowerShell（标准落点）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **Windows：上传+实跑+真实截图（一条命令，内部走 schtasks /it 交互会话）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-27 · SMT 上传脚本选择器命中「描述」列导致 30s 超时**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **七、2026-11-30 复盘追加（工作台实战）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 CVE-2026-116779 应急文章步（11-article）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **1. 发卡身份：user token 缺 `im:message.send_as_user`**｜E:\AI\merge-preview\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2. 王蓉 open_id（本人）**｜E:\AI\merge-preview\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **3. `@file` 只接受 cwd 相对路径**｜E:\AI\merge-preview\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **4. 「新增 10 分」计数口径易错**｜E:\AI\merge-preview\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **5. 友商取值必须读「写后」对比表或友商源表**｜E:\AI\merge-preview\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **6. 卡片先草稿再发送**｜E:\AI\merge-preview\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **漏洞扫描脚本 · 实战知识库（仓库对照沉淀）**｜E:\AI\merge-preview\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **一、仓库结构（emergency-vuls-rules/）**｜E:\AI\merge-preview\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **二、工作台产出脚本入库前修改对照（根因分析）**｜E:\AI\merge-preview\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **四类根因**｜E:\AI\merge-preview\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **三、写脚本必须对齐的仓库样板（最新硬化骨架）**｜E:\AI\merge-preview\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **四、历史教训（逐条对应改过的脚本）**｜E:\AI\merge-preview\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **五、与 SKILL.md 的关系**｜E:\AI\merge-preview\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-26（CVE-2026-133303 Mitel MiCollab AWV XML 注入 RCE）**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-25（CVE-2026-133968 MONAI Label 路径穿越 RCE）**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-25（CVE-2026-129242 GeoServer 预认证 RCE 链）**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **反序列化（.NET）**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **POC 来源与触发强度**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **环境**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **协议与字节级**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **复现质量**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **RCE 分级**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **工具链**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11 补充（DataEase / ClickHouse / Mercury 三案例）**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11 补充（CVE-2026-129448 Apache Roller XML-RPC 反序列化）**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 环境验证截图与慢因复盘**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **POC 来源与优先级**｜E:\AI\merge-preview\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
-- **来源优先级（1 → 7，高 → 低）**｜E:\AI\merge-preview\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
-- **1. GHSA（首选）**｜E:\AI\merge-preview\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
-- **2. Rapid7（内存破坏类首选）**｜E:\AI\merge-preview\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
-- **3. Nuclei 模板（Web 类首选）**｜E:\AI\merge-preview\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
-- **4. GitHub exploit**｜E:\AI\merge-preview\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
-- **5. exploit-db**｜E:\AI\merge-preview\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
-- **6. 补丁 diff（无公开 PoC 时）**｜E:\AI\merge-preview\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
-- **7. 自研（协议/逻辑类）**｜E:\AI\merge-preview\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
-- **POC 适配决策树**｜E:\AI\merge-preview\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
-- **RCE 分级复现策略（L0 / L1 / L2）**｜E:\AI\merge-preview\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
-- **L0 · 记账差分级（首选，< 10 min）**｜E:\AI\merge-preview\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
-- **L1 · 可控利用级（< 30 min）**｜E:\AI\merge-preview\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
-- **L2 · 完整 RCE 链（内存破坏类，资源密集）**｜E:\AI\merge-preview\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
-- **三级选择决策树**｜E:\AI\merge-preview\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
-- **证据强度对照**｜E:\AI\merge-preview\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
-- **漏洞复现知识库 · 总纲**｜E:\AI\merge-preview\漏洞复现知识库\REPRODUCE.md｜命中 0｜2026-12-15
-- **一、复现的本质与分级**｜E:\AI\merge-preview\漏洞复现知识库\REPRODUCE.md｜命中 0｜2026-12-15
-- **二、复现标准流程（六步）**｜E:\AI\merge-preview\漏洞复现知识库\REPRODUCE.md｜命中 0｜2026-12-15
-- **三、复现质量的三个硬标准**｜E:\AI\merge-preview\漏洞复现知识库\REPRODUCE.md｜命中 0｜2026-12-15
-- **四、本库结构**｜E:\AI\merge-preview\漏洞复现知识库\REPRODUCE.md｜命中 0｜2026-12-15
-- **扫描脚本编写手册（实战沉淀）**｜E:\AI\merge-preview\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
-- **错：按名字猜**｜E:\AI\merge-preview\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
-- **对：所有容器都探测，关键字只用于排序优先**｜E:\AI\merge-preview\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
-- **二、平台结构（先判产品支持平台）**｜E:\AI\merge-preview\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
-- **三、验证三态（缺一即 failed）**｜E:\AI\merge-preview\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
-- **四、复核文档写法（用户定）**｜E:\AI\merge-preview\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
-- **Linux-only 产品（MiCollab、Xen Orchestra 等）只写这一条**｜E:\AI\merge-preview\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
-- **仅产品有 Windows 原生安装形态时才写**｜E:\AI\merge-preview\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
-- **不同漏洞类型的复现套路**｜E:\AI\merge-preview\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
-- **类型总览**｜E:\AI\merge-preview\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
-- **一、内存破坏类（整数下溢 / UAF / 堆溢出 / 栈溢出）**｜E:\AI\merge-preview\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
-- **二、注入类（命令注入 / SSTI / 代码注入 / EL 注入）**｜E:\AI\merge-preview\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
-- **三、反序列化类（Java / PHP / Python / .NET）**｜E:\AI\merge-preview\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
-- **四、SSRF 类**｜E:\AI\merge-preview\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
-- **五、文件读取/上传类**｜E:\AI\merge-preview\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
-- **六、协议类（IRC / HTTP2 / 自定义二进制）**｜E:\AI\merge-preview\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
-- **七、逻辑/未授权类（越权 / 未授权访问）**｜E:\AI\merge-preview\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
-- **类型速查（复现时先查类型，再选套路）**｜E:\AI\merge-preview\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
+- **一、覆盖情况必须引用实测，不引用厂商话术**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **二、链式漏洞（多 CVE 一条链）的研判口径**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **三、优先级模型（Threat + Ruleability）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **四、研判报告必须回答**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-131914（Idunno.AntiCsrf 反序列化 RCE，单编号自动研判）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-103406（Juniper Session Smart Conductor salt minion ID 命令注入）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133469（Vates Xen Orchestra 空对象 token 认证绕过，单编号自动研判）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-132224（Optimizely Web Experimentation 供应链 JS 投毒，CISA KEV）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2025-41450（Danfoss AK-SM 8xxA 制冷控制器不当认证，CISA KEV）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133469 工作台复跑（task ...170505-uked，单编号自动研判）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133469 工作台第四次自动复跑（task ...173007-je0h）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133275 工作台复跑（task ...173007-ao6j，单编号自动研判）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2025-41450（Danfoss AK-SM 800A 认证不当，CISA KEV）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133311 工作台复跑（task ...173007-6bs3，单编号自动研判）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **五、KEV 收录但可规则化价值低 → 停在 P1（CVE-2026-103406 案例，2026-11-26）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133275 工作台第三次复跑（task ...180007-kj79，单编号自动研判）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133311 第三次复跑（task ...180007-y8el）补充口径**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2025-41450 单编号自动研判（Danfoss AK-SM 8xxA，task ...180007-k5qo）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133469 第五次自动复跑（task ...180007-2gqt）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133303 单编号自动复跑（task ...183732-bycf）口径固化**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2023-25914 单编号自动研判（Danfoss AK-SM800A 路径遍历，task ...183732-ieq2）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133324 复核（单编号自动研判，183732 批次）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26 CVE-2026-133968 单编号自动研判（MONAI Label 路径穿越 RCE，task ...183732-0jsj）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-27 WTI 安全威胁情报周报第 47 期「往期漏洞加固建议」填表返工**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-28 CVE-2026-120705（GeoServer WFS GetFeatureById XML注入，单编号自动研判）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-28 CVE-2026-136716（Drupal core 安装器状态校验不当 → 匿名重跑安装接管站点，CISA KEV）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-28 CVE-2026-129243（GeoServer `service="x/WFS"` 授权绕过，GeoServer 未认证 RCE 链第**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 CVE-2026-133469（Xen Orchestra `authenticationToken=j:%7B%7D` 空对象认证绕过，**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 CVE-2026-133303 扫描不可增补（仿真≠真实环境）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 CVE-2026-116779（FreeSWITCH SIP MESSAGE 命令注入，CISA KEV）——应急链路 1/5「增补研判评**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **1. 工具包真实路径不是 SKILL.md 里写的那个**｜E:\AI-应急响应\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2. `smt_upgrade_upload.py` 点不开上传弹窗（必现，需修）**｜E:\AI-应急响应\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **3. 上传成功的判据**｜E:\AI-应急响应\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **4. 云眼会话过期 → `--refresh-emergency` 直接崩**｜E:\AI-应急响应\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **5. 直接打 API 要带 `code` 头**｜E:\AI-应急响应\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **6. 留证要「截图 + 页面正文」双份**｜E:\AI-应急响应\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **7. 检出条数 ≠ 下发条数**｜E:\AI-应急响应\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **DPI 规则生成 · 实战知识库**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **三、判据选择原则**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **1) 静态**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2) 攻击包命中**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **3) 良性包不命中**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **五、文档产出（固定两份）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **六、常见组件特征速查**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **七、DSM 导入与发包校验（流程必经，2026-11-25）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **8.1 组件特征速查（新增行，可复用）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **9.1 组件特征速查（新增行，可复用）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **10.2 字面量补充（GeoServer 链）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **CVE-2026-129448（Apache Roller XML-RPC 反序列化 RCE）— 2026-11-25**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **CVE-2026-126714（PHP 文件会话处理器更新未清空 → 会话反序列化 RCE）— 2026-11-25 规则步**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **10.5 造包步（hasPcap=false）可复用套路 — CVE-2026-126714 / 2026-11-25 素材步**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **CVE-2026-76850（NVIDIA Triton 路径穿越 · 参数覆盖）— 2026-11-25 规则步**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **平台与交付约定（2026-11-25 复盘）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **11.1 组件特征速查（可复用行）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **11.2 判据选择（新增实测教训）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **11.3 环覆盖率口径（链式拆环的又一例）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **12.1 组件特征速查（可复用行）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **12.3 验证段结论（2026-11-30 · dpi_ruleverify 三段一条命令）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 CVE-2026-133469（Xen Orchestra REST 认证绕过 / Empty-object login token）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 CVE-2026-133469 · 平台验证段实测（validator→DSM→发包三段全绿）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 · 规则文件生成步（CVE-2026-116779）落地口径**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 · 平台验证步（CVE-2026-116779）落地口径**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **应急漏洞响应 · 流程知识库**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **一、流程结构（13 步 / 双泳道）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **二、产物命名规范（展示层）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **三、发版脚本已知缺陷（2026-11-26 追加，规则库发版链路）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **三、阶段产物的判定口径**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **五、对外口径**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **六、环境通道与部署探测（2026-11-25 补）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **Linux：跑扫描脚本（标准落点）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **Windows：管理员 PowerShell（标准落点）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **Windows：上传+实跑+真实截图（一条命令，内部走 schtasks /it 交互会话）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-27 · SMT 上传脚本选择器命中「描述」列导致 30s 超时**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **七、2026-11-30 复盘追加（工作台实战）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 CVE-2026-116779 应急文章步（11-article）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **1. 发卡身份：user token 缺 `im:message.send_as_user`**｜E:\AI-应急响应\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2. 王蓉 open_id（本人）**｜E:\AI-应急响应\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **3. `@file` 只接受 cwd 相对路径**｜E:\AI-应急响应\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **4. 「新增 10 分」计数口径易错**｜E:\AI-应急响应\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **5. 友商取值必须读「写后」对比表或友商源表**｜E:\AI-应急响应\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **6. 卡片先草稿再发送**｜E:\AI-应急响应\skills\kev-fullscore-daily\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **漏洞扫描脚本 · 实战知识库（仓库对照沉淀）**｜E:\AI-应急响应\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **一、仓库结构（emergency-vuls-rules/）**｜E:\AI-应急响应\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **二、工作台产出脚本入库前修改对照（根因分析）**｜E:\AI-应急响应\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **四类根因**｜E:\AI-应急响应\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **三、写脚本必须对齐的仓库样板（最新硬化骨架）**｜E:\AI-应急响应\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **四、历史教训（逐条对应改过的脚本）**｜E:\AI-应急响应\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **五、与 SKILL.md 的关系**｜E:\AI-应急响应\vulscan-script\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-26（CVE-2026-133303 Mitel MiCollab AWV XML 注入 RCE）**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-25（CVE-2026-133968 MONAI Label 路径穿越 RCE）**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-25（CVE-2026-129242 GeoServer 预认证 RCE 链）**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **反序列化（.NET）**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **POC 来源与触发强度**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **环境**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **协议与字节级**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **复现质量**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **RCE 分级**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **工具链**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11 补充（DataEase / ClickHouse / Mercury 三案例）**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11 补充（CVE-2026-129448 Apache Roller XML-RPC 反序列化）**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 环境验证截图与慢因复盘**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **POC 来源与优先级**｜E:\AI-应急响应\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
+- **来源优先级（1 → 7，高 → 低）**｜E:\AI-应急响应\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
+- **1. GHSA（首选）**｜E:\AI-应急响应\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
+- **2. Rapid7（内存破坏类首选）**｜E:\AI-应急响应\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
+- **3. Nuclei 模板（Web 类首选）**｜E:\AI-应急响应\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
+- **4. GitHub exploit**｜E:\AI-应急响应\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
+- **5. exploit-db**｜E:\AI-应急响应\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
+- **6. 补丁 diff（无公开 PoC 时）**｜E:\AI-应急响应\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
+- **7. 自研（协议/逻辑类）**｜E:\AI-应急响应\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
+- **POC 适配决策树**｜E:\AI-应急响应\漏洞复现知识库\POC_SOURCES.md｜命中 0｜2026-12-15
+- **RCE 分级复现策略（L0 / L1 / L2）**｜E:\AI-应急响应\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
+- **L0 · 记账差分级（首选，< 10 min）**｜E:\AI-应急响应\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
+- **L1 · 可控利用级（< 30 min）**｜E:\AI-应急响应\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
+- **L2 · 完整 RCE 链（内存破坏类，资源密集）**｜E:\AI-应急响应\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
+- **三级选择决策树**｜E:\AI-应急响应\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
+- **证据强度对照**｜E:\AI-应急响应\漏洞复现知识库\RCE_LEVELS.md｜命中 0｜2026-12-15
+- **漏洞复现知识库 · 总纲**｜E:\AI-应急响应\漏洞复现知识库\REPRODUCE.md｜命中 0｜2026-12-15
+- **一、复现的本质与分级**｜E:\AI-应急响应\漏洞复现知识库\REPRODUCE.md｜命中 0｜2026-12-15
+- **二、复现标准流程（六步）**｜E:\AI-应急响应\漏洞复现知识库\REPRODUCE.md｜命中 0｜2026-12-15
+- **三、复现质量的三个硬标准**｜E:\AI-应急响应\漏洞复现知识库\REPRODUCE.md｜命中 0｜2026-12-15
+- **四、本库结构**｜E:\AI-应急响应\漏洞复现知识库\REPRODUCE.md｜命中 0｜2026-12-15
+- **扫描脚本编写手册（实战沉淀）**｜E:\AI-应急响应\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
+- **错：按名字猜**｜E:\AI-应急响应\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
+- **对：所有容器都探测，关键字只用于排序优先**｜E:\AI-应急响应\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
+- **二、平台结构（先判产品支持平台）**｜E:\AI-应急响应\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
+- **三、验证三态（缺一即 failed）**｜E:\AI-应急响应\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
+- **四、复核文档写法（用户定）**｜E:\AI-应急响应\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
+- **Linux-only 产品（MiCollab、Xen Orchestra 等）只写这一条**｜E:\AI-应急响应\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
+- **仅产品有 Windows 原生安装形态时才写**｜E:\AI-应急响应\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
+- **不同漏洞类型的复现套路**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
+- **类型总览**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
+- **一、内存破坏类（整数下溢 / UAF / 堆溢出 / 栈溢出）**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
+- **二、注入类（命令注入 / SSTI / 代码注入 / EL 注入）**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
+- **三、反序列化类（Java / PHP / Python / .NET）**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
+- **四、SSRF 类**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
+- **五、文件读取/上传类**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
+- **六、协议类（IRC / HTTP2 / 自定义二进制）**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
+- **七、逻辑/未授权类（越权 / 未授权访问）**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
+- **类型速查（复现时先查类型，再选套路）**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
 
 ## pitfall（107）
 
@@ -351,45 +351,45 @@
 - **DPI 取号必须扫全目录Identifier，主规则导出会漏号**｜inbox/2026-12.md#DPI 取号必须扫全目录Identifier，主规则导出会漏号｜命中 1｜2026-12-09
 - **DPI 组合判据别用 stateset 记中间态（会压制同组 state=1 规则）**｜inbox/2026-12.md#DPI 组合判据别用 stateset 记中间态（会压制同组 state=1 规则）｜命中 0｜2026-12-09
 - **零规则交付别套“已支持”模板**｜inbox/2026-12.md#零规则交付别套“已支持”模板｜命中 0｜2026-12-12
-- **cloudeyes-detection · 实测坑与口径（KNOWLEDGE）**｜E:\AI\merge-preview\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **一、状态机骨架（照抄，别自己发明）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **二、字面量陷阱（每条都真实踩过）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **8.2 字面量陷阱（新增行）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **9.2 工具坑（新踩，重要）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **10.1 工具坑：真实包带 chunked → 离线复核一律 EXIT 3**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **10.3 素材步（复用真实流量）踩坑：上游多份 pcap 怎么选 + pcapng 容器**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **10.4 素材步踩坑：hasPcap=true 但真实复现包不含规则判据字节（CVE-2026-126714 / 2026-11-25）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **12.2 字面量陷阱（新增）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **12.4 规则生成步（dpi_create）踩到的三个坑（CVE-2026-133323）**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 · SIP 协议（FreeSWITCH CVE-2026-116779）判据与陷阱**｜E:\AI\merge-preview\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **四、常见失败模式（工作台实际跑出来的）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-27 · dpi_publish（覆盖登记）只读查重踩坑**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30 · 并发同 CVE worker 的失败模式（CVE-2026-116779 实测）**｜E:\AI\merge-preview\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **环境部署手册（实战沉淀）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **零、铁律：先探测，再决定部署方式**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **一、Linux 靶机（10.22.16.81）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **一键复核（脚本已在标准路径时）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **二、Windows 靶机（10.22.16.83）——WinRM 通道**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **一键复核（Windows，管理员 PowerShell）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **三、抓包：复现阶段就要拿到 pcap**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **四、截图三条纪律（用户定）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **五、Python 内联命令的坑**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **六、pcap 解析：先看 linktype，别默认以太网（2026-11-25 实证）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **七、DS 漏洞扫描发版环境（2026-11-26 实证）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 · 版本锚点取证的三个通道坑（CVE-2026-133303 步）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 追加（CVE-2026-133323 · scan_deploy 双平台环境）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 扫描脚本实跑通道坑（CVE-2026-133303）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 追加（CVE-2026-133323 · scan_envverify 双侧实测通道坑）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 追加（CVE-2026-133469 路 Xen Orchestra 双态实验）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 追加（CVE-2026-116779 · FreeSWITCH 双态镜像 / SIP 抓包 / 截图坑）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 追加（CVE-2026-116779 FreeSWITCH 双版本靶场 · run ni0g）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 · FreeSWITCH Windows 靶机 MSI 部署（CVE-2026-116779）**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 · scan_env_probe.py 的 product 匹配盲区**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 · sdpy.tar.gz 部署：符号链接 + LD_LIBRARY_PATH 双坑**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **2026-11-30 · Windows 靶机下 MSI：慢下载 / 1618 / 后台任务**｜E:\AI\merge-preview\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
-- **复现技巧与坑（持续积累，最新在上）**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **2026-11-30（CVE-2026-133303 二轮复测：工具链两个新坑）**｜E:\AI\merge-preview\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
-- **一、检测逻辑：探测确认，不要按名字猜**｜E:\AI\merge-preview\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
+- **cloudeyes-detection · 实测坑与口径（KNOWLEDGE）**｜E:\AI-应急响应\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **一、状态机骨架（照抄，别自己发明）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **二、字面量陷阱（每条都真实踩过）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **8.2 字面量陷阱（新增行）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **9.2 工具坑（新踩，重要）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **10.1 工具坑：真实包带 chunked → 离线复核一律 EXIT 3**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **10.3 素材步（复用真实流量）踩坑：上游多份 pcap 怎么选 + pcapng 容器**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **10.4 素材步踩坑：hasPcap=true 但真实复现包不含规则判据字节（CVE-2026-126714 / 2026-11-25）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **12.2 字面量陷阱（新增）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **12.4 规则生成步（dpi_create）踩到的三个坑（CVE-2026-133323）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 · SIP 协议（FreeSWITCH CVE-2026-116779）判据与陷阱**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **四、常见失败模式（工作台实际跑出来的）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-27 · dpi_publish（覆盖登记）只读查重踩坑**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30 · 并发同 CVE worker 的失败模式（CVE-2026-116779 实测）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **环境部署手册（实战沉淀）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **零、铁律：先探测，再决定部署方式**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **一、Linux 靶机（10.22.16.81）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **一键复核（脚本已在标准路径时）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **二、Windows 靶机（10.22.16.83）——WinRM 通道**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **一键复核（Windows，管理员 PowerShell）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **三、抓包：复现阶段就要拿到 pcap**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **四、截图三条纪律（用户定）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **五、Python 内联命令的坑**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **六、pcap 解析：先看 linktype，别默认以太网（2026-11-25 实证）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **七、DS 漏洞扫描发版环境（2026-11-26 实证）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 · 版本锚点取证的三个通道坑（CVE-2026-133303 步）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 追加（CVE-2026-133323 · scan_deploy 双平台环境）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 扫描脚本实跑通道坑（CVE-2026-133303）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 追加（CVE-2026-133323 · scan_envverify 双侧实测通道坑）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 追加（CVE-2026-133469 路 Xen Orchestra 双态实验）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 追加（CVE-2026-116779 · FreeSWITCH 双态镜像 / SIP 抓包 / 截图坑）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 追加（CVE-2026-116779 FreeSWITCH 双版本靶场 · run ni0g）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 · FreeSWITCH Windows 靶机 MSI 部署（CVE-2026-116779）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 · scan_env_probe.py 的 product 匹配盲区**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 · sdpy.tar.gz 部署：符号链接 + LD_LIBRARY_PATH 双坑**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-11-30 · Windows 靶机下 MSI：慢下载 / 1618 / 后台任务**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **复现技巧与坑（持续积累，最新在上）**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-11-30（CVE-2026-133303 二轮复测：工具链两个新坑）**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **一、检测逻辑：探测确认，不要按名字猜**｜E:\AI-应急响应\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
 
 ## case（54）
 
@@ -400,50 +400,50 @@
 - **CVE-2026-75650 Adobe Commerce / Magento Open Source 模板注入 RCE —— 应急文章事实结构**｜inbox/2026-12.md#CVE-2026-75650 Adobe Commerce / Magento Open Source 模板注入 RCE —— 应急文章事实结构｜命中 42｜2026-12-07
 - **CVE-2026-145672 litellm 代理回调参数未授权文件读取｜事实结构（版本表 / PoC 触发 / 修复 / 扫描口径）**｜inbox/2026-12.md#CVE-2026-145672 litellm 代理回调参数未授权文件读取｜事实结构（版本表 / PoC 触发 / 修复 / 扫描口径）｜命中 63｜2026-12-07
 - **NemesIIS 三 gadget：校验视图不可比 + 源码生成零转义**｜inbox/2026-12.md#NemesIIS 三 gadget：校验视图不可比 + 源码生成零转义｜命中 1｜2026-12-09
-- **AVD 阿里云漏洞库：WAF 机制变更导致采集全断（2026-12-07）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\AVD-WAF机制变更-20261207.md｜命中 0｜2026-12-15
-- **案例：AVE-2026-110091（DataEase 社区版插件加载未授权 RCE）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\AVE-2026-110091-DataEase.md｜命中 0｜2026-12-15
-- **AVE-2026-120741 · RabbitMQ 管理插件 OAuth2 令牌代理未认证（零凭据换取管理员令牌）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\AVE-2026-120741.md｜命中 0｜2026-12-15
-- **CVE-2026-104935（Ivanti Connect Secure 认证绕过 → 未认证 root）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-104935.md｜命中 0｜2026-12-15
-- **案例：CVE-2026-111057（Mercury 未认证终端 API RCE）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-111057-Mercury.md｜命中 0｜2026-12-15
-- **案例：CVE-2026-114713（UnrealIRCd labeled-response CRLF 注入）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-114713-UnrealIRCd.md｜命中 0｜2026-12-15
-- **案例：CVE-2026-116366（ClickHouse brotli 解码器 OOB 写 / 永久空转）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-116366-ClickHouse.md｜命中 0｜2026-12-15
-- **CVE-2026-116779 · FreeSWITCH sofia_presence SIP MESSAGE 命令注入（chat proto 选择器未受限）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-116779.md｜命中 0｜2026-12-15
-- **CVE-2026-118158 — Microsoft Exchange Server SE 附件索引 UAF RCE**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-118158.md｜命中 0｜2026-12-15
-- **CVE-2026-118892 ScriptKittyOS beam_mcp HTTP/2 逐帧累积内存耗尽（研判案例）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-118892.md｜命中 0｜2026-12-15
-- **CVE-2026-122599 Microsoft Office Excel UAF RCE（P3 / 范围闸门：Office=纯客户端）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-122599.md｜命中 0｜2026-12-15
-- **案例：CVE-2026-123007（NGINX HTTP/2 send_window 整数下溢）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-123007-NGINX.md｜命中 0｜2026-12-15
-- **案例：CVE-2026-123633（NGINX HTTP/2 反代连接耗尽 UAF）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-123633-NGINX-H2-UAF.md｜命中 0｜2026-12-15
-- **CVE-2026-124827（Django4Shell）复现案例**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-124827.md｜命中 0｜2026-12-15
-- **CVE-2026-125615 · Movable Type `mt-wizard.cgi` 未认证 OS 命令注入**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-125615.md｜命中 0｜2026-12-15
-- **CVE-2026-126714 · PHP 文件会话处理器更新未清空 → 会话反序列化 RCE（DPI 视角）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-126714.md｜命中 0｜2026-12-15
-- **案例 · CVE-2026-129242 GeoServer JDBC user-service 反序列化 RCE（预认证 5-CVE 链）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-129242.md｜命中 0｜2026-12-15
-- **CASE · CVE-2026-129448（Apache Roller XML-RPC 未认证反序列化 RCE）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-129448.md｜命中 0｜2026-12-15
-- **CASE · CVE-2026-129514 · hexpm `application/vnd.hex+erlang` ETF 反序列化 RCE**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-129514.md｜命中 0｜2026-12-15
-- **CASE · CVE-2026-131914 · Idunno.AntiCsrf 反序列化 RCE**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-131914-Idunno-AntiCsrf.md｜命中 0｜2026-12-15
-- **CVE-2026-132165 · Drupal Core 安装器重装（SA-CORE-2026-017）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-132165-Drupal.md｜命中 0｜2026-12-15
-- **CVE-2026-133303 — Mitel MiCollab AWV 组件 XML 注入命令执行**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-133303.md｜命中 0｜2026-12-15
-- **CVE-2026-133323 — Mitel MiCollab AWV 组件未认证盲命令注入**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-133323.md｜命中 0｜2026-12-15
-- **CVE-2026-133469 · Xen Orchestra REST 认证绕过（Empty-object login token）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-133469.md｜命中 0｜2026-12-15
-- **CVE-2026-133968 — MONAI Label 路径穿越未授权 RCE**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-133968-MONAILabel.md｜命中 0｜2026-12-15
-- **CVE-2026-134869 Crypt::OpenPGP pgplet 验签失败不报错（单编号自动研判）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-134869.md｜命中 0｜2026-12-15
-- **CVE-2026-138130 · WordPress UPI QR Code Payment Gateway for WooCommerce 存储型 XSS**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-138130.md｜命中 0｜2026-12-15
-- **CVE-2026-138540 · Gravity Wiz GP Populate Anything（WordPress 插件）PHP 对象注入**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-138540.md｜命中 0｜2026-12-15
-- **CVE-2026-138544 · WP Travel Engine WordPress 插件 Stored XSS（单编号自动研判）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-138544.md｜命中 0｜2026-12-15
-- **CVE-2026-140999 · Contest Gallery WordPress 插件存储型 XSS（单编号自动研判）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-140999.md｜命中 0｜2026-12-15
-- **CVE-2026-141500 · Adobe Experience Manager Granite XML 外部实体（XXE）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-141500.md｜命中 0｜2026-12-15
-- **CVE-2026-143643 Linux kernel drm/vc4 BO usecnt 顺序错误 UAF 研判（P3 / 双维否）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-143643.md｜命中 0｜2026-12-15
-- **CVE-2026-143655 · Linux 内核 amdgpu TLB invalidation fence 处理不当（研判 P3/双维否）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-143655.md｜命中 0｜2026-12-15
-- **CVE-2026-145666 pyLoad SafeAiaChaser AIA SSRF 绕过（研判 · P3）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-145666.md｜命中 0｜2026-12-15
-- **CVE-2026-145672 litellm GCS 未授权文件读取 — 根因与复现进度（2026-12-07）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-145672-litellm-GCS-根因与复现进度-20261207.md｜命中 0｜2026-12-15
-- **CVE-2026-145672 — litellm proxy GCS 动态凭据注入（信任边界缺失）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-145672.md｜命中 0｜2026-12-15
-- **CVE-2026-145693 · Microsoft Exchange Server OWA 存储型 XSS（复现受阻案例）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-145693-Exchange-OWA-XSS.md｜命中 0｜2026-12-15
-- **CVE-2026-145771 族 · Edimax BR-6288ACL `/goform/*` 命令注入（同源缺陷族，5 条）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-145771-Edimax-BR6288ACL.md｜命中 0｜2026-12-15
-- **CVE-2026-145821 · Sim Studio 路径遍历（研判案例，未复现）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-145821.md｜命中 0｜2026-12-15
-- **CVE-2026-145822 Red Star OS 3.0 imagemount 本地命令注入提权**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-145822.md｜命中 0｜2026-12-15
-- **CVE-2026-147397 · Psono Image Updater DEBUG 解析错误致 Werkzeug 调试器启用**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-147397.md｜命中 0｜2026-12-15
-- **CVE-2026-44182 · Jupyter Enterprise Gateway `KERNEL_*` 模板/清单注入**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-44182.md｜命中 0｜2026-12-15
-- **案例：CVE-2026-46442（Flowise 自定义函数节点未授权 RCE）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-46442-Flowise.md｜命中 0｜2026-12-15
-- **CVE-2026-47627 · NVIDIA Triton Inference Server 路径穿越（Zip-Slip → DoS）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-47627-Triton.md｜命中 0｜2026-12-15
-- **CVE-2026-59310 — VMware vCenter / VCF Syslog 服务器路径遍历 → root RCE**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-59310.md｜命中 0｜2026-12-15
-- **案例：CVE-2026-76099（docker/mcp-gateway 动态管理工具未校验取值 → 宿主 docker.sock 挂载 → 宿主 root R**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-76099.md｜命中 0｜2026-12-15
-- **案例：CVE-2026-83542（Apache OFBiz 未认证 RCE）**｜E:\AI\merge-preview\漏洞复现知识库\CASES\CVE-2026-83542-ApacheOFBiz.md｜命中 0｜2026-12-15
+- **AVD 阿里云漏洞库：WAF 机制变更导致采集全断（2026-12-07）**｜E:\AI-应急响应\漏洞复现知识库\CASES\AVD-WAF机制变更-20261207.md｜命中 0｜2026-12-15
+- **案例：AVE-2026-110091（DataEase 社区版插件加载未授权 RCE）**｜E:\AI-应急响应\漏洞复现知识库\CASES\AVE-2026-110091-DataEase.md｜命中 0｜2026-12-15
+- **AVE-2026-120741 · RabbitMQ 管理插件 OAuth2 令牌代理未认证（零凭据换取管理员令牌）**｜E:\AI-应急响应\漏洞复现知识库\CASES\AVE-2026-120741.md｜命中 0｜2026-12-15
+- **CVE-2026-104935（Ivanti Connect Secure 认证绕过 → 未认证 root）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-104935.md｜命中 0｜2026-12-15
+- **案例：CVE-2026-111057（Mercury 未认证终端 API RCE）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-111057-Mercury.md｜命中 0｜2026-12-15
+- **案例：CVE-2026-114713（UnrealIRCd labeled-response CRLF 注入）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-114713-UnrealIRCd.md｜命中 0｜2026-12-15
+- **案例：CVE-2026-116366（ClickHouse brotli 解码器 OOB 写 / 永久空转）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-116366-ClickHouse.md｜命中 0｜2026-12-15
+- **CVE-2026-116779 · FreeSWITCH sofia_presence SIP MESSAGE 命令注入（chat proto 选择器未受限）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-116779.md｜命中 0｜2026-12-15
+- **CVE-2026-118158 — Microsoft Exchange Server SE 附件索引 UAF RCE**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-118158.md｜命中 0｜2026-12-15
+- **CVE-2026-118892 ScriptKittyOS beam_mcp HTTP/2 逐帧累积内存耗尽（研判案例）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-118892.md｜命中 0｜2026-12-15
+- **CVE-2026-122599 Microsoft Office Excel UAF RCE（P3 / 范围闸门：Office=纯客户端）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-122599.md｜命中 0｜2026-12-15
+- **案例：CVE-2026-123007（NGINX HTTP/2 send_window 整数下溢）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-123007-NGINX.md｜命中 0｜2026-12-15
+- **案例：CVE-2026-123633（NGINX HTTP/2 反代连接耗尽 UAF）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-123633-NGINX-H2-UAF.md｜命中 0｜2026-12-15
+- **CVE-2026-124827（Django4Shell）复现案例**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-124827.md｜命中 0｜2026-12-15
+- **CVE-2026-125615 · Movable Type `mt-wizard.cgi` 未认证 OS 命令注入**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-125615.md｜命中 0｜2026-12-15
+- **CVE-2026-126714 · PHP 文件会话处理器更新未清空 → 会话反序列化 RCE（DPI 视角）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-126714.md｜命中 0｜2026-12-15
+- **案例 · CVE-2026-129242 GeoServer JDBC user-service 反序列化 RCE（预认证 5-CVE 链）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-129242.md｜命中 0｜2026-12-15
+- **CASE · CVE-2026-129448（Apache Roller XML-RPC 未认证反序列化 RCE）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-129448.md｜命中 0｜2026-12-15
+- **CASE · CVE-2026-129514 · hexpm `application/vnd.hex+erlang` ETF 反序列化 RCE**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-129514.md｜命中 0｜2026-12-15
+- **CASE · CVE-2026-131914 · Idunno.AntiCsrf 反序列化 RCE**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-131914-Idunno-AntiCsrf.md｜命中 0｜2026-12-15
+- **CVE-2026-132165 · Drupal Core 安装器重装（SA-CORE-2026-017）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-132165-Drupal.md｜命中 0｜2026-12-15
+- **CVE-2026-133303 — Mitel MiCollab AWV 组件 XML 注入命令执行**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-133303.md｜命中 0｜2026-12-15
+- **CVE-2026-133323 — Mitel MiCollab AWV 组件未认证盲命令注入**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-133323.md｜命中 0｜2026-12-15
+- **CVE-2026-133469 · Xen Orchestra REST 认证绕过（Empty-object login token）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-133469.md｜命中 0｜2026-12-15
+- **CVE-2026-133968 — MONAI Label 路径穿越未授权 RCE**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-133968-MONAILabel.md｜命中 0｜2026-12-15
+- **CVE-2026-134869 Crypt::OpenPGP pgplet 验签失败不报错（单编号自动研判）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-134869.md｜命中 0｜2026-12-15
+- **CVE-2026-138130 · WordPress UPI QR Code Payment Gateway for WooCommerce 存储型 XSS**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-138130.md｜命中 0｜2026-12-15
+- **CVE-2026-138540 · Gravity Wiz GP Populate Anything（WordPress 插件）PHP 对象注入**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-138540.md｜命中 0｜2026-12-15
+- **CVE-2026-138544 · WP Travel Engine WordPress 插件 Stored XSS（单编号自动研判）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-138544.md｜命中 0｜2026-12-15
+- **CVE-2026-140999 · Contest Gallery WordPress 插件存储型 XSS（单编号自动研判）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-140999.md｜命中 0｜2026-12-15
+- **CVE-2026-141500 · Adobe Experience Manager Granite XML 外部实体（XXE）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-141500.md｜命中 0｜2026-12-15
+- **CVE-2026-143643 Linux kernel drm/vc4 BO usecnt 顺序错误 UAF 研判（P3 / 双维否）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-143643.md｜命中 0｜2026-12-15
+- **CVE-2026-143655 · Linux 内核 amdgpu TLB invalidation fence 处理不当（研判 P3/双维否）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-143655.md｜命中 0｜2026-12-15
+- **CVE-2026-145666 pyLoad SafeAiaChaser AIA SSRF 绕过（研判 · P3）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-145666.md｜命中 0｜2026-12-15
+- **CVE-2026-145672 litellm GCS 未授权文件读取 — 根因与复现进度（2026-12-07）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-145672-litellm-GCS-根因与复现进度-20261207.md｜命中 0｜2026-12-15
+- **CVE-2026-145672 — litellm proxy GCS 动态凭据注入（信任边界缺失）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-145672.md｜命中 0｜2026-12-15
+- **CVE-2026-145693 · Microsoft Exchange Server OWA 存储型 XSS（复现受阻案例）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-145693-Exchange-OWA-XSS.md｜命中 0｜2026-12-15
+- **CVE-2026-145771 族 · Edimax BR-6288ACL `/goform/*` 命令注入（同源缺陷族，5 条）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-145771-Edimax-BR6288ACL.md｜命中 0｜2026-12-15
+- **CVE-2026-145821 · Sim Studio 路径遍历（研判案例，未复现）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-145821.md｜命中 0｜2026-12-15
+- **CVE-2026-145822 Red Star OS 3.0 imagemount 本地命令注入提权**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-145822.md｜命中 0｜2026-12-15
+- **CVE-2026-147397 · Psono Image Updater DEBUG 解析错误致 Werkzeug 调试器启用**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-147397.md｜命中 0｜2026-12-15
+- **CVE-2026-44182 · Jupyter Enterprise Gateway `KERNEL_*` 模板/清单注入**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-44182.md｜命中 0｜2026-12-15
+- **案例：CVE-2026-46442（Flowise 自定义函数节点未授权 RCE）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-46442-Flowise.md｜命中 0｜2026-12-15
+- **CVE-2026-47627 · NVIDIA Triton Inference Server 路径穿越（Zip-Slip → DoS）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-47627-Triton.md｜命中 0｜2026-12-15
+- **CVE-2026-59310 — VMware vCenter / VCF Syslog 服务器路径遍历 → root RCE**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-59310.md｜命中 0｜2026-12-15
+- **案例：CVE-2026-76099（docker/mcp-gateway 动态管理工具未校验取值 → 宿主 docker.sock 挂载 → 宿主 root R**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-76099.md｜命中 0｜2026-12-15
+- **案例：CVE-2026-83542（Apache OFBiz 未认证 RCE）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-83542-ApacheOFBiz.md｜命中 0｜2026-12-15
