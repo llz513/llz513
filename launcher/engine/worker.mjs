@@ -347,7 +347,17 @@ const STEP_GUIDES = {
    - **命名与登记**：shots/term-poc-<版本>.png、shots/term-<组件>-log.png；展示名固定「终端PoC取证」「服务端日志取证」，都登记进 result.json（type=png）。
    - **复现文档证据表**：写成「终端实机抓屏 | term-poc-xxx.png（在靶机 xterm 真跑脚本，含 root@ 提示符 + 命令行 + uid=0 回显，OCR 通过）、term-xxx-log.png（服务端日志原文）」，逐图说明证明了哪一行输出。
 6. 完成前跑一次 traffic_pack.py（--src 本步目录 --out 本步目录）补 pcap 摘要/DPI 特征/SHA256，供规则编写直接引用（摘要归「过程」）。
-6. 远端脚本交付：禁止用 PowerShell Get-Content 管道直接 ssh（易截断/编码错/无输出）；统一先 scp 脚本到靶机 /root/<name>.sh，再 ssh 执行 bash /root/<name>.sh。起容器前先 docker images 查本地镜像，优先复用 node:20-slim/daocloud 镜像；禁止无超时 docker pull，先 timeout 60 docker pull 或直接用本地镜像；发现残留 docker pull/旧 p14 进程先 pkill。`,
+6. 远端脚本交付：禁止用 PowerShell Get-Content 管道直接 ssh（易截断/编码错/无输出）；统一先 scp 脚本到靶机 /root/<name>.sh，再 ssh 执行 bash /root/<name>.sh。起容器前先 docker images 查本地镜像，优先复用 node:20-slim/daocloud 镜像；禁止无超时 docker pull，先 timeout 60 docker pull 或直接用本地镜像；发现残留 docker pull/旧 p14 进程先 pkill。
+7. **断点续跑（2026-12-15 借鉴 DeltaGuard checkpoint 机制，42138 复盘：失败后重试=重做调研，烧 token）**：
+   - 开工第一件事：读 artifacts/03-dpi_deploy/checkpoint.json，存在就按里面 completed 数组**跳过已完成子阶段**（镜像已拉就别再拉、环境已起就直接验证）；
+   - 每完成一个子阶段就更新该文件：{"completed":["research","images","env_up","poc","pcap","diff"],"facts":{"images":["..."],"urls":["..."],"ports":{...}},"updated_at":"..."}；
+   - facts 里记可复用事实（已落地的镜像名、起好的容器名、端口、入口 URL），重试时直接用，不重新调研；
+   - 重试只清 steps/ 下的执行记录，**artifacts/ 目录保留**——checkpoint 放这里就是为了跨重试存活。
+8. **license 绕过例外（2026-12-15 借鉴 DeltaGuard §9.2）**：漏洞若只存在于 Enterprise/premium license 代码路径，
+   允许**只针对 license/entitlement** 的绕过（伪造 license key、patch premium 开关、本地 license 替身服务），
+   但：①被测组件本身必须是官方制品、漏洞代码/路由/认证逻辑一行不改；②复现文档「环境真伪」一节必须写明
+   「企业授权态模拟」+ 具体绕过操作 + 无许可的默认 OSS 部署不受影响；③这不是「自建仿真」——环境仍是真产品。
+   需要 admin/role/tenant 等非 license 前置时，只能走官方正常配置流程，不许改权限标志。`,
   // ===== DPI 发版文件生成（2026-11-25）=====
   rel_precheck: "## 本步专属规范（生成前预检 · 编号/名称/作者 + 9 字段，人工确认闸门）\n**说明（用户 2026-11-25）：每条漏洞的泳道只产出「规则内容」（RuleXML 正文），不产出标准格式条目；\n标准条目（Identifier/Name/Description/Priority/CVECacheClob/ZhName/ZhDescription/RuleRequirements/Author）\n统一在本步生成并一次确认，不再单设「确认编号/名称/作者」步。**\n\n### 字段来源优先级（用户定 2026-11-25）\n**表格有数据 → 用表格；表格没有 → NVD；NVD 没有 → TIP**\n- Description = 英文漏洞描述；Name = 英文漏洞名；Priority = 1-4（**4=严重/极危**，由 CVSS 映射：≥9→4，7-8.9→3，4-6.9→2，<4→1）\n- MSCache = **POC 链接**（表格 POC 链接 → 本地已复现线索 → NVD/TIP 参考）\n- ZhName = 中文漏洞名；ZhDescription = 中文描述\n- Author = 表格「AI」列=是 → `ai开发，wr评审`；否 → `wr开发，wr评审`\n\n### 两条命令\n```\npython <ROOT>/launcher/scripts/dpi_nvd_meta.py --manifest <manifest> --out <步骤目录>/02-nvd\npython <ROOT>/launcher/scripts/dpi_precheck_fields.py --manifest <manifest> --selection <selection.json> ^\n    --rules <规则目录> --out <步骤目录> --nvd <02-nvd>/nvd-meta.json [--zh zh-fields.json] --static\n```\n`dpi_nvd_meta.py` 内部已含 TIP 回退；无法自动取得的字段（如 NVD/TIP 都无记录）写入 zh-fields.json 补齐后再跑。\n\n### 校验项\n- Identifier：6-9 位数字、台账无冲突、**批内唯一**（输出 identifier-map.json，rel_build 必须复用）\n- Name 非空/无中文/≤200；Description 非空；Priority ∈ {1,2,3,4}\n- RuleXMLCLOB：base64 可解码、含 rule 行、静态校验通过\n- MSCache：POC 链接（http/https）；空则提示人工补\n- CVECacheClob 含本 CVE；ZhName 含 CVE 编号；ZhDescription 非空；RuleRequirements 非空\n\n产出 字段预检.md + 字段预检.json + identifier-map.json；note 写「N 条通过 / M 条有问题」；\ngate=true 等人工确认。**禁止**在本步生成任何 XML/pcap 文件。\n\n### 本批注意点（2026-11-26 定稿，预检必须逐项核对）\n1. dpi_vul 批号必须台账递增（rule_create/state/dpi_vul_batch.json，下期 ≥202600251），禁止硬编码\n2. Name=英文名且无 wr_；仅 ZhName 带 wr_ 前缀（平台列表/事件展示用 ZhName）\n3. RuleRequirements：仅 CVE-2026-76850 = 2026-AI漏洞专项常规增补，其余 = 2026-应急漏洞增补\n4. Remark 固定为空字符串 \"\"，不拼内容\n5. dpi_vul 注释头 rule_name = 中文名、不带 wr_\n6. 两段文字（每期 build 必产出，格式固定）：\n   提交说明：add N rules by wr: <CVE>、<CVE>、…（纯编号，无标签无名称；by wr 必须带）\n   规则说明：<KEV|AI组件|满分>-<CVE>、…（标签+编号，无名称、无 add 前缀）\n   标签判定：KEV 收录→KEV；AI/ML 组件→AI组件；其余 CVSS≥9.0→满分\n\n### 上期沿用（2026-11-25 复盘铁律摘要）\n7. Priority 固定 2；Severity 按 CVSS（≥9→4 / 7-8.9→3 / 4-6.9→2 / <4→1）\n8. 描述/名称/POC 链接来源 表格→NVD→TIP；禁兜底文案\n9. 导入 XML 必带引用块 + ConnectionTypeID=533 + PayloadFilter2 id 唯一；文本必 XML 转义\n10. 平台操作：先读当页→按内容定位→写→回读验证；删除前取消主机分配；测试只回放不改名\n11. 回放必须显式 --pcap；离线判定双口径（模型命中 ∨ 节点到达 drop/log）\n12. 素材三级真实度；有真实复现包不造包；造包必过 pcap_selfcheck（≥1 条判据）\n13. LLM 只编排不落码：生成/校验/打包/导入/写回全部脚本化",
   rel_fetch: "## 本步专属规范（读增补表 + 素材探测，只读不改表）\n1. 唯一动作：跑脚本\n  python <ROOT>/launcher/scripts/dpi_fetch_batch.py --url \"<飞书表格链接>\" --out <本步产物目录>\n2. 产出 batch-manifest.json：每行 cve / rule_text（规则内容）/ ai_col（AI 列，只读）/ poc / hasPcap / pcapPath / note\n3. 素材判定以实测为准：pcap 必须能解析且含 HTTP 明文请求行；只有文件名像不算\n4. 禁止：改表、写任何单元格、按文件名猜是否复现过\n5. 写完 result.json（artifacts 指向 batch-manifest.json）；note 写清「N 个漏洞，其中 M 个已有真实流量」。",
@@ -898,10 +908,17 @@ ${skillCatalog()}`}
 内容是一个 JSON：
 {
   "status": "done" | "failed",
+  "error_kind": "env" | "product" | "contract" | "unknown",
   "artifacts": [{"name":"产物名","path":"绝对路径","type":"md|png|xml|docx|pcap|json|link"}],
   "note": "≤80字结果说明（失败时写清卡在哪、报错、建议排查方向）",
   "summary": "给下一步的输入说明，1-3 句"
 }
+error_kind 只在 status=failed 时写（2026-12-15 借鉴 DeltaGuard 的退出码语义：环境错误与业务失败分流）：
+- env：环境/基础设施故障（靶机不可达、镜像拉取超时、带宽被占、依赖服务挂了）——引擎会判「暂停等人工」，环境恢复后重跑，**不算产物质量问题**
+- product：复现/研判本身的结论性失败（漏洞打不通、版本无差性）
+- contract：产物整理失败（文件缺、格式错）
+- unknown：分不清
+写准它直接影响任务是被打死还是等环境恢复重跑，别偷懒全写 unknown。
 ${noArtifact
       ? '本步是决策/复核类步骤，**不要求文件产物**，artifacts 可为空数组，但 note 必须写清结论。'
       : '**只有真实产出了文件**（文件确实存在）才允许 status=done 并登记 artifacts；没产出就写 failed，禁止标 done。'}
