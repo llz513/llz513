@@ -205,3 +205,16 @@ etwork 字段（偏移 20:24）按 linktype 分派：1 以太网 / 113 SLL(16B, 
 **根因**：IWR 内存缓冲 + 上一次安装返回 **3010** 后残留 msiexec 进程 + WinRM 关闭 job object。
 **对策**：① 开发机把 MSI scp 到同网段 Linux（10.22.16.81，33 秒/300MB），`python3 -m http.server 8000` 反代，靶机 `curl.exe` 拉取（131MB/4s、168MB/2s），MD5 双向核对；② 长任务一律 `schtasks /create … /run` 后台跑 + 轮询日志；③ 遇 1618 先 `Get-Process msiexec | Stop-Process -Force` 再重试；④ `msiexec /i … /qn /norestart` 返回 3010 视为安装成功（文件/注册表已落地），别当失败重装。
 **首次出现**：2026-11-30（10.22.16.83 → 10.22.16.81:8000 反向可达，与 10.28.194.124:8899 相反，先 `Test-NetConnection -Port` 探通）
+
+
+## 2026-12-15 · 共享靶机并发 docker pull 占满带宽（CVE-2026-42138 Dify 复现失败复盘）
+
+**现象**：靶机 10.22.16.81 上 \postgres:15-alpine\ / edis:6-alpine\（合计 <500MB）拉取卡在 \Pulling fs layer\，4 次重试（11:38/11:47/11:54/12:03）全部超时，\docker compose up\ 起不来，dpi_deploy 整步判 failed。
+**根因**：同机另一任务（cve41948）并发拉 dify-api:1.14.1 / ollama:0.20.2 / sglang v0.5.19 / v0.5.21 共 4 个大镜像，registry 带宽被打满；小镜像排队拿不到流。大镜像本身反而先拉完（dify-api 1.13.0 用 106 秒拉完 3.7GB 说明带宽并非一直满），**时序运气问题**。
+**对策**：
+1. 拉镜像前 \pgrep -af 'docker pull'\ 看靶机有没有别人在拉；≥2 个在跑就先备 compose/脚本，轮询等空档再拉；
+2. 基础小镜像单独先拉完再 \compose up\（compose 并发拉会互相排队）；
+3. \docker pull\ 一律包 \	imeout\（小 600s / 大 1800s），超时先查并发实况再下结论；
+4. 环境记录里写明拉取时同机并发镜像清单——失败复盘时这就是根因证据；
+5. 同机还有 \cve*\ 残留容器/镜像时别动（见 2026-11-30 条目），命名/端口继续用任务后缀隔离。
+**首次出现**：2026-12-15（应急漏洞响应开发/CVE-2026-42138_20261215-110306-7149）
