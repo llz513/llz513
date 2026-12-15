@@ -3,6 +3,7 @@
 import { createServer } from 'node:http'
 import { readFileSync, existsSync, readdirSync, writeFileSync, mkdirSync, unlinkSync, statSync , renameSync, rmdirSync, appendFileSync, copyFileSync } from 'node:fs'
 import { execFile, spawn, spawnSync } from 'node:child_process'
+import crypto from 'node:crypto'   // 2026-12-11：访问认证用（HMAC 签名）+ 密码 SHA256
 import { fileURLToPath } from 'node:url'
 import { dirname, join, extname, basename, resolve } from 'node:path'
 import path from 'node:path'   // 2026-12-08：多处 path.join(…) 一直在用但从未导入，确认路由（route 决策插入开发步）一触发就 ReferenceError 崩进程
@@ -761,6 +762,106 @@ const server = createServer(async (req, res) => {
     catch { return { enabled: true, timeoutMs: 20 * 60000 } }
   }
 
+  // ==================== 访问认证（2026-12-11）====================
+  // 配置：launcher/auth.json；登录页：launcher/login.html
+  // 会话：HttpOnly Cookie + HMAC 签名（无状态，重启不失效）
+  const AUTH = (() => {
+    try {
+      const p = join(__dir, 'auth.json')
+      if (!existsSync(p)) return { enabled: false }
+      const o = JSON.parse(readFileSync(p, 'utf8').replace(/^\uFEFF/, ''))
+      return {
+        enabled: o.enabled !== false,
+        user: String(o.user || ''),
+        salt: String(o.salt || ''),
+        passwordHash: String(o.passwordHash || ''),
+        secret: String(o.secret || ''),
+        days: Math.max(1, Number(o.sessionDays) || 7),
+      }
+    } catch { return { enabled: false } }
+  })()
+
+  if (AUTH.enabled && AUTH.secret && AUTH.passwordHash) {
+    const CK = 'dsh_auth'
+    const hashPass = (pw) => crypto.createHash('sha256').update(AUTH.salt + String(pw)).digest('hex')
+    const sign = (v) => crypto.createHmac('sha256', AUTH.secret).update(String(v)).digest('hex').slice(0, 32)
+    const mkToken = (days) => { const exp = Date.now() + days * 86400000; return exp + '.' + sign(exp) }
+    const okToken = (tk) => {
+      const parts = String(tk || '').split('.')
+      if (parts.length !== 2) return false
+      const [exp, sig] = parts
+      if (!/^\d{9,}$/.test(exp)) return false
+      if (Date.now() > Number(exp)) return false
+      return sign(exp) === sig
+    }
+    const cookieOf = (h) => {
+      const out = {}
+      String(h || '').split(';').forEach(s => {
+        const i = s.indexOf('=')
+        if (i > 0) out[s.slice(0, i).trim()] = decodeURIComponent(s.slice(i + 1).trim())
+      })
+      return out
+    }
+    const LOGIN_FILE = join(__dir, 'login.html')
+    const sendLogin = (code, extra) => {
+      try {
+        const html = readFileSync(LOGIN_FILE, 'utf8')
+        res.writeHead(code, Object.assign({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }, extra || {}))
+        return res.end(html)
+      } catch {
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' })
+        return res.end('login.html 读取失败')
+      }
+    }
+
+    // 登录 / 登出
+    if (u.pathname === '/login') {
+      if (req.method === 'POST') {
+        const body = await readBody(1 << 20)
+        const p = new URLSearchParams(body)
+        const uu = String(p.get('user') || '').trim()
+        const pp = String(p.get('password') || '')
+        const remember = p.get('remember') === '1'
+        if (uu === AUTH.user && hashPass(pp) === AUTH.passwordHash) {
+          const days = remember ? AUTH.days : 1
+          res.writeHead(302, {
+            'Set-Cookie': `${CK}=${encodeURIComponent(mkToken(days))}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${days * 86400}`,
+            'Location': '/',
+            'Cache-Control': 'no-store',
+          })
+          return res.end()
+        }
+        return sendLogin(302, { 'Location': '/login?e=1&m=' + encodeURIComponent('用户名或密码错误') })
+      }
+      return sendLogin(200)
+    }
+    if (u.pathname === '/logout') {
+      res.writeHead(302, {
+        'Set-Cookie': `${CK}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`,
+        'Location': '/login',
+      })
+      return res.end()
+    }
+
+    // 放行静态资源（登录页需要），其余全部校验
+    // 本机回环免认证：本地脚本（start_emergency / cover_register 等）调接口不带 Cookie。
+    // 本机进程本就能读 auth.json、执行命令，认证挡不住它，放行不降低安全边界。
+    // 严格按 socket 来源 IP 判断，局域网/外网访问仍需登录。
+    const isPublic = u.pathname.startsWith('/static/') || u.pathname === '/favicon.ico'
+    const ra = String((req.socket && req.socket.remoteAddress) || '')
+    const isLoopback = ra === '127.0.0.1' || ra === '::1' || ra === '::ffff:127.0.0.1'
+    if (!isPublic && !isLoopback) {
+      if (!okToken(cookieOf(req.headers.cookie)[CK])) {
+        if (u.pathname.startsWith('/api/')) {
+          return send(401, { ok: false, err: '未登录或会话已过期，请重新登录', needLogin: true })
+        }
+        res.writeHead(302, { 'Location': '/login' })
+        return res.end()
+      }
+    }
+  }
+  // ================== 认证结束 ==================
+
   // ---- 任务管理：暂停/继续/结束/重试/删除 ----
   // ---- 换道：把一个漏洞的泳道整体替换成另一个漏洞（2026-11-25 用户定）----
   if (u.pathname === '/api/task/swap-lane') {
@@ -1119,11 +1220,25 @@ ${useful || '（无显著可复用条目，见各步骤结论）'}
       task.steps[idx].skipReason = '人工跳过（可选步骤）';
       task.steps[idx].note = '已跳过（可选步骤）';
       task.steps[idx].skippedAt = new Date().toISOString();
-      if (idx + 1 < task.steps.length) task.steps[idx + 1].status = 'todo';
-      else { task.status = 'done'; task.finishedAt = new Date().toISOString(); }
-      if (task.status !== 'done') task.status = 'running';
+      // 2026-12-15 修：跳过最后一步时原来无条件 task.status='done'，
+      // 导致前置 todo 步骤被「完成」吞掉（实测 4 个任务：跳过 article+subscribe 后
+      // dpi_deploy..dpi_ruleverify 仍 todo，任务却已 done，调度器不再接管）。
+      // 改成：只有全部步骤都是终态才判 done；否则保持 running 让调度器继续推进剩余步骤。
+      const TERM = ['done', 'skipped', 'failed', 'disabled'];
+      if (idx + 1 < task.steps.length) {
+        // 只复位「非终态」的下一步，不能把已完成的步骤重新变 todo（会重跑）
+        if (!TERM.includes(task.steps[idx + 1].status)) task.steps[idx + 1].status = 'todo';
+      }
+      const _allTerm = (task.steps || []).every(x => TERM.includes(x.status));
+      if (_allTerm) {
+        task.status = 'done';
+        task.finishedAt = new Date().toISOString();
+      } else {
+        task.status = 'running';
+        delete task.finishedAt;
+      }
       writeJsonAtomic(sf, task);
-      return send(200, { ok: true, status: task.status, skippedStep: task.steps[idx].key });
+      return send(200, { ok: true, status: task.status, skippedStep: task.steps[idx].key, remaining: (task.steps || []).filter(x => !TERM.includes(x.status)).length });
     }
     return send(400, { ok: false, err: '未知操作：' + action });
     };

@@ -9,42 +9,60 @@ import os
 import sys
 import urllib.parse
 import urllib.request
-# 2026-12-11：项目根按本文件位置推导（不再写死盘符，整套目录可搬移）
-from pathlib import Path as _Path
-PROJECT_ROOT = _Path(__file__).resolve().parents[3]
-
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JUDGED = os.path.join(ROOT, "state", "judged.json")
 VERDICTS = os.path.join(ROOT, "state", "verdicts")
-EMERGENCY_ROOT = str(PROJECT_ROOT / '任务' / '应急漏洞响应开发')
+EMERGENCY_ROOT = r"E:\AI-应急响应\任务\应急漏洞响应开发"
+KB_ROOT = r"E:\AI-应急响应\知识留存"
 
 
 def _pick_port():
-    """server.mjs 默认 18081；旧部署可能是 18080。自动探测可用端口。"""
-    import socket
-    for p in (18081, 18080):
-        s = socket.socket()
-        s.settimeout(0.6)
-        try:
-            if s.connect_ex(("127.0.0.1", p)) == 0:
-                return p
-        finally:
-            s.close()
-    return 18081
+    """server.mjs 默认 18081。
 
+    2026-12-15 修：不再回退 18080。18080 曾被一个 cwd=E:\\AI 的旧实例占用，
+    那个实例的数据根是 E:\\AI\\任务，与主实例 E:\\AI-应急响应\\任务 不是同一个，
+    回退过去会把任务建到错误的地方（当天就误建了 136858 的 ffh9）。
+    18081 不通就让它失败，报错比建错地方好。
+    """
+    import socket
+    s = socket.socket()
+    s.settimeout(0.6)
+    try:
+        if s.connect_ex(("127.0.0.1", 18081)) == 0:
+            return 18081
+    finally:
+        s.close()
+    return 18081
 
 
 def existing(cve):
     # 只要该 CVE 已有应急任务（任何状态：done/running/failed/paused），就不再重复开发。
     # 用户 2026-11-30 定：已经做过应急的漏洞不重复开发。
-    for p in glob.glob(os.path.join(EMERGENCY_ROOT, cve + "*", "status.json")):
-        try:
-            j = json.load(open(p, encoding="utf-8-sig"))
-            return j.get("id") or os.path.dirname(p)
-        except Exception:
-            pass
+    #
+    # 2026-12-15 修：原来只 glob `任务/应急漏洞响应开发/<cve>*/status.json`，
+    # 两类真实存在的任务查不到 → 反复重复建单：
+    #   ① 卡在早期步骤、status.json 还没落盘的空壳目录（如 136858 的 9ezf）
+    #   ② 已归档进 知识留存\ 的任务（如 136858 的 g0n9，目录名带前缀）
+    # 改成：目录存在即算「做过」，并且两个位置都查。
+    pats = [
+        os.path.join(EMERGENCY_ROOT, cve + "*"),
+        os.path.join(KB_ROOT, "*" + cve + "*"),
+    ]
+    for pat in pats:
+        for d in glob.glob(pat):
+            if not os.path.isdir(d):
+                continue
+            st = os.path.join(d, "status.json")
+            if os.path.exists(st):
+                try:
+                    j = json.load(open(st, encoding="utf-8-sig"))
+                    return j.get("id") or os.path.basename(d)
+                except Exception:
+                    pass
+            # 没有 status.json 的空壳也算（卡住的也算做过，不能重跑）
+            return os.path.basename(d)
     return None
 
 

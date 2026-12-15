@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 · AI 驱动漏洞应急响应系统</title>
+<style>
+  :root{
+    --navy:#142b4f; --bg:#0d1726; --card:#16233a; --line:rgba(255,255,255,.09);
+    --txt:#e8eef7; --dim:#8b9cb5; --faint:#5d6f88; --blue:#3d7eff; --red:#e5494d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--txt);
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; padding:20px; position:relative; overflow:hidden;
+  }
+  /* 背景光晕 */
+  body::before{
+    content:""; position:absolute; width:640px; height:640px; border-radius:50%;
+    background:radial-gradient(circle, rgba(61,126,255,.16), transparent 65%);
+    top:-220px; right:-180px; pointer-events:none;
+  }
+  body::after{
+    content:""; position:absolute; width:520px; height:520px; border-radius:50%;
+    background:radial-gradient(circle, rgba(229,73,77,.10), transparent 65%);
+    bottom:-200px; left:-160px; pointer-events:none;
+  }
+  .wrap{width:100%; max-width:400px; position:relative; z-index:1}
+  .brand{text-align:center; margin-bottom:34px}
+  .logo{
+    width:54px; height:54px; margin:0 auto 16px; border-radius:14px;
+    background:linear-gradient(135deg,#1e3a5f,#142b4f);
+    border:1px solid rgba(61,126,255,.35);
+    display:flex; align-items:center; justify-content:center;
+    font-size:26px; box-shadow:0 8px 28px rgba(61,126,255,.18);
+  }
+  .brand h1{font-size:19px; font-weight:600; letter-spacing:.3px; margin-bottom:7px}
+  .brand p{font-size:12.5px; color:var(--faint); letter-spacing:.2px}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:30px 28px; box-shadow:0 18px 50px rgba(0,0,0,.42);
+  }
+  .field{margin-bottom:17px}
+  .field label{display:block; font-size:12.5px; color:var(--dim); margin-bottom:7px; letter-spacing:.2px}
+  .field input{
+    width:100%; padding:11px 13px; font-size:14px; color:var(--txt);
+    background:rgba(255,255,255,.045); border:1px solid var(--line);
+    border-radius:9px; outline:none; transition:border-color .15s, background .15s;
+    font-family:inherit;
+  }
+  .field input:focus{border-color:rgba(61,126,255,.6); background:rgba(255,255,255,.07)}
+  .field input::placeholder{color:var(--faint)}
+
+  .row{display:flex; align-items:center; justify-content:space-between; margin-bottom:22px}
+  .remember{display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--dim); cursor:pointer; user-select:none}
+  .remember input{width:14px; height:14px; accent-color:var(--blue); cursor:pointer}
+
+  .btn{
+    width:100%; padding:12px; font-size:14.5px; font-weight:600; color:#fff;
+    background:linear-gradient(135deg,#3d7eff,#2f66dd); border:none; border-radius:9px;
+    cursor:pointer; transition:transform .12s, box-shadow .15s, opacity .15s;
+    font-family:inherit; letter-spacing:.4px;
+  }
+  .btn:hover{box-shadow:0 8px 24px rgba(61,126,255,.32); transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn:disabled{opacity:.55; cursor:not-allowed; transform:none; box-shadow:none}
+
+  .err{
+    display:none; margin-bottom:16px; padding:10px 13px; font-size:12.5px;
+    color:#ffb3b5; background:rgba(229,73,77,.12);
+    border:1px solid rgba(229,73,77,.3); border-radius:8px; line-height:1.5;
+  }
+  .err.show{display:block}
+
+  .foot{text-align:center; margin-top:22px; font-size:11.5px; color:var(--faint); line-height:1.7}
+  .foot code{
+    background:rgba(255,255,255,.06); padding:1.5px 5px; border-radius:4px;
+    font-size:11px; color:var(--dim); font-family:Consolas,monospace;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%,60%{transform:translateX(-6px)}
+    40%,80%{transform:translateX(6px)}
+  }
+  .shake{animation:shake .35s}
+  @media (max-width:420px){
+    .card{padding:24px 20px}
+    .brand h1{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">🛡</div>
+    <h1>AI 驱动漏洞应急响应系统</h1>
+    <p>请登录后使用</p>
+  </div>
+
+  <div class="card" id="card">
+    <div class="err" id="err">用户名或密码错误</div>
+    <form method="POST" action="/login" id="form" autocomplete="off">
+      <div class="field">
+        <label for="user">用户名</label>
+        <input type="text" id="user" name="user" placeholder="请输入用户名" required autofocus autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">密码</label>
+        <input type="password" id="password" name="password" placeholder="请输入密码" required autocomplete="current-password">
+      </div>
+      <div class="row">
+        <label class="remember">
+          <input type="checkbox" name="remember" value="1" checked>
+          <span>记住 7 天</span>
+        </label>
+      </div>
+      <button type="submit" class="btn" id="btn">登 录</button>
+    </form>
+  </div>
+
+  <div class="foot">
+    内部系统 · 仅限授权人员访问<br>
+    <code>网络安全研究院规则研发组</code>
+  </div>
+</div>
+
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  if (params.get('e') === '1') {
+    var err = document.getElementById('err');
+    err.textContent = params.get('m') || '用户名或密码错误';
+    err.classList.add('show');
+    document.getElementById('card').classList.add('shake');
+    setTimeout(function(){ document.getElementById('card').classList.remove('shake'); }, 400);
+  }
+  var form = document.getElementById('form');
+  form.addEventListener('submit', function(){
+    var b = document.getElementById('btn');
+    b.disabled = true;
+    b.textContent = '登录中…';
+  });
+})();
+</script>
+</body>
+</html>

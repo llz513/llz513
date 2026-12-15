@@ -1,0 +1,40 @@
+# 运行态与数据
+state/
+eval/
+tmp/
+_tmp/
+_test/
+_patch/
+queue/
+
+# 依赖
+node_modules/
+package-lock.json
+
+# 截图与备份
+*.png
+*.jpg
+*.bak-*
+*.log
+
+# 本地真实配置（占位版本入库）
+.env
+*.local.json
+models.local.json
+
+# 系统文件
+Thumbs.db
+.DS_Store
+# 运行态与缓存（2026-12-10 补）
+__pycache__/
+*.pyc
+*.pyo
+_*.state.json
+*-state.json
+_full_create.json
+_task_*.bak.xml
+_watchdog.state.json
+
+# 访问认证配置（含密码 hash 与签名密钥，禁止入库）
+auth.json
+auth.*.json
