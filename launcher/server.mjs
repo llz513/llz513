@@ -11,7 +11,7 @@ import fs from 'node:fs'       // 同上：shiftStepFiles 里的 fs.existsSync/r
 import { MODULES, STEPS, expandChain, buildDevSteps, buildReleaseSteps } from './modules.js'
 
 import { createScheduler } from './engine/scheduler.mjs'
-import { readProc, pidAlive } from './engine/wproc.mjs'
+import { readProc, pidAlive, shiftStepFiles } from './engine/wproc.mjs'
 import { createLLM } from './engine/llm.mjs'
 import { TOOL_DEFS } from './engine/tools.mjs'
 import { createPool } from './engine/llmpool.mjs'
@@ -283,22 +283,7 @@ function buildLLM() {
 // 原子写 status.json（tmp+rename，防撕裂读）——模块顶层定义，createTask 与 handler 共用
 
 // 2026-12-02：插入开发步骤前，把已存在的 per-step 文件整体后移，避免 result/trace/usage/dispatch 索引错位
-function shiftStepFiles(jobDir, fromIdx, count) {
-  if (!count) return;
-  const dirs = [path.join(jobDir, 'steps'), path.join(jobDir, 'dispatch')];
-  for (const dir of dirs) {
-    if (!fs.existsSync(dir)) continue;
-    const names = fs.readdirSync(dir).filter(n => {
-      const m = n.match(/^(\d+)\.(.+)$/);
-      return m && Number(m[1]) >= fromIdx;
-    }).map(n => ({ n, i: Number(n.match(/^(\d+)\./)[1]) })).sort((a, b) => b.i - a.i);
-    for (const { n, i } of names) {
-      const from = path.join(dir, n);
-      const to = path.join(dir, n.replace(/^\d+\./, `${i + count}.`));
-      try { fs.renameSync(from, to); } catch {}
-    }
-  }
-}
+// 2026-12-15：实现挪到 engine/wproc.mjs（scheduler 的自检补跑插入也要用，且补上 _workers/ 与 artifacts/ 后移）
 
 function writeJsonAtomic(p, obj) {
   const tmp = p + '.tmp';

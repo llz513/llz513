@@ -54,6 +54,41 @@ export function readProc(jobDir, idx) {
   }
 }
 
+// 2026-12-15：步骤插入时的 per-step 文件/目录整体后移，根治「结果文件过期（索引错位）」。
+// 背景：原先只有 server.mjs 的 route 决策插入做后移；scheduler 的自检补跑插入（applyPendingInserts）
+// 只 splice steps 数组不动文件 —— steps/<i>.result.json 仍按旧索引躺着，新步骤派单刷新
+// dispatchedAt 后，stale 闸门把老结果判「过期」并打死步骤。DPI 泳道一批任务反复中招。
+// 覆盖四类索引键位置：steps/（result/trace/events/usage/exit）、dispatch/、_workers/（proc）、
+// artifacts/（0N- 前缀目录）。
+// ⚠️ 调用前提：fromIdx 之后没有在跑步骤（running/dispatched），否则会把活 worker 的文件挪走。
+export function shiftStepFiles(jobDir, fromIdx, count) {
+  if (!count) return;
+  for (const dirName of ['steps', 'dispatch', '_workers']) {
+    const dir = path.join(jobDir, dirName);
+    if (!fs.existsSync(dir)) continue;
+    const names = fs.readdirSync(dir).filter(n => {
+      const m = n.match(/^(\d+)\./);
+      return m && Number(m[1]) >= fromIdx;
+    }).map(n => ({ n, i: Number(n.match(/^(\d+)\./)[1]) })).sort((a, b) => b.i - a.i);
+    for (const { n, i } of names) {
+      try { fs.renameSync(path.join(dir, n), path.join(dir, n.replace(/^\d+\./, `${i + count}.`))); } catch { /* ignore */ }
+    }
+  }
+  // artifacts 目录按「0N-key」前缀后移（N = 索引+1，两位补齐）
+  const adir = path.join(jobDir, 'artifacts');
+  try {
+    if (!fs.existsSync(adir)) return;
+    const names = fs.readdirSync(adir).filter(n => {
+      const m = n.match(/^(\d+)-/);
+      return m && (Number(m[1]) - 1) >= fromIdx;
+    }).map(n => ({ n, i: Number(n.match(/^(\d+)-/)[1]) })).sort((a, b) => b.i - a.i);
+    for (const { n, i } of names) {
+      const nn = String(i + count).padStart(2, '0');
+      try { fs.renameSync(path.join(adir, n), path.join(adir, n.replace(/^\d+-/, nn + '-'))); } catch { /* ignore */ }
+    }
+  } catch { /* ignore */ }
+}
+
 function writeProc(jobDir, idx, obj) {
   try {
     fs.mkdirSync(dirOf(jobDir), { recursive: true });

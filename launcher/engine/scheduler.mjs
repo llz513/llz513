@@ -9,7 +9,7 @@ import path from 'node:path';
 import { EventEmitter } from 'node:events';
 import { createLLM } from './llm.mjs';
 // 2026-12-08：worker 改由独立子进程执行（父进程重启不影响在跑步骤）
-import { spawnWorker, reattach, pidAlive, readProc, readExit, readEventsFrom, clearProc } from './wproc.mjs';
+import { spawnWorker, reattach, pidAlive, readProc, readExit, readEventsFrom, clearProc, shiftStepFiles } from './wproc.mjs';
 import { bridgeConfig, writeDispatch, clearDispatch, readResult, resultPath, listPending } from './bridge.mjs';
 import { checkContract, displayKeepOf } from './contract.mjs';
 import { buildDevSteps } from '../modules.js';
@@ -446,10 +446,19 @@ export function createScheduler({ jobsDir, apiKey, model, llm, bypassFile, maxCo
   function applyPendingInserts(task) {
     if (!task || !Array.isArray(task.pendingInserts) || !task.pendingInserts.length) return task;
     let changed = false;
+    const deferred = [];
     for (const p of task.pendingInserts) {
       if (task.steps.some(x => x.key === p.key)) continue;
       let at = task.steps.findIndex(x => x.key === p.afterKey);
       at = at >= 0 ? at + 1 : task.steps.length;
+      // 2026-12-15 根治「结果文件过期（索引错位）」：
+      // ① 插入点之后有在跑/已派单步骤 → 本轮不插（留在队列，下个 tick 再试）。
+      //    活 worker 的 steps/<i>.* 与 _workers/<i>.proc.json 正被写，后移会把文件从它脚下抽走。
+      // ② 安静时先 shiftStepFiles 把 steps/dispatch/_workers/artifacts 整体后移，再 splice——
+      //    原实现只 splice 不动文件，老结果文件留在旧索引，stale 闸门必然误杀。
+      const busy = (task.steps || []).slice(at).some(x => x.status === 'running' || x.status === 'dispatched');
+      if (busy) { deferred.push(p); continue; }
+      shiftStepFiles(path.join(jobsDir, task.id), at, 1);
       task.steps.splice(at, 0, {
         key: p.key, name: p.name, skill: p.skill, gate: false, optional: false,
         status: 'todo', artifacts: [], lane: p.lane, cve: p.cve, artifact: p.artifact,
@@ -459,7 +468,7 @@ export function createScheduler({ jobsDir, apiKey, model, llm, bypassFile, maxCo
       emit(task.id, { type: 'auto-analysis', added: p.key, reason: p.reason });
       console.log('[auto-analysis] 已插入:', p.key, '原因:', p.reason);
     }
-    task.pendingInserts = [];
+    task.pendingInserts = deferred;
     if (changed) writeTask(task);
     return changed ? readTask(task.id) : task;
   }
