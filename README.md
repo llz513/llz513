@@ -38,40 +38,11 @@
 | `vuln-kb\` | 漏洞情报库 | 13 文件 / 0.1 MB |
 | `漏洞研判存档\` | 研判结论存档 | 9 文件 |
 
-### 文档与材料
-
-| 目录 | 用途 |
-|---|---|
-| `docs\申报材料\` | AI 标杆个体申报相关文档 |
-| `docs\设计文档\` | 方案设计、复现说明 |
-| `视频脚本\` | 汇报视频/PPT 全套材料（方案、演讲稿、口述稿、PPTX/PDF、脱敏上传方案） |
-
 ### 归档与临时
 
 | 目录 | 用途 | 说明 |
 |---|---|---|
-| `archive\截图\` | 历史临时截图 | 可安全删除 |
-| `archive\数据导出\` | 飞书表格导出产物（manifest/ndjson） | 可安全删除 |
 | `tmp\` | 运行时临时文件 | 引擎在用，勿删 |
-| `_deai\` | 去 AI 味工具产物 | 16 文件 |
-| `_tools\` | 辅助小工具 | 26 文件 |
-
----
-
-## ✅ 路径约定（2026-12-11 已相对化，可直接搬移）
-
-整套代码过去硬编码了 175 处 `E:\AI-应急响应\...` 这类盘符绝对路径，换盘/换目录就整体失效。
-现在**所有项目内路径都从文件自身位置推导**，目录整体搬到任何位置都能直接运行：
-
-| 位置 | 解析方式 | 入口 |
-|---|---|---|
-| JS（launcher / engine / scripts） | `import.meta.url` → 项目根 | `launcher/engine/paths.mjs` 统一导出 `ROOT / P() / JOBS / TMP / SKILLS` |
-| Python（launcher/scripts、skills、rule_create 等） | `Path(__file__).resolve().parents[N]` | 每个脚本顶部 `ROOT = ...` |
-| 提示词（worker.mjs / agents.json / SKILL.md） | 源码写 `<ROOT>` 占位符，发模型前替换成真实路径 | `worker.mjs` 的 `injectRoot()` |
-
-可选环境变量（一般不用设）：`EMERGENCY_ROOT`（项目根）、`LAUNCHER_JOBS`（任务根）、`LAUNCHER_PORT`、`LAUNCHER_NODE`、`OCR_LIBS`、`LARK_CLI`。
-
-**仍然保留绝对路径的只有「外部依赖」**：Wireshark / Typora / VS Code / 本地 Python 运行时、以及远端 Windows 靶机上的 `C:\Program Files (x86)\AsiaInfo Security\...`。这些不是项目内路径，按机器实际安装位置探测，缺失时相关功能降级。
 
 ---
 
@@ -148,11 +119,3 @@ python .\skills\kev-fullscore-daily\scripts\collect.py --days 7
 - 查询工具：`python launcher/scripts/intel_query.py --cve CVE-2021-44228`，worker 工具 `local_intel_query`。
 
 > 注意：该库约 7.5 GB，`.gitignore` 已排除，**不会随仓库上传**（GitHub 单文件上限 100 MB）。克隆后需执行一次复制脚本，或指向已有库；没有库时功能自动降级为联网取证。分发时把 `data/intel/` 一起压缩即可（`D:\test\DPI\nvd_poc_sync\data` 已是指向该目录的 junction，DPI 侧照常可用）。
-
----
-
-## 相关仓库
-
-脱敏版本的代码托管在：`wangrong3/AI-emergency-response-system`（Private）
-
-脱敏规则见 `视频脚本\代码脱敏上传方案.md`，脚本见 `视频脚本\sanitize_export.py`。
