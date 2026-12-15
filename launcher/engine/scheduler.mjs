@@ -495,6 +495,12 @@ export function createScheduler({ jobsDir, apiKey, model, llm, bypassFile, maxCo
     try {
       const mtime = fs.statSync(resultPath(jobDir, idx)).mtimeMs;
       if (s.dispatchedAt && mtime < Date.parse(s.dispatchedAt) - 2000) {
+        // 2026-12-15 修（CVE-2026-7020 实测）：步骤还有活 worker 子进程时，旧 result
+        // 不是「过期」而是「上一次执行的真产物、本次派单尚未落盘」——resume 误清 running 步
+        // 触发重派后，stale 闸门会把先到的真结果连同步骤打死。活进程在 → 本轮不合并不判死，
+        // 等子进程写新结果；子进程死了才走原来的拦截。
+        const _pr = readProc(jobDir, idx);
+        if (_pr && pidAlive(_pr.pid)) return { ok: false, reason: 'stale-result-live-worker' };
         s.status = 'failed';
         s.note = '结果文件过期（步骤插入导致索引错位），已拦截；请重试本步';
         t.status = 'failed';

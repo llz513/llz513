@@ -56,7 +56,9 @@ export const CONTRACTS = {
       // 但**操作系统自带组件**（IIS / .NET Framework / 系统 dll）根本没有镜像和安装包，
       // 它的真实来源证据是：注册表里的 Version/Release + dll 的 FileVersion。
       // 这反而是更硬的证据——系统组件的版本号攻击者伪造不了。
-      re: /@sha256:[a-f0-9]{12,}|(?:镜像|镜像名|image)[^\n]{0,40}sha256|官方镜像|官方安装包|official\s+image|授权实例|厂商授权|安装包校验值|HKLM[\\\/]+SOFTWARE[^\n]{0,80}(?:Version|Release)|系统自带|Windows\s*自带|操作系统自带|FileVersion|内置组件|随\s*Windows\s*提供/i,
+      // 2026-12-15 再补（CVE-2026-28363 误伤）：**包管理器官方制品**（npm/PyPI/gem/nuget/maven）
+      // 同样没有镜像/安装包——它们的来源证据是 registry 域名 + 官方包名@版本 + lockfile integrity sha512。
+      re: /@sha256:[a-f0-9]{12,}|(?:镜像|镜像名|image)[^\n]{0,40}sha256|官方镜像|官方安装包|official\s+image|授权实例|厂商授权|安装包校验值|HKLM[\\\/]+SOFTWARE[^\n]{0,80}(?:Version|Release)|系统自带|Windows\s*自带|操作系统自带|FileVersion|内置组件|随\s*Windows\s*提供|官方\s*(?:npm|pypi|gem|nuget|maven|pip)\s*包|(?:npm|pypi|gem|nuget|maven)\s*(?:registry\s*)?官方包|官方\s*(?:包|仓库)[^\n]{0,24}(?:npm|pypi|registry)|registry\.npmjs\.org|npmjs\.(?:com|org)|pypi\.org|rubygems\.org|nuget\.org|integrity[^\n]{0,16}sha512/i,
     },
     // OCR 断言（2026-12-03 用户定）：终端取证图必须真的拍到「提示符 + 命令行 + 判定结论」。
     // 判定字串池按 OCR 实测噪声放宽：0 常被识别成 o/O（200 → 2oo），所以状态码用 2[0oO][0oO]。

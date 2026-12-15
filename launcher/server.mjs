@@ -11,6 +11,7 @@ import fs from 'node:fs'       // 同上：shiftStepFiles 里的 fs.existsSync/r
 import { MODULES, STEPS, expandChain, buildDevSteps, buildReleaseSteps } from './modules.js'
 
 import { createScheduler } from './engine/scheduler.mjs'
+import { readProc, pidAlive } from './engine/wproc.mjs'
 import { createLLM } from './engine/llm.mjs'
 import { TOOL_DEFS } from './engine/tools.mjs'
 import { createPool } from './engine/llmpool.mjs'
@@ -1156,8 +1157,15 @@ ${useful || '（无显著可复用条目，见各步骤结论）'}
       // 当前 running 步骤如果是孤儿（worker 已不在），重置为 todo 让 scheduler 重派
       const idx = task.steps.findIndex(s => s.status === 'running');
       if (idx >= 0) {
-        task.steps[idx].status = 'todo';
-        clearStepFiles(id, idx);
+        // 2026-12-15 修（CVE-2026-7020 实测）：worker 子进程还活着的 running 步不是孤儿——
+        // 重置+清文件后子进程照常写 result，调度器重派一次，stale 闸门把真结果判「过期」打死。
+        // 活进程在 → 不动步骤，只把任务拉回 running，交给调度器接管收割。
+        const _jd = dirname(sf);
+        const _pr = readProc(_jd, idx);
+        if (!(_pr && pidAlive(_pr.pid))) {
+          task.steps[idx].status = 'todo';
+          clearStepFiles(id, idx);
+        }
       }
       writeJsonAtomic(sf, task);
       return send(200, { ok: true, status: 'running' });
@@ -1176,6 +1184,14 @@ ${useful || '（无显著可复用条目，见各步骤结论）'}
       if (idx < 0) idx = task.steps.findIndex(s => s.status === 'failed');
       if (idx < 0) idx = task.steps.findIndex(s => s.status !== 'done');
       if (idx < 0) return send(400, { ok: false, err: '没有可重试的步骤（任务已全部完成）' });
+      // 2026-12-15 修：重试一个 worker 子进程还在跑的步骤会双 worker 竞态（旧进程照写 result，
+      // 新派单又把旧结果判「过期」）。活进程在 → 拒绝重试，先 stop 或等它跑完。
+      {
+        const _pr = readProc(dirname(sf), idx);
+        if (_pr && pidAlive(_pr.pid) && task.steps[idx].status === 'running') {
+          return send(409, { ok: false, err: '该步骤的 worker 还在运行（pid ' + _pr.pid + '），不能重试；请先停止或等待完成' });
+        }
+      }
       task.steps[idx].status = 'todo';
       task.steps[idx].artifacts = [];
       // 2026-12-07：重试要清掉上一次的计时，否则「步骤耗时」会跨两次执行累加，
