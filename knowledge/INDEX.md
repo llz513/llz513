@@ -1,11 +1,11 @@
 # 知识中枢索引
 
-> 自动生成（kb-scan）；条目 434 条｜更新 2026-12-15
+> 自动生成（kb-scan）；条目 452 条｜更新 2026-12-15
 
-## rule（78）
+## rule（79）
 
-- **满分漏洞批量判否三类口径：网络设备/商业闭源/云CI**｜inbox/2026-12.md#满分漏洞批量判否三类口径：网络设备/商业闭源/云CI｜命中 152｜2026-12-02
-- **KEV/满分日更「符合业务场景」842/74 的可复现口径**｜inbox/2026-12.md#KEV/满分日更「符合业务场景」842/74 的可复现口径｜命中 6｜2026-12-02
+- **满分漏洞批量判否三类口径：网络设备/商业闭源/云CI**｜inbox/2026-12.md#满分漏洞批量判否三类口径：网络设备/商业闭源/云CI｜命中 156｜2026-12-02
+- **KEV/满分日更「符合业务场景」842/74 的可复现口径**｜inbox/2026-12.md#KEV/满分日更「符合业务场景」842/74 的可复现口径｜命中 7｜2026-12-02
 - **带选项的决策步禁止空确认（route 必须选方向）**｜inbox/2026-12.md#带选项的决策步禁止空确认（route 必须选方向）｜命中 3｜2026-12-02
 - **终端 PoC 取证标准：必须可见提示符+命令行**｜inbox/2026-12.md#终端 PoC 取证标准：必须可见提示符+命令行｜命中 2｜2026-12-02
 - **三个默认人工闸门：方向三选一 + 文章/订阅号执行前确认**｜inbox/2026-12.md#三个默认人工闸门：方向三选一 + 文章/订阅号执行前确认｜命中 12｜2026-12-02
@@ -18,9 +18,10 @@
 - **终端取证两档：环境验证用 transcript，复现取证必须截图**｜inbox/2026-12.md#终端取证两档：环境验证用 transcript，复现取证必须截图｜命中 7｜2026-12-02
 - **根因与对抗必须完整读攻击流量包（不降要求）**｜inbox/2026-12.md#根因与对抗必须完整读攻击流量包（不降要求）｜命中 3｜2026-12-02
 - **取消分钟级步预算（用户定）：只靠 maxIter 与卡死检测**｜inbox/2026-12.md#取消分钟级步预算（用户定）：只靠 maxIter 与卡死检测｜命中 0｜2026-12-02
-- **发群文案提交前按字符数压到400内**｜inbox/2026-12.md#发群文案提交前按字符数压到400内｜命中 256｜2026-12-07
-- **环境预检必须前置到选方向之前**｜inbox/2026-12.md#环境预检必须前置到选方向之前｜命中 97｜2026-12-08
-- **仿真复现不得产出规则与DSM验证**｜inbox/2026-12.md#仿真复现不得产出规则与DSM验证｜命中 21｜2026-12-12
+- **发群文案提交前按字符数压到400内**｜inbox/2026-12.md#发群文案提交前按字符数压到400内｜命中 286｜2026-12-07
+- **环境预检必须前置到选方向之前**｜inbox/2026-12.md#环境预检必须前置到选方向之前｜命中 108｜2026-12-08
+- **仿真复现不得产出规则与DSM验证**｜inbox/2026-12.md#仿真复现不得产出规则与DSM验证｜命中 42｜2026-12-12
+- **环境就绪条件：依赖镜像和容器健康，缺一不开始分析**｜inbox/2026-12.md#环境就绪条件：依赖镜像和容器健康，缺一不开始分析｜命中 31｜2026-12-15
 - **封面生图一律火山方舟 Seedream（`ark`）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
 - **订阅号只建草稿，不提交审批**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
 - **封面标题逐字校验**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
@@ -83,22 +84,22 @@
 - **推送回执铁律（2026-12-03）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
 - **研判第 0 步永远是「范围闸门」（2026-12-07 用户指出误判后定死）**｜E:\AI-应急响应\技能全局约束.md｜命中 0｜2026-12-15
 
-## pattern（195）
+## pattern（200）
 
-- **AVE-2026-120741 RabbitMQ OAuth2 令牌代理研判**｜inbox/2026-12.md#AVE-2026-120741 RabbitMQ OAuth2 令牌代理研判｜命中 199｜2026-12-01
+- **AVE-2026-120741 RabbitMQ OAuth2 令牌代理研判**｜inbox/2026-12.md#AVE-2026-120741 RabbitMQ OAuth2 令牌代理研判｜命中 206｜2026-12-01
 - **AVE-2026-120741 OAuth 令牌代理未授权 DPI 判据**｜inbox/2026-12.md#AVE-2026-120741 OAuth 令牌代理未授权 DPI 判据｜命中 8｜2026-12-01
 - **AVE-2026-120741 误报漏报量化三层证据法**｜inbox/2026-12.md#AVE-2026-120741 误报漏报量化三层证据法｜命中 6｜2026-12-01
 - **双平台扫描脚本先例选择：零注释模板挑 131914 不挑 129448**｜inbox/2026-12.md#双平台扫描脚本先例选择：零注释模板挑 131914 不挑 129448｜命中 17｜2026-12-01
 - **RabbitMQ OAuth2 令牌代理未授权 DPI 规则形态（AVE-2026-120741）**｜inbox/2026-12.md#RabbitMQ OAuth2 令牌代理未授权 DPI 规则形态（AVE-2026-120741）｜命中 2｜2026-12-01
 - **容器共存靶机的 fixed 侧验证：探针枚举 + 镜像内实例级实跑**｜inbox/2026-12.md#容器共存靶机的 fixed 侧验证：探针枚举 + 镜像内实例级实跑｜命中 21｜2026-12-01
 - **截图文字核验：Windows 内置 OCR 可用（PS5.1 两个坑）**｜inbox/2026-12.md#截图文字核验：Windows 内置 OCR 可用（PS5.1 两个坑）｜命中 2｜2026-12-01
-- **KEV/满分日更批量研判：复用 watch + KEVin 降级官源**｜inbox/2026-12.md#KEV/满分日更批量研判：复用 watch + KEVin 降级官源｜命中 106｜2026-12-02
+- **KEV/满分日更批量研判：复用 watch + KEVin 降级官源**｜inbox/2026-12.md#KEV/满分日更批量研判：复用 watch + KEVin 降级官源｜命中 110｜2026-12-02
 - **KEV日更「本批 0 个 P0」仍要跑应急幂等核查并写 0 张卡依据**｜inbox/2026-12.md#KEV日更「本批 0 个 P0」仍要跑应急幂等核查并写 0 张卡依据｜命中 3｜2026-12-02
-- **安装向导类漏洞DPI判据应收紧到uri含/install.php段边界**｜inbox/2026-12.md#安装向导类漏洞DPI判据应收紧到uri含/install.php段边界｜命中 49｜2026-12-02
-- **CVE-2026-53988 Dockhand webhook 空守卫研判套路**｜inbox/2026-12.md#CVE-2026-53988 Dockhand webhook 空守卫研判套路｜命中 27｜2026-12-02
+- **安装向导类漏洞DPI判据应收紧到uri含/install.php段边界**｜inbox/2026-12.md#安装向导类漏洞DPI判据应收紧到uri含/install.php段边界｜命中 56｜2026-12-02
+- **CVE-2026-53988 Dockhand webhook 空守卫研判套路**｜inbox/2026-12.md#CVE-2026-53988 Dockhand webhook 空守卫研判套路｜命中 28｜2026-12-02
 - **CVE-2026-53988 Dockhand webhook 复现套路**｜inbox/2026-12.md#CVE-2026-53988 Dockhand webhook 复现套路｜命中 0｜2026-12-02
 - **CVE-2026-53988 「缺签名头」类未认证 webhook 规则写法**｜inbox/2026-12.md#CVE-2026-53988 「缺签名头」类未认证 webhook 规则写法｜命中 1｜2026-12-02
-- **CVE-2026-129514 反序列化判据：0x83/ASCII 串都不可用，用 atom 编码形态**｜inbox/2026-12.md#CVE-2026-129514 反序列化判据：0x83/ASCII 串都不可用，用 atom 编码形态｜命中 19｜2026-12-02
+- **CVE-2026-129514 反序列化判据：0x83/ASCII 串都不可用，用 atom 编码形态**｜inbox/2026-12.md#CVE-2026-129514 反序列化判据：0x83/ASCII 串都不可用，用 atom 编码形态｜命中 21｜2026-12-02
 - **dpi_ruleverify_all 内部 pack 不透传 --pcap，提交说明会写「攻击pcap:(无)」**｜inbox/2026-12.md#dpi_ruleverify_all 内部 pack 不透传 --pcap，提交说明会写「攻击pcap:(无)」｜命中 9｜2026-12-02
 - **规则生成步：真实载荷 drop 位点对齐即"自修没动 body"的凭证**｜inbox/2026-12.md#规则生成步：真实载荷 drop 位点对齐即"自修没动 body"的凭证｜命中 7｜2026-12-02
 - **CVE-2026-129514：规则验证步的平台侧取证三件套（不靠 OCR）**｜inbox/2026-12.md#CVE-2026-129514：规则验证步的平台侧取证三件套（不靠 OCR）｜命中 8｜2026-12-02
@@ -109,37 +110,41 @@
 - **环境验证用终端实况记录（transcript）代替截图**｜inbox/2026-12.md#环境验证用终端实况记录（transcript）代替截图｜命中 27｜2026-12-02
 - **历史任务结构迁移口径：合并但不重跑**｜inbox/2026-12.md#历史任务结构迁移口径：合并但不重跑｜命中 0｜2026-12-02
 - **token 治理四件套（输出落盘/reasoning 不入史/trim 90k/skill core）**｜inbox/2026-12.md#token 治理四件套（输出落盘/reasoning 不入史/trim 90k/skill core）｜命中 0｜2026-12-02
-- **CVE-2026-140097 Vite 虚拟模块 ID 注入规则判据（反引号不变量）**｜inbox/2026-12.md#CVE-2026-140097 Vite 虚拟模块 ID 注入规则判据（反引号不变量）｜命中 12｜2026-12-02
+- **CVE-2026-140097 Vite 虚拟模块 ID 注入规则判据（反引号不变量）**｜inbox/2026-12.md#CVE-2026-140097 Vite 虚拟模块 ID 注入规则判据（反引号不变量）｜命中 16｜2026-12-02
 - **产物治理：展示层只留交付物，中间件进过程，同名文档去重，引擎自动自检**｜inbox/2026-12.md#产物治理：展示层只留交付物，中间件进过程，同名文档去重，引擎自动自检｜命中 0｜2026-12-02
 - **CVE-2026-44182 YAML注入规则判据按形态分双通道**｜inbox/2026-12.md#CVE-2026-44182 YAML注入规则判据按形态分双通道｜命中 6｜2026-12-02
 - **CVE-2026-44182 DPI 误报漏报：多档判据矩阵实测法**｜inbox/2026-12.md#CVE-2026-44182 DPI 误报漏报：多档判据矩阵实测法｜命中 27｜2026-12-02
 - **DPI 规则步造包：从上游客料逐字节提取+Header自修**｜inbox/2026-12.md#DPI 规则步造包：从上游客料逐字节提取+Header自修｜命中 1｜2026-12-02
 - **DPI 判据语义三样本自证法（大小写/distmax）**｜inbox/2026-12.md#DPI 判据语义三样本自证法（大小写/distmax）｜命中 7｜2026-12-02
-- **CVE-2026-124827 Django RasterField 任意文件写入 DPI 判据要点**｜inbox/2026-12.md#CVE-2026-124827 Django RasterField 任意文件写入 DPI 判据要点｜命中 4｜2026-12-03
+- **CVE-2026-124827 Django RasterField 任意文件写入 DPI 判据要点**｜inbox/2026-12.md#CVE-2026-124827 Django RasterField 任意文件写入 DPI 判据要点｜命中 5｜2026-12-03
 - **判据档位矩阵法量化 FP/FN（含 chunked 单列统计）**｜inbox/2026-12.md#判据档位矩阵法量化 FP/FN（含 chunked 单列统计）｜命中 1｜2026-12-03
 - **CVE-2026-124827 规则交付：真实载荷复刻+偏移不可比**｜inbox/2026-12.md#CVE-2026-124827 规则交付：真实载荷复刻+偏移不可比｜命中 2｜2026-12-03
 - **手动重跑与自动重派一样走 trace 断点续跑（用户 2026-12-03 定）**｜inbox/2026-12.md#手动重跑与自动重派一样走 trace 断点续跑（用户 2026-12-03 定）｜命中 0｜2026-12-03
 - **情报源新增：重点厂商通告维度监听（vendor_watchlist）**｜inbox/2026-12.md#情报源新增：重点厂商通告维度监听（vendor_watchlist）｜命中 2｜2026-12-03
 - **bridge 派单同步落 prompt 快照到 trace（对话视图黑盒 + 断点续跑起点）**｜inbox/2026-12.md#bridge 派单同步落 prompt 快照到 trace（对话视图黑盒 + 断点续跑起点）｜命中 0｜2026-12-03
 - **MCP/JSON-RPC 类漏洞 DPI 判据套路（CVE-2026-76099）**｜inbox/2026-12.md#MCP/JSON-RPC 类漏洞 DPI 判据套路（CVE-2026-76099）｜命中 1｜2026-12-03
-- **CVE-2026-125615 DPI 判据取内部 method 名 __mode=run_step**｜inbox/2026-12.md#CVE-2026-125615 DPI 判据取内部 method 名 __mode=run_step｜命中 12｜2026-12-04
+- **CVE-2026-125615 DPI 判据取内部 method 名 __mode=run_step**｜inbox/2026-12.md#CVE-2026-125615 DPI 判据取内部 method 名 __mode=run_step｜命中 19｜2026-12-04
 - **发群文字模板（两段式 + NVD 披露时间）**｜inbox/2026-12.md#发群文字模板（两段式 + NVD 披露时间）｜命中 84｜2026-12-04
 - **CVE-2026-104935 DPI判据：distmax距离窗可被空白填充绕过**｜inbox/2026-12.md#CVE-2026-104935 DPI判据：distmax距离窗可被空白填充绕过｜命中 3｜2026-12-07
 - **品牌名画字易错时改local逐字叠字并OCR校验**｜inbox/2026-12.md#品牌名画字易错时改local逐字叠字并OCR校验｜命中 149｜2026-12-07
-- **CVE-2026-145771 命令注入DPI判据：砍token段、distmax≥256、URI加右界**｜inbox/2026-12.md#CVE-2026-145771 命令注入DPI判据：砍token段、distmax≥256、URI加右界｜命中 32｜2026-12-07
+- **CVE-2026-145771 命令注入DPI判据：砍token段、distmax≥256、URI加右界**｜inbox/2026-12.md#CVE-2026-145771 命令注入DPI判据：砍token段、distmax≥256、URI加右界｜命中 36｜2026-12-07
 - **用 MappingProxyType 反查信任边界缺陷**｜inbox/2026-12.md#用 MappingProxyType 反查信任边界缺陷｜命中 0｜2026-12-07
 - **CVE-2026-145672 litellm GCS 动态凭据根因定型法**｜inbox/2026-12.md#CVE-2026-145672 litellm GCS 动态凭据根因定型法｜命中 0｜2026-12-07
 - **DPI 判据档位矩阵 R0-R5 压 FP/FN 的做法**｜inbox/2026-12.md#DPI 判据档位矩阵 R0-R5 压 FP/FN 的做法｜命中 3｜2026-12-07
-- **2026-12-07 CVE-2026-81147（Dell SCG-VE 参数注入·单编号自动研判）**｜inbox/2026-12.md#2026-12-07 CVE-2026-81147（Dell SCG-VE 参数注入·单编号自动研判）｜命中 25｜2026-12-07
-- **2026-12-07 CVE-2026-81233（Dell SCG-VE 未校验代码下载·单编号自动研判）**｜inbox/2026-12.md#2026-12-07 CVE-2026-81233（Dell SCG-VE 未校验代码下载·单编号自动研判）｜命中 844｜2026-12-07
-- **2026-12-07 CVE-2026-137890（WordPress Vertice 主题 Stored XSS·单编号自动研判）**｜inbox/2026-12.md#2026-12-07 CVE-2026-137890（WordPress Vertice 主题 Stored XSS·单编号自动研判）｜命中 158｜2026-12-07
-- **2026-12-08 CVE-2026-137950（WordPress WP Responsive Tabs 插件 Stored XSS·单编号自动研判）**｜inbox/2026-12.md#2026-12-08 CVE-2026-137950（WordPress WP Responsive Tabs 插件 Stored XSS·单编号自动研判）｜命中 105｜2026-12-08
-- **CVE-2026-143477 Linux 内核 ext4 xattr OOB memmove 研判（P3/双维否）**｜inbox/2026-12.md#CVE-2026-143477 Linux 内核 ext4 xattr OOB memmove 研判（P3/双维否）｜命中 85｜2026-12-08
+- **2026-12-07 CVE-2026-81147（Dell SCG-VE 参数注入·单编号自动研判）**｜inbox/2026-12.md#2026-12-07 CVE-2026-81147（Dell SCG-VE 参数注入·单编号自动研判）｜命中 37｜2026-12-07
+- **2026-12-07 CVE-2026-81233（Dell SCG-VE 未校验代码下载·单编号自动研判）**｜inbox/2026-12.md#2026-12-07 CVE-2026-81233（Dell SCG-VE 未校验代码下载·单编号自动研判）｜命中 951｜2026-12-07
+- **2026-12-07 CVE-2026-137890（WordPress Vertice 主题 Stored XSS·单编号自动研判）**｜inbox/2026-12.md#2026-12-07 CVE-2026-137890（WordPress Vertice 主题 Stored XSS·单编号自动研判）｜命中 185｜2026-12-07
+- **2026-12-08 CVE-2026-137950（WordPress WP Responsive Tabs 插件 Stored XSS·单编号自动研判）**｜inbox/2026-12.md#2026-12-08 CVE-2026-137950（WordPress WP Responsive Tabs 插件 Stored XSS·单编号自动研判）｜命中 132｜2026-12-08
+- **CVE-2026-143477 Linux 内核 ext4 xattr OOB memmove 研判（P3/双维否）**｜inbox/2026-12.md#CVE-2026-143477 Linux 内核 ext4 xattr OOB memmove 研判（P3/双维否）｜命中 95｜2026-12-08
 - **非HTTP协议DPI判据四段式：版本锚点+字段内序列+落点标记+限窗**｜inbox/2026-12.md#非HTTP协议DPI判据四段式：版本锚点+字段内序列+落点标记+限窗｜命中 3｜2026-12-08
 - **环境阻塞时定向下钻并记录待恢复项**｜inbox/2026-12.md#环境阻塞时定向下钻并记录待恢复项｜命中 0｜2026-12-08
-- **CVE-2026-141353 Trick 变量服务器 RCE 判据：裸Python起始行+stdio回帧**｜inbox/2026-12.md#CVE-2026-141353 Trick 变量服务器 RCE 判据：裸Python起始行+stdio回帧｜命中 1｜2026-12-09
+- **CVE-2026-141353 Trick 变量服务器 RCE 判据：裸Python起始行+stdio回帧**｜inbox/2026-12.md#CVE-2026-141353 Trick 变量服务器 RCE 判据：裸Python起始行+stdio回帧｜命中 2｜2026-12-09
 - **CVE-2026-141500 AEM XXE 判据：DOCTYPE+ENTITY+SYSTEM，CT非必需**｜inbox/2026-12.md#CVE-2026-141500 AEM XXE 判据：DOCTYPE+ENTITY+SYSTEM，CT非必需｜命中 0｜2026-12-09
 - **自动决策前先校验真实环境前提**｜inbox/2026-12.md#自动决策前先校验真实环境前提｜命中 0｜2026-12-12
+- **应急复现环境预先固化镜像清单与内网源**｜inbox/2026-12.md#应急复现环境预先固化镜像清单与内网源｜命中 1｜2026-12-15
+- **CVE-2026-41948 Dify plugin/icon filename 穿越判据取参数值不变量**｜inbox/2026-12.md#CVE-2026-41948 Dify plugin/icon filename 穿越判据取参数值不变量｜命中 0｜2026-12-15
+- **长选项缩写绕过类漏洞的 DPI 判据：前缀 + \W 终止符**｜inbox/2026-12.md#长选项缩写绕过类漏洞的 DPI 判据：前缀 + \W 终止符｜命中 1｜2026-12-15
+- **pickle 反序列化 RCE 的 DPI 判据：base64 三相位不变段 + 能力名字**｜inbox/2026-12.md#pickle 反序列化 RCE 的 DPI 判据：base64 三相位不变段 + 能力名字｜命中 0｜2026-12-15
 - **一、覆盖情况必须引用实测，不引用厂商话术**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **二、链式漏洞（多 CVE 一条链）的研判口径**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **三、优先级模型（Threat + Ruleability）**｜E:\AI-应急响应\skills\cloud-security-vuln-judge-skill\KNOWLEDGE.md｜命中 0｜2026-12-15
@@ -202,6 +207,7 @@
 - **2026-11-30 CVE-2026-133469 · 平台验证段实测（validator→DSM→发包三段全绿）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **2026-11-30 · 规则文件生成步（CVE-2026-116779）落地口径**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **2026-11-30 · 平台验证步（CVE-2026-116779）落地口径**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
+- **2026-12-15 CVE-2026-28363 · OpenClaw safeBins 长选项缩写绕过 exec 审批（CWE-184）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **应急漏洞响应 · 流程知识库**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **一、流程结构（13 步 / 双泳道）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **二、产物命名规范（展示层）**｜E:\AI-应急响应\skills\emergency-vuln-response\KNOWLEDGE.md｜命中 0｜2026-12-15
@@ -281,7 +287,7 @@
 - **七、逻辑/未授权类（越权 / 未授权访问）**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
 - **类型速查（复现时先查类型，再选套路）**｜E:\AI-应急响应\漏洞复现知识库\VULN_TYPES.md｜命中 0｜2026-12-15
 
-## pitfall（107）
+## pitfall（114）
 
 - **AVE-2026-120741 RabbitMQ OAuth2 靶场四个必踩坑**｜inbox/2026-12.md#AVE-2026-120741 RabbitMQ OAuth2 靶场四个必踩坑｜命中 3｜2026-12-01
 - **WinRM 下 Start-Process 后台下载会被连带杀掉**｜inbox/2026-12.md#WinRM 下 Start-Process 后台下载会被连带杀掉｜命中 5｜2026-12-01
@@ -297,17 +303,17 @@
 - **容器安全 container_pack zip 是 AES 加密包，Expand-Archive 必失败**｜inbox/2026-12.md#容器安全 container_pack zip 是 AES 加密包，Expand-Archive 必失败｜命中 11｜2026-12-01
 - **SMT 上传 wait_for_result 未捕获弹窗但上传已成功**｜inbox/2026-12.md#SMT 上传 wait_for_result 未捕获弹窗但上传已成功｜命中 5｜2026-12-01
 - **容器安全邮件草稿 1234013：--from rule-public 必须配 --mailbox**｜inbox/2026-12.md#容器安全邮件草稿 1234013：--from rule-public 必须配 --mailbox｜命中 4｜2026-12-01
-- **容器安全发版登记：类型选项名与覆盖表容器sheet形态**｜inbox/2026-12.md#容器安全发版登记：类型选项名与覆盖表容器sheet形态｜命中 119｜2026-12-01
+- **容器安全发版登记：类型选项名与覆盖表容器sheet形态**｜inbox/2026-12.md#容器安全发版登记：类型选项名与覆盖表容器sheet形态｜命中 130｜2026-12-01
 - **PowerShell here-string 生成中文 md 会被反引号吞字**｜inbox/2026-12.md#PowerShell here-string 生成中文 md 会被反引号吞字｜命中 0｜2026-12-02
-- **占位/伪造CVE编号研判：三源零记录=未覆盖+WATCH，不得编规则号**｜inbox/2026-12.md#占位/伪造CVE编号研判：三源零记录=未覆盖+WATCH，不得编规则号｜命中 495｜2026-12-02
-- **CVE-2026-129514 hexpm ETF 反序列化：合法发布包同媒体类型必误报**｜inbox/2026-12.md#CVE-2026-129514 hexpm ETF 反序列化：合法发布包同媒体类型必误报｜命中 36｜2026-12-02
+- **占位/伪造CVE编号研判：三源零记录=未覆盖+WATCH，不得编规则号**｜inbox/2026-12.md#占位/伪造CVE编号研判：三源零记录=未覆盖+WATCH，不得编规则号｜命中 514｜2026-12-02
+- **CVE-2026-129514 hexpm ETF 反序列化：合法发布包同媒体类型必误报**｜inbox/2026-12.md#CVE-2026-129514 hexpm ETF 反序列化：合法发布包同媒体类型必误报｜命中 38｜2026-12-02
 - **traffic_pack.py 的 --src 与 --out 同目录会自毁 attack.pcap**｜inbox/2026-12.md#traffic_pack.py 的 --src 与 --out 同目录会自毁 attack.pcap｜命中 0｜2026-12-02
 - **应急文章步：route=none 时 5.1 规则ID保留占位符**｜inbox/2026-12.md#应急文章步：route=none 时 5.1 规则ID保留占位符｜命中 53｜2026-12-02
 - **CVE-2026-129514 部署步：PowerShell 传远端 bash 引号被吞**｜inbox/2026-12.md#CVE-2026-129514 部署步：PowerShell 传远端 bash 引号被吞｜命中 2｜2026-12-02
 - **订阅号步骤重入前先查 last-publish 与未发送列表，禁重跑 pipeline**｜inbox/2026-12.md#订阅号步骤重入前先查 last-publish 与未发送列表，禁重跑 pipeline｜命中 4｜2026-12-02
 - **CVE-2026-129514 ETF 判据三个字节级陷阱：0x77 双义 / 0x83 chunked / 方法 5 种**｜inbox/2026-12.md#CVE-2026-129514 ETF 判据三个字节级陷阱：0x77 双义 / 0x83 chunked / 方法 5 种｜命中 1｜2026-12-02
 - **CVE-2026-129514：DSM venv 解释器写不进 E:\AI-应急响应**｜inbox/2026-12.md#CVE-2026-129514：DSM venv 解释器写不进 E:\AI-应急响应｜命中 11｜2026-12-02
-- **canon 产物命名冲突会让"有产物但看不出来"**｜inbox/2026-12.md#canon 产物命名冲突会让"有产物但看不出来"｜命中 0｜2026-12-02
+- **canon 产物命名冲突会让"有产物但看不出来"**｜inbox/2026-12.md#canon 产物命名冲突会让"有产物但看不出来"｜命中 1｜2026-12-02
 - **STEP_GUIDES 是 JS 模板字符串，正文禁止反引号**｜inbox/2026-12.md#STEP_GUIDES 是 JS 模板字符串，正文禁止反引号｜命中 0｜2026-12-02
 - **/api/system/reload 偶发失败，需手动重启 server**｜inbox/2026-12.md#/api/system/reload 偶发失败，需手动重启 server｜命中 0｜2026-12-02
 - **route 补插开发步必须挪 steps/dispatch 文件，否则结果错位串步**｜inbox/2026-12.md#route 补插开发步必须挪 steps/dispatch 文件，否则结果错位串步｜命中 0｜2026-12-02
@@ -317,13 +323,13 @@
 - **CVE-2026-140097 PayloadFilter2 描述裸<导致回放exit=2**｜inbox/2026-12.md#CVE-2026-140097 PayloadFilter2 描述裸<导致回放exit=2｜命中 0｜2026-12-02
 - **CVE-2026-140097 拆分件注释头写 %60 触发 Python % 格式化崩**｜inbox/2026-12.md#CVE-2026-140097 拆分件注释头写 %60 触发 Python % 格式化崩｜命中 0｜2026-12-02
 - **CVE-2026-140097: PowerShell New-Item 多路径位置参数吞参致 validator 误报**｜inbox/2026-12.md#CVE-2026-140097: PowerShell New-Item 多路径位置参数吞参致 validator 误报｜命中 4｜2026-12-02
-- **dsh MCP 必须用 insert 列表，裸 - id: 块新增不生效**｜inbox/2026-12.md#dsh MCP 必须用 insert 列表，裸 - id: 块新增不生效｜命中 2｜2026-12-02
+- **dsh MCP 必须用 insert 列表，裸 - id: 块新增不生效**｜inbox/2026-12.md#dsh MCP 必须用 insert 列表，裸 - id: 块新增不生效｜命中 3｜2026-12-02
 - **CVE-2026-44182 DSM 回放两个拦路坑**｜inbox/2026-12.md#CVE-2026-44182 DSM 回放两个拦路坑｜命中 1｜2026-12-02
 - **造包时表单值二次 quote 会让规则全 MISS（假漏报）**｜inbox/2026-12.md#造包时表单值二次 quote 会让规则全 MISS（假漏报）｜命中 0｜2026-12-03
 - **offline_pcap_validate 逐会话结论在 rules[0].flows[]，不是 work/flows**｜inbox/2026-12.md#offline_pcap_validate 逐会话结论在 rules[0].flows[]，不是 work/flows｜命中 0｜2026-12-03
 - **CVE-2026-124827 订阅号封面 arks 出图爱把 Django 写成 DIANGO**｜inbox/2026-12.md#CVE-2026-124827 订阅号封面 arks 出图爱把 Django 写成 DIANGO｜命中 10｜2026-12-03
 - **情报监听盲区：无 NVD/官方通告源导致 CVE-2026-124827 漏报**｜inbox/2026-12.md#情报监听盲区：无 NVD/官方通告源导致 CVE-2026-124827 漏报｜命中 5｜2026-12-03
-- **MCP 工具类判据别只锚工具名（tools/list 会回显）**｜inbox/2026-12.md#MCP 工具类判据别只锚工具名（tools/list 会回显）｜命中 2｜2026-12-03
+- **MCP 工具类判据别只锚工具名（tools/list 会回显）**｜inbox/2026-12.md#MCP 工具类判据别只锚工具名（tools/list 会回显）｜命中 3｜2026-12-03
 - **check-rules 报 ConnectionTypeID=533 无对应 ConnectionType 是平台主键差异**｜inbox/2026-12.md#check-rules 报 ConnectionTypeID=533 无对应 ConnectionType 是平台主键差异｜命中 0｜2026-12-03
 - **CVE-2026-76099 应急文章：原理段字数与 md 单事实源**｜inbox/2026-12.md#CVE-2026-76099 应急文章：原理段字数与 md 单事实源｜命中 21｜2026-12-03
 - **订阅号发版 config.json 读取乱码导致 ConvertFrom-Json 失败**｜inbox/2026-12.md#订阅号发版 config.json 读取乱码导致 ConvertFrom-Json 失败｜命中 10｜2026-12-03
@@ -331,26 +337,32 @@
 - **CVE-2026-134135 封面 ark 把 GraphSON/GraphBinary 画重复**｜inbox/2026-12.md#CVE-2026-134135 封面 ark 把 GraphSON/GraphBinary 画重复｜命中 0｜2026-12-03
 - **CVE-2026-125615 路径无关注入标记必误报工单贴POC**｜inbox/2026-12.md#CVE-2026-125615 路径无关注入标记必误报工单贴POC｜命中 5｜2026-12-04
 - **订阅号 pipeline 崩 ERR_MODULE_NOT_FOUND playwright-core（pnpm 链接缺失）**｜inbox/2026-12.md#订阅号 pipeline 崩 ERR_MODULE_NOT_FOUND playwright-core（pnpm 链接缺失）｜命中 4｜2026-12-04
-- **CVE-2026-104935 根因分析：头欺骗类判据的三个易错点**｜inbox/2026-12.md#CVE-2026-104935 根因分析：头欺骗类判据的三个易错点｜命中 19｜2026-12-07
+- **CVE-2026-104935 根因分析：头欺骗类判据的三个易错点**｜inbox/2026-12.md#CVE-2026-104935 根因分析：头欺骗类判据的三个易错点｜命中 20｜2026-12-07
 - **规则XML模板两处坑：未转义<realm>+ConnectionTypes缺必填字段**｜inbox/2026-12.md#规则XML模板两处坑：未转义<realm>+ConnectionTypes缺必填字段｜命中 0｜2026-12-07
 - **pipeline.mjs 退出码1是Pillow警告误判，看 last-publish.json 定成败**｜inbox/2026-12.md#pipeline.mjs 退出码1是Pillow警告误判，看 last-publish.json 定成败｜命中 1｜2026-12-07
 - **CVE-2026-75650 封面含 Adobe/Magento 时 ark 画字必错，改 local 叠字**｜inbox/2026-12.md#CVE-2026-75650 封面含 Adobe/Magento 时 ark 画字必错，改 local 叠字｜命中 0｜2026-12-07
 - **PoC截图须含终端提示符，断连靶机别截图**｜inbox/2026-12.md#PoC截图须含终端提示符，断连靶机别截图｜命中 175｜2026-12-07
 - **CVE-2026-145771 族：分开写"发得出恶意串"与"打得中sink"**｜inbox/2026-12.md#CVE-2026-145771 族：分开写"发得出恶意串"与"打得中sink"｜命中 1｜2026-12-07
-- **CVE-2026-145672 litellm 凭据注入：HTTP 200 不等于参数生效**｜inbox/2026-12.md#CVE-2026-145672 litellm 凭据注入：HTTP 200 不等于参数生效｜命中 3｜2026-12-07
-- **复现 L0 时应急文章禁止写「虚拟补丁已支持」（CVE-2026-145672）**｜inbox/2026-12.md#复现 L0 时应急文章禁止写「虚拟补丁已支持」（CVE-2026-145672）｜命中 27｜2026-12-07
+- **CVE-2026-145672 litellm 凭据注入：HTTP 200 不等于参数生效**｜inbox/2026-12.md#CVE-2026-145672 litellm 凭据注入：HTTP 200 不等于参数生效｜命中 4｜2026-12-07
+- **复现 L0 时应急文章禁止写「虚拟补丁已支持」（CVE-2026-145672）**｜inbox/2026-12.md#复现 L0 时应急文章禁止写「虚拟补丁已支持」（CVE-2026-145672）｜命中 30｜2026-12-07
 - **CVE-2026-145672 订阅号：注入规范 --track release 与 SKILL 判轨冲突**｜inbox/2026-12.md#CVE-2026-145672 订阅号：注入规范 --track release 与 SKILL 判轨冲突｜命中 0｜2026-12-07
 - **CVE-2026-145672 DPI规则三处踩坑（管道/输出文件/裸<）**｜inbox/2026-12.md#CVE-2026-145672 DPI规则三处踩坑（管道/输出文件/裸<）｜命中 1｜2026-12-07
-- **CVE-2026-59310 syslog 路径遍历 DPI 判据要限窗且禁 offset=0**｜inbox/2026-12.md#CVE-2026-59310 syslog 路径遍历 DPI 判据要限窗且禁 offset=0｜命中 1｜2026-12-08
+- **CVE-2026-59310 syslog 路径遍历 DPI 判据要限窗且禁 offset=0**｜inbox/2026-12.md#CVE-2026-59310 syslog 路径遍历 DPI 判据要限窗且禁 offset=0｜命中 2｜2026-12-08
 - **DPI导出XML校验：check-rulexml不收Export、模板ConnectionType缺必填字段**｜inbox/2026-12.md#DPI导出XML校验：check-rulexml不收Export、模板ConnectionType缺必填字段｜命中 0｜2026-12-08
 - **CVE-2026-44182 官方叙事分支≠实测分支，规则必须双分支**｜inbox/2026-12.md#CVE-2026-44182 官方叙事分支≠实测分支，规则必须双分支｜命中 3｜2026-12-08
 - **PowerShell [xml] 解析中文规则XML假报错**｜inbox/2026-12.md#PowerShell [xml] 解析中文规则XML假报错｜命中 0｜2026-12-08
-- **DPI规则XML模板ConnectionTypes缺字段必报DB约束错；state迁移后旧state规则成死规则**｜inbox/2026-12.md#DPI规则XML模板ConnectionTypes缺字段必报DB约束错；state迁移后旧state规则成死规则｜命中 16｜2026-12-08
-- **靶标 OS 形态要与漏洞适用平台对齐**｜inbox/2026-12.md#靶标 OS 形态要与漏洞适用平台对齐｜命中 87｜2026-12-08
+- **DPI规则XML模板ConnectionTypes缺字段必报DB约束错；state迁移后旧state规则成死规则**｜inbox/2026-12.md#DPI规则XML模板ConnectionTypes缺字段必报DB约束错；state迁移后旧state规则成死规则｜命中 23｜2026-12-08
+- **靶标 OS 形态要与漏洞适用平台对齐**｜inbox/2026-12.md#靶标 OS 形态要与漏洞适用平台对齐｜命中 107｜2026-12-08
 - **[pitfall] CVE-2026-122481 Microsoft Trace Data Helper 堆溢出 RCE（P3/双维否）—— 「需用户打开特制文件」类漏洞的判否口径 + OS 补丁类扫描否**｜inbox/2026-12.md#[pitfall] CVE-2026-122481 Microsoft Trace Data Helper 堆溢出 RCE（P3/双维否）—— 「需用户打开特制文件」类漏洞的判否口径 + OS 补丁类扫描否｜命中 7｜2026-12-09
-- **DPI 取号必须扫全目录Identifier，主规则导出会漏号**｜inbox/2026-12.md#DPI 取号必须扫全目录Identifier，主规则导出会漏号｜命中 1｜2026-12-09
-- **DPI 组合判据别用 stateset 记中间态（会压制同组 state=1 规则）**｜inbox/2026-12.md#DPI 组合判据别用 stateset 记中间态（会压制同组 state=1 规则）｜命中 0｜2026-12-09
-- **零规则交付别套“已支持”模板**｜inbox/2026-12.md#零规则交付别套“已支持”模板｜命中 0｜2026-12-12
+- **DPI 取号必须扫全目录Identifier，主规则导出会漏号**｜inbox/2026-12.md#DPI 取号必须扫全目录Identifier，主规则导出会漏号｜命中 2｜2026-12-09
+- **DPI 组合判据别用 stateset 记中间态（会压制同组 state=1 规则）**｜inbox/2026-12.md#DPI 组合判据别用 stateset 记中间态（会压制同组 state=1 规则）｜命中 12｜2026-12-09
+- **零规则交付别套“已支持”模板**｜inbox/2026-12.md#零规则交付别套“已支持”模板｜命中 10｜2026-12-12
+- **并发 docker pull 占满带宽，导致依赖镜像拉取超时**｜inbox/2026-12.md#并发 docker pull 占满带宽，导致依赖镜像拉取超时｜命中 0｜2026-12-15
+- **RuleXML distmax 的度量基准是「上一次匹配的 end」，不是 state 写入点**｜inbox/2026-12.md#RuleXML distmax 的度量基准是「上一次匹配的 end」，不是 state 写入点｜命中 0｜2026-12-15
+- **safeBins 长选项缩写绕过类：判据=前缀+非字母终止**｜inbox/2026-12.md#safeBins 长选项缩写绕过类：判据=前缀+非字母终止｜命中 0｜2026-12-15
+- **Dify SVG 上传 XSS：判据落在脚本语义，上传与回吐跨连接**｜inbox/2026-12.md#Dify SVG 上传 XSS：判据落在脚本语义，上传与回吐跨连接｜命中 0｜2026-12-15
+- **DSM 导入 XML 的 Description 含 < 会外层 XML 解析失败**｜inbox/2026-12.md#DSM 导入 XML 的 Description 含 < 会外层 XML 解析失败｜命中 0｜2026-12-15
+- **DPI 规则别用「双状态共现门」：后写 stateset 会覆盖先写 drop**｜inbox/2026-12.md#DPI 规则别用「双状态共现门」：后写 stateset 会覆盖先写 drop｜命中 0｜2026-12-15
 - **cloudeyes-detection · 实测坑与口径（KNOWLEDGE）**｜E:\AI-应急响应\skills\cloudeyes-detection\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **一、状态机骨架（照抄，别自己发明）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **二、字面量陷阱（每条都真实踩过）**｜E:\AI-应急响应\skills\ds-dpi-rule-create\KNOWLEDGE.md｜命中 0｜2026-12-15
@@ -387,19 +399,21 @@
 - **2026-11-30 · scan_env_probe.py 的 product 匹配盲区**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
 - **2026-11-30 · sdpy.tar.gz 部署：符号链接 + LD_LIBRARY_PATH 双坑**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
 - **2026-11-30 · Windows 靶机下 MSI：慢下载 / 1618 / 后台任务**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
+- **2026-12-15 · 共享靶机并发 docker pull 占满带宽（CVE-2026-42138 Dify 复现失败复盘）**｜E:\AI-应急响应\漏洞复现知识库\DEPLOY.md｜命中 0｜2026-12-15
 - **复现技巧与坑（持续积累，最新在上）**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **2026-11-30（CVE-2026-133303 二轮复测：工具链两个新坑）**｜E:\AI-应急响应\漏洞复现知识库\KNOWLEDGE.md｜命中 0｜2026-12-15
 - **一、检测逻辑：探测确认，不要按名字猜**｜E:\AI-应急响应\漏洞复现知识库\SCAN_SCRIPT.md｜命中 0｜2026-12-15
 
-## case（54）
+## case（59）
 
-- **CVE-2026-76099 应急文章事实结构（MCP Gateway）**｜inbox/2026-12.md#CVE-2026-76099 应急文章事实结构（MCP Gateway）｜命中 36｜2026-12-03
-- **CVE-2026-134135 应急文章事实结构（TinkerPop gremlin-server 反序列化）**｜inbox/2026-12.md#CVE-2026-134135 应急文章事实结构（TinkerPop gremlin-server 反序列化）｜命中 87｜2026-12-03
+- **CVE-2026-76099 应急文章事实结构（MCP Gateway）**｜inbox/2026-12.md#CVE-2026-76099 应急文章事实结构（MCP Gateway）｜命中 37｜2026-12-03
+- **CVE-2026-134135 应急文章事实结构（TinkerPop gremlin-server 反序列化）**｜inbox/2026-12.md#CVE-2026-134135 应急文章事实结构（TinkerPop gremlin-server 反序列化）｜命中 89｜2026-12-03
 - **CVE-2026-125615 应急文章事实结构（Movable Type mt-wizard.cgi 未认证 RCE）**｜inbox/2026-12.md#CVE-2026-125615 应急文章事实结构（Movable Type mt-wizard.cgi 未认证 RCE）｜命中 4｜2026-12-04
 - **CVE-2026-104935 应急文章事实结构（Ivanti ICS X-DSCGI-PATH 认证绕过）**｜inbox/2026-12.md#CVE-2026-104935 应急文章事实结构（Ivanti ICS X-DSCGI-PATH 认证绕过）｜命中 4｜2026-12-07
-- **CVE-2026-75650 Adobe Commerce / Magento Open Source 模板注入 RCE —— 应急文章事实结构**｜inbox/2026-12.md#CVE-2026-75650 Adobe Commerce / Magento Open Source 模板注入 RCE —— 应急文章事实结构｜命中 42｜2026-12-07
-- **CVE-2026-145672 litellm 代理回调参数未授权文件读取｜事实结构（版本表 / PoC 触发 / 修复 / 扫描口径）**｜inbox/2026-12.md#CVE-2026-145672 litellm 代理回调参数未授权文件读取｜事实结构（版本表 / PoC 触发 / 修复 / 扫描口径）｜命中 63｜2026-12-07
-- **NemesIIS 三 gadget：校验视图不可比 + 源码生成零转义**｜inbox/2026-12.md#NemesIIS 三 gadget：校验视图不可比 + 源码生成零转义｜命中 1｜2026-12-09
+- **CVE-2026-75650 Adobe Commerce / Magento Open Source 模板注入 RCE —— 应急文章事实结构**｜inbox/2026-12.md#CVE-2026-75650 Adobe Commerce / Magento Open Source 模板注入 RCE —— 应急文章事实结构｜命中 45｜2026-12-07
+- **CVE-2026-145672 litellm 代理回调参数未授权文件读取｜事实结构（版本表 / PoC 触发 / 修复 / 扫描口径）**｜inbox/2026-12.md#CVE-2026-145672 litellm 代理回调参数未授权文件读取｜事实结构（版本表 / PoC 触发 / 修复 / 扫描口径）｜命中 71｜2026-12-07
+- **NemesIIS 三 gadget：校验视图不可比 + 源码生成零转义**｜inbox/2026-12.md#NemesIIS 三 gadget：校验视图不可比 + 源码生成零转义｜命中 2｜2026-12-09
+- **校验被"空参调用"跳过：判据取被控字段的字符集违法**｜inbox/2026-12.md#校验被"空参调用"跳过：判据取被控字段的字符集违法｜命中 1｜2026-12-15
 - **AVD 阿里云漏洞库：WAF 机制变更导致采集全断（2026-12-07）**｜E:\AI-应急响应\漏洞复现知识库\CASES\AVD-WAF机制变更-20261207.md｜命中 0｜2026-12-15
 - **案例：AVE-2026-110091（DataEase 社区版插件加载未授权 RCE）**｜E:\AI-应急响应\漏洞复现知识库\CASES\AVE-2026-110091-DataEase.md｜命中 0｜2026-12-15
 - **AVE-2026-120741 · RabbitMQ 管理插件 OAuth2 令牌代理未认证（零凭据换取管理员令牌）**｜E:\AI-应急响应\漏洞复现知识库\CASES\AVE-2026-120741.md｜命中 0｜2026-12-15
@@ -441,9 +455,13 @@
 - **CVE-2026-145821 · Sim Studio 路径遍历（研判案例，未复现）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-145821.md｜命中 0｜2026-12-15
 - **CVE-2026-145822 Red Star OS 3.0 imagemount 本地命令注入提权**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-145822.md｜命中 0｜2026-12-15
 - **CVE-2026-147397 · Psono Image Updater DEBUG 解析错误致 Werkzeug 调试器启用**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-147397.md｜命中 0｜2026-12-15
+- **CVE-2026-28363（OpenClaw safeBins 长选项缩写绕过 exec 审批 → 命令执行）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-28363.md｜命中 0｜2026-12-15
+- **案例 · CVE-2026-41948 Dify console plugin-icon 路径穿越 → 未授权访问 plugin_daemon 内部 API**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-41948.md｜命中 0｜2026-12-15
 - **CVE-2026-44182 · Jupyter Enterprise Gateway `KERNEL_*` 模板/清单注入**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-44182.md｜命中 0｜2026-12-15
 - **案例：CVE-2026-46442（Flowise 自定义函数节点未授权 RCE）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-46442-Flowise.md｜命中 0｜2026-12-15
 - **CVE-2026-47627 · NVIDIA Triton Inference Server 路径穿越（Zip-Slip → DoS）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-47627-Triton.md｜命中 0｜2026-12-15
 - **CVE-2026-59310 — VMware vCenter / VCF Syslog 服务器路径遍历 → root RCE**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-59310.md｜命中 0｜2026-12-15
+- **案例 · CVE-2026-7020 Ollama 模型传输 digest 路径穿越 → 任意文件读 + 自外传**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-7020.md｜命中 0｜2026-12-15
 - **案例：CVE-2026-76099（docker/mcp-gateway 动态管理工具未校验取值 → 宿主 docker.sock 挂载 → 宿主 root R**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-76099.md｜命中 0｜2026-12-15
 - **案例：CVE-2026-83542（Apache OFBiz 未认证 RCE）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-83542-ApacheOFBiz.md｜命中 0｜2026-12-15
+- **案例：CVE-2026-86793（SGLang `/update_weights_from_tensor` 未认证 pickle 反序列化 RCE）**｜E:\AI-应急响应\漏洞复现知识库\CASES\CVE-2026-86793.md｜命中 0｜2026-12-15

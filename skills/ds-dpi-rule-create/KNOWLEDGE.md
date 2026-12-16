@@ -352,3 +352,19 @@ ame= 的判据全漏）。
 29. **cookie 过期不会自动重登**：`dsm_update_rule._session()` 的 `check_session()` 失败时只打印「Cookie 已失效，未回登录流程」，随后继续用旧 cookie 报 NOT FOUND（会被误读成规则不存在）。先 `python dsm_client.py login`（或删 `dsm_cookies.json`）再跑 show/rename/setxml。
 30. **事件证据优先取 PayloadLogs 页面原文，别只靠截图**：`pl.fetch_payload_logs_list_html(s, base, host_id=<id>)` 抓列表 HTML，正则剥标签后按 CVE/Identifier 过滤，能得到「时间 / 严重度 / 方向 / 动作 / 协议 / src→dst:port」全字段，可直接贴进验证报告当原文证据（截图看板另存）。
 31. **TCP 等价封装能过真实引擎**：离线只建模 TCP，故把 UDP 抓包载荷按方向重排成 TCP 会话（字节不变）既过离线校验，也被 DSM 真实引擎命中并执行「重置」→ 证明本判据不依赖承载层，可放心用 TCP 语料做交付证据。
+
+
+## 2026-12-15 CVE-2026-28363 · OpenClaw safeBins 长选项缩写绕过 exec 审批（CWE-184）
+
+**可复用判据（字节级，未上平台前为离线实测）**：
+- 组件/场景：OpenClaw exec 审批（alidateSafeBinArgv + safeBinProfiles.sort）｜强特征 = **被 ban 长选项的缩写前缀 + 非字母终止符**。
+- 实测锚 --compress-prog=（hex 2d 2d 63 6f 6d 70 72 65 73 73 2d 70 72 6f 67 3d），同族扩展 --compress-progra=、--compress-progr=、--compress-pro=；辅证 --files0-fr。全名 --compress-program= 下一字节是字母，被自然排除。
+- 攻击包命中 / benign.pcap（sort -k 1）0 命中。
+
+**字面量陷阱（新增）**：
+1. **单词 sort 不能单用**：benign 请求体在同偏移（流 390）也出现 sort → sort 只能做同现辅证。
+2. **响应侧不可分**：safeBins hardening disabled glob/variable expansion… 警告在 attack 与 benign 响应里各 5 帧都出现；200 OK（SSE）在请求后 453ms 就回，审批/执行在后 → 响应码与响应体都不能当判据。
+3. **\r\n\r\n 落在 TCP 段边界**（帧 008=247B 头 / 帧 010=198B body）→ 必须头态→body 态跨段递进，禁 offset="0" 死锚；字节特征是 body 内偏移 155，改注入文本长度即平移。
+4. **GNU 长选项区分大小写**（--Compress-Prog 不生效），而 DPI pat 默认不敏感 → 不必为大写写分支，写了只白放宽。
+5. **兄弟规则不覆盖**：同产品 4000477（CVE-2026-28391）锚 connection_dest_port 18789 + URI /gateway|/tools/|/api/v1/ + \Wcommand\W + 元字符；本链 URI /v1/chat/completions、body 键 content、**零元字符** → 三处都不匹配，确认是 DPI 缺口。
+6. **时延有 2 秒阻断窗口**：特征 t+0.12ms 到齐，执行发生在 t+2.03s（WS 里 TOOL_RESULT/sh: 0: Illegal option -d）→ 主张 drop 不只 log。

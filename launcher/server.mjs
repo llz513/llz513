@@ -3042,6 +3042,40 @@ ${traceTail ? `## 聚焦步骤的原始执行日志（机器格式，只用来�
     const chatMsgs = threads.reduce((n, t) => n + t.msgs, 0);
     const chatInject = threads.reduce((n, t) => n + (t.userMsgs || 0), 0);   // 我插队注入的总次数
     const chatToday = threads.filter(t => dayKeyOf(t.lastTs) === today).length;
+    // ---- 2026-12-16 汇报级 SLA 指标（用户定：突出「在做什么/做了多久/做了什么」）----
+    // judge 步（研判）耗时分布：中位 / P75 / ≤5min 达标率
+    const judgeMs = [];
+    for (const j of jobs) for (const s of j.steps || []) {
+      const u2 = s.usage;
+      if (s.key === 'judge' && u2 && u2.ms) judgeMs.push(u2.ms);
+    }
+    judgeMs.sort((a, b) => a - b);
+    const med = a => a.length ? a[Math.floor(a.length / 2)] : 0;
+    const p75 = a => a.length ? a[Math.min(a.length - 1, Math.floor(a.length * 0.75))] : 0;
+    // 每日完成任务的中位全流程时长（小时）：趋势图右轴折线
+    const durByDay = {};
+    for (const j of jobs) {
+      if (j.status !== 'done' || !j.createdAt || !j.finishedAt) continue;
+      const dk = dayKeyOf(j.finishedAt);
+      const h = (new Date(j.finishedAt) - new Date(j.createdAt)) / 3600000;
+      if (h >= 0 && h < 1000) (durByDay[dk] = durByDay[dk] || []).push(h);
+    }
+    for (const s of series) {
+      const arr = (durByDay[s.day] || []).sort((a, b) => a - b);
+      s.medianH = arr.length ? +med(arr).toFixed(2) : 0;
+    }
+    // 单步成本预警（>20M tokens 的单次步骤执行）
+    let stepAlertN = 0, stepAlertWorst = null;
+    for (const j of jobs) for (const s of j.steps || []) {
+      const u2 = s.usage;
+      if (u2 && u2.total_tokens > 20e6) {
+        stepAlertN++;
+        if (!stepAlertWorst || u2.total_tokens > stepAlertWorst.tokens)
+          stepAlertWorst = { job: j.id, step: s.name || s.key, tokens: u2.total_tokens };
+      }
+    }
+    let valueStats = null;
+    try { valueStats = JSON.parse(readFileSync(join(ROOT, 'launcher', 'state', 'value-stats.json'), 'utf8').replace(/^\uFEFF/, '')); } catch {}
     return send(200, {
       ok: true, jobs: jobs.length, byStatus, series,
       tokens: { total: tokensTotal, prompt: tokensPrompt, completion: tokensCompletion,
@@ -3049,6 +3083,12 @@ ${traceTail ? `## 聚焦步骤的原始执行日志（机器格式，只用来�
                 byStep: Object.values(byStep).sort((a, b) => b.tokens - a.tokens).slice(0, 12) },
       gatesWaiting, stepsTotal, stepsDone,
       chat: { threads: threads.length, msgs: chatMsgs, inject: chatInject, today: chatToday },
+      sla: {
+        judgeMedianMs: med(judgeMs), judgeP75Ms: p75(judgeMs),
+        judgeUnder5min: judgeMs.length ? +(judgeMs.filter(x => x <= 300000).length / judgeMs.length * 100).toFixed(0) : 0,
+        stepAlertN, stepAlertWorst,
+        value: valueStats,
+      },
       watch: (() => { try { return !!JSON.parse(readFileSync(join(WSTATE_DIR, 'watchd-enabled.json'), 'utf8')).enabled; } catch { return false; } })(),
     });
   }

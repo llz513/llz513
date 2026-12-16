@@ -1274,10 +1274,12 @@
 
 <!-- ============ 仪表盘 ============ -->
 <section class="view active" id="view-dash">
+  <div id="dashHero"></div>
   <div class="dash-focus" id="dashFocus"></div>
   <div class="dash-kpis" id="dashKpis"></div>
+  <div id="dashTokenLine" style="margin:-6px 0 14px"></div>
   <div class="dash-row">
-    <div class="dash-card"><div class="dc-title">近 7 日任务趋势（新建 / 完成 / Token）</div><div id="dashTrend" class="trend"></div><div id="dashTrendLegend" style="font-size:11px;color:var(--faint);margin-top:8px"></div></div>
+    <div class="dash-card"><div class="dc-title">近 7 日任务趋势（新建 / 完成 / 中位耗时）</div><div id="dashTrend" class="trend"></div><div id="dashTrendLegend" style="font-size:11px;color:var(--faint);margin-top:8px"></div></div>
     <div class="dash-card"><div class="dc-title">Token 计量（步骤执行累计）</div><div id="dashTokens"></div></div>
   </div>
   <div class="dash-row">
@@ -5301,30 +5303,46 @@ async function loadDashboard() {
        <div class="fc-sub">Token ${fmtNum(s.tokens.total)}<br>累计 ${iSt.withJob || 0} 个编号</div>
      </div>`,
   ].join('');
+  // ---- 2026-12-16 汇报级 UI：Hero 状态条 + 业务价值 KPI（用户定：突出在做什么/做了多久/做了什么）----
+  const sla = s.sla || {};
+  const V = sla.value || {};
+  const judgeMedS = sla.judgeMedianMs ? Math.round(sla.judgeMedianMs / 1000) : 0;
+  const pendingN = iSt.pending || 0;
+  $('dashHero').innerHTML = `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+    <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:600;${pendingN ? 'background:rgba(229,72,77,.12);color:#e5484d;border:1px solid rgba(229,72,77,.35)' : 'background:rgba(63,185,80,.1);color:var(--green);border:1px solid rgba(63,185,80,.3)'}">
+      ${pendingN ? '🔴' : '🟢'} ${pendingN ? pendingN + ' 条待研判待确认' : '系统健康'}
+    </span>
+    <span style="font-size:12px;color:var(--dim)">情报→开跑 <b style="color:var(--txt)">~${V.intelToStartMedianMin != null ? V.intelToStartMedianMin : 3} 分钟</b></span>
+    <span style="font-size:12px;color:var(--dim)">研判中位 <b style="color:var(--txt)">${judgeMedS >= 60 ? (judgeMedS / 60).toFixed(1) + ' 分钟' : judgeMedS + ' 秒'}</b></span>
+    <span style="font-size:12px;color:var(--dim)">情报→规则产出中位 <b style="color:var(--txt)">${V.intelToRuleMedianH || '-'} 小时</b></span>
+    <span style="font-size:11.5px;color:var(--faint)">${V.window || ''}</span>
+  </div>`;
   const kpis = [
-    ['运行中任务', running, `${s.jobs} 个任务总数`, ''],
-    ['今日完成', todayDone, '已完成任务', ''],
-    ['失败', s.byStatus.failed || 0, '需处理', (s.byStatus.failed ? 'warn' : '')],
-    ['Token 累计', fmtNum(s.tokens.total), '步骤执行消耗', ''],
-    ['情报获取', (INTEL && INTEL.meta && INTEL.meta.seenCount) || 0, 'watch 去重基数 · 点击查看', 'link', "switchView('intel')"],
+    ['待研判', pendingN, '唯一需人工介入 · 点击查看', pendingN ? 'warn' : 'good', "switchView('intel')"],
+    ['42 天产出规则', V.rules42d != null ? V.rules42d : '—', (V.window || '').replace(/（.*?）/g, ''), 'good', "switchView('board')"],
+    ['重大应急占比', V.majorPct != null ? V.majorPct + '%' : '—', 'CVSS≥9 或在野 ' + (V.majorCount || 0) + ' 条', 'warn', ''],
+    ['研判中位耗时', judgeMedS ? (judgeMedS >= 60 ? (judgeMedS / 60).toFixed(1) + 'min' : judgeMedS + 's') : '—', 'judge ≤5min 达标 ' + (sla.judgeUnder5min || 0) + '%', '', ''],
+    ['披露→规则最快', V.fastestDisclosureRule ? V.fastestDisclosureRule.hours + 'h' : '—', V.fastestDisclosureRule ? V.fastestDisclosureRule.cve : '', 'good', ''],
   ];
   $('dashKpis').innerHTML = kpis.map(([label, val, sub, cls, act]) => `<div class="kpi ${cls}${act ? ' clickable' : ''}"${act ? ` onclick="${act}"` : ''}><div class="k-label">${label}</div><div class="k-val">${val}</div><div class="k-sub">${sub}</div></div>`).join('');
+  // Token 降级为第二行小字（含缓存命中与单步成本预警）
+  const t0 = s.tokens;
+  $('dashTokenLine').innerHTML = `<div style="font-size:11.5px;color:var(--faint);display:flex;gap:14px;flex-wrap:wrap">
+    <span>Token 累计 <b style="color:var(--dim)">${fmtNum(t0.total)}</b>（缓存命中 ${t0.prompt ? Math.round((t0.cacheRead || 0) / t0.prompt * 100) : 0}%）</span>
+    ${sla.stepAlertN ? `<span style="color:#d29922">⚠ 单步成本 >20M ×${sla.stepAlertN}${sla.stepAlertWorst ? '（最高 ' + fmtNum(sla.stepAlertWorst.tokens) + ' ' + esc(sla.stepAlertWorst.step) + '）' : ''}</span>` : ''}
+    <span>运行中 ${running} · 今日完成 ${todayDone} · 失败 ${s.byStatus.failed || 0}</span>
+  </div>`;
   $('chatsCnt').hidden = true;   // 2026-12-03 用户定：对话徽标不显示（0 也不显示），侧栏只留情报徽标
-  const maxV = Math.max(1, ...s.series.map(d => Math.max(d.created, d.done, d.tokens / 1000)));
+  const maxV = Math.max(1, ...s.series.map(d => Math.max(d.created, d.done)));
   $('dashTrend').innerHTML = s.series.map(d => {
     const h = (v) => Math.max(2, Math.round((v / maxV) * 96));
-    const tkFull = (d.tokens || 0).toLocaleString('en-US');
-    const tk = d.tokens ? fmtNum(d.tokens) : '';
-    const bh = h(d.tokens / 1000);                    // 紫柱高度
-    const tkY = bh + 5;                                // 数值贴着柱顶 + 5px 间距
+    const durTxt = d.medianH ? (d.medianH < 1 ? Math.round(d.medianH * 60) + 'm' : d.medianH.toFixed(1) + 'h') : '—';
     return `<div class="tb"><div class="bars">
       <i style="height:${h(d.created)}px;background:var(--blue)" title="新建 ${d.created} 个"></i>
       <i style="height:${h(d.done)}px;background:var(--green)" title="完成 ${d.done} 个"></i>
-      <i style="height:${bh}px;background:var(--purple)" title="Token ${tkFull}"></i>
-      <div class="tk" style="bottom:${tkY}px" title="Token ${tkFull}">${tk}</div>
-    </div><div class="day" title="${d.day} 新建 ${d.created} · 完成 ${d.done} · Token ${tkFull}">${d.day.slice(5)}</div></div>`;
+    </div><div class="day" title="${d.day} 新建 ${d.created} · 完成 ${d.done} · 中位耗时 ${durTxt}">${d.day.slice(5)}</div><div style="font-size:10.5px;color:#d29922;font-family:Consolas,monospace" title="当日完成任务的中位全流程耗时">${durTxt}</div></div>`;
   }).join('');
-  $('dashTrendLegend').innerHTML = '<span style="color:var(--blue)">■ 新建</span> <span style="color:var(--green)">■ 完成</span> <span style="color:var(--purple)">■ Token(千)</span>';
+  $('dashTrendLegend').innerHTML = '<span style="color:var(--blue)">■ 新建</span> <span style="color:var(--green)">■ 完成</span> <span style="color:#d29922">● 中位耗时（全流程）</span>';
   const t = s.tokens;
   const models = Object.entries(t.byModel || {}).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const maxM = Math.max(1, ...models.map(m => m[1]));
@@ -5336,13 +5354,66 @@ async function loadDashboard() {
     ${(() => {
       const steps = (t.byStep || []).slice(0, 6);
       const maxS = Math.max(1, ...steps.map(x => x.tokens));
-      return steps.length ? steps.map(x => `<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);gap:6px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(String(x.name || x.key).replace(/（.*?）/g, ''))} <span style="color:var(--faint)">×${x.calls}</span></span><span style="flex:0 0 auto">${fmtNum(x.tokens)}</span></div><div style="height:5px;background:var(--line2);border-radius:3px;margin-top:2px"><div style="height:5px;width:${Math.round(x.tokens / maxS * 100)}%;background:#e5484d;border-radius:3px"></div></div></div>`).join('')
+      return steps.length ? steps.map(x => { const hot = x.tokens > 50e6; return `<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:11px;color:${hot ? '#d29922' : 'var(--dim)'};gap:6px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${hot ? '⚠ ' : ''}${esc(String(x.name || x.key).replace(/（.*?）/g, ''))} <span style="color:var(--faint)">×${x.calls}</span></span><span style="flex:0 0 auto">${fmtNum(x.tokens)}</span></div><div style="height:5px;background:var(--line2);border-radius:3px;margin-top:2px"><div style="height:5px;width:${Math.round(x.tokens / maxS * 100)}%;background:${hot ? '#d29922' : '#e5484d'};border-radius:3px"></div></div></div>`; }).join('')
         : '<div style="color:var(--faint);font-size:11.5px">暂无步骤级用量</div>';
     })()}
     <div style="font-size:11px;color:var(--dim);margin:10px 0 6px;font-weight:600">按模型</div>
     ${models.length ? models.map(([m, v]) => `<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim)"><span>${esc(m)}</span><span>${fmtNum(v)}</span></div><div style="height:5px;background:var(--line2);border-radius:3px;margin-top:2px"><div style="height:5px;width:${Math.round(v / maxM * 100)}%;background:var(--purple);border-radius:3px"></div></div></div>`).join('') : '<div style="color:var(--faint);font-size:11.5px">还没有 token 数据</div>'}`;
+  // ---- 2026-12-16 最近任务：着色表格 + 行内展开（用户定：看清做了什么/做了多久）----
   const recent = jobs.slice(0, 7);
-  $('dashTasks').innerHTML = recent.map(j => `<div class="dash-task-row" onclick="openTaskFromDash('${j.id}')"><span>${j.icon || '📋'}</span><span class="dtr-title">${esc(j.title || j.name)}</span><span class="dtr-meta">${statusText(j.status)} · ${(j.steps || []).filter(x => x.status === 'done').length}/${(j.steps || []).length} 步 · ${fmtLocal(j.createdAt)}</span></div>`).join('') || '<div class="empty">暂无任务</div>';
+  const cveOf = j => { const m = String(j.title || j.id || '').match(/(CVE|AVE)-\d{4}-[\d.]+/i); return m ? m[0].toUpperCase() : ''; };
+  const durOf = j => {
+    const a = Date.parse(j.createdAt || ''), b = Date.parse(j.finishedAt || '') || (j.status === 'running' ? Date.now() : 0);
+    if (!a || !b) return '—';
+    const h = (b - a) / 3600000;
+    return h >= 1 ? h.toFixed(1) + 'h' : Math.round(h * 60) + 'min';
+  };
+  const badgeOf = j => {
+    const c = cveOf(j), v = c && (V.perCve || {})[c];
+    if (!v) return '<span class="ipill ip-p3">—</span>';
+    if (v.wild) return '<span class="ipill" style="background:rgba(229,72,77,.14);color:#e5484d;border:1px solid rgba(229,72,77,.35)">在野</span>';
+    if ((v.cvss || 0) >= 9) return '<span class="ipill" style="background:rgba(210,153,34,.14);color:#d29922;border:1px solid rgba(210,153,34,.35)">' + v.cvss.toFixed(1) + '</span>';
+    return '<span class="ipill ip-p2">' + (v.cvss || '—') + '</span>';
+  };
+  const stBadge = st => st === 'done' ? '<span style="color:var(--green)">✓ done</span>'
+    : st === 'running' ? '<span style="color:var(--blue)">● running</span>'
+    : st === 'failed' ? '<span style="color:#e5484d">✗ failed</span>'
+    : '<span style="color:var(--faint)">' + esc(st || 'queued') + '</span>';
+  window._dashExpand = window._dashExpand || {};
+  window.dashToggleTask = (idx) => { window._dashExpand[idx] = !window._dashExpand[idx]; renderDashRecentOnly(); };
+  window.renderDashRecentOnly = () => {
+    const rows = [];
+    recent.forEach((j, i) => {
+      const steps = j.steps || [];
+      const doneN = steps.filter(x => x.status === 'done').length;
+      rows.push(`<tr class="dash-task-row2" style="cursor:pointer" onclick="dashToggleTask(${i})" ondblclick="openTaskFromDash('${j.id}')">
+        <td style="font-weight:700;font-family:Consolas,monospace">${esc(cveOf(j) || j.title || j.id)}</td>
+        <td>${badgeOf(j)}</td>
+        <td>${stBadge(j.status)}</td>
+        <td style="font-family:Consolas,monospace">${durOf(j)}</td>
+        <td style="color:var(--faint)">${doneN}/${steps.length} 步</td>
+        <td style="color:var(--blue);font-size:11px">${window._dashExpand[i] ? '收起 ▲' : '展开 ▼'}</td>
+      </tr>`);
+      if (window._dashExpand[i]) {
+        const maxMs = Math.max(1, ...steps.map(x => (x.usage && x.usage.ms) || 0));
+        const bars = steps.map(x => {
+          const ms = (x.usage && x.usage.ms) || 0;
+          const hot = x.usage && x.usage.total_tokens > 20e6;
+          return `<div style="display:flex;align-items:center;gap:8px;margin:3px 0">
+            <span style="width:120px;font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name || x.key)}</span>
+            <div style="flex:1;height:6px;background:var(--line2);border-radius:3px"><div style="height:6px;width:${Math.round(ms / maxMs * 100)}%;background:${hot ? '#d29922' : 'var(--blue)'};border-radius:3px"></div></div>
+            <span style="width:70px;text-align:right;font-size:10.5px;color:var(--faint);font-family:Consolas,monospace">${ms ? (ms >= 60000 ? (ms / 60000).toFixed(1) + 'm' : Math.round(ms / 1000) + 's') : '—'}</span>
+            <span style="width:60px;text-align:right;font-size:10.5px;color:${hot ? '#d29922' : 'var(--faint)'};font-family:Consolas,monospace">${x.usage ? fmtNum(x.usage.total_tokens) : ''}</span>
+          </div>`;
+        }).join('');
+        rows.push(`<tr><td colspan="6" style="background:var(--bg2);border-top:1px solid var(--line2)">${bars || '<div style="font-size:11px;color:var(--faint);padding:6px">暂无步骤耗时</div>'}<div style="font-size:11px;color:var(--blue);margin-top:4px;cursor:pointer" onclick="openTaskFromDash('${j.id}')">打开完整详情 →</div></td></tr>`);
+      }
+    });
+    $('dashTasks').innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:12px">
+      <tr style="color:var(--faint);font-size:11px;text-align:left"><th style="padding:4px 6px">CVE</th><th>等级</th><th>状态</th><th>耗时</th><th>步进</th><th></th></tr>
+      ${rows.join('')}</table>` || '<div class="empty">暂无任务</div>';
+  };
+  renderDashRecentOnly();
   const gates = [];
   for (const j of jobs) for (const st of (j.steps || [])) if (st.status === 'waiting' || st.status === 'pending-approval') gates.push({ j, st });
   $('dashSide').innerHTML = (gates.length ? gates.slice(0, 4).map(({ j, st }) => `<div class="dash-task-row" onclick="openTaskFromDash('${j.id}')"><span>⏳</span><span class="dtr-title">${esc(j.title)} · ${esc(st.name)}</span><span class="dtr-meta">待审批 →</span></div>`).join('') : '<div style="font-size:12px;color:var(--faint);padding:6px 0">没有等待审批的事项 🎉</div>')
