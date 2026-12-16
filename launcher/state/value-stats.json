@@ -1,0 +1,177 @@
+{
+ "window": "2026-11-05~2026-12-16（42天）",
+ "rules42d": 32,
+ "majorCount": 29,
+ "majorPct": 91,
+ "fullScoreCount": 7,
+ "wildCount": 23,
+ "fastestDisclosureRule": {
+  "cve": "CVE-2026-124827",
+  "hours": 33.63,
+  "date": "2026-12-02"
+ },
+ "intelToRuleMedianH": 5.7,
+ "intelToStartMedianMin": 3,
+ "perCve": {
+  "CVE-2026-114713": {
+   "cvss": 8.6,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-129448": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-133968": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-131914": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-129242": {
+   "cvss": 8.6,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-132165": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-133323": {
+   "cvss": 10,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-133303": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-133469": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-116779": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  },
+  "AVE-2026-120741": {
+   "cvss": 9.1,
+   "wild": false,
+   "major": true
+  },
+  "CVE-2026-129514": {
+   "cvss": 10,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-53988": {
+   "cvss": 10,
+   "wild": false,
+   "major": true
+  },
+  "CVE-2026-140097": {
+   "cvss": 9.1,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-44182": {
+   "cvss": 10,
+   "wild": false,
+   "major": true
+  },
+  "CVE-2026-124827": {
+   "cvss": 8.8,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-76099": {
+   "cvss": 9,
+   "wild": false,
+   "major": true
+  },
+  "CVE-2026-134135": {
+   "cvss": 8.8,
+   "wild": false,
+   "major": false
+  },
+  "CVE-2026-125615": {
+   "cvss": 9.3,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-75650": {
+   "cvss": 10,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-90436": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-87902": {
+   "cvss": 8.1,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-145672": {
+   "cvss": 10,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-59310": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-141353": {
+   "cvss": 10,
+   "wild": false,
+   "major": true
+  },
+  "CVE-2026-142748": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-28363": {
+   "cvss": 9.9,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-86793": {
+   "cvss": 9.8,
+   "wild": false,
+   "major": true
+  },
+  "CVE-2026-7020": {
+   "cvss": 5.6,
+   "wild": false,
+   "major": false
+  },
+  "CVE-2026-41948": {
+   "cvss": 9.4,
+   "wild": true,
+   "major": true
+  },
+  "CVE-2026-42138": {
+   "cvss": 6.9,
+   "wild": false,
+   "major": false
+  },
+  "CVE-2026-142119": {
+   "cvss": 9.8,
+   "wild": true,
+   "major": true
+  }
+ }
+}
