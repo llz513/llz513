@@ -788,27 +788,48 @@ export function createScheduler({ jobsDir, apiKey, model, llm, bypassFile, maxCo
     // ===== P0_AUTO_DECIDE：研判结果 P0 → 全程免人工审核（用户定 2026-11-26）=====
     try {
       if (t.module === 'emergency' && String(s.key) === 'judge' && !t.autoDecide) {
-        let isP0 = false;
-        // 1) 优先读 result.json / intel.json 里的 priority
+        // 2026-12-16 修（CVE-2026-123903 复盘）：只信结构化 priority 字段。
+        // 原实现把整个 result.json 序列化串做 /P0/ 子串匹配 + note/summary 同样 /P0/，
+        // 研判报告里「基础分 81.8 本为 P0 … 终判 P3」这类对比句会被误判成 P0：
+        // 误置 autoDecide → route 自动选 DPI → 靶场无 vCenter 环境失败（paused）。
+        // 改为：verdict.json 的 priority 字段优先；无 verdict 再看 result.json 的结构化 priority；
+        // 最后才用结论性措辞兜底（「终判 P0 / 判定 P0」，不做全文子串）。
+        let priority = '';
         try {
-          const rp = path.join(jobDir, 'steps', `${idx + 1}.result.json`);
-          if (fs.existsSync(rp)) {
-            const r = JSON.parse(fs.readFileSync(rp, 'utf8'));
-            const txt = JSON.stringify(r);
-            if (/P0/.test(txt)) isP0 = true;
+          const arts = upstreamArtifacts(t, idx + 1);
+          for (const a of arts) {
+            if (!a || !a.path || !/verdict\.json$/i.test(a.path)) continue;
+            const v = JSON.parse(fs.readFileSync(a.path, 'utf8').replace(/^\uFEFF/, ''));
+            const vv = (v.verdict && typeof v.verdict === 'object') ? v.verdict : v;
+            const p = String((vv && vv.priority) || '').toUpperCase();
+            if (/^P[0-4]$/.test(p)) { priority = p; break; }
           }
         } catch {}
-        try {
-          const ip = path.join(jobDir, 'artifacts', `${String(idx + 1).padStart(2, '0')}-judge`, 'intel.json');
-          if (fs.existsSync(ip)) {
-            const it = JSON.parse(fs.readFileSync(ip, 'utf8'));
-            const pri = String(it.priority || it.level || it.judge?.priority || '').toUpperCase();
-            if (pri === 'P0') isP0 = true;
-          }
-        } catch {}
-        // 2) 兜底：note/summary 里出现 P0
-        const ntxt = String(s.note || '') + ' ' + String(s.summary || '');
-        if (/\bP0\b/.test(ntxt)) isP0 = true;
+        if (!priority) {
+          try {
+            const rp = path.join(jobDir, 'steps', `${idx + 1}.result.json`);
+            if (fs.existsSync(rp)) {
+              const r = JSON.parse(fs.readFileSync(rp, 'utf8'));
+              const p = String(r.priority || (r.verdict && r.verdict.priority) || '').toUpperCase();
+              if (/^P[0-4]$/.test(p)) priority = p;
+            }
+          } catch {}
+        }
+        if (!priority) {
+          try {
+            const ip = path.join(jobDir, 'artifacts', `${String(idx + 1).padStart(2, '0')}-judge`, 'intel.json');
+            if (fs.existsSync(ip)) {
+              const it = JSON.parse(fs.readFileSync(ip, 'utf8'));
+              const p = String(it.priority || it.level || it.judge?.priority || '').toUpperCase();
+              if (/^P[0-4]$/.test(p)) priority = p;
+            }
+          } catch {}
+        }
+        if (!priority) {
+          const ntxt = String(s.note || '') + ' ' + String(s.summary || '');
+          if (/(?:终判|判定|结论|优先级|定级)[：:\s]*P0\b/.test(ntxt)) priority = 'P0';
+        }
+        const isP0 = priority === 'P0';
         if (isP0) {
           t.autoDecide = true;
           t.autoDecideReason = '研判结论 P0，免人工审核自动执行';
@@ -1502,10 +1523,12 @@ if (stepKind(step) === 'decision') {
                     // 暂缓信号命中时：该泳道从 choices 剔除；全部剔除则 route 转人工闸门（waiting）。
                     // 2026-12-09：暂缓信号分两级。
                     // 强信号（拦 route）：明确建议暂缓执行的话术——「暂不写/暂缓/不建议自动/无靶写规则/必然返工」。
-                    //   命中即剔除泳道，全剔则转人工闸门。
+                    //   2026-12-16 增（CVE-2026-123903 复盘）：「观察项/先记观察/不具备开写条件/再立项/待复验/暂未具备」
+                    //   —— 研判把该漏洞记成观察项（PoC 404、无 pcap、本轮不具备直接开写判据）时，vp_addable 仍可能是
+                    //   true（条件增补语义），仅靠布尔会让 route 自动开工 → 白跑环境部署。命中即剔除泳道。
                     // 弱信号（只提示，不拦）：「需人工复核/待人工确认/需人工决策」——这是覆盖判定的常规措辞，
                     //   历史 35 份研判报告 46% 都含，全拦等于废掉 autoDecide。只 emit 提示，不改变 choices。
-                    const DEFER_RE = /暂不写|暂缓|不建议自动|无靶写规则|必然返工/;
+                    const DEFER_RE = /暂不写|暂缓|不建议自动|无靶写规则|必然返工|观察项|不具备[^。]{0,14}(?:开写|条件)|先记观察|先观察|再立项|待复验|暂未具备/;
                     const HINT_RE = /需人工复核|待人工确认|需人工决策|待人工决策/;
                     // 2026-12-09：信号源不只看 verdict.json 的 reason 字段——「暂不写」常出现在**研判报告 md**
                     // 的建议/后续行动里（本次就在 §216），而 verdict.json 只有「条件增补」没有这句。
