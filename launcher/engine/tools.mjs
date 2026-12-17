@@ -17,7 +17,7 @@ const SKILL_ROOTS = [
 const ALLOWED_ROOTS = [AI_ROOT, ...SKILL_ROOTS];
 const SHELL_TIMEOUT = 600000;   // 10 分钟（长任务：部署/扫描/发版脚本）
 const MAX_OUT = 30000;          // shell 输出上限
-const MAX_READ = 60000;         // 单次读文件上限
+const MAX_READ = 30000;         // 单次读文件上限（2026-12-17 60000→30000，省 token）
 // rg 优先用环境变量/RPATH，其次随包目录，最后退回内置扫描（不写死用户名）
 const RG = process.env.RG_PATH || which(['rg']) || path.join(HOME, '.kimi-code', 'bin', 'rg.exe');
 const PY = process.env.LAUNCHER_PYTHON || which(['python', 'python3']) || 'python'
@@ -94,7 +94,7 @@ export const TOOL_DEFS = [
         properties: {
           path: { type: 'string', description: '绝对路径' },
           offset: { type: 'integer', description: '从第几行开始（1 基，默认 1）' },
-          limit: { type: 'integer', description: '最多读多少行（默认 800）' },
+          limit: { type: 'integer', description: '最多读多少行（默认 400，上限 2000；大文件请分段读）' },
         },
         required: ['path'],
       },
@@ -329,7 +329,7 @@ function readText(abs, offset, limit) {
   const raw = fs.readFileSync(abs, 'utf8');
   const lines = raw.split(/\r?\n/);
   const off = Math.max(1, Number(offset) || 1);
-  const lim = Math.max(1, Math.min(Number(limit) || 800, 4000));
+  const lim = Math.max(1, Math.min(Number(limit) || 400, 2000));
   const slice = lines.slice(off - 1, off - 1 + lim);
   const numbered = slice.map((l, i) => `${off + i}\t${l}`).join('\n');
   return {

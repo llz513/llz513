@@ -143,3 +143,10 @@ launcher/_shot*.png
 # 说明见 data/intel/README.md；同步/重建见 launcher/scripts/intel_db_copy.py
 data/intel/nvd_poc_sync/
 !data/intel/README.md
+
+# ---------- 6. 根目录临时导出（lark-cli / 调试脚本落盘）----------
+# 约定：临时文件一律落 tmp\，根目录只放 README、约束、配置类文件
+/*.ndjson
+/*.manifest.json
+/tmp_*.json
+/tip[0-9]*.json

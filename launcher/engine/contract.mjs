@@ -67,7 +67,11 @@ export const CONTRACTS = {
       label: '终端 PoC 取证截图',
       match: /term-poc|terminal|终端/i,
       must: [
-        { re: /root@\S*\s*[#\$]|[A-Za-z]:[\\\/\(1l|][^\n>]{0,60}>|PS [A-Za-z]:|管理员:.*[A-Za-z]:/i, why: '终端提示符（root@host:~# / C:\\...>）' },
+        // 2026-12-16 修（CVE-2026-127507 误杀）：真实 PS1 常带完整 cwd——
+        // `root@ubuntu-VMware-Virtual-Platform: /home/ubuntu/cve127507#`（冒号后还有绝对路径），
+        // 旧判据 `/root@\S*\s*[#\$]/` 要求 #/$ 紧跟在 root@host 后面 → 合格取证图被判 failed。
+        // 放宽为：root@ 后同一行 120 字符内出现 #/$ 即可（仍要求真提示符，不降低取证要求）。
+        { re: /root@\S+[^\n#\$]{0,120}[#\$]|[A-Za-z]:[\\\/\(1l|][^\n>]{0,60}>|PS [A-Za-z]:|管理员:.*[A-Za-z]:/i, why: '终端提示符（root@host:~# / C:\\...>）' },
         { re: /uid\s*=\s*0|whoami|administrator|VULNERABLE|\[verify done\]|RESULT[^\n]{0,24}(OK|PASS|SUCCESS)|status\s*[=:]\s*2[0oO][0oO]|HTTP[^\n]{0,12}2[0oO][0oO]|written|写入成功/i, why: '判定结论（RESULT OK / verify done / HTTP 200 / uid=0 / 写入成功）' },
         // 2026-12-07 放宽：原来只认 python/sdpython/curl，把 "bash /root/xxx.sh" 这类合法取证判成不合格
         // （CVE-2026-145672 的 shots_poc_145672.sh 就被误杀）。现在接受常见解释器 + 脚本路径。
@@ -153,7 +157,7 @@ export const CONTRACTS = {
         label: 'linux_scan.png',
         match: /^linux_scan\.png$/i,
         must: [
-          { re: /root@\S*\s*[#\$]|#\s*(?:sdpython|python3?)\b|\[\/?\w[^\]]*\]\s*#/, why: 'Linux 提示符 + 命令行' },
+          { re: /root@\S+[^\n#\$]{0,120}[#\$]|#\s*(?:sdpython|python3?)\b|\[\/?\w[^\]]*\]\s*#/, why: 'Linux 提示符 + 命令行' },
           { re: /app_path|['"]?version['"]?\s*:|CVE-\d{4}-\d+/i, why: '脚本结果行（app_path / version / CVE）' },
         ],
       },

@@ -349,6 +349,58 @@ function dayKeyOf(iso) {
   if (isNaN(d.getTime())) return '';
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
+// 2026-12-17：仪表盘「披露→规则最快」由静态快照改为实时计算（原读 state/value-stats.json，永不刷新）
+// 披露时间以 NVD Published Date 为准（launcher/state/cve-meta.json 的 published，NVD API 原值）；缺失时回退任务情报
+const RULE_PROD_STEP_KEYS = ['dpi_rulegen', 'dpi_rulecreate', 'dpi_create', 'scan_build'];
+const DISCLOSED_KEYS = ['published', 'publish_time', 'disclosed_at'];
+function taskDisclosedMs(job) {
+  const cve = String((job && job.params && (job.params.id || job.params.cve)) || '').trim();
+  if (!cve) return 0;
+  // ① NVD Published Date 优先
+  try {
+    const meta = readJsonCached(join(ROOT, 'launcher', 'state', 'cve-meta.json'));
+    const pub = meta && meta[cve] && meta[cve].published;
+    if (typeof pub === 'string' && /^\d{4}-\d{2}-\d{2}/.test(pub)) {
+      const t = Date.parse(pub);
+      if (t) return t;
+    }
+  } catch {}
+  // ② 回退：任务自己的研判情报（published / publish_time / disclosed_at）
+  const dir = join(JOBS, ...String(job.id || '').split('/'));
+  for (const sub of ['01-judge', '01-judge1']) {
+    try {
+      const o = readJsonCached(join(dir, 'artifacts', sub, 'intel.json'));
+      if (o) for (const k of DISCLOSED_KEYS) {
+        const v = o[k];
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) {
+          const t = Date.parse(v);
+          if (t) return t;
+        }
+      }
+    } catch {}
+  }
+  return 0;
+}
+function computeFastestDisclosureRule(jobs) {
+  let best = null;
+  for (const j of (jobs || [])) {
+    if (j.status !== 'done') continue;
+    const pubMs = taskDisclosedMs(j);
+    if (!pubMs) continue;
+    let ruleMs = 0;
+    for (const s of (j.steps || [])) {
+      if (!RULE_PROD_STEP_KEYS.includes(s.key) || !s.completedAt) continue;
+      const t = Date.parse(s.completedAt);
+      if (t && (!ruleMs || t < ruleMs)) ruleMs = t;
+    }
+    if (!ruleMs) continue;
+    const hours = (ruleMs - pubMs) / 3600000;
+    if (!(hours >= 0) || !isFinite(hours)) continue;
+    const cve = String((j.params && j.params.id) || '');
+    if (!best || hours < best.hours) best = { cve, hours: +hours.toFixed(2), date: dayKeyOf(new Date(pubMs).toISOString()) };
+  }
+  return best;
+}
 // 侧聊线程扫描（/api/stats 汇总 + /api/chats 列表共用）
 function scanChatThreads(limit = 500) {
   const out = [];
@@ -3076,6 +3128,11 @@ ${traceTail ? `## 聚焦步骤的原始执行日志（机器格式，只用来�
     }
     let valueStats = null;
     try { valueStats = JSON.parse(readFileSync(join(ROOT, 'launcher', 'state', 'value-stats.json'), 'utf8').replace(/^\uFEFF/, '')); } catch {}
+    // 2026-12-17：披露→规则最快 实时计算（覆盖静态快照字段，随新任务完成自动变化）
+    try {
+      const fastest = computeFastestDisclosureRule(jobs);
+      if (fastest) valueStats = Object.assign({}, valueStats || {}, { fastestDisclosureRule: fastest });
+    } catch {}
     return send(200, {
       ok: true, jobs: jobs.length, byStatus, series,
       tokens: { total: tokensTotal, prompt: tokensPrompt, completion: tokensCompletion,

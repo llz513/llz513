@@ -260,6 +260,7 @@ const STEP_GUIDES = {
 - 案例文档写 CASES\\{编号}.md（扫描器自动入索引）；一句话教训用 kb_write 回写知识中枢（type=case/pitfall）。`,
   dpi_deploy: `## 本步专属规范（环境部署及复现 · 本步直接产出实测 pcap；2026-12-02 起同时服务两条泳道）
 - **共享口径**：本步同时把 Linux（10.22.16.81）与 Windows（10.22.16.83，仅产品有原生形态时）环境准备好，并登记「双平台环境记录」；扫描泳道后续步骤直接复用，不再单独部署。产出里写清：哪台机、容器/安装路径、版本、端口，供扫描步直接引用。
+- **靶机不可用快速失败（2026-12-17 省 token）**：开工先探活 1 次（TCP/SSH/docker health），不可用换备机再试 1 次（如本地 VM 192.168.70.133，见知识库）；全部不可用就写 status=failed、error_kind=env 收工，**禁止对同一目标连续多轮 SSH/重试**（12-16 实测 81 不可用时空转烧掉 79 轮 / 1 小时）。
 - **环境证据形式（2026-12-02）**：环境就绪用 term_transcript.py 记录**真实终端会话**（提示符 + 命令 + 输出，形如 root@vuln-scan-env:~# sdpython /root/xxx/vuls.py 或 C:\\Users\\Administrator>python C:\\vuln-scan\\scripts\\xxx.py），不必为环境单独截图；但 **PoC 取证仍必须真实终端截图**（终端PoC取证 / 服务端日志取证），这条不降要求。
 **本步同时完成「复现」与「实测流量包」，流程里不再有独立的 traffic 步。**
 0. **⚠️ 开工前先做「资料穷尽」，别急着猜方向（2026-12-09 用户定，CVE-2026-142748 复盘）**：
@@ -451,7 +452,8 @@ const STEP_GUIDES = {
 2. cd <ROOT>/订阅号发版; node pipeline.mjs --doc "<文章链接>" --track release --engine ark
 3. 只建草稿，不 --approve；封面标题逐字 OCR 校验。
 4. **展示层只登记两项（2026-12-03 用户定）**：订阅号草稿链接（type=link）+ **result.png**（pipeline 出的发布结果图复制/改名为 result.png）。cover-*.jpeg、verify-cover.json、last-publish.json 保留在目录里但不登记展示（归「过程」）。
-5. 失败写清卡点，不得只登记文章链接冒充订阅号。`,
+5. 失败写清卡点，不得只登记文章链接冒充订阅号。
+6. **省 token（2026-12-17）**：只跑 pipeline / publish 这条确定性命令；报错就看日志定位脚本修一处再重跑（最多 3 轮），**不要写探针脚本逐元素探测页面、不要反复 OCR 试错**（12-16 实测排障用了 40+ 轮、3.7M 输入）。`,
   traffic: `## 本步专属规范（实测流量包整理 · 脚本驱动，0 分析）
 **本步不再由模型手工整理，一律跑脚本（1 次工具调用即可完成）：**
   python <ROOT>/launcher/scripts/traffic_pack.py --src <复现步 artifacts 目录> --out <本步 artifacts 目录> --cve <编号>
@@ -878,6 +880,14 @@ ${guide}${extraSkillBlock}
 ${mcpToolsHint}${REF_RULE}${contractPrompt(step.key)}
 - run_shell(command, workdir, timeout_ms)：PowerShell 5.1（不支持 &&，串联用 ; 或 if ($?) { }）。长任务显式给大 timeout_ms。
 - fetch_url(url)：抓网页/POC/公告。
+
+## 省 token 纪律（2026-12-17 用户定，所有步骤必须遵守）
+- **先跑确定性脚本**：本步有现成流水线/校验脚本（pipeline.mjs、dpi-rule-validator、DSM 回放脚本、linux_term_shot 等）就直接一条命令跑完，失败再进入排障；排障最多 3 轮，仍失败就写 failed 并说明。
+- **环境不可用快速失败**：先做 1 次探活（ping/ssh/docker health），不可用换备机再试 1 次；仍不可用直接写 status=failed、error_kind=env 结束，禁止连续多轮重试同一目标。
+- **读文件要省**：大文件先用 grep 定位再 read_file(offset, limit) 分段读（单次建议 ≤300 行）；同一文件不要重复整篇读；禁止整篇读取 trace/log（看日志用 Select-Object -Last 60 / tail）。
+- **命令输出只取结论**：长输出用 Select-Object -Last 30 / tail 截短；需要全量时让脚本落盘再用 read_file 定点读，不要把整段日志回显进上下文。
+- **工具结果已自动落盘**：超过 8000 字符的工具输出会截断并给出落盘路径，需要细节再按路径分段读，不要原地重复执行同一条命令。
+- **尽快落盘**：关键数据齐了就先写产物与 result.json，再补细节；禁止空转枚举目录。
 
 ## 通用质量门禁
 - 表格是唯一事实源：author/requirements/标签从表格实时读取，已有值一律不动（只填空位），禁止批量覆盖。
@@ -1455,8 +1465,8 @@ export async function runWorker({ llm, task, stepIndex, log, maxIter = 10000 }) 
         if (rs.length > 50000) resultForTrace = { truncated: true, preview: rs.slice(0, 50000) };
       } catch { resultForTrace = { unserializable: true }; }
       trace({ type: 'tool-result', iter, name: tc.name, ok: result.ok !== false, result: resultForTrace });
-      // 工具结果进上下文：v3 从 8000 提到 24000，避免长文件/长日志被切掉
-      messages.push({ role: 'tool', tool_call_id: tc.id, content: JSON.stringify(result).slice(0, 12000) });   // 2026-12-02：24k→12k（大输出已在工具层落盘）
+      // 2026-12-17 省 token：大 tool 结果全量落盘，上下文只留前 8000 字符 + 落盘路径（需要细节用 read_file 分段读）
+      messages.push({ role: 'tool', tool_call_id: tc.id, content: compactToolResult(result, jobDir, stepIndex, iter, tc.name) });
     }
     // steer 注入点（必须在所有 tool 结果回填之后）
     if (pendingSteer) {
@@ -1465,7 +1475,11 @@ export async function runWorker({ llm, task, stepIndex, log, maxIter = 10000 }) 
       log({ type: 'steer', text: '已注入「停止枚举、立即落盘」指令' });
     }
     // 上下文过长时按「assistant(tool_calls)+其全部 tool 结果」整体裁，避免留下孤立 tool 消息（API 会 400）
-    if (messages.length > 40) trimInPlace(messages);
+    // 2026-12-17 token 治理：不再等 40 条，按「条数或体积」提前裁（预算 90k→60k 字符）
+    try {
+      const ctxChars = messages.reduce((n, m) => n + (typeof m.content === 'string' ? m.content.length : 0) + (m.tool_calls ? JSON.stringify(m.tool_calls).length : 0), 0);
+      if (messages.length > 28 || ctxChars > 70000) trimInPlace(messages, 60000);
+    } catch { if (messages.length > 40) trimInPlace(messages); }
   }
   } finally { clearInterval(mbxWatch); }   // 2026-12-02 插队 watcher 清理
 
@@ -1514,7 +1528,7 @@ function trimInPlace(messages, budgetChars = 90000) {   // 2026-12-02 token 治�
   const dropped = blocks.slice(0, blocks.length - kept.length);
   let compacted = null;
   if (dropped.length) {
-    const tools = new Set(), files = new Set(), cmds = [];
+    const tools = new Set(), files = new Set(), cmds = [], notes = [];
     for (const b of dropped) {
       for (const m of b.msgs) {
         if (m.role === 'assistant' && m.tool_calls) {
@@ -1528,17 +1542,41 @@ function trimInPlace(messages, budgetChars = 90000) {   // 2026-12-02 token 治�
             } catch {}
           }
         }
+        if (m.role === 'assistant' && typeof m.content === 'string' && m.content.trim()) {
+          notes.push(m.content.replace(/\s+/g, ' ').trim().slice(0, 90));
+        }
       }
     }
     const parts = [];
     if (tools.size) parts.push(`调用工具：${[...tools].join('/')}`);
     if (files.size) parts.push(`涉及文件：${[...files].slice(0, 12).join('、')}${files.size > 12 ? ' 等' : ''}`);
     if (cmds.length) parts.push(`跑过命令：${cmds.slice(0, 6).join(' ; ')}${cmds.length > 6 ? ' …' : ''}`);
+    if (notes.length) parts.push(`此前结论摘录：${notes.slice(-3).join(' | ')}`);
     compacted = { role: 'user', content: `【前文摘要·已裁剪 ${dropped.length} 轮】${parts.join('；')}。继续当前步骤，不要重复这些操作。` };
   }
   const next = compacted ? [...head, compacted, ...kept.flatMap(b => b.msgs)] : [...head, ...kept.flatMap(b => b.msgs)];
   messages.length = 0;
   messages.push(...next);
+}
+
+// 2026-12-17 token 治理：工具结果进 LLM 上下文前截断；超长结果全文落盘供按需再读
+const TOOL_CTX_MAX = 8000;
+function compactToolResult(result, jobDir, stepIndex, iter, name) {
+  let s;
+  try { s = JSON.stringify(result); } catch { s = JSON.stringify({ ok: false, error: 'unserializable result' }); }
+  if (!s) s = '{}';
+  if (s.length <= TOOL_CTX_MAX) return s;
+  let saved = '';
+  try {
+    const dir = path.join(jobDir, 'steps', 'toolout');
+    fs.mkdirSync(dir, { recursive: true });
+    const p = path.join(dir, `${stepIndex}-${String(iter).padStart(3, '0')}-${String(name || 'tool').replace(/[^\w.-]/g, '_')}.json`);
+    fs.writeFileSync(p, s, 'utf8');
+    saved = p;
+  } catch {}
+  return s.slice(0, TOOL_CTX_MAX) + (saved
+    ? `\n...[工具输出 ${s.length} 字符已截断；完整结果落盘：${saved}（需要细节用 read_file 分段读，offset/limit）]`
+    : `\n...[工具输出 ${s.length} 字符已截断]`);
 }
 
 function summarizeArgs(name, args) {
